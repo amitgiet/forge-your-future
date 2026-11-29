@@ -98,96 +98,100 @@ const Leaderboard = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-24">
-      <div className="nf-safe-area p-4 max-w-md mx-auto">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-6">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-12 px-4 shadow-sm">
+        <div className="max-w-md mx-auto flex items-center gap-3">
           <motion.button
             onClick={() => navigate(-1)}
-            className="nf-btn-icon"
+            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
             whileTap={{ scale: 0.95 }}
           >
-            <ArrowLeft className="w-5 h-5 text-foreground" />
+            <ArrowLeft className="w-4 h-4" />
           </motion.button>
-          <div className="flex-1">
-            <h1 className="text-xl font-bold text-foreground flex items-center gap-2">
-              <Trophy className="w-5 h-5 text-warning-foreground" />
+          <div className="flex-1 min-w-0">
+            <h1 className="text-xl font-extrabold text-white flex items-center gap-2 tracking-tight">
+              <Trophy className="w-5 h-5 text-amber-300" />
               Leaderboard
             </h1>
-            <p className="text-xs text-muted-foreground">Daily DPP Rankings</p>
+            <p className="text-xs text-white/80">Daily DPP Rankings</p>
           </div>
         </div>
+      </div>
 
-        {/* Tabs */}
-        <div className="flex gap-2 mb-6">
-          {(['daily', 'weekly', 'allTime'] as const).map((t) => (
-            <button
-              key={t}
-              onClick={() => setTab(t)}
-              className={`flex-1 py-2 px-3 rounded-xl text-sm font-bold transition-all ${tab === t
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-muted text-muted-foreground hover:bg-muted/80'
+      <div className="px-4 max-w-md mx-auto -mt-7 relative z-10 space-y-4">
+        <div className="bg-white dark:bg-card rounded-[20px] border border-[#E2E8F0] dark:border-border p-4 shadow-md">
+          {/* Segmented Tabs */}
+          <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#E2E8F0] dark:bg-muted p-1 mb-6">
+            {(['daily', 'weekly', 'allTime'] as const).map((t) => (
+              <button
+                key={t}
+                onClick={() => setTab(t)}
+                className={`py-2 px-3 rounded-lg text-xs font-bold transition-all ${
+                  tab === t
+                    ? 'bg-[#0F172A] text-white shadow-sm'
+                    : 'text-slate-600 dark:text-muted-foreground hover:text-foreground'
                 }`}
+              >
+                {t === 'daily' ? 'Today' : t === 'weekly' ? 'This Week' : 'All Time'}
+              </button>
+            ))}
+          </div>
+
+          {/* Top 3 Podium */}
+          <div className="flex items-end justify-center gap-2">
+            {/* 2nd Place */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="flex-1 text-center"
             >
-              {t === 'daily' ? 'Today' : t === 'weekly' ? 'This Week' : 'All Time'}
-            </button>
-          ))}
-        </div>
-
-        {/* Top 3 Podium */}
-        <div className="flex items-end justify-center gap-2 mb-6">
-          {/* 2nd Place */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="flex-1 text-center"
-          >
-            <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-gray-300 to-gray-400 flex items-center justify-center text-white font-bold text-xl mb-2 border-4 border-white dark:border-gray-800 shadow-lg">
-              {leaderboard[1]?.avatar}
-            </div>
-            <p className="font-bold text-foreground text-sm truncate">{leaderboard[1]?.name}</p>
-            <p className="text-xs text-muted-foreground">{leaderboard[1]?.totalXP.toLocaleString()} XP</p>
-            <div className="h-16 bg-gradient-to-t from-gray-200 to-gray-100 dark:from-gray-700 dark:to-gray-600 rounded-t-xl mt-2 flex items-center justify-center">
-              <span className="text-2xl font-black text-gray-500 dark:text-gray-300">2</span>
-            </div>
-          </motion.div>
-
-          {/* 1st Place */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="flex-1 text-center"
-          >
-            <div className="relative">
-              <Crown className="w-6 h-6 text-yellow-500 absolute -top-3 left-1/2 -translate-x-1/2" />
-              <div className="w-18 h-18 w-[4.5rem] h-[4.5rem] mx-auto rounded-full bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center text-white font-bold text-2xl mb-2 border-4 border-white dark:border-gray-800 shadow-xl">
-                {leaderboard[0]?.avatar}
+              <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-slate-300 to-slate-400 flex items-center justify-center text-white font-bold text-xl mb-2 border-4 border-white dark:border-gray-800 shadow-md">
+                {leaderboard[1]?.avatar || '2'}
               </div>
-            </div>
-            <p className="font-bold text-foreground truncate">{leaderboard[0]?.name}</p>
-            <p className="text-xs text-muted-foreground">{leaderboard[0]?.totalXP.toLocaleString()} XP</p>
-            <div className="h-24 bg-gradient-to-t from-yellow-300 to-yellow-200 dark:from-yellow-700 dark:to-yellow-600 rounded-t-xl mt-2 flex items-center justify-center">
-              <span className="text-3xl font-black text-yellow-600 dark:text-yellow-300">1</span>
-            </div>
-          </motion.div>
+              <p className="font-bold text-foreground text-xs truncate">{leaderboard[1]?.name || '—'}</p>
+              <p className="text-[11px] text-muted-foreground">{(leaderboard[1]?.totalXP ?? 0).toLocaleString()} XP</p>
+              <div className="h-16 bg-gradient-to-t from-slate-200 to-slate-100 dark:from-gray-700 dark:to-gray-600 rounded-t-xl mt-2 flex items-center justify-center">
+                <span className="text-2xl font-black text-slate-500 dark:text-gray-300">2</span>
+              </div>
+            </motion.div>
 
-          {/* 3rd Place */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="flex-1 text-center"
-          >
-            <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-white font-bold text-xl mb-2 border-4 border-white dark:border-gray-800 shadow-lg">
-              {leaderboard[2]?.avatar}
-            </div>
-            <p className="font-bold text-foreground text-sm truncate">{leaderboard[2]?.name}</p>
-            <p className="text-xs text-muted-foreground">{leaderboard[2]?.totalXP.toLocaleString()} XP</p>
-            <div className="h-12 bg-gradient-to-t from-amber-300 to-amber-200 dark:from-amber-700 dark:to-amber-600 rounded-t-xl mt-2 flex items-center justify-center">
-              <span className="text-xl font-black text-amber-600 dark:text-amber-300">3</span>
-            </div>
-          </motion.div>
+            {/* 1st Place */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="flex-1 text-center"
+            >
+              <div className="relative">
+                <Crown className="w-6 h-6 text-amber-500 absolute -top-3 left-1/2 -translate-x-1/2" />
+                <div className="w-[4.5rem] h-[4.5rem] mx-auto rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white font-bold text-2xl mb-2 border-4 border-white dark:border-gray-800 shadow-lg">
+                  {leaderboard[0]?.avatar || '1'}
+                </div>
+              </div>
+              <p className="font-bold text-foreground text-sm truncate">{leaderboard[0]?.name || '—'}</p>
+              <p className="text-[11px] text-muted-foreground">{(leaderboard[0]?.totalXP ?? 0).toLocaleString()} XP</p>
+              <div className="h-24 bg-gradient-to-t from-amber-300 to-amber-200 dark:from-yellow-700 dark:to-yellow-600 rounded-t-xl mt-2 flex items-center justify-center">
+                <span className="text-3xl font-black text-amber-700 dark:text-yellow-300">1</span>
+              </div>
+            </motion.div>
+
+            {/* 3rd Place */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="flex-1 text-center"
+            >
+              <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center text-white font-bold text-xl mb-2 border-4 border-white dark:border-gray-800 shadow-md">
+                {leaderboard[2]?.avatar || '3'}
+              </div>
+              <p className="font-bold text-foreground text-xs truncate">{leaderboard[2]?.name || '—'}</p>
+              <p className="text-[11px] text-muted-foreground">{(leaderboard[2]?.totalXP ?? 0).toLocaleString()} XP</p>
+              <div className="h-12 bg-gradient-to-t from-orange-200 to-amber-100 dark:from-amber-700 dark:to-amber-600 rounded-t-xl mt-2 flex items-center justify-center">
+                <span className="text-xl font-black text-amber-700 dark:text-amber-300">3</span>
+              </div>
+            </motion.div>
+          </div>
         </div>
 
         {/* Your Position Card */}
@@ -261,11 +265,11 @@ const Leaderboard = () => {
         {!userCompletedToday && (
           <motion.button
             onClick={() => navigate('/app/daily-challenge')}
-            className="nf-btn-primary w-full mt-6"
-            whileHover={{ scale: 1.02 }}
+            className="w-full py-3.5 px-4 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
+            whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.98 }}
           >
-            <Target className="w-5 h-5" />
+            <Target className="w-4 h-4" />
             Take Today's DPP
           </motion.button>
         )}

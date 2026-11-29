@@ -7,6 +7,9 @@ import {
 } from 'lucide-react';
 import api from '@/lib/api';
 import BottomNav from '@/components/BottomNav';
+import { SubjectContextBar } from '@/components/study/SubjectContextBar';
+import { useStudy } from '@/contexts/StudyContext';
+import { normalizeCanonicalSubject, type StudySubjectFilter } from '@/utils/subjectNormalizer';
 
 interface DoubtItem {
   _id: string;
@@ -23,8 +26,7 @@ interface DoubtItem {
   userId: { _id: string; name: string };
 }
 
-const SUBJECTS = ['all', 'biology', 'chemistry', 'physics', 'general'] as const;
-type SubjectFilter = typeof SUBJECTS[number];
+type SubjectFilter = StudySubjectFilter | 'general';
 
 const subjectEmoji: Record<string, string> = {
   biology: '🧬',
@@ -35,9 +37,12 @@ const subjectEmoji: Record<string, string> = {
 
 // ── Create Doubt Modal ───────────────────────────────────────────────────────
 function CreateDoubtModal({ onClose, onCreated }: { onClose: () => void; onCreated: () => void }) {
+  const { activeSubject } = useStudy();
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
-  const [subject, setSubject] = useState<'biology' | 'chemistry' | 'physics' | 'general'>('general');
+  const [subject, setSubject] = useState<'biology' | 'chemistry' | 'physics' | 'general'>(() =>
+    normalizeCanonicalSubject(activeSubject)
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -138,7 +143,7 @@ function DoubtCard({ doubt, onClick }: { doubt: DoubtItem; onClick: () => void }
     <motion.div
       whileTap={{ scale: 0.99 }}
       onClick={onClick}
-      className="bg-card border border-border rounded-2xl p-4 cursor-pointer hover:shadow-sm transition-all"
+      className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-[16px] p-4 shadow-sm cursor-pointer hover:border-[#2563EB]/40 transition-all"
     >
       <div className="flex items-start gap-3">
         <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center text-lg shrink-0">
@@ -175,14 +180,19 @@ function DoubtCard({ doubt, onClick }: { doubt: DoubtItem; onClick: () => void }
 // ── Main Component ────────────────────────────────────────────────────────────
 export default function DoubtForum() {
   const navigate = useNavigate();
+  const { activeSubject, setActiveSubject } = useStudy();
   const [doubts, setDoubts] = useState<DoubtItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [subject, setSubject] = useState<SubjectFilter>('all');
+  const [subject, setSubject] = useState<SubjectFilter>(() => normalizeCanonicalSubject(activeSubject));
   const [search, setSearch] = useState('');
   const [showResolved, setShowResolved] = useState(false);
   const [showCreate, setShowCreate] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>();
+
+  useEffect(() => {
+    setSubject(normalizeCanonicalSubject(activeSubject));
+  }, [activeSubject]);
 
   const fetchDoubts = useCallback(async (q?: string) => {
     setLoading(true);
@@ -209,63 +219,75 @@ export default function DoubtForum() {
 
   return (
     <>
-      <div className="min-h-screen bg-background pb-24">
-        {/* Header */}
-        <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b border-border">
-          <div className="max-w-md mx-auto px-4 py-3">
+      <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
+        {/* Royal Blue Hero Header */}
+        <div className="sticky top-0 z-30 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm">
+          <div className="max-w-md mx-auto px-4 pt-3 pb-3.5 space-y-3">
             <div className="flex items-center gap-3">
-              <button onClick={() => navigate(-1)} className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center hover:bg-muted transition-colors">
-                <ArrowLeft className="w-4 h-4 text-foreground" />
+              <button onClick={() => navigate(-1)} className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0">
+                <ArrowLeft className="w-4 h-4" />
               </button>
-              <div className="flex-1">
-                <h1 className="text-lg font-bold text-foreground flex items-center gap-2">
-                  <MessageCircleQuestion className="w-5 h-5 text-primary" />
+              <div className="flex-1 min-w-0">
+                <h1 className="text-lg font-bold text-white flex items-center gap-2 truncate">
+                  <MessageCircleQuestion className="w-5 h-5 text-blue-100 shrink-0" />
                   Doubt Forum
                 </h1>
-                <p className="text-xs text-muted-foreground">Ask & answer with the community</p>
+                <p className="text-xs text-blue-100">Ask &amp; answer with the community</p>
               </div>
               <button
                 onClick={() => setShowCreate(true)}
-                className="h-9 px-3 rounded-xl bg-primary text-primary-foreground text-sm font-bold flex items-center gap-1.5 shadow-sm"
+                className="h-9 px-3.5 rounded-full bg-white text-[#1E3A8A] text-xs font-bold flex items-center gap-1.5 shadow-sm hover:bg-blue-50 transition-colors shrink-0"
               >
                 <Plus className="w-4 h-4" /> Ask
               </button>
             </div>
 
             {/* Search */}
-            <div className="relative mt-3">
-              <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
+            <div className="relative">
+              <Search className="w-4 h-4 text-blue-100 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search doubts..."
-                className="w-full pl-10 pr-4 py-2.5 bg-card border border-border rounded-xl text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                className="w-full h-10 pl-10 pr-4 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full text-sm text-white placeholder:text-blue-100/80 focus:outline-none focus:bg-white/20 focus:border-white/40 transition-all"
               />
             </div>
 
             {/* Subject filters */}
-            <div className="flex gap-2 mt-3 overflow-x-auto pb-0.5 -mx-1 px-1">
-              {SUBJECTS.map((s) => (
+            <div className="space-y-2">
+              <SubjectContextBar
+                showAll
+                showBioSub={false}
+                value={subject === 'general' ? 'all' : subject}
+                onChange={(next) => {
+                  setSubject(next);
+                  if (next !== 'all') {
+                    setActiveSubject(next);
+                  }
+                }}
+              />
+              <div className="flex items-center gap-2">
                 <button
-                  key={s}
-                  onClick={() => setSubject(s)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold capitalize whitespace-nowrap border transition-all ${
-                    subject === s
-                      ? 'bg-primary text-primary-foreground border-primary'
-                      : 'bg-card border-border text-muted-foreground hover:border-primary/30'
+                  onClick={() => setSubject(subject === 'general' ? 'all' : 'general')}
+                  className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap border transition-all ${
+                    subject === 'general'
+                      ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm'
+                      : 'bg-white/15 border-white/25 text-blue-100 hover:bg-white/25'
                   }`}
-                >{s === 'all' ? 'All' : s}</button>
-              ))}
-              <button
-                onClick={() => setShowResolved(!showResolved)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 whitespace-nowrap border transition-all ${
-                  showResolved
-                    ? 'bg-primary text-primary-foreground border-primary'
-                    : 'bg-card border-border text-muted-foreground hover:border-primary/30'
-                }`}
-              >
-                <CheckCircle2 className="w-3 h-3" /> Resolved
-              </button>
+                >
+                  General
+                </button>
+                <button
+                  onClick={() => setShowResolved(!showResolved)}
+                  className={`px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1 whitespace-nowrap border transition-all ${
+                    showResolved
+                      ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm'
+                      : 'bg-white/15 border-white/25 text-blue-100 hover:bg-white/25'
+                  }`}
+                >
+                  <CheckCircle2 className="w-3 h-3" /> Resolved
+                </button>
+              </div>
             </div>
           </div>
         </div>

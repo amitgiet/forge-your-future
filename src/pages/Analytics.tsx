@@ -7,6 +7,9 @@ import {
 } from 'lucide-react';
 import api from '@/lib/api';
 import BottomNav from '@/components/BottomNav';
+import { SubjectContextBar } from '@/components/study/SubjectContextBar';
+import { useStudy } from '@/contexts/StudyContext';
+import type { StudySubjectFilter } from '@/utils/subjectNormalizer';
 
 interface SubjectAccuracy {
   subject: string;
@@ -50,13 +53,18 @@ const stagger = { hidden: {}, show: { transition: { staggerChildren: 0.07 } } };
 
 export default function Analytics() {
   const navigate = useNavigate();
+  const { activeSubject, setActiveSubject } = useStudy();
 
   const [subjectData, setSubjectData] = useState<{ overall: { correct: number; total: number; accuracy: number | null }; subjects: SubjectAccuracy[] } | null>(null);
   const [trendData, setTrendData] = useState<WeekDataPoint[]>([]);
   const [heatmapData, setHeatmapData] = useState<ChapterHeatmapItem[]>([]);
-  const [heatSubject, setHeatSubject] = useState<string>('');
+  const [heatSubject, setHeatSubject] = useState<StudySubjectFilter>(() => activeSubject);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setHeatSubject(activeSubject);
+  }, [activeSubject]);
 
   // Mock data for preview
   const MOCK_SUBJECT_DATA = {
@@ -101,10 +109,11 @@ export default function Analytics() {
     setLoading(true);
     setError(null);
     try {
+      const subjectParam = heatSubject !== 'all' ? heatSubject : '';
       const [sRes, tRes, hRes] = await Promise.all([
         api.get('/analytics/subject-accuracy'),
         api.get('/analytics/accuracy-trend?weeks=8'),
-        api.get(`/analytics/weakness-heatmap${heatSubject ? `?subject=${heatSubject}` : ''}`),
+        api.get(`/analytics/weakness-heatmap${subjectParam ? `?subject=${subjectParam}` : ''}`),
       ]);
       setSubjectData(sRes.data.data);
       setTrendData(tRes.data.data.weeks);
@@ -113,7 +122,7 @@ export default function Analytics() {
       // Fallback to mock data for preview
       setSubjectData(MOCK_SUBJECT_DATA);
       setTrendData(MOCK_TREND_DATA);
-      const filtered = heatSubject
+      const filtered = heatSubject !== 'all'
         ? MOCK_HEATMAP_ALL.filter((c) => c.subject === heatSubject)
         : MOCK_HEATMAP_ALL;
       setHeatmapData(filtered.sort((a, b) => (a.accuracy ?? 100) - (b.accuracy ?? 100)));
@@ -273,21 +282,18 @@ export default function Analytics() {
           </div>
 
           {/* Subject filter */}
-          <div className="flex gap-2 mb-4 overflow-x-auto pb-1 -mx-1 px-1">
-            {['', ...Object.keys(SUBJECT_CONFIG)].map((s) => (
-              <button
-                key={s || 'all'}
-                onClick={() => setHeatSubject(s)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border transition-all ${
-                  heatSubject === s
-                    ? 'bg-primary text-primary-foreground border-primary'
-                    : 'bg-card border-border text-muted-foreground hover:border-primary/30'
-                }`}
-              >
-                {s ? SUBJECT_CONFIG[s].label : 'All'}
-              </button>
-            ))}
-          </div>
+          <SubjectContextBar
+            showAll
+            showBioSub={false}
+            value={heatSubject}
+            onChange={(next) => {
+              setHeatSubject(next);
+              if (next !== 'all') {
+                setActiveSubject(next);
+              }
+            }}
+            className="mb-4"
+          />
 
           {loading ? (
             <div className="space-y-2">{[0, 1, 2, 3].map((i) => <div key={i} className="h-12 bg-muted rounded-xl animate-pulse" />)}</div>

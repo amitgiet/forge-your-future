@@ -34,8 +34,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const syncPreferredLanguage = (lang?: string) => {
     if (lang === 'en' || lang === 'hi') {
       localStorage.setItem('preferredLanguage', lang);
-      window.dispatchEvent(new Event('preferred-language-changed'));
+    } else {
+      localStorage.removeItem('preferredLanguage');
     }
+    window.dispatchEvent(new Event('preferred-language-changed'));
   };
 
   useEffect(() => {
@@ -94,6 +96,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     } finally {
       localStorage.removeItem('token');
       localStorage.removeItem('preferredLanguage');
+      localStorage.removeItem('study_os_context');
+      window.dispatchEvent(new Event('preferred-language-changed'));
       setUser(null);
       navigate('/app/login');
     }

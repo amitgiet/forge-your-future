@@ -7,6 +7,10 @@ import {
 import { useNavigate, useParams } from 'react-router-dom';
 import BottomNav from '../components/BottomNav';
 import apiService from '../lib/apiService';
+import { SubjectContextBar } from '@/components/study/SubjectContextBar';
+import { TaxonomyPopoverOrSheet, type TaxonomyItem } from '@/components/study/TaxonomyPopoverOrSheet';
+import { useStudy } from '@/contexts/StudyContext';
+import { normalizeSubject, type BioSubFilter, type CanonicalSubject } from '@/utils/subjectNormalizer';
 
 type ClassCategory = 'all' | '11' | '12' | 'dropper' | 'mixed' | 'other';
 type TypeFilter = 'all' | 'part-test' | 'full-test' | 'fulllength-test';
@@ -141,16 +145,35 @@ const normalizeTypeParam = (value?: string) => String(value || '').trim().toLowe
 const sortSeriesByLabelAsc = (a: string, b: string) =>
   prettySeriesLabel(a).localeCompare(prettySeriesLabel(b), undefined, { sensitivity: 'base' });
 
+const findSubjectIdForContext = (
+  rows: Array<{ _id: string; name?: string }>,
+  subject: CanonicalSubject,
+  bioSub: BioSubFilter,
+): string | null => {
+  if (subject === 'biology' && bioSub !== 'all') {
+    const exactSub = rows.find((r) => {
+      const norm = normalizeSubject(r.name);
+      return norm.subject === 'biology' && norm.bioSub === bioSub;
+    });
+    if (exactSub) return exactSub._id;
+  }
+  const match = rows.find((r) => normalizeSubject(r.name).subject === subject);
+  return match?._id ?? rows[0]?._id ?? null;
+};
+
 const TestSeries = () => {
   const navigate = useNavigate();
   const { seriesKey, typeKey } = useParams<{ seriesKey?: string; typeKey?: string }>();
+  const { activeSubject, activeBioSub, activeClass, setActiveSubject, setActiveBioSub, setActiveClass } = useStudy();
   const [loading, setLoading] = useState(true);
   const [tests, setTests] = useState<MockItem[]>([]);
   const [seriesCatalog, setSeriesCatalog] = useState<Array<{ seriesType: string; count: number; completedCount?: number }>>([]);
   const [error, setError] = useState<string | null>(null);
 
   const [search, setSearch] = useState('');
-  const [selectedClass, setSelectedClass] = useState<ClassCategory>('all');
+  const [selectedClass, setSelectedClass] = useState<ClassCategory>(() =>
+    activeClass === 11 ? '11' : activeClass === 12 ? '12' : 'all'
+  );
   const [selectedCoaching, setSelectedCoaching] = useState<CoachingFilter>('all');
   const [showFreeOnly, setShowFreeOnly] = useState(false);
   const [showCompletedOnly, setShowCompletedOnly] = useState(false);
@@ -210,9 +233,16 @@ const TestSeries = () => {
       setLoadingHierarchy(true);
       const res = await apiService.testSeries.getHierarchySubjects();
       if (res.data?.success) {
-        setSubjects(res.data.data);
-        if (res.data.data.length > 0 && !selectedSubjectId) {
-          setSelectedSubjectId(res.data.data[0]._id);
+        const rawSubjects = Array.isArray(res.data.data) ? res.data.data : [];
+        const filtered = rawSubjects.filter(
+          (sub: { name?: string }) => normalizeSubject(sub.name).subject !== null
+        );
+        setSubjects(filtered);
+        if (filtered.length > 0 && !selectedSubjectId) {
+          const initialId = findSubjectIdForContext(filtered, activeSubject, activeBioSub);
+          if (initialId) {
+            setSelectedSubjectId(initialId);
+          }
         }
       }
     } catch (e) {
@@ -245,6 +275,15 @@ const TestSeries = () => {
   }, [activeSeries, activeMainTab, selectedChapterId, pageLevel]);
 
   useEffect(() => {
+    if (subjects.length === 0) return;
+    const nextId = findSubjectIdForContext(subjects, activeSubject, activeBioSub);
+    if (nextId && nextId !== selectedSubjectId) {
+      setSelectedSubjectId(nextId);
+      setSelectedChapterId(null);
+    }
+  }, [activeSubject, activeBioSub, subjects]);
+
+  useEffect(() => {
     if (selectedSubjectId) {
       loadChapters(selectedSubjectId);
     }
@@ -256,6 +295,14 @@ const TestSeries = () => {
       setSelectedChapterId(null);
       setChapters([]);
       return;
+    }
+    const matched = subjects.find((s) => s._id === subjectId);
+    const normalized = normalizeSubject(matched?.name);
+    if (normalized.subject) {
+      setActiveSubject(normalized.subject);
+      if (normalized.subject === 'biology' && normalized.bioSub !== 'all') {
+        setActiveBioSub(normalized.bioSub);
+      }
     }
     setSelectedSubjectId(subjectId);
     setSelectedChapterId(null);
@@ -385,29 +432,81 @@ const TestSeries = () => {
 
   const activeFilterCount = [selectedClass !== 'all', selectedCoaching !== 'all', showFreeOnly, showCompletedOnly].filter(Boolean).length;
 
+  const classFilterItems = useMemo<TaxonomyItem[]>(
+    () =>
+      (Object.keys(classLabel) as ClassCategory[]).map((k) => ({
+        value: k,
+        label: classLabel[k],
+      })),
+    []
+  );
+
+  const coachingFilterItems = useMemo<TaxonomyItem[]>(
+    () =>
+      (Object.keys(coachingLabel) as CoachingFilter[])
+        .filter((k) => k === 'all' || coachingCounts[k] > 0)
+        .map((k) => ({
+          value: k,
+          label: coachingLabel[k],
+        })),
+    [coachingCounts]
+  );
+
+  const chapterFilterItems = useMemo<TaxonomyItem[]>(
+    () => [
+      { value: '', label: 'All Chapters' },
+      ...chapters.map((ch) => ({
+        value: ch._id,
+        label: String(ch.name || ch._id),
+      })),
+    ],
+    [chapters]
+  );
+
+  const getSeriesVisual = (series: string) => {
+    const lower = series.toLowerCase();
+    if (lower.includes('flt') || lower.includes('full')) {
+      return { iconBox: 'bg-[#FEF3C7] text-[#D97706] dark:bg-amber-950/60 dark:text-amber-300', tag: 'Full Syllabus • 180 Qs' };
+    }
+    if (lower.includes('part') || lower.includes('module')) {
+      return { iconBox: 'bg-[#DBEAFE] text-[#2563EB] dark:bg-blue-950/60 dark:text-blue-300', tag: 'Part Tests • Mixed' };
+    }
+    if (lower.includes('bootcamp') || lower.includes('sigma') || lower.includes('sprint')) {
+      return { iconBox: 'bg-[#D1FAE5] text-[#059669] dark:bg-emerald-950/60 dark:text-emerald-300', tag: 'Quick Sprint' };
+    }
+    if (lower.includes('dropper') || lower.includes('bts') || lower.includes('yakeen') || lower.includes('2026')) {
+      return { iconBox: 'bg-[#E0E7FF] text-[#4F46E5] dark:bg-indigo-950/60 dark:text-indigo-300', tag: 'Dropper / Target Batch' };
+    }
+    const rawCls = seriesMeta[series]?.classes;
+    return {
+      iconBox: 'bg-[#DBEAFE] text-[#2563EB] dark:bg-blue-950/60 dark:text-blue-300',
+      tag: rawCls && rawCls !== 'All Classes' ? rawCls : 'NEET Mock Series',
+    };
+  };
+
   return (
-    <div className="min-h-screen bg-background pb-24">
-      {/* Hero Header */}
-      <div className="sticky top-0 z-20 bg-card border-b border-border" style={{ boxShadow: 'var(--shadow-sm)' }}>
-        <div className="max-w-md mx-auto px-4 py-3">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
+      {/* Royal Blue Gradient Hero Header + Search */}
+      <div className="sticky top-0 z-20 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm">
+        <div className="max-w-md mx-auto px-4 pt-3 pb-3.5 space-y-3">
           <div className="flex items-center gap-3">
             {pageLevel !== 'series' && (
               <button
                 onClick={() => pageLevel === 'tests' ? navigate(`/app/tests/${activeSeries}`) : navigate('/app/tests')}
-                className="h-9 w-9 rounded-xl bg-muted flex items-center justify-center hover:bg-primary/10 transition-colors"
+                className="h-9 w-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
               >
-                <ArrowLeft className="w-4 h-4 text-foreground" />
+                <ArrowLeft className="w-4 h-4" />
               </button>
             )}
             <div className="flex-1 min-w-0">
-              <h1 className="text-lg font-bold text-foreground nf-heading truncate">
+              <h1 className="text-lg font-bold text-white nf-heading truncate">
                 {pageLevel === 'series'
                   ? 'Test Series'
                   : pageLevel === 'types'
                     ? prettySeriesLabel(activeSeries)
                     : typeLabel[activeType] || activeType}
               </h1>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-xs text-blue-100">
                 {pageLevel === 'series'
                   ? `${activeMainTab === 'all' && seriesCatalog.length ? catalogTotalTests : tests.length} tests available`
                   : pageLevel === 'types'
@@ -417,48 +516,47 @@ const TestSeries = () => {
             </div>
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className={`h-9 w-9 rounded-xl flex items-center justify-center transition-colors relative ${showFilters ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-primary/10'}`}
+              className={`h-9 w-9 rounded-full flex items-center justify-center transition-colors relative border ${showFilters ? 'bg-white text-[#1E3A8A] border-white' : 'bg-white/15 backdrop-blur-sm border-white/20 text-white hover:bg-white/25'}`}
             >
               <SlidersHorizontal className="w-4 h-4" />
               {activeFilterCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-destructive text-destructive-foreground text-[9px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
                   {activeFilterCount}
                 </span>
               )}
             </button>
           </div>
+
+          <div className="relative">
+            <Search className="w-4 h-4 text-blue-100 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search tests..."
+              className="h-10 w-full rounded-full border border-white/25 bg-white/15 backdrop-blur-sm pl-9 pr-9 text-sm text-white placeholder:text-blue-100/80 focus:bg-white/20 focus:border-white/40 outline-none transition-all"
+            />
+            {search && (
+              <button onClick={() => setSearch('')} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-blue-100 hover:text-white">
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="max-w-md mx-auto px-4 pt-3">
-        {/* Search Bar */}
-        <div className="relative mb-3">
-          <Search className="w-4 h-4 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search tests..."
-            className="h-10 w-full rounded-xl border border-border bg-card pl-9 pr-9 text-sm focus:border-primary focus:ring-1 focus:ring-primary/30 outline-none transition-all"
-          />
-          {search && (
-            <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2">
-              <X className="w-4 h-4 text-muted-foreground" />
-            </button>
-          )}
-        </div>
-
+      <div className="max-w-md mx-auto px-4 pt-3.5">
         {/* Main Tab Switcher */}
         {pageLevel === 'series' && (
-          <div className="flex p-1 bg-muted rounded-xl mb-4 border border-border/50">
+          <div className="flex p-1 bg-[#E2E8F0] dark:bg-muted rounded-xl mb-4">
             <button
               onClick={() => setActiveMainTab('all')}
-              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${activeMainTab === 'all' ? 'bg-card text-primary shadow-sm' : 'text-muted-foreground'}`}
+              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${activeMainTab === 'all' ? 'bg-[#0F172A] text-white shadow-sm' : 'text-slate-600 dark:text-muted-foreground hover:text-foreground'}`}
             >
               All Series
             </button>
             <button
               onClick={() => setActiveMainTab('curriculum')}
-              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${activeMainTab === 'curriculum' ? 'bg-card text-primary shadow-sm' : 'text-muted-foreground'}`}
+              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${activeMainTab === 'curriculum' ? 'bg-[#0F172A] text-white shadow-sm' : 'text-slate-600 dark:text-muted-foreground hover:text-foreground'}`}
             >
               Chapter Series
             </button>
@@ -468,18 +566,19 @@ const TestSeries = () => {
         {/* Hierarchical Controls (only for curriculum tab) */}
         {activeMainTab === 'curriculum' && pageLevel === 'series' && (
           <div className="space-y-3 mb-5">
-            {/* Subject tabs (old style) */}
-            <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar -mx-1 px-1">
-              {subjects.map((sub) => (
-                <button
-                  key={sub._id}
-                  onClick={() => handleSubjectToggle(sub._id)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all ${selectedSubjectId === sub._id ? 'bg-primary text-primary-foreground shadow-sm shadow-primary/20' : 'bg-card border border-border text-muted-foreground hover:bg-muted/50'}`}
-                >
-                  {sub.name}
-                </button>
-              ))}
-            </div>
+            <SubjectContextBar showBioSub />
+
+            {selectedSubjectId && chapters.length > 0 && (
+              <TaxonomyPopoverOrSheet
+                items={chapterFilterItems}
+                value={selectedChapterId || ''}
+                onSelect={(val) => setSelectedChapterId(val || null)}
+                placeholder="Jump to chapter..."
+                searchPlaceholder="Search chapter..."
+                emptyText="No chapters found."
+                title="Select Chapter"
+              />
+            )}
 
             {/* Chapter drawer style list for selected subject */}
             {selectedSubjectId && (
@@ -519,7 +618,7 @@ const TestSeries = () => {
                                     seriesOptions.map(([series, count]) => (
                                       <button
                                         key={`${ch._id}-${series}`}
-                                        onClick={() => navigate(`/tests/${encodeURIComponent(series)}`)}
+                                        onClick={() => navigate(`/app/tests/${encodeURIComponent(series)}`)}
                                         className="w-full rounded-lg border border-border bg-card p-3 text-left hover:border-primary/40 transition-all"
                                       >
                                         <div className="flex items-center gap-2">
@@ -581,26 +680,30 @@ const TestSeries = () => {
                   <span className="text-xs font-semibold text-foreground">Filters</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
-                  <select
-                    className="h-9 rounded-lg border border-border bg-background px-2 text-xs focus:border-primary outline-none"
+                  <TaxonomyPopoverOrSheet
+                    items={classFilterItems}
                     value={selectedClass}
-                    onChange={(e) => setSelectedClass(e.target.value as ClassCategory)}
-                  >
-                    {(Object.keys(classLabel) as ClassCategory[]).map((k) => (
-                      <option key={k} value={k}>{classLabel[k]}</option>
-                    ))}
-                  </select>
-                  <select
-                    className="h-9 rounded-lg border border-border bg-background px-2 text-xs focus:border-primary outline-none"
+                    onSelect={(val) => {
+                      const next = val as ClassCategory;
+                      setSelectedClass(next);
+                      if (next === '11' || next === '12' || next === 'all') {
+                        setActiveClass(next === '11' ? 11 : next === '12' ? 12 : 'all');
+                      }
+                    }}
+                    placeholder="All Classes"
+                    searchPlaceholder="Search class..."
+                    title="Filter by Class"
+                    className="h-9 rounded-lg px-2.5 py-1.5 text-xs"
+                  />
+                  <TaxonomyPopoverOrSheet
+                    items={coachingFilterItems}
                     value={selectedCoaching}
-                    onChange={(e) => setSelectedCoaching(e.target.value as CoachingFilter)}
-                  >
-                    {(Object.keys(coachingLabel) as CoachingFilter[])
-                      .filter((k) => k === 'all' || coachingCounts[k] > 0)
-                      .map((k) => (
-                        <option key={k} value={k}>{coachingLabel[k]}</option>
-                      ))}
-                  </select>
+                    onSelect={(val) => setSelectedCoaching(val as CoachingFilter)}
+                    placeholder="All Modes"
+                    searchPlaceholder="Search mode..."
+                    title="Filter by Mode"
+                    className="h-9 rounded-lg px-2.5 py-1.5 text-xs"
+                  />
                 </div>
                 <div className="flex items-center gap-4 text-xs">
                   <label className="flex items-center gap-1.5 cursor-pointer">
@@ -640,23 +743,23 @@ const TestSeries = () => {
           <div className="space-y-2.5">
 
             {activeMainTab === 'all' && (
-              /* â”€â”€ Custom Test Generator entry point â”€â”€ */
               <motion.button
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 onClick={() => navigate('/app/test/custom/create')}
-                className="w-full rounded-xl border-2 border-primary/40 bg-primary/5 p-4 text-left hover:bg-primary/10 transition-all group"
-                style={{ boxShadow: 'var(--shadow-card)' }}
+                className="w-full rounded-[20px] bg-gradient-to-br from-[#0F172A] to-[#1E293B] border border-slate-800 p-4 text-left text-white shadow-md hover:opacity-95 transition-all"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-primary/15 text-primary flex items-center justify-center flex-shrink-0 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 text-blue-300 flex items-center justify-center flex-shrink-0">
                     <Zap className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-foreground">Custom Test Generator</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">Pick any chapter & subtopics from 34K+ questions</p>
+                    <p className="text-sm font-bold text-white">Custom Test Generator</p>
+                    <p className="text-xs text-slate-300 mt-0.5 truncate">Pick chapters &amp; subtopics from 34K+ Qs</p>
                   </div>
-                  <ChevronRight className="w-5 h-5 text-primary flex-shrink-0" />
+                  <span className="shrink-0 rounded-full bg-white text-[#0F172A] px-3 py-1.5 text-xs font-bold">
+                    Create →
+                  </span>
                 </div>
               </motion.button>
             )}
@@ -678,36 +781,50 @@ const TestSeries = () => {
                   </p>
                 </div>
               )}
-            {seriesOptions.map(([series, count], idx) => (
-              <motion.button
-                key={series}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.04 }}
-                onClick={() => navigate(`/app/tests/${encodeURIComponent(series)}`)}
-                className="w-full rounded-xl border border-border bg-card p-4 text-left hover:border-primary/40 transition-all group"
-                style={{ boxShadow: 'var(--shadow-card)' }}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
-                    {seriesIcons[series] || <FileText className="w-5 h-5" />}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-foreground">{prettySeriesLabel(series)}</p>
-                    <p className="text-xs text-muted-foreground mt-0.5">{seriesMeta[series]?.classes}</p>
-                    <div className="flex items-center gap-2 mt-1">
-                      <span className="inline-flex items-center gap-1 text-[11px] text-primary font-semibold">
-                        <FileText className="w-3 h-3" /> {count} tests
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-[11px] text-success font-semibold">
-                        <CheckCircle2 className="w-3 h-3" /> Completed {activeMainTab === 'all' ? (seriesCatalogCompletionMap[series] || 0) : (seriesMeta[series]?.completed || 0)}/{count}
-                      </span>
+            {seriesOptions.map(([series, count], idx) => {
+              const visual = getSeriesVisual(series);
+              const completedNum =
+                activeMainTab === 'all'
+                  ? seriesCatalogCompletionMap[series] || 0
+                  : seriesMeta[series]?.completed || 0;
+              const pct = count > 0 ? Math.min(100, Math.round((completedNum / count) * 100)) : 0;
+
+              return (
+                <motion.button
+                  key={series}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.04 }}
+                  onClick={() => navigate(`/app/tests/${encodeURIComponent(series)}`)}
+                  className="w-full rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card p-4 text-left shadow-sm hover:border-[#2563EB]/50 transition-all group"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${visual.iconBox}`}>
+                      {seriesIcons[series] || <FileText className="w-5 h-5" />}
                     </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-bold text-foreground truncate">{prettySeriesLabel(series)}</p>
+                      <p className="text-xs text-slate-500 dark:text-muted-foreground mt-0.5 truncate">{visual.tag}</p>
+                      <div className="flex items-center gap-3 mt-1.5">
+                        <span className="inline-flex items-center gap-1 text-[11px] text-[#2563EB] dark:text-blue-400 font-semibold">
+                          <FileText className="w-3 h-3" /> {count} tests
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-[11px] text-[#059669] dark:text-emerald-400 font-semibold">
+                          <CheckCircle2 className="w-3 h-3" /> Completed {completedNum}/{count}
+                        </span>
+                      </div>
+                    </div>
+                    <ChevronRight className="w-5 h-5 text-slate-400 group-hover:text-[#2563EB] transition-colors flex-shrink-0" />
                   </div>
-                  <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
-                </div>
-              </motion.button>
-            ))}
+                  <div className="mt-3 h-1 w-full rounded-full bg-slate-100 dark:bg-muted overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-[#059669] transition-all duration-500"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                </motion.button>
+              );
+            })}
           </div>
         )}
 

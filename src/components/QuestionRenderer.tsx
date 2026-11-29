@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 import type { AnswerPayload, NormalizedQuestion } from '@/lib/questionNormalization';
+import { trimTrailingEmptyOptions } from '@/lib/questionNormalization';
 import { AssertionReasonRenderer } from '@/components/questions/AssertionReasonRenderer';
 import { StatementRenderer } from '@/components/questions/StatementRenderer';
 import { MatchColumnRenderer } from '@/components/questions/MatchColumnRenderer';
@@ -143,7 +144,9 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
     const optionsArray = Array.isArray(rawOptions)
       ? rawOptions
       : typeof rawOptions === 'object' && rawOptions !== null
-        ? ['A', 'B', 'C', 'D'].map((key) => rawOptions[key] ?? rawOptions[key.toLowerCase()] ?? '')
+        ? trimTrailingEmptyOptions(
+            ['A', 'B', 'C', 'D'].map((key) => String(rawOptions[key] ?? rawOptions[key.toLowerCase()] ?? ''))
+          )
         : [];
 
     return (
@@ -159,6 +162,8 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           const isWrong = showResult && isSelected && !optionObj.isCorrect;
           const optionText =
             typeof optionObj.text === 'string' ? optionObj.text : optionObj.text?.en || '';
+
+          if (!optionText.trim()) return null;
 
           return (
             <motion.button

@@ -1,23 +1,110 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Target, BookOpen, Clock, Zap, Trophy } from 'lucide-react';
+import { ArrowLeft, Target, Clock } from 'lucide-react';
+import { SubjectContextBar } from '@/components/study/SubjectContextBar';
+import { TaxonomyPopoverOrSheet, type TaxonomyItem } from '@/components/study/TaxonomyPopoverOrSheet';
+import { useStudy } from '@/contexts/StudyContext';
+import apiService from '@/lib/apiService';
+import {
+  inferBioSub,
+  normalizeCanonicalSubject,
+  SUBJECT_META,
+  type CanonicalSubject,
+} from '@/utils/subjectNormalizer';
+
+interface CurriculumChapterItem {
+  _id: string;
+  isHidden?: boolean;
+  type?: string;
+}
 
 const QuizStart = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { topic = 'General Quiz', subject = 'General', weakness } = location.state || {};
+  const routeState = (location.state || {}) as {
+    topic?: string;
+    subject?: string;
+    weakness?: number;
+  };
+  const hasFixedSubject = Boolean(routeState.subject);
+  const hasFixedTopic = Boolean(routeState.topic);
+  const { activeSubject, activeBioSub, lastChapterBySubject, setActiveSubject, setLastChapter } = useStudy();
 
-  const [mode, setMode] = useState<'practice' | 'test'>('practice');
+  const [selectedSubject, setSelectedSubject] = useState<CanonicalSubject>(() =>
+    routeState.subject ? normalizeCanonicalSubject(routeState.subject, activeSubject) : activeSubject
+  );
+  const [selectedChapter, setSelectedChapter] = useState<string>(
+    () => routeState.topic || lastChapterBySubject[selectedSubject]?.chapterTitle || ''
+  );
+  const [chapters, setChapters] = useState<CurriculumChapterItem[]>([]);
+  const [loadingChapters, setLoadingChapters] = useState(false);
+
+  const mode = 'test' as const;
   const [questionCount, setQuestionCount] = useState(25);
+
+  useEffect(() => {
+    if (hasFixedSubject) return;
+    setSelectedSubject(activeSubject);
+    if (!hasFixedTopic) {
+      setSelectedChapter(lastChapterBySubject[activeSubject]?.chapterTitle || '');
+    }
+  }, [activeSubject, hasFixedSubject, hasFixedTopic, lastChapterBySubject]);
+
+  useEffect(() => {
+    if (hasFixedTopic) return;
+    let cancelled = false;
+    const loadChapters = async () => {
+      setLoadingChapters(true);
+      try {
+        const res = await apiService.curriculum.getChapters(selectedSubject);
+        if (cancelled) return;
+        const rows: CurriculumChapterItem[] = Array.isArray(res.data?.data) ? res.data.data : [];
+        setChapters(rows.filter((c) => !c.isHidden));
+      } catch {
+        if (!cancelled) setChapters([]);
+      } finally {
+        if (!cancelled) setLoadingChapters(false);
+      }
+    };
+    loadChapters();
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedSubject, hasFixedTopic]);
+
+  const chapterItems = useMemo<TaxonomyItem[]>(() => {
+    const filtered =
+      selectedSubject === 'biology' && activeBioSub !== 'all'
+        ? chapters.filter((c) => {
+            const bio = inferBioSub(c._id);
+            return bio === 'all' || bio === activeBioSub;
+          })
+        : chapters;
+
+    return [
+      { value: '', label: 'All Chapters (Mixed Quiz)' },
+      ...filtered.map((ch) => ({
+        value: ch._id,
+        label: ch._id,
+        badge: ch.type,
+      })),
+    ];
+  }, [chapters, selectedSubject, activeBioSub]);
+
+  const effectiveSubject = hasFixedSubject
+    ? normalizeCanonicalSubject(routeState.subject, selectedSubject)
+    : selectedSubject;
+  const effectiveTopic = routeState.topic || selectedChapter || 'General Quiz';
+  const weakness = routeState.weakness;
 
   const handleStart = () => {
     navigate('/app/quiz-session', {
       state: {
         mode,
         questionCount,
-        topic,
-        subject,
+        topic: effectiveTopic,
+        subject: effectiveSubject,
         weakness
       }
     });
@@ -36,9 +123,57 @@ const QuizStart = () => {
           </button>
           <div>
             <h1 className="text-xl font-bold text-foreground">Start Quiz</h1>
-            <p className="text-xs text-muted-foreground">{subject} • {topic}</p>
+            <p className="text-xs text-muted-foreground">
+              {SUBJECT_META[effectiveSubject].label} • {effectiveTopic}
+            </p>
           </div>
         </div>
+
+        {(!hasFixedSubject || !hasFixedTopic) && (
+          <div className="nf-card mb-6 space-y-3">
+            {!hasFixedSubject && (
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Subject
+                </label>
+                <SubjectContextBar
+                  value={selectedSubject}
+                  onChange={(next) => {
+                    if (next !== 'all') {
+                      setSelectedSubject(next);
+                      setActiveSubject(next);
+                      if (!hasFixedTopic) {
+                        setSelectedChapter(lastChapterBySubject[next]?.chapterTitle || '');
+                      }
+                    }
+                  }}
+                />
+              </div>
+            )}
+            {!hasFixedTopic && (
+              <div>
+                <label className="block text-sm font-medium text-foreground mb-2">
+                  Chapter
+                </label>
+                <TaxonomyPopoverOrSheet
+                  items={chapterItems}
+                  value={selectedChapter}
+                  onSelect={(val) => {
+                    setSelectedChapter(val);
+                    if (val) {
+                      setLastChapter(selectedSubject, { chapterId: val, chapterTitle: val });
+                    }
+                  }}
+                  placeholder={loadingChapters ? 'Loading chapters...' : 'All Chapters (Mixed Quiz)'}
+                  searchPlaceholder="Search chapter..."
+                  emptyText="No matching chapters found."
+                  title="Select Chapter"
+                  disabled={loadingChapters}
+                />
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Weakness Alert */}
         {weakness && (
@@ -51,51 +186,11 @@ const QuizStart = () => {
               <Target className="w-5 h-5 text-destructive" />
               <div>
                 <p className="text-sm font-semibold text-destructive">Weakness Detected</p>
-                <p className="text-xs text-muted-foreground">{topic} accuracy: {weakness}%</p>
+                <p className="text-xs text-muted-foreground">{effectiveTopic} accuracy: {weakness}%</p>
               </div>
             </div>
           </motion.div>
         )}
-
-        {/* Mode Selection */}
-        <div className="nf-card mb-6">
-          <h2 className="text-lg font-bold text-foreground mb-4 flex items-center gap-2">
-            <Zap className="w-5 h-5 text-primary" />
-            Select Mode
-          </h2>
-
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              onClick={() => setMode('practice')}
-              className={`p-4 rounded-xl border-2 transition-all ${
-                mode === 'practice'
-                  ? 'bg-primary/10 border-primary'
-                  : 'bg-card border-border'
-              }`}
-            >
-              <BookOpen className={`w-6 h-6 mx-auto mb-2 ${mode === 'practice' ? 'text-primary' : 'text-muted-foreground'}`} />
-              <p className={`font-bold text-sm ${mode === 'practice' ? 'text-primary' : 'text-foreground'}`}>
-                Practice
-              </p>
-              <p className="text-xs text-muted-foreground mt-1">Instant feedback</p>
-            </button>
-
-            <button
-              onClick={() => setMode('test')}
-              className={`p-4 rounded-xl border-2 transition-all ${
-                mode === 'test'
-                  ? 'bg-secondary/10 border-secondary'
-                  : 'bg-card border-border'
-              }`}
-            >
-              <Trophy className={`w-6 h-6 mx-auto mb-2 ${mode === 'test' ? 'text-secondary' : 'text-muted-foreground'}`} />
-              <p className={`font-bold text-sm ${mode === 'test' ? 'text-secondary' : 'text-foreground'}`}>
-                Test
-              </p>
-              <p className="text-xs text-muted-foreground mt-1">Exam simulation</p>
-            </button>
-          </div>
-        </div>
 
         {/* Quiz Configuration */}
         <div className="nf-card mb-6">
@@ -130,7 +225,7 @@ const QuizStart = () => {
               <span className="text-sm font-medium text-foreground">Time Limit</span>
             </div>
             <span className="text-sm font-bold text-foreground">
-              {mode === 'practice' ? 'No limit' : `${questionCount * 1.5} min`}
+              {`${questionCount * 1.5} min`}
             </span>
           </div>
         </div>
@@ -138,24 +233,13 @@ const QuizStart = () => {
         {/* Mode Info */}
         <div className="nf-card bg-muted/30 mb-6">
           <h3 className="text-sm font-bold text-foreground mb-2">
-            {mode === 'practice' ? '📚 Practice Mode' : '🏆 Test Mode'}
+            🏆 Test Mode
           </h3>
           <ul className="text-xs text-muted-foreground space-y-1">
-            {mode === 'practice' ? (
-              <>
-                <li>✓ Instant feedback after each question</li>
-                <li>✓ Detailed explanations provided</li>
-                <li>✓ No time pressure</li>
-                <li>✓ Unlimited questions</li>
-              </>
-            ) : (
-              <>
-                <li>✓ Exam-like environment</li>
-                <li>✓ Results shown at the end</li>
-                <li>✓ Timed challenge</li>
-                <li>✓ Rank & analytics</li>
-              </>
-            )}
+            <li>✓ Exam-like environment</li>
+            <li>✓ Results shown at the end</li>
+            <li>✓ Timed challenge</li>
+            <li>✓ Rank & analytics</li>
           </ul>
         </div>
 
@@ -164,7 +248,7 @@ const QuizStart = () => {
           onClick={handleStart}
           className="nf-btn-primary w-full"
         >
-          Start {mode === 'practice' ? 'Practice' : 'Test'} 🚀
+          Start Test 🚀
         </button>
       </div>
     </div>

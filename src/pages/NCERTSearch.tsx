@@ -3,9 +3,25 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, BookOpen, Search, ChevronRight, CheckCircle2, Trophy, X, Filter } from 'lucide-react';
 import BottomNav from '@/components/BottomNav';
+import { SubjectContextBar } from '@/components/study/SubjectContextBar';
+import { TaxonomyPopoverOrSheet, type TaxonomyItem } from '@/components/study/TaxonomyPopoverOrSheet';
 import apiService from '@/lib/apiService';
 import { API_BASE_URL } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useStudy, type ActiveClassFilter } from '@/contexts/StudyContext';
+import {
+  CANONICAL_SUBJECTS,
+  inferBioSub,
+  normalizeSubject,
+  type CanonicalSubject,
+  type StudySubjectFilter,
+} from '@/utils/subjectNormalizer';
+
+const CLASS_OPTIONS: TaxonomyItem[] = [
+  { value: 'all', label: 'All Classes' },
+  { value: '11', label: 'Class 11' },
+  { value: '12', label: 'Class 12' },
+];
 
 type Resource = {
   resourceType: 'pdf' | 'text' | 'html' | 'external';
@@ -69,29 +85,25 @@ type QuizQuestion = {
 
 const NCERTSearch = () => {
   const FILTERS_STORAGE_KEY = 'ncert_search_filters';
-  const readStoredFilters = () => {
+  const readStoredQuery = () => {
     try {
       const raw = sessionStorage.getItem(FILTERS_STORAGE_KEY);
-      if (!raw) return { selectedClass: '', selectedSubject: '', query: '' };
+      if (!raw) return '';
       const parsed = JSON.parse(raw);
-      return {
-        selectedClass: parsed.selectedClass || '',
-        selectedSubject: parsed.selectedSubject || '',
-        query: parsed.query || ''
-      };
+      return parsed.query || '';
     } catch {
-      return { selectedClass: '', selectedSubject: '', query: '' };
+      return '';
     }
   };
-  const initialFilters = readStoredFilters();
 
   const navigate = useNavigate();
   const { language } = useLanguage();
-  const [subjects, setSubjects] = useState<string[]>([]);
-  const [selectedClass, setSelectedClass] = useState<string>(initialFilters.selectedClass);
+  const { activeSubject, activeBioSub, activeClass, setActiveSubject, setActiveClass } = useStudy();
+  const [subjects, setSubjects] = useState<CanonicalSubject[]>([...CANONICAL_SUBJECTS]);
+  const [selectedClass, setSelectedClass] = useState<ActiveClassFilter>(() => activeClass);
   const [chapters, setChapters] = useState<Chapter[]>([]);
-  const [selectedSubject, setSelectedSubject] = useState(initialFilters.selectedSubject);
-  const [query, setQuery] = useState(initialFilters.query);
+  const [selectedSubject, setSelectedSubject] = useState<StudySubjectFilter>(() => activeSubject);
+  const [query, setQuery] = useState(readStoredQuery);
   const [topics, setTopics] = useState<TopicResult[]>([]);
   const [isSearching, setIsSearching] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState<TopicResult | null>(null);
@@ -106,11 +118,21 @@ const NCERTSearch = () => {
 
   const loadSubjects = async () => {
     const response = await apiService.ncertSearch.getSubjects();
-    setSubjects(response.data?.data || []);
+    const raw: string[] = response.data?.data || [];
+    const normalized = Array.from(
+      new Set(
+        raw
+          .map((s) => normalizeSubject(s).subject)
+          .filter((s): s is CanonicalSubject => s !== null)
+      )
+    );
+    if (normalized.length > 0) {
+      setSubjects(normalized);
+    }
   };
 
-  const loadChapters = async (subject: string, ncertClass?: 11 | 12) => {
-    const response = await apiService.ncertSearch.getChapters(subject || undefined, language, ncertClass);
+  const loadChapters = async (subject: CanonicalSubject, ncertClass?: 11 | 12) => {
+    const response = await apiService.ncertSearch.getChapters(subject, language, ncertClass);
     setChapters(response.data?.data || []);
   };
 
@@ -118,13 +140,14 @@ const NCERTSearch = () => {
     setIsSearching(true);
     try {
       const response = await apiService.ncertSearch.getTopics({
-        subject: selectedSubject || undefined,
+        subject: selectedSubject !== 'all' ? selectedSubject : undefined,
         query: query.trim() || undefined,
         limit: 100,
         lang: language,
-        class: selectedClass ? Number(selectedClass) as 11 | 12 : undefined
+        class: selectedClass !== 'all' ? selectedClass : undefined
       });
-      setTopics(response.data?.data || []);
+      const rows: TopicResult[] = response.data?.data || [];
+      setTopics(rows.filter((t) => normalizeSubject(t.subject).subject !== null));
     } finally {
       setIsSearching(false);
     }
@@ -133,16 +156,27 @@ const NCERTSearch = () => {
   useEffect(() => { loadSubjects(); }, []);
 
   useEffect(() => {
-    if (!selectedSubject) { setChapters([]); return; }
-    loadChapters(selectedSubject, selectedClass ? Number(selectedClass) as 11 | 12 : undefined);
-  }, [selectedSubject, selectedClass, language]);
+    setSelectedSubject(activeSubject);
+  }, [activeSubject]);
 
   useEffect(() => {
-    if (selectedSubject || query.trim()) searchTopics();
+    setSelectedClass(activeClass);
+  }, [activeClass]);
+
+  useEffect(() => {
+    if (selectedSubject === 'all' || !subjects.includes(selectedSubject)) {
+      setChapters([]);
+      return;
+    }
+    loadChapters(selectedSubject, selectedClass !== 'all' ? selectedClass : undefined);
+  }, [selectedSubject, selectedClass, language, subjects]);
+
+  useEffect(() => {
+    if (selectedSubject !== 'all' || query.trim()) searchTopics();
   }, [language]);
 
   useEffect(() => {
-    if (selectedSubject) searchTopics();
+    searchTopics();
   }, [selectedSubject, selectedClass]);
 
   useEffect(() => {
@@ -240,7 +274,15 @@ const NCERTSearch = () => {
     ? `${API_BASE_URL}/api/v1/ncert-search/pdf-proxy?url=${encodeURIComponent(selectedContentSource.resourceUrl)}`
     : '';
 
-  const attemptedCount = topics.filter(t => t.quiz.hasTaken).length;
+  const visibleTopics = useMemo(() => {
+    if (selectedSubject !== 'biology' || activeBioSub === 'all') return topics;
+    return topics.filter((t) => {
+      const bio = inferBioSub(t.chapter?.displayName || t.chapter?.name?.en || t.displayName || t.name.en);
+      return bio === 'all' || bio === activeBioSub;
+    });
+  }, [topics, selectedSubject, activeBioSub]);
+
+  const attemptedCount = visibleTopics.filter(t => t.quiz.hasTaken).length;
 
   return (
     <div className="min-h-screen bg-background pb-24">
@@ -254,9 +296,9 @@ const NCERTSearch = () => {
             <h1 className="text-lg font-bold text-foreground tracking-tight">NCERT Search</h1>
             <p className="text-xs text-muted-foreground">Browse topics & practice quizzes</p>
           </div>
-          {topics.length > 0 && (
+          {visibleTopics.length > 0 && (
             <span className="text-xs font-semibold text-primary bg-primary/10 px-2.5 py-1 rounded-full">
-              {attemptedCount}/{topics.length}
+              {attemptedCount}/{visibleTopics.length}
             </span>
           )}
         </div>
@@ -273,26 +315,29 @@ const NCERTSearch = () => {
             <Filter className="w-4 h-4 text-primary" />
             <span className="text-sm font-semibold text-foreground">Filters</span>
           </div>
-          <div className="grid grid-cols-2 gap-2.5">
-            <select
-              value={selectedClass}
-              onChange={(e) => setSelectedClass(e.target.value)}
-              className="h-10 rounded-xl border border-border bg-muted/50 text-foreground text-sm px-3 focus:outline-none focus:ring-2 focus:ring-primary/30"
-            >
-              <option value="">All Classes</option>
-              <option value="11">Class 11</option>
-              <option value="12">Class 12</option>
-            </select>
-            <select
+          <div className="space-y-2.5">
+            <SubjectContextBar
+              showAll
               value={selectedSubject}
-              onChange={(e) => setSelectedSubject(e.target.value)}
-              className="h-10 rounded-xl border border-border bg-muted/50 text-foreground text-sm px-3 focus:outline-none focus:ring-2 focus:ring-primary/30"
-            >
-              <option value="">All Subjects</option>
-              {subjects.map((s) => (
-                <option key={s} value={s}>{s}</option>
-              ))}
-            </select>
+              onChange={(next) => {
+                setSelectedSubject(next);
+                if (next !== 'all') {
+                  setActiveSubject(next);
+                }
+              }}
+            />
+            <TaxonomyPopoverOrSheet
+              items={CLASS_OPTIONS}
+              value={String(selectedClass)}
+              onSelect={(val) => {
+                const next: ActiveClassFilter = val === '11' ? 11 : val === '12' ? 12 : 'all';
+                setSelectedClass(next);
+                setActiveClass(next);
+              }}
+              placeholder="All Classes"
+              searchPlaceholder="Search class..."
+              title="Select Class"
+            />
           </div>
           <div className="flex gap-2.5 mt-2.5">
             <div className="flex-1 relative">
@@ -324,7 +369,7 @@ const NCERTSearch = () => {
             </div>
           )}
 
-          {!isSearching && topics.length === 0 && (
+          {!isSearching && visibleTopics.length === 0 && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -335,7 +380,7 @@ const NCERTSearch = () => {
             </motion.div>
           )}
 
-          {!isSearching && topics.map((topic, i) => {
+          {!isSearching && visibleTopics.map((topic, i) => {
             const itemSource = resolveItemContentSource(topic);
             return (
               <motion.div

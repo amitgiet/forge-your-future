@@ -1,5 +1,7 @@
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, FileText, Loader2 } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { API_BASE_URL } from '@/lib/api';
 
 const extractDriveFileId = (urlValue: string): string | null => {
   const url = String(urlValue || '').trim();
@@ -25,51 +27,58 @@ const toEmbedPdfUrl = (urlValue: string): string => {
     }
   }
 
-  return raw;
+  return `${API_BASE_URL}/api/v1/mocks/pdf-proxy?url=${encodeURIComponent(raw)}#toolbar=0&navpanes=0`;
 };
 
 const MockPdfViewer = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const [frameLoading, setFrameLoading] = useState(true);
 
   const rawUrl = searchParams.get('url') || '';
   const title = searchParams.get('title') || 'Mock PDF';
   const embedUrl = toEmbedPdfUrl(rawUrl);
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="nf-safe-area p-4 max-w-6xl mx-auto">
-        <div className="flex items-center gap-3 mb-4">
-          <button onClick={() => navigate(-1)} className="nf-btn-icon !w-10 !h-10">
-            <ArrowLeft className="w-5 h-5" />
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background flex flex-col">
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white px-4 py-3.5 shadow-sm">
+        <div className="max-w-6xl mx-auto flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
+            aria-label="Back"
+          >
+            <ArrowLeft className="w-4 h-4" />
           </button>
-          <div className="min-w-0">
-            <h1 className="nf-heading text-xl text-foreground truncate">{title}</h1>
-            <p className="text-xs text-muted-foreground">In-App PDF Reader</p>
+          <div className="min-w-0 flex-1">
+            <h1 className="text-base font-extrabold text-white truncate">{title}</h1>
+            <p className="text-[11px] text-white/75 flex items-center gap-1">
+              <FileText className="w-3 h-3" />
+              In-App PDF Reader
+            </p>
           </div>
-          {rawUrl && (
-            <a
-              href={rawUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="ml-auto inline-flex items-center justify-center w-9 h-9 rounded-md border border-border text-foreground hover:border-primary transition-colors"
-              title="Open Source"
-            >
-              <ExternalLink className="w-4 h-4" />
-            </a>
-          )}
         </div>
+      </div>
 
+      <div className="flex-1 p-3 sm:p-4 max-w-6xl w-full mx-auto">
         {!rawUrl ? (
-          <div className="nf-card">
-            <p className="text-muted-foreground">No PDF URL provided.</p>
+          <div className="bg-white dark:bg-card rounded-[16px] border border-[#E2E8F0] dark:border-border p-8 text-center shadow-sm">
+            <p className="text-sm text-muted-foreground">No PDF URL provided.</p>
           </div>
         ) : (
-          <div className="rounded-xl border border-border overflow-hidden bg-card">
+          <div className="relative rounded-[16px] border border-[#E2E8F0] dark:border-border overflow-hidden bg-white dark:bg-card shadow-sm h-[calc(100vh-96px)]">
+            {frameLoading && (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/90 dark:bg-card/90 z-10 pointer-events-none">
+                <Loader2 className="w-7 h-7 animate-spin text-[#2563EB]" />
+                <p className="text-xs font-medium text-muted-foreground">Loading PDF...</p>
+              </div>
+            )}
             <iframe
               src={embedUrl}
               title={title}
-              className="w-full h-[calc(100vh-140px)]"
+              onLoad={() => setFrameLoading(false)}
+              className="w-full h-full border-0"
             />
           </div>
         )}

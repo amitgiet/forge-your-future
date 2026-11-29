@@ -1,4 +1,4 @@
-import { Home, User, MessageCircle, FileText, Sparkles } from 'lucide-react';
+import { Home, BookOpen, User, MessageCircle, FileText } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
@@ -8,8 +8,8 @@ const BottomNav = () => {
 
   const navItems = [
     { icon: Home, path: '/app/dashboard', label: 'Home' },
+    { icon: BookOpen, path: '/app/learn', label: 'Learn' },
     { icon: FileText, path: '/app/tests', label: 'Tests' },
-    { icon: Sparkles, path: '/app/ai-assistant', label: 'AI' },
     { icon: MessageCircle, path: '/app/social', label: 'Social' },
     { icon: User, path: '/app/profile', label: 'Profile' },
   ];
@@ -25,7 +25,12 @@ const BottomNav = () => {
       <div className="absolute inset-0 bg-card border-t border-border" style={{ boxShadow: '0 -2px 12px -2px rgba(0,0,0,0.08)' }} />
       <div className="max-w-md mx-auto flex justify-around items-center py-1.5 px-1 relative z-10">
         {navItems.map(({ icon: Icon, path, label }) => {
-          const isActive = location.pathname === path;
+          const isActive =
+            path === '/app/learn'
+              ? location.pathname.startsWith('/app/learn')
+              : path === '/app/tests'
+                ? location.pathname.startsWith('/app/tests')
+                : location.pathname === path;
           return (
             <motion.button
               key={path}

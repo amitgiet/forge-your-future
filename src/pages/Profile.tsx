@@ -2,16 +2,28 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
-import { User, Flame, Target, BookOpen, Award, Globe, Crown, Zap, LogOut, Edit2, Save, ChevronLeft, Shield, X, Loader2, Copy, Check } from 'lucide-react';
+import { User, Flame, Target, BookOpen, Award, Globe, Crown, Zap, LogOut, Edit2, Save, ChevronLeft, Shield, X, Loader2, Copy, Check, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import BottomNav from '@/components/BottomNav';
 import { apiService } from '@/lib/apiService';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 declare global {
   interface Window {
     Razorpay: any;
   }
 }
+
+const BILLING_ENABLED = false;
 
 const normalizePreferredLanguage = (value: unknown): 'en' | 'hi' => (
   value === 'hi' ? 'hi' : 'en'
@@ -46,6 +58,9 @@ const Profile = () => {
   const [upgradeError, setUpgradeError] = useState('');
   const [upgradeMessage, setUpgradeMessage] = useState('');
   const [copiedReferral, setCopiedReferral] = useState(false);
+  const [deletingAccount, setDeletingAccount] = useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
 
   const achievements = [
     { icon: '🔥', label: '7 Day Streak', unlocked: true },
@@ -129,6 +144,21 @@ const Profile = () => {
     } catch (error) {
       console.error('Update preferred language error:', error);
       setLanguage(previousLanguage);
+    }
+  };
+
+  const handleDeleteAccount = async () => {
+    if (deletingAccount) return;
+    setDeletingAccount(true);
+    setDeleteError('');
+    try {
+      await apiService.auth.deleteAccount();
+      setDeleteDialogOpen(false);
+      await logout();
+    } catch (error: any) {
+      setDeleteError(error?.response?.data?.error || error?.response?.data?.message || 'Failed to delete account');
+    } finally {
+      setDeletingAccount(false);
     }
   };
 
@@ -289,47 +319,44 @@ const Profile = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24">
-      {/* Sticky Header */}
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
+      {/* Royal Blue Overlapping Hero Header */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="sticky top-0 z-30 bg-card border-b border-border px-4 py-3"
-        style={{ boxShadow: 'var(--shadow-sm)' }}
+        className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white px-4 pt-3.5 pb-14 shadow-sm"
       >
         <div className="flex items-center justify-between max-w-md mx-auto">
           <div className="flex items-center gap-3">
-            <button onClick={() => navigate(-1)} className="w-9 h-9 flex items-center justify-center rounded-xl bg-muted hover:bg-accent transition-colors">
-              <ChevronLeft className="w-5 h-5 text-foreground" />
+            <button onClick={() => navigate(-1)} className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white hover:bg-white/25 transition-colors">
+              <ChevronLeft className="w-5 h-5" />
             </button>
-            <h1 className="text-base font-bold text-foreground">Profile</h1>
+            <h1 className="text-base font-bold text-white">Profile</h1>
           </div>
           <button
             onClick={() => editing ? handleSave() : setEditing(true)}
             disabled={loading}
-            className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border ${
               editing
-                ? 'text-primary-foreground shadow-sm'
-                : 'bg-primary/10 border border-primary/20 text-primary hover:bg-primary/20'
+                ? 'bg-white text-[#1E3A8A] border-white shadow-sm'
+                : 'bg-white/15 backdrop-blur-sm border-white/25 text-white hover:bg-white/25'
             }`}
-            style={editing ? { background: 'var(--gradient-primary)', boxShadow: 'var(--shadow-glow-primary)' } : undefined}
           >
             {editing ? (
-              <>{loading ? 'Saving...' : <><Save className="w-4 h-4" /> Save</>}</>
+              <>{loading ? 'Saving...' : <><Save className="w-3.5 h-3.5" /> Save</>}</>
             ) : (
-              <><Edit2 className="w-4 h-4" /> Edit</>
+              <><Edit2 className="w-3.5 h-3.5" /> Edit</>
             )}
           </button>
         </div>
       </motion.div>
 
-      <div className="p-4 max-w-md mx-auto space-y-4">
+      <div className="px-4 max-w-md mx-auto space-y-4 -mt-10 relative z-10">
         {/* Profile Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-card border border-border rounded-2xl p-5 text-center"
-          style={{ boxShadow: 'var(--shadow-card)' }}
+          className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-[20px] p-5 text-center shadow-md"
         >
           <div className="relative inline-block mb-3">
             <div className="w-20 h-20 rounded-2xl flex items-center justify-center border-2 border-primary/20" style={{ background: 'var(--gradient-primary)' }}>
@@ -538,7 +565,7 @@ const Profile = () => {
         </motion.div>
 
         {/* Upgrade CTA */}
-        {profileData?.subscription?.plan === 'free' && (
+        {BILLING_ENABLED && profileData?.subscription?.plan === 'free' && (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
             className="rounded-2xl p-4 border-2 border-primary/20" style={{ background: 'var(--gradient-glass)', boxShadow: 'var(--shadow-glow-primary)' }}>
             <div className="flex items-center gap-3 mb-3">
@@ -574,7 +601,9 @@ const Profile = () => {
         >
           <div className="flex items-center justify-between mb-2">
             <h3 className="font-bold text-foreground text-sm">Referral Code</h3>
-            <span className="text-[11px] text-muted-foreground">Invite friends, earn premium days</span>
+            {BILLING_ENABLED && (
+              <span className="text-[11px] text-muted-foreground">Invite friends, earn premium days</span>
+            )}
           </div>
           <div className="flex items-center gap-2">
             <div className="flex-1 px-3 py-2.5 rounded-xl bg-muted border border-border text-sm font-mono font-semibold text-foreground">
@@ -589,10 +618,12 @@ const Profile = () => {
               {copiedReferral ? 'Copied' : 'Copy'}
             </button>
           </div>
-          <div className="mt-3 rounded-xl bg-muted/40 border border-border px-3 py-2 text-[11px] text-muted-foreground leading-relaxed">
-            Share this code with friends. They can enter it while upgrading to Pro.
-            You get referral premium reward after their first successful paid activation.
-          </div>
+          {BILLING_ENABLED && (
+            <div className="mt-3 rounded-xl bg-muted/40 border border-border px-3 py-2 text-[11px] text-muted-foreground leading-relaxed">
+              Share this code with friends. They can enter it while upgrading to Pro.
+              You get referral premium reward after their first successful paid activation.
+            </div>
+          )}
         </motion.div>
 
         {/* Language Toggle */}
@@ -626,9 +657,69 @@ const Profile = () => {
             <LogOut className="w-4 h-4" /> Logout
           </button>
         </motion.div>
+
+        {/* Delete Account */}
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.42 }}>
+          <button
+            onClick={() => {
+              setDeleteError('');
+              setDeleteDialogOpen(true);
+            }}
+            disabled={deletingAccount}
+            className="w-full bg-destructive/10 border border-destructive/30 rounded-2xl p-3.5 flex items-center justify-center gap-2 text-destructive font-semibold text-sm hover:bg-destructive/15 transition-colors disabled:opacity-60"
+            style={{ boxShadow: 'var(--shadow-sm)' }}
+          >
+            {deletingAccount ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+            {deletingAccount ? 'Deleting Account...' : 'Delete Account'}
+          </button>
+        </motion.div>
       </div>
 
-      {showUpgradeModal && (
+      <AlertDialog
+        open={deleteDialogOpen}
+        onOpenChange={(open) => {
+          if (!deletingAccount) {
+            setDeleteDialogOpen(open);
+            if (!open) setDeleteError('');
+          }
+        }}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Account</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to permanently delete your account and all associated data? This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          {deleteError && (
+            <div className="text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-xl px-3 py-2">
+              {deleteError}
+            </div>
+          )}
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={deletingAccount}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={(e) => {
+                e.preventDefault();
+                void handleDeleteAccount();
+              }}
+              disabled={deletingAccount}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {deletingAccount ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin mr-1.5" />
+                  Deleting...
+                </>
+              ) : (
+                'Delete'
+              )}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {BILLING_ENABLED && showUpgradeModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}

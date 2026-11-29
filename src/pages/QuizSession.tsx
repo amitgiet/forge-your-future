@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Clock, Lightbulb, ChevronRight, Check, X, Flag } from 'lucide-react';
 import { apiService } from '@/lib/apiService';
 import { API_BASE_URL } from '@/lib/api';
+import { trimTrailingEmptyOptions } from '@/lib/questionNormalization';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -136,11 +137,13 @@ const normalizeQuestion = (raw: any, index: number): SessionQuestion | null => {
   let options: string[] = [];
 
   if (Array.isArray(rawOptions)) {
-    options = rawOptions.map(toOptionText);
+    options = trimTrailingEmptyOptions(rawOptions.map(toOptionText));
   } else if (rawOptions && typeof rawOptions === 'object') {
-    options = Object.entries(rawOptions)
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([, value]) => toOptionText(value));
+    options = trimTrailingEmptyOptions(
+      Object.entries(rawOptions)
+        .sort(([a], [b]) => a.localeCompare(b))
+        .map(([, value]) => toOptionText(value))
+    );
   }
 
   const explicitCorrect =
@@ -617,7 +620,9 @@ const QuizSession = () => {
             <h2 className="text-lg font-semibold text-foreground mb-5">{currentQuestion.question}</h2>
 
             <div className="space-y-3 w-full">
-              {currentQuestion.options.map((option, index) => (
+              {currentQuestion.options.map((option, index) => {
+                if (!String(option || '').trim()) return null;
+                return (
                 <motion.button
                   key={index}
                   onClick={() => handleSelect(index)}
@@ -638,7 +643,8 @@ const QuizSession = () => {
                     )}
                   </div>
                 </motion.button>
-              ))}
+                );
+              })}
             </div>
           </motion.div>
         </AnimatePresence>

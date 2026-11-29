@@ -1,7 +1,14 @@
-import { Flame, Star, Upload, BookOpen, Brain, Trophy, Zap, Target, Sparkles, FileText, Wand2, BookMarked, Lightbulb, Crown, ChevronRight } from 'lucide-react';
+import {
+  BarChart3,
+  BookMarked,
+  BookOpen,
+  Brain,
+  Flame,
+  Target,
+  Zap,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useLanguage } from '@/contexts/LanguageContext';
 import { useEffect, useState } from 'react';
 import apiService from '@/lib/apiService';
 import BottomNav from '@/components/BottomNav';
@@ -12,6 +19,9 @@ import DailyChallengeCard from '@/components/DailyChallengeCard';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { loadDueQuestions } from '@/store/slices/neuronzSlice';
 import DashboardSkeleton from '@/components/DashboardSkeleton';
+import { useAuth } from '@/contexts/AuthContext';
+import { useStudy } from '@/contexts/StudyContext';
+import { SUBJECT_META } from '@/utils/subjectNormalizer';
 
 const stagger = {
   hidden: {},
@@ -21,17 +31,6 @@ const fadeUp = {
   hidden: { opacity: 0, y: 16 },
   show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' as const } },
 };
-
-interface TodayProgressStats {
-  studyTimeMinutes: number;
-  questionsAttempted: number;
-  accuracy: number;
-  formattedStudyTime?: string;
-  chaptersCovered?: number;
-  subjectBreakdown?: { biology: number; chemistry: number; physics: number };
-  resourcesViewedToday?: number;
-  topperStudyMinutes?: number;
-}
 
 interface TopicSummary {
   topicId: string;
@@ -53,349 +52,291 @@ interface TopicSummary {
 }
 
 const Dashboard = () => {
-  const { t } = useLanguage();
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const { user } = useAuth();
+  const { activeSubject } = useStudy();
   const { dueQuestions } = useAppSelector((state) => state.neuronz);
   const [topicSummary, setTopicSummary] = useState<TopicSummary[]>([]);
-  const dueCount = topicSummary.length > 0
-    ? topicSummary.reduce((sum, topic) => sum + topic.dueNow, 0)
-    : (dueQuestions?.total || 0);
-  const l2Count = topicSummary.length > 0
-    ? topicSummary.reduce((sum, topic) => sum + (topic.byLevel?.L2 || 0), 0)
-    : (dueQuestions?.byLevel?.L2?.length || 0);
-
-  const [userRank, setUserRank] = useState<any>(null);
-  const [userStreak, setUserStreak] = useState<number>(0);
-  const [todayProgress, setTodayProgress] = useState<TodayProgressStats>({
-    studyTimeMinutes: 0,
-    questionsAttempted: 0,
-    accuracy: 0,
-    formattedStudyTime: '0m',
+  const [streak, setStreak] = useState<number>(0);
+  const [userStats, setUserStats] = useState<{ totalQuestionsAttempted: number; overallAccuracy: number }>({
+    totalQuestionsAttempted: 0,
+    overallAccuracy: 0,
   });
+  const [totalBankQuestions, setTotalBankQuestions] = useState<number>(92999);
   const [loading, setLoading] = useState(true);
-  const [progressLoaded, setProgressLoaded] = useState(false);
+
+  const dueCount =
+    dueQuestions?.total !== undefined
+      ? dueQuestions.total
+      : topicSummary.reduce((sum, topic) => sum + topic.dueNow, 0);
 
   useEffect(() => {
-    fetchUserRank();
-    fetchUserProfile();
-    fetchTodayProgress();
-    fetchTopicSummary();
+    let active = true;
+
+    const loadDashboard = async () => {
+      setLoading(true);
+      const [profileRes, rankRes, topicRes] = await Promise.allSettled([
+        apiService.auth.getProfile(),
+        apiService.leaderboard.getUserRank(),
+        apiService.neuronz.getTopicSummary(),
+      ]);
+
+      if (!active) return;
+
+      const profileData =
+        profileRes.status === 'fulfilled' && profileRes.value.data?.success
+          ? profileRes.value.data.data
+          : null;
+      const rankData =
+        rankRes.status === 'fulfilled' && rankRes.value.data?.success
+          ? rankRes.value.data.data
+          : null;
+
+      setStreak(Number(profileData?.gamification?.currentStreak || rankData?.streak || 0));
+      setUserStats({
+        totalQuestionsAttempted: Number(profileData?.analytics?.totalQuestionsAttempted || 0),
+        overallAccuracy: Number(profileData?.analytics?.overallAccuracy || 0),
+      });
+      if (profileData?.totalQuestionsInBank) {
+        setTotalBankQuestions(Number(profileData.totalQuestionsInBank));
+      }
+
+      if (topicRes.status === 'fulfilled' && topicRes.value.data?.success && topicRes.value.data?.data?.topics) {
+        setTopicSummary(topicRes.value.data.data.topics);
+      }
+
+      setLoading(false);
+    };
+
+    loadDashboard();
     dispatch(loadDueQuestions());
+
+    return () => {
+      active = false;
+    };
   }, [dispatch]);
 
-  const fetchUserRank = async () => {
-    try {
-      setLoading(true);
-      const response = await apiService.leaderboard.getUserRank();
-      if (response.data?.success) {
-        setUserRank(response.data.data);
-      }
-    } catch (error) {
-      console.error('Error fetching user rank:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchUserProfile = async () => {
-    try {
-      const response = await apiService.auth.getProfile();
-      if (response.data?.success && response.data?.data) {
-        setUserStreak(Number(response.data.data?.gamification?.currentStreak || 0));
-      }
-    } catch (error) {
-      console.error('Error fetching user profile streak:', error);
-    }
-  };
-
-  const fetchTodayProgress = async () => {
-    try {
-      const response = await apiService.auth.getTodayProgress();
-      if (response.data?.success && response.data?.data) {
-        setTodayProgress(response.data.data);
-      }
-    } catch (error) {
-      console.error('Error fetching today progress:', error);
-    } finally {
-      setProgressLoaded(true);
-    }
-  };
-
-  const fetchTopicSummary = async () => {
-    try {
-      const response = await apiService.neuronz.getTopicSummary();
-      if (response.data?.success && response.data?.data?.topics) {
-        setTopicSummary(response.data.data.topics);
-      }
-    } catch (error) {
-      console.error('Error fetching NeuronZ topic summary:', error);
-    }
-  };
-
-  const quickActions = [
-    { icon: BookMarked, label: 'Formulas', sub: 'Cards', path: '/formula-cards', color: 'primary' },
-    { icon: FileText, label: 'Mock Test', sub: 'Series', path: '/app/tests', color: 'warning' },
-    {
-      icon: Brain,
-      label: 'Revision',
-      sub: dueCount > 0 ? `${dueCount} due (L2: ${l2Count})` : 'Spaced',
-      path: '/revision',
-      color: 'success'
-    },
-    { icon: Wand2, label: 'AI Quiz', sub: 'Generate', path: '/quiz-generator', color: 'primary' },
-    { icon: Target, label: 'Analytics', sub: 'My Stats', path: '/analytics', color: 'secondary' },
-    { icon: BookOpen, label: 'NCERT', sub: 'Search', path: '/ncert-search', color: 'primary' },
-    { icon: Upload, label: 'Mock', sub: 'Analyze', path: '/mock-analyzer', color: 'secondary' },
-    { icon: Sparkles, label: 'Learn', sub: 'AI Path', path: '/my-learning-paths', color: 'warning' },
-    { icon: Star, label: 'Doubts', sub: 'Forum', path: '/doubts', color: 'success' },
-  ];
-
-  const statColorMap: Record<string, string> = {
-    primary: 'nf-stat-icon-primary',
-    secondary: 'nf-stat-icon-secondary',
-    warning: 'nf-stat-icon-warning',
-    success: 'nf-stat-icon-success',
-  };
+  const activeSubjectMeta = SUBJECT_META[activeSubject];
+  const userInitial = (user?.name?.trim()?.charAt(0) || 'A').toUpperCase();
+  const practicedPercent = Math.min(
+    100,
+    Math.max(
+      userStats.totalQuestionsAttempted > 0 ? 8 : 0,
+      Math.round((userStats.totalQuestionsAttempted / totalBankQuestions) * 100)
+    )
+  );
+  const bankLabel =
+    totalBankQuestions >= 1000
+      ? `${Math.round(totalBankQuestions / 1000)}K`
+      : totalBankQuestions;
 
   return (
-    <div className="min-h-screen pb-28 relative overflow-hidden">
-      {/* Background glow orbs */}
-      <div className="glow-orb glow-orb-primary w-[400px] h-[400px] -top-48 -right-32 animate-glow-pulse" />
-      <div className="glow-orb glow-orb-secondary w-[300px] h-[300px] top-1/3 -left-24 animate-glow-pulse" style={{ animationDelay: '1.5s' }} />
-      <div className="glow-orb glow-orb-accent w-[250px] h-[250px] bottom-32 right-0 animate-glow-pulse" style={{ animationDelay: '3s' }} />
-
-      <div className="nf-safe-area p-4 max-w-md mx-auto relative z-10">
-        {/* Show skeleton while initial data loads */}
-        {loading && !progressLoaded ? (
-          <>
-            {/* Header always shows */}
-            <div className="mb-6">
-              <div className="flex items-center justify-between mb-5">
-                <div>
-                  <h1 className="nf-heading text-2xl nf-gradient-text tracking-tighter">NEETFORGE</h1>
-                  <p className="text-sm text-muted-foreground mt-0.5">Let's crush today's goals 💪</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ThemeToggle />
-                  <div className="w-10 h-10 rounded-2xl bg-muted animate-pulse" />
-                </div>
-              </div>
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-28 relative overflow-hidden">
+      {/* Overlapping Royal Blue Hero Header */}
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-16 px-4 shadow-sm">
+        <div className="max-w-md mx-auto flex items-center justify-between">
+          <div>
+            <h1 className="nf-heading text-2xl text-white tracking-tighter">NEETFORGE</h1>
+            <p className="text-xs text-blue-100 mt-0.5">Let's crush today's goals 💪</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <div className="rounded-full bg-white/15 backdrop-blur-sm border border-white/25 p-0.5 [&_button]:w-8 [&_button]:h-8 [&_button]:text-white [&_button]:hover:bg-white/15">
+              <ThemeToggle />
             </div>
-            <DashboardSkeleton />
-          </>
-        ) : (
-          <>
-            {/* Header */}
-            <motion.div initial="hidden" animate="show" variants={stagger} className="mb-6">
-              <motion.div variants={fadeUp} className="flex items-center justify-between mb-5">
-                <div>
-                  <h1 className="nf-heading text-2xl nf-gradient-text tracking-tighter">NEETFORGE</h1>
-                  <p className="text-sm text-muted-foreground mt-0.5">Let's crush today's goals 💪</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <ThemeToggle />
-                  <motion.button
-                    onClick={() => navigate('/app/profile')}
-                    className="w-10 h-10 rounded-2xl flex items-center justify-center text-primary-foreground font-bold text-sm"
-                    style={{ background: 'var(--gradient-primary)', boxShadow: 'var(--shadow-glow-primary)' }}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    A
-                  </motion.button>
-                </div>
-              </motion.div>
-
-              {/* Stats Row */}
-              <motion.div variants={fadeUp} className="grid grid-cols-3 gap-3">
-                {[
-                  { icon: Flame, value: userStreak || userRank?.streak || 0, label: t('dashboard.streak'), color: 'warning' },
-                  { icon: Star, value: userRank?.totalXP || 0, label: t('dashboard.score'), color: 'secondary' },
-                  { icon: Trophy, value: `#${userRank?.rank || '—'}`, label: 'Rank', color: 'primary' },
-                ].map((stat, i) => (
-                  <div key={i} className="glass-card-sm flex flex-col items-center py-3 gap-1.5">
-                    <div className={`nf-stat-icon ${statColorMap[stat.color]}`}>
-                      <stat.icon className="w-4 h-4" />
-                    </div>
-                    <p className="text-xl font-extrabold text-foreground leading-none">{stat.value}</p>
-                    <p className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">{stat.label}</p>
-                  </div>
-                ))}
-              </motion.div>
-            </motion.div>
-
-            {/* Study Stats Overview */}
-            <motion.div
-              className="glass-card mt-1"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
+            <motion.button
+              type="button"
+              onClick={() => navigate('/app/profile')}
+              className="inline-flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white hover:bg-white/25 transition-colors"
+              whileHover={{ scale: 1.03 }}
+              whileTap={{ scale: 0.96 }}
+              aria-label="Open profile"
             >
-              <h3 className="nf-heading text-foreground text-sm uppercase tracking-wider mb-4 flex items-center gap-2">
-                <Zap className="w-4 h-4 text-warning" />
-                Today's Progress
-              </h3>
-              {/* Primary stats row */}
-              <div className="grid grid-cols-3 gap-3 mb-3">
-                {[
-                  { value: todayProgress?.formattedStudyTime || `${todayProgress.studyTimeMinutes}m`, label: 'Study Time', color: 'primary' },
-                  { value: String(todayProgress.questionsAttempted || 0), label: 'Questions', color: 'success' },
-                  { value: `${todayProgress.accuracy || 0}%`, label: 'Accuracy', color: 'warning' },
-                ].map((s, i) => (
-                  <div key={i} className="text-center">
-                    <p className={`text-xl font-extrabold ${s.color === 'primary' ? 'text-primary' : s.color === 'success' ? 'text-success' : 'text-warning'
-                      }`}>{s.value}</p>
-                    <p className="text-[10px] text-muted-foreground mt-1 uppercase tracking-wider">{s.label}</p>
-                  </div>
-                ))}
+              <span className="inline-flex items-center gap-1 text-xs font-bold">
+                <Flame className="w-3.5 h-3.5 text-amber-300" />
+                {streak}d
+              </span>
+              <span className="w-7 h-7 rounded-full bg-white text-[#1E3A8A] flex items-center justify-center font-extrabold text-xs shadow-sm">
+                {userInitial}
+              </span>
+            </motion.button>
+          </div>
+        </div>
+      </div>
+
+      <div className="px-4 max-w-md mx-auto relative z-10 -mt-11">
+        {loading ? (
+          <DashboardSkeleton />
+        ) : (
+          <div className="space-y-4">
+            {/* Block 1: Overall Progress Card */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="bg-white dark:bg-card rounded-[20px] border border-[#E2E8F0] dark:border-border p-4 shadow-md"
+            >
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-sm font-bold text-foreground">Overall Progress</span>
               </div>
-              {/* Secondary stats row – chapters + resources */}
-              {((todayProgress.chaptersCovered ?? 0) > 0 || (todayProgress.resourcesViewedToday ?? 0) > 0) && (
-                <div className="flex gap-2 pt-3 border-t border-border">
-                  {(todayProgress.chaptersCovered ?? 0) > 0 && (
-                    <div className="flex-1 flex items-center gap-2 bg-primary/8 rounded-xl px-3 py-2">
-                      <BookOpen className="w-3.5 h-3.5 text-primary flex-shrink-0" />
-                      <div>
-                        <p className="text-sm font-bold text-primary">{todayProgress.chaptersCovered}</p>
-                        <p className="text-[10px] text-muted-foreground">chapters</p>
-                      </div>
-                    </div>
-                  )}
-                  {(todayProgress.resourcesViewedToday ?? 0) > 0 && (
-                    <div className="flex-1 flex items-center gap-2 bg-warning/8 rounded-xl px-3 py-2">
-                      <Crown className="w-3.5 h-3.5 text-warning flex-shrink-0" />
-                      <div>
-                        <p className="text-sm font-bold text-warning">{todayProgress.resourcesViewedToday}</p>
-                        <p className="text-[10px] text-muted-foreground">resources</p>
-                      </div>
-                    </div>
-                  )}
-                  {(todayProgress.topperStudyMinutes ?? 0) > 0 && (
-                    <div className="flex-1 flex items-center gap-2 bg-success/8 rounded-xl px-3 py-2">
-                      <Star className="w-3.5 h-3.5 text-success flex-shrink-0" />
-                      <div>
-                        <p className="text-sm font-bold text-success">{todayProgress.topperStudyMinutes}m</p>
-                        <p className="text-[10px] text-muted-foreground">toppers</p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
+              <div className="grid grid-cols-3 divide-x divide-[#E2E8F0] dark:divide-border text-center">
+                <button
+                  type="button"
+                  onClick={() => navigate('/app/revision')}
+                  className="px-1 flex flex-col items-center justify-center hover:opacity-80 transition-opacity"
+                >
+                  <div className="text-lg font-extrabold text-foreground inline-flex items-center justify-center gap-1">
+                    <Brain className="w-4 h-4 text-[#2563EB]" />
+                    <span>{dueCount}</span>
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">Due Today</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/app/learn')}
+                  className="px-1 flex flex-col items-center justify-center hover:opacity-80 transition-opacity"
+                >
+                  <div className="text-lg font-extrabold text-foreground inline-flex items-baseline justify-center gap-1">
+                    <Target className="w-4 h-4 text-sky-400 self-center" />
+                    <span>{userStats.totalQuestionsAttempted}</span>
+                    <span className="text-xs font-semibold text-muted-foreground">/ {bankLabel}</span>
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">Practiced</div>
+                  <div className="w-4/5 mx-auto h-1 rounded-full bg-slate-100 dark:bg-muted overflow-hidden mt-1.5">
+                    <div
+                      className="h-full rounded-full bg-sky-400 transition-all duration-500"
+                      style={{ width: `${practicedPercent}%` }}
+                    />
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/app/analytics')}
+                  className="px-1 flex flex-col items-center justify-center hover:opacity-80 transition-opacity"
+                >
+                  <div className="text-lg font-extrabold text-emerald-600 dark:text-emerald-400 inline-flex items-center justify-center gap-1">
+                    <Zap className="w-4 h-4 text-emerald-500" />
+                    <span>{userStats.overallAccuracy}%</span>
+                  </div>
+                  <div className="text-[11px] text-muted-foreground">Accuracy</div>
+                </button>
+              </div>
             </motion.div>
 
-            {/* Daily Challenge */}
-            <div className="mt-4">
+            {/* Daily DPP */}
+            <div>
               <DailyChallengeCard />
             </div>
 
-            {/* Quick Actions */}
-            <motion.div
-              className="mt-6"
-              initial="hidden"
-              animate="show"
-              variants={stagger}
-            >
-              <motion.h3 variants={fadeUp} className="nf-heading text-foreground mb-3 flex items-center gap-2 text-sm uppercase tracking-wider">
-                <Zap className="w-4 h-4 text-warning" />
+            {/* Block 4: Focused Quick Actions */}
+            <motion.div initial="hidden" animate="show" variants={stagger}>
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-muted-foreground mb-2.5">
                 Quick Actions
-              </motion.h3>
-              <div className="grid grid-cols-3 gap-3">
-                {quickActions.map((action) => (
-                  <motion.button
-                    key={action.label}
-                    variants={fadeUp}
-                    onClick={() => navigate(action.path)}
-                    className="glass-card-sm flex flex-col items-center justify-center py-4 group cursor-pointer"
-                    whileHover={{ scale: 1.03, y: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                  >
-                    <div className={`nf-stat-icon ${statColorMap[action.color]} mb-2 group-hover:scale-110 transition-transform`}>
-                      <action.icon className="w-5 h-5" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <motion.button
+                  type="button"
+                  variants={fadeUp}
+                  onClick={() => navigate('/app/formula-cards')}
+                  className="bg-white dark:bg-card p-3.5 rounded-[16px] border border-[#E2E8F0] dark:border-border shadow-sm text-left hover:border-[#2563EB]/60 transition-colors"
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-[#2563EB] dark:text-blue-400 flex items-center justify-center">
+                      <BookMarked className="w-4 h-4" />
                     </div>
-                    <span className="font-semibold text-foreground text-sm">{action.label}</span>
-                    <span className="text-[10px] text-muted-foreground mt-0.5">{action.sub}</span>
-                  </motion.button>
-                ))}
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-[#2563EB] dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/50">
+                      PCM
+                    </span>
+                  </div>
+                  <div className="text-xs font-bold text-foreground mt-2.5">Formulas</div>
+                  <div className="text-[11px] text-muted-foreground">Quick Revision Cards</div>
+                </motion.button>
+
+                <motion.button
+                  type="button"
+                  variants={fadeUp}
+                  onClick={() => navigate('/app/curriculum-browser')}
+                  className="bg-white dark:bg-card p-3.5 rounded-[16px] border border-[#E2E8F0] dark:border-border shadow-sm text-left hover:border-[#2563EB]/60 transition-colors"
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-8 h-8 rounded-xl bg-indigo-500/10 text-[#4F46E5] dark:text-indigo-400 flex items-center justify-center">
+                      <BookOpen className="w-4 h-4" />
+                    </div>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[#4F46E5] dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/50">
+                      93K Qs
+                    </span>
+                  </div>
+                  <div className="text-xs font-bold text-foreground mt-2.5">Q-Bank</div>
+                  <div className="text-[11px] text-muted-foreground">Chapterwise Practice</div>
+                </motion.button>
+
+                <motion.button
+                  type="button"
+                  variants={fadeUp}
+                  onClick={() => navigate('/app/analytics')}
+                  className="bg-white dark:bg-card p-3.5 rounded-[16px] border border-[#E2E8F0] dark:border-border shadow-sm text-left hover:border-[#2563EB]/60 transition-colors"
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-[#D97706] dark:text-amber-400 flex items-center justify-center">
+                      <BarChart3 className="w-4 h-4" />
+                    </div>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-muted text-slate-600 dark:text-muted-foreground">
+                      Insights
+                    </span>
+                  </div>
+                  <div className="text-xs font-bold text-foreground mt-2.5">Analytics</div>
+                  <div className="text-[11px] text-muted-foreground">Weakness Stats</div>
+                </motion.button>
+
+                <motion.button
+                  type="button"
+                  variants={fadeUp}
+                  onClick={() => navigate('/app/revision')}
+                  className="bg-white dark:bg-card p-3.5 rounded-[16px] border border-[#E2E8F0] dark:border-border shadow-sm text-left hover:border-[#2563EB]/60 transition-colors"
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-[#059669] dark:text-emerald-400 flex items-center justify-center">
+                      <Brain className="w-4 h-4" />
+                    </div>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-[#059669] dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50">
+                      {dueCount} due
+                    </span>
+                  </div>
+                  <div className="text-xs font-bold text-foreground mt-2.5">NeuronZ Revision</div>
+                  <div className="text-[11px] text-muted-foreground">Spaced Repetition</div>
+                </motion.button>
               </div>
             </motion.div>
 
-            {/* Study Resources Cards */}
-            <motion.div
-              className="mt-6"
-              initial="hidden"
-              animate="show"
-              variants={stagger}
+            {/* Block 5: Explore All Chapters Banner */}
+            <motion.button
+              type="button"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.12 }}
+              onClick={() => navigate('/app/learn')}
+              className="w-full bg-white dark:bg-card rounded-[16px] border border-[#E2E8F0] dark:border-border p-4 shadow-sm flex items-center justify-between gap-3 text-left hover:border-[#2563EB]/50 transition-colors"
+              whileTap={{ scale: 0.99 }}
             >
-              <motion.h3 variants={fadeUp} className="nf-heading text-foreground mb-3 flex items-center gap-2 text-sm uppercase tracking-wider">
-                <BookMarked className="w-4 h-4 text-primary" />
-                Study Resources
-              </motion.h3>
-              <div className="space-y-3">
-                {[
-                  {
-                    icon: BookOpen,
-                    title: 'Question Bank',
-                    description: 'Biology · Chemistry · Physics topics',
-                    color: 'success',
-                    path: '/curriculum-browser',
-                  },
-                  {
-                    icon: BookMarked,
-                    title: 'PYQ Marked Notes',
-                    description: 'Physics, Biology, Chemistry',
-                    color: 'primary',
-                    path: '/pyq-marked-ncert',
-                  },
-                  // {
-                  //   icon: Lightbulb,
-                  //   title: 'Important Topics',
-                  //   description: 'Chapter-wise essentials',
-                  //   color: 'warning',
-                  //   path: '#',
-                  // },
-                  {
-                    icon: Crown,
-                    title: "Toppers' Essentials",
-                    description: 'Expert study guides',
-                    color: 'warning',
-                    path: '/app/toppers-essentials',
-                  },
-                ].map((resource, index) => (
-                  <motion.button
-                    key={index}
-                    variants={fadeUp}
-                    onClick={() => navigate(resource.path)}
-                    className="w-full p-4 rounded-2xl flex items-center gap-3 glass-card group cursor-pointer transition-all hover:bg-accent/20"
-                    whileHover={{ scale: 1.02, y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <div
-                      className={`p-3 rounded-lg group-hover:scale-110 transition-transform ${resource.color === 'primary'
-                        ? 'bg-primary/20 text-primary'
-                        : resource.color === 'warning'
-                          ? 'bg-warning/20 text-warning'
-                          : 'bg-success/20 text-success'
-                        }`}
-                    >
-                      <resource.icon className="w-5 h-5" />
-                    </div>
-                    <div className="flex-1 text-left">
-                      <p className="font-semibold text-foreground text-sm">{resource.title}</p>
-                      <p className="text-[10px] text-muted-foreground">{resource.description}</p>
-                    </div>
-                    <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-foreground transition-colors" />
-                  </motion.button>
-                ))}
+              <div className="min-w-0">
+                <div className="text-sm font-bold text-foreground">
+                  Explore All Chapters ({activeSubjectMeta.label})
+                </div>
+                <div className="text-[11px] text-muted-foreground mt-0.5 truncate">
+                  Notes &amp; Toppers, Formulas, Flashcards, PYQs &amp; Q-Bank
+                </div>
               </div>
-            </motion.div>
+              <span className="shrink-0 px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-bold">
+                Open
+              </span>
+            </motion.button>
 
-            {/* Active Challenges */}
             <ActiveChallenges />
-
-            {/* Revision Widget */}
             <RevisionWidget />
-          </>
+          </div>
         )}
       </div>
 

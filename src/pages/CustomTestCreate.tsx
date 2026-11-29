@@ -305,52 +305,52 @@ export default function CustomTestCreate() {
   const currentStepIndex = STEPS.indexOf(step);
 
   return (
-    <div className="min-h-screen bg-background pb-24">
-      {/* Sticky Header */}
-      <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
+      {/* Sticky Royal Blue Hero Header */}
+      <div className="sticky top-0 z-30 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm">
+        <div className="max-w-lg mx-auto px-4 py-3.5">
           <div className="flex items-center gap-3">
             <button
               onClick={handleBack}
-              className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center hover:bg-muted transition-colors"
+              className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
             >
-              <ArrowLeft className="w-4 h-4 text-foreground" />
+              <ArrowLeft className="w-4 h-4" />
             </button>
-            <div className="flex-1">
-              <h1 className="text-lg font-bold text-foreground">Custom Test</h1>
-              <p className="text-xs text-muted-foreground">Build your perfect practice</p>
+            <div className="flex-1 min-w-0">
+              <h1 className="text-lg font-extrabold text-white tracking-tight">Custom Test</h1>
+              <p className="text-xs text-white/80">Build your perfect practice</p>
             </div>
-            <div className="flex items-center gap-1 bg-primary/10 px-3 py-1.5 rounded-full">
-              <Target className="w-3.5 h-3.5 text-primary" />
-              <span className="text-xs font-semibold text-primary">
+            <div className="flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/25 px-3 py-1 rounded-full">
+              <Target className="w-3.5 h-3.5 text-white" />
+              <span className="text-xs font-bold text-white">
                 {currentStepIndex + 1}/{STEPS.length}
               </span>
             </div>
           </div>
 
           {/* Progress Steps */}
-          <div className="flex items-center gap-1 mt-3">
+          <div className="flex items-center gap-1 mt-3.5">
             {STEPS.map((s, i) => (
               <React.Fragment key={s}>
                 <div className="flex items-center gap-1">
                   <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                     i < currentStepIndex
-                      ? 'bg-primary text-primary-foreground'
+                      ? 'bg-emerald-400 text-slate-950'
                       : i === currentStepIndex
-                      ? 'bg-primary text-primary-foreground shadow-sm'
-                      : 'bg-muted text-muted-foreground'
+                      ? 'bg-white text-[#1E3A8A] shadow-sm'
+                      : 'bg-white/15 text-white/70'
                   }`}>
                     {i < currentStepIndex ? '✓' : i + 1}
                   </div>
                   <span className={`text-xs hidden sm:inline ${
-                    i === currentStepIndex ? 'text-primary font-semibold' : 'text-muted-foreground'
+                    i === currentStepIndex ? 'text-white font-semibold' : 'text-white/70'
                   }`}>
                     {STEP_LABELS[s]}
                   </span>
                 </div>
                 {i < STEPS.length - 1 && (
                   <div className={`flex-1 h-0.5 rounded-full mx-1 ${
-                    i < currentStepIndex ? 'bg-primary' : 'bg-border'
+                    i < currentStepIndex ? 'bg-emerald-400' : 'bg-white/20'
                   }`} />
                 )}
               </React.Fragment>

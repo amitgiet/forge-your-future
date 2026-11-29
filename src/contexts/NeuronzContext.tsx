@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { API_BASE_URL } from '@/lib/api';
 
 interface UserQuestion {
   _id: string;
@@ -51,7 +52,7 @@ interface NeuronzContextType {
 
 const NeuronzContext = createContext<NeuronzContextType | undefined>(undefined);
 
-const API_BASE = process.env.REACT_APP_API_URL || 'http://localhost:5000/api/v1';
+const API_BASE = `${API_BASE_URL}/api/v1`;
 
 export const NeuronzProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [dueQuestions, setDueQuestions] = useState<DueQuestionsData | null>(null);

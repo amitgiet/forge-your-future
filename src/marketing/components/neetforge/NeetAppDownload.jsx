@@ -1,7 +1,9 @@
 import React from "react";
 import { Smartphone, Star, Users, ArrowRight } from "lucide-react";
 
-const BACKEND_URL = "https://backend-forge-neet.onrender.com";
+import { API_BASE_URL } from "@/lib/api";
+
+const BACKEND_URL = API_BASE_URL;
 
 async function trackClick(buttonLabel) {
   try {

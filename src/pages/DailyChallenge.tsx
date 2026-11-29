@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Clock, BookOpen, Play, CheckCircle, XCircle, Trophy, Zap, Target, Loader2 } from 'lucide-react';
 import apiService from '@/lib/apiService';
+import { MathMarkdown } from '@/components/MathMarkdown';
 
 type Phase = 'intro' | 'reading' | 'quiz' | 'results' | 'already-completed';
 
@@ -329,28 +330,30 @@ const DailyChallenge = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="nf-safe-area p-4 max-w-md mx-auto">
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-6">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-10">
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-12 px-4 shadow-sm">
+        <div className="max-w-md mx-auto flex items-center gap-3">
           <motion.button
             onClick={() => navigate(-1)}
-            className="nf-btn-icon"
+            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
             whileTap={{ scale: 0.95 }}
           >
-            <ArrowLeft className="w-5 h-5 text-foreground" />
+            <ArrowLeft className="w-4 h-4" />
           </motion.button>
-          <div className="flex-1">
-            <h1 className="font-bold text-foreground">Daily DPP</h1>
-            <p className="text-xs text-muted-foreground">{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</p>
+          <div className="flex-1 min-w-0">
+            <h1 className="text-lg font-extrabold text-white tracking-tight">Daily DPP</h1>
+            <p className="text-xs text-white/80">{new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</p>
           </div>
           {phase === 'quiz' && (
-            <div className={`flex items-center gap-1 px-3 py-1.5 rounded-full font-bold text-sm ${timeLeft < 60 ? 'bg-destructive/20 text-destructive' : 'bg-muted text-foreground'}`}>
-              <Clock className="w-4 h-4" />
+            <div className={`flex items-center gap-1 px-3 py-1 rounded-full font-bold text-xs ${timeLeft < 60 ? 'bg-red-500 text-white animate-pulse' : 'bg-white/15 border border-white/25 text-white'}`}>
+              <Clock className="w-3.5 h-3.5" />
               {formatTime(timeLeft)}
             </div>
           )}
         </div>
+      </div>
+
+      <div className="px-4 max-w-md mx-auto -mt-7 relative z-10">
 
         <AnimatePresence mode="wait">
           {/* INTRO PHASE */}
@@ -425,85 +428,31 @@ const DailyChallenge = () => {
               exit={{ opacity: 0, y: -20 }}
               className="space-y-4"
             >
-              <div className="nf-card">
-                <div className="flex items-center gap-2 mb-4">
+              <div className="bg-white dark:bg-card rounded-[20px] border border-[#E2E8F0] dark:border-border p-4 sm:p-5 shadow-md">
+                <div className="flex items-center gap-2.5 mb-4">
                   <span className="text-2xl">{challenge.icon}</span>
-                  <h2 className="text-xl font-bold text-foreground">{challenge.topic}</h2>
+                  <h2 className="text-lg font-extrabold text-foreground leading-snug">{challenge.topic}</h2>
                 </div>
 
-                <div className="prose prose-sm max-w-none text-foreground">
-                  {(challenge.content || '').split('\n').map((line, i) => {
-                    // Decode HTML entities
-                    let decodedLine = line
-                      .replace(/&quot;/g, '"')
-                      .replace(/&amp;/g, '&')
-                      .replace(/&lt;/g, '<')
-                      .replace(/&gt;/g, '>')
-                      .replace(/&#39;/g, "'")
-                      .replace(/&apos;/g, "'");
-
-                    // Convert LaTeX to readable format
-                    let formattedLine = decodedLine
-                      .replace(/\$([^$]+)\$/g, (_, math) => {
-                        return math
-                          .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1/$2)')
-                          .replace(/\\pi/g, 'π')
-                          .replace(/\\theta/g, 'θ')
-                          .replace(/\\sin/g, 'sin')
-                          .replace(/\\cos/g, 'cos')
-                          .replace(/\\tan/g, 'tan')
-                          .replace(/\\cot/g, 'cot')
-                          .replace(/\\sec/g, 'sec')
-                          .replace(/\\csc/g, 'csc')
-                          .replace(/\^\{-1\}/g, '⁻¹')
-                          .replace(/\\le/g, '≤')
-                          .replace(/\\ge/g, '≥')
-                          .replace(/\\ne/g, '≠')
-                          .replace(/\\{/g, '')
-                          .replace(/\\}/g, '')
-                          .replace(/[{}]/g, '');
-                      })
-                      .replace(/\\\{/g, '{')
-                      .replace(/\\\}/g, '}')
-                      .replace(/\\0\\/g, '{0}')
-                      .replace(/\\\(/g, '(')
-                      .replace(/\\\)/g, ')');
-
-                    if (formattedLine.startsWith('## ')) {
-                      return <h2 key={i} className="text-lg font-bold mt-4 mb-2 text-foreground">{formattedLine.replace('## ', '')}</h2>;
-                    }
-                    if (formattedLine.startsWith('### ')) {
-                      return <h3 key={i} className="text-base font-bold mt-3 mb-2 text-foreground">{formattedLine.replace('### ', '')}</h3>;
-                    }
-                    if (formattedLine.startsWith('**') && formattedLine.endsWith('**')) {
-                      return <p key={i} className="font-bold text-primary mt-3">{formattedLine.replace(/\*\*/g, '')}</p>;
-                    }
-                    if (formattedLine.startsWith('- ')) {
-                      return <li key={i} className="ml-4 text-muted-foreground">{formattedLine.replace('- ', '')}</li>;
-                    }
-                    if (formattedLine.trim()) {
-                      // Handle inline bold **text**
-                      const parts = formattedLine.split(/\*\*([^*]+)\*\*/g);
-                      return (
-                        <p key={i} className="text-muted-foreground my-1">
-                          {parts.map((part, idx) =>
-                            idx % 2 === 1 ? <strong key={idx} className="font-bold text-foreground">{part}</strong> : part
-                          )}
-                        </p>
-                      );
-                    }
-                    return null;
-                  })}
-                </div>
+                <MathMarkdown
+                  content={String(challenge.content || '')
+                    .replace(/&quot;/g, '"')
+                    .replace(/&amp;/g, '&')
+                    .replace(/&lt;/g, '<')
+                    .replace(/&gt;/g, '>')
+                    .replace(/&#39;|&apos;/g, "'")
+                    .replace(/\\rightarrow/g, '→')}
+                  className="overflow-x-auto [&_h1]:text-base [&_h1]:font-extrabold [&_h1]:mt-3 [&_h1]:mb-2 [&_h2]:text-base [&_h2]:font-bold [&_h2]:mt-4 [&_h2]:mb-2 [&_h3]:text-sm [&_h3]:font-bold [&_h3]:mt-3 [&_h3]:mb-1.5 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1 [&_table]:w-full [&_table]:my-3 [&_table]:border-collapse [&_th]:bg-slate-100 dark:[&_th]:bg-muted [&_th]:p-2 [&_th]:text-left [&_th]:text-xs [&_th]:font-bold [&_th]:border [&_th]:border-[#E2E8F0] dark:[&_th]:border-border [&_td]:p-2 [&_td]:text-xs [&_td]:border [&_td]:border-[#E2E8F0] dark:[&_td]:border-border"
+                />
               </div>
 
               <motion.button
                 onClick={handleStartQuiz}
-                className="nf-btn-primary w-full"
-                whileHover={{ scale: 1.02 }}
+                className="w-full py-3.5 px-4 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
+                whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
               >
-                <Play className="w-5 h-5" />
+                <Play className="w-4 h-4" />
                 I'm Ready - Start Quiz
               </motion.button>
             </motion.div>

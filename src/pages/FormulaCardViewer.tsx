@@ -62,7 +62,7 @@ const toDirectFormulaImageUrl = (urlValue: string): string => {
 const FormulaCardViewer: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { subjectTitle, chapterTitle, topicTitle: stateTopicTitle, cards: stateCards = [], startIndex = 0 } = (location.state || {}) as {
+  const { subjectTitle, chapterTitle, topicTitle: stateTopicTitle, cards: stateCards, startIndex = 0 } = (location.state || {}) as {
     subjectTitle?: string;
     chapterTitle?: string;
     topicTitle?: string;
@@ -73,7 +73,7 @@ const FormulaCardViewer: React.FC = () => {
   const [cards, setCards] = useState<Card[]>(
     (stateCards || []).map((card) => ({ ...card, imgUrl: toDirectFormulaImageUrl(card.imgUrl) }))
   );
-  const [loading, setLoading] = useState(!stateCards.length);
+  const [loading, setLoading] = useState(!(stateCards && stateCards.length));
   const [current, setCurrent] = useState(startIndex);
   const [direction, setDirection] = useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
@@ -83,7 +83,7 @@ const FormulaCardViewer: React.FC = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      let activeCards = stateCards;
+      let activeCards = stateCards || [];
 
       // Fetch cards if mode === 'due'
       const searchParams = new URLSearchParams(location.search);
@@ -139,7 +139,7 @@ const FormulaCardViewer: React.FC = () => {
       setLoading(false);
     };
     fetchData();
-  }, [stateTopicTitle, stateCards]);
+  }, [stateTopicTitle, stateCards, location.search]);
 
   if (loading) {
     return (
@@ -186,7 +186,10 @@ const FormulaCardViewer: React.FC = () => {
   };
 
   const toggleBookmark = () => updateProgress({ isBookmarked: !progress.isBookmarked });
-  const setStatus = (status: CardProgress['status']) => updateProgress({ status });
+  const setStatus = (status: CardProgress['status']) => {
+    const quality = status === 'memorized' ? 5 : status === 'need_revision' ? 1 : undefined;
+    return updateProgress({ status, ...(quality !== undefined ? { quality } : {}) });
+  };
 
   const goTo = (idx: number, dir: number) => {
     if (idx < 0 || idx >= cards.length) return;
@@ -233,7 +236,9 @@ const FormulaCardViewer: React.FC = () => {
       <div className="sticky top-0 z-30 bg-background/95 backdrop-blur border-b border-border px-4 py-3 flex items-center justify-between">
         <div className="flex-1 min-w-0 mr-3">
           <p className="text-[11px] text-muted-foreground truncate">
-            {chapterTitle} • {stateTopicTitle}
+            {[chapterTitle || (card as any).chapterTitle, stateTopicTitle || (card as any).topicTitle]
+              .filter(Boolean)
+              .join(' • ') || 'Spaced Repetition Due'}
           </p>
           <h1 className="text-sm font-bold text-foreground truncate">{card.title}</h1>
         </div>
@@ -324,22 +329,24 @@ const FormulaCardViewer: React.FC = () => {
 
         <button
           onClick={() => setStatus('memorized')}
-          className={`p-3 rounded-full transition-colors flex items-center gap-1.5 ${progress.status === 'memorized'
-            ? 'bg-green-500/30 text-green-700 shadow-sm'
-            : 'bg-green-500/10 text-green-600 hover:bg-green-500/20'
+          className={`px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 ${progress.status === 'memorized'
+            ? 'bg-emerald-600 text-white shadow-sm'
+            : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25'
             }`}
         >
-          <ThumbsUp className="w-5 h-5" />
+          <ThumbsUp className="w-4 h-4 shrink-0" />
+          <span>Memorized</span>
         </button>
 
         <button
           onClick={() => setStatus('need_revision')}
-          className={`p-3 rounded-full transition-colors flex items-center gap-1.5 ${progress.status === 'need_revision'
-            ? 'bg-red-500/30 text-red-700 shadow-sm'
-            : 'bg-red-500/10 text-red-500 hover:bg-red-500/20'
+          className={`px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-colors flex items-center gap-1.5 ${progress.status === 'need_revision'
+            ? 'bg-red-600 text-white shadow-sm'
+            : 'bg-red-500/15 text-red-700 dark:text-red-300 hover:bg-red-500/25'
             }`}
         >
-          <ThumbsDown className="w-5 h-5" />
+          <ThumbsDown className="w-4 h-4 shrink-0" />
+          <span>Need Revision</span>
         </button>
       </div>
 

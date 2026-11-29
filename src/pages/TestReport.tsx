@@ -22,6 +22,7 @@ import {
   answerPayloadFromAttempt,
   getCorrectOptionIndex,
   normalizeQuestions,
+  trimTrailingEmptyOptions,
 } from '@/lib/questionNormalization';
 import { resolveDiagramMediaForQuestions } from '@/lib/questionMedia';
 import {
@@ -107,13 +108,19 @@ const getOptionsList = (q: any): string[] => {
     });
   }
   if (Array.isArray(q.typeData?.options)) {
-    return q.typeData.options.map((o: any) => String(o?.text || o?.value || o || ''));
+    return trimTrailingEmptyOptions(
+      q.typeData.options.map((o: any) => String(o?.text ?? o?.value ?? o ?? ''))
+    );
   }
   if (Array.isArray(q.options)) {
-    return q.options.map((o: any) => String(o?.text || o?.value || o || ''));
+    return trimTrailingEmptyOptions(
+      q.options.map((o: any) => String(o?.text ?? o?.value ?? o ?? ''))
+    );
   }
   if (q.options && typeof q.options === 'object') {
-    return optionLabels.map((l) => String(q.options[l] ?? q.options[l.toLowerCase()] ?? ''));
+    return trimTrailingEmptyOptions(
+      optionLabels.map((l) => String(q.options[l] ?? q.options[l.toLowerCase()] ?? ''))
+    );
   }
   return [];
 };
@@ -541,6 +548,7 @@ export default function TestReport() {
           )}
           <div className="space-y-1.5 pt-1">
             {options.map((opt: string, optIdx: number) => {
+              if (!String(opt || '').trim()) return null;
               const isSelected = selectedIdx === optIdx;
               const isRight = correctIdx === optIdx;
               const rowClass = isRight
@@ -608,6 +616,7 @@ export default function TestReport() {
           )}
           <div className="space-y-1.5 pt-1">
             {options.map((opt: string, optIdx: number) => {
+              if (!String(opt || '').trim()) return null;
               const isSelected = selectedIdx === optIdx;
               const isRight = correctIdx === optIdx;
               const rowClass = isRight
@@ -802,6 +811,7 @@ export default function TestReport() {
       <>
         <div className="space-y-1.5 mb-2">
           {options.map((opt: string, optIdx: number) => {
+            if (!String(opt || '').trim()) return null;
             const isSelected = selectedIdx === optIdx;
             const isRight = correctIdx === optIdx;
             const rowClass = isRight
@@ -878,32 +888,32 @@ export default function TestReport() {
   });
 
   return (
-    <div className="min-h-screen bg-background pb-24">
-      <div className="sticky top-0 z-20 bg-background/95 backdrop-blur border-b border-border px-4 py-3">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-12 px-4 shadow-sm">
         <div className="flex items-center gap-3 max-w-6xl mx-auto">
-          <Button
-            variant="ghost"
-            size="icon"
-            className="h-8 w-8"
+          <button
+            type="button"
+            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
             onClick={() =>
               returnTo
                 ? navigate(returnTo, returnState ? { state: returnState } : undefined)
                 : navigate('/app/tests')
             }
+            aria-label="Back"
           >
             <ArrowLeft className="w-4 h-4" />
-          </Button>
+          </button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-sm font-bold text-foreground truncate">Test Report</h1>
-            <p className="text-xs text-muted-foreground truncate">{testId?.title}</p>
+            <h1 className="text-lg font-extrabold text-white truncate tracking-tight">Test Report</h1>
+            <p className="text-xs text-white/80 truncate">{testId?.title}</p>
           </div>
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 py-4 space-y-4">
+      <div className="max-w-6xl mx-auto px-4 -mt-7 relative z-10 space-y-4">
         <motion.div {...anim(0)}>
-          <Card className="overflow-hidden border-0 shadow-md">
-            <div className="bg-primary/5 p-6">
+          <Card className="overflow-hidden rounded-[20px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-md">
+            <div className="p-5 sm:p-6">
               <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] items-center">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Overall Result</p>
@@ -917,11 +927,6 @@ export default function TestReport() {
                     {results?.rank && (
                       <Badge variant="secondary" className="bg-card">
                         Rank #{results.rank}
-                      </Badge>
-                    )}
-                    {results?.percentile && (
-                      <Badge variant="secondary" className="bg-card">
-                        Percentile {results.percentile.toFixed(1)}
                       </Badge>
                     )}
                     {(results?.partial ?? 0) > 0 && (
@@ -939,10 +944,10 @@ export default function TestReport() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {summaryCards.map((stat) => (
-                    <div key={stat.label} className="bg-card rounded-xl p-3 text-center border border-border/60">
+                    <div key={stat.label} className="bg-[#F8FAFC] dark:bg-background rounded-xl p-3 text-center border border-[#E2E8F0] dark:border-border/60">
                       <stat.icon className={`w-5 h-5 mx-auto mb-1 ${stat.tone}`} />
-                      <div className="text-lg font-bold text-foreground">{stat.value}</div>
-                      <div className="text-[10px] text-muted-foreground">{stat.label}</div>
+                      <div className="text-lg font-extrabold text-foreground">{stat.value}</div>
+                      <div className="text-[10px] font-medium text-muted-foreground">{stat.label}</div>
                     </div>
                   ))}
                 </div>
@@ -952,65 +957,79 @@ export default function TestReport() {
         </motion.div>
 
         {analytics && (
-          <motion.div {...anim(0.08)} className="grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
-            <Card>
+          <motion.div {...anim(0.08)} className="grid grid-cols-1 gap-4 xl:grid-cols-[1.15fr_0.85fr]">
+            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm overflow-hidden min-w-0">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center gap-2">
-                  <PieChartIcon className="w-4 h-4 text-primary" />
+                  <PieChartIcon className="w-4 h-4 text-[#2563EB]" />
                   Attempt Outcome
                 </CardTitle>
               </CardHeader>
-              <CardContent className="grid gap-4 md:grid-cols-[1fr_0.9fr] items-center">
-                <ChartContainer
-                  config={{
-                    Correct: { label: 'Correct', color: OUTCOME_COLORS[0] },
-                    Incorrect: { label: 'Incorrect', color: OUTCOME_COLORS[1] },
-                    Skipped: { label: 'Skipped', color: OUTCOME_COLORS[2] },
-                    Partial: { label: 'Partial', color: OUTCOME_COLORS[3] },
-                  }}
-                  className="h-[260px] w-full"
-                >
-                  <PieChart>
-                    <Pie data={analytics.outcomeChartData} dataKey="value" nameKey="name" innerRadius={60} outerRadius={90} paddingAngle={3}>
-                      {analytics.outcomeChartData.map((entry, index) => (
-                        <Cell key={entry.name} fill={entry.fill || OUTCOME_COLORS[index % OUTCOME_COLORS.length]} />
-                      ))}
-                    </Pie>
-                    <ChartTooltip content={<ChartTooltipContent hideLabel />} />
-                  </PieChart>
-                </ChartContainer>
+              <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_0.9fr] items-center min-w-0">
+                <div className="relative min-w-0 flex items-center justify-center">
+                  <ChartContainer
+                    config={{
+                      Correct: { label: 'Correct', color: OUTCOME_COLORS[0] },
+                      Incorrect: { label: 'Incorrect', color: OUTCOME_COLORS[1] },
+                      Skipped: { label: 'Skipped', color: OUTCOME_COLORS[2] },
+                      Partial: { label: 'Partial', color: OUTCOME_COLORS[3] },
+                    }}
+                    className="h-[210px] w-full max-w-[260px] mx-auto"
+                  >
+                    <PieChart>
+                      <Pie
+                        data={analytics.outcomeChartData}
+                        dataKey="value"
+                        nameKey="name"
+                        innerRadius={56}
+                        outerRadius={82}
+                        paddingAngle={analytics.outcomeChartData.length > 1 ? 3 : 0}
+                        strokeWidth={0}
+                      >
+                        {analytics.outcomeChartData.map((entry, index) => (
+                          <Cell key={entry.name} fill={entry.fill || OUTCOME_COLORS[index % OUTCOME_COLORS.length]} />
+                        ))}
+                      </Pie>
+                      <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+                    </PieChart>
+                  </ChartContainer>
+                  <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span className="text-xl font-extrabold text-foreground leading-none">{results?.totalQuestions ?? 0}</span>
+                    <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mt-1">Questions</span>
+                  </div>
+                </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2.5 min-w-0">
                   {analytics.outcomeChartData.map((item) => (
-                    <div key={item.name} className="flex items-center justify-between rounded-xl border border-border bg-muted/30 px-3 py-2">
-                      <div className="flex items-center gap-2">
-                        <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.fill }} />
-                        <span className="text-sm font-medium text-foreground">{item.name}</span>
+                    <div key={item.name} className="flex items-center justify-between rounded-xl border border-[#E2E8F0] dark:border-border bg-[#F8FAFC] dark:bg-muted/30 px-3 py-2">
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: item.fill }} />
+                        <span className="text-sm font-medium text-foreground truncate">{item.name}</span>
                       </div>
-                      <span className="text-sm font-bold text-foreground">{item.value}</span>
+                      <span className="text-sm font-bold text-foreground shrink-0">{item.value}</span>
                     </div>
                   ))}
-                  <div className="rounded-xl border border-border bg-primary/5 px-3 py-3">
+                  <div className="rounded-xl border border-[#E2E8F0] dark:border-border bg-blue-50/70 dark:bg-primary/5 px-3 py-2.5 flex items-center justify-between">
                     <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Accuracy</p>
-                    <p className={`text-2xl font-bold ${scoreColor}`}>{scorePercent.toFixed(1)}%</p>
+                    <p className={`text-xl font-extrabold ${scoreColor}`}>{scorePercent.toFixed(1)}%</p>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm overflow-hidden min-w-0">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center gap-2">
-                  <BarChart3 className="w-4 h-4 text-primary" />
+                  <BarChart3 className="w-4 h-4 text-[#2563EB]" />
                   Subject Performance
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent className="space-y-4 min-w-0">
                 <ChartContainer
                   config={{
                     accuracy: { label: 'Accuracy %', color: '#2563eb' },
                   }}
-                  className="h-[260px] w-full"
+                  className="h-[230px] w-full min-w-0"
                 >
                   <BarChart data={analytics.subjectChartData}>
                     <CartesianGrid vertical={false} />
@@ -1077,7 +1096,7 @@ export default function TestReport() {
 
         {analytics && (
           <motion.div {...anim(0.14)} className="grid gap-4 lg:grid-cols-[1fr_1fr_0.9fr]">
-            <Card>
+            <Card className="border border-border">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm flex items-center gap-2">
@@ -1135,7 +1154,7 @@ export default function TestReport() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="border border-border">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center gap-2">
                   <Gauge className="w-4 h-4 text-primary" />
@@ -1161,7 +1180,7 @@ export default function TestReport() {
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="border border-border">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center gap-2">
                   <Zap className="w-4 h-4 text-primary" />
@@ -1212,7 +1231,7 @@ export default function TestReport() {
                       className="h-7 text-[10px] flex-shrink-0"
                       onClick={() =>
                         navigate(
-                          `/start-practice?subject=${encodeURIComponent(area.subject || '')}&topic=${encodeURIComponent(area.chapter || '')}`
+                          `/app/start-practice?subject=${encodeURIComponent(area.subject || '')}&topic=${encodeURIComponent(area.chapter || '')}&mode=test`
                         )
                       }
                     >
@@ -1255,7 +1274,7 @@ export default function TestReport() {
 
         {analytics?.chapterBreakdown?.length > 0 && (
           <motion.div {...anim(0.24)}>
-            <Card>
+            <Card className="border border-border">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center gap-2">
                   <BookOpen className="w-4 h-4 text-primary" />
@@ -1290,7 +1309,7 @@ export default function TestReport() {
 
         {reviewQuestions.length > 0 && (
           <motion.div {...anim(0.28)}>
-            <Card>
+            <Card className="border border-border">
               <CardHeader className="pb-3 border-b border-border/50">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm flex items-center gap-2">

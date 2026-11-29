@@ -240,9 +240,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
    useEffect(() => {
      const syncFromStorage = () => {
        const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-       if (stored === 'en' || stored === 'hi') {
-         setLanguageState(stored);
-       }
+       setLanguageState(stored === 'hi' ? 'hi' : 'en');
      };
      window.addEventListener('storage', syncFromStorage);
      window.addEventListener('preferred-language-changed', syncFromStorage);

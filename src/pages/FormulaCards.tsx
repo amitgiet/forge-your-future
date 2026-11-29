@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   ChevronLeft,
   ChevronRight,
@@ -9,14 +9,15 @@ import {
   BookOpen,
   FlaskConical,
   Atom,
-  RotateCcw,
-  Sparkles,
   Layers,
   Loader2,
 } from 'lucide-react';
 import BottomNav from '@/components/BottomNav';
+import SubjectContextBar from '@/components/study/SubjectContextBar';
+import { useStudy } from '@/contexts/StudyContext';
 import apiService from '@/lib/apiService';
 import { getStoredResumeIndex } from '@/hooks/useDeckResume';
+import { normalizeSubject, type StudySubjectFilter } from '@/utils/subjectNormalizer';
 
 type RevisionTab = 'formulas' | 'flashcards';
 
@@ -43,16 +44,35 @@ const normalizeDriveUrl = (raw?: string): string => {
 export default function FormulaCards() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const { activeSubject, setActiveSubject } = useStudy();
 
   const tabParam = (searchParams.get('tab') as RevisionTab) || 'formulas';
   const [activeTab, setActiveTab] = useState<RevisionTab>(
     tabParam === 'flashcards' ? 'flashcards' : 'formulas'
   );
-  const [selectedSubject, setSelectedSubject] = useState<string>('all');
+  const [selectedSubject, setSelectedSubject] = useState<StudySubjectFilter>(() => {
+    const fromQuery = normalizeSubject(searchParams.get('subject')).subject;
+    return fromQuery ?? activeSubject;
+  });
   const [formulaSubjects, setFormulaSubjects] = useState<any[]>([]);
   const [flashcardSubjects, setFlashcardSubjects] = useState<any[]>([]);
   const [summaryData, setSummaryData] = useState<any>(null);
   const [loading, setLoading] = useState<boolean>(true);
+
+  useEffect(() => {
+    const fromQuery = normalizeSubject(searchParams.get('subject')).subject;
+    if (fromQuery && fromQuery !== activeSubject) {
+      setActiveSubject(fromQuery);
+      setSelectedSubject(fromQuery);
+    }
+  }, [searchParams, activeSubject, setActiveSubject]);
+
+  const handleSubjectChange = (next: StudySubjectFilter) => {
+    setSelectedSubject(next);
+    if (next !== 'all') {
+      setActiveSubject(next);
+    }
+  };
 
   // Synchronize state with URL param if searchParams change
   useEffect(() => {
@@ -100,7 +120,7 @@ export default function FormulaCards() {
     const list = activeTab === 'formulas' ? formulaSubjects : flashcardSubjects;
     if (selectedSubject === 'all') return list;
     return list.filter(
-      (s) => (s.title || '').toLowerCase() === selectedSubject.toLowerCase()
+      (s) => normalizeSubject(s.title).subject === selectedSubject
     );
   }, [activeTab, formulaSubjects, flashcardSubjects, selectedSubject]);
 
@@ -138,25 +158,25 @@ export default function FormulaCards() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground pb-24">
-      {/* ── Sticky Header with 2-Tab Segmented Switcher & Subject Filter ── */}
-      <header className="sticky top-0 z-30 bg-card/95 backdrop-blur-md border-b border-border shadow-sm">
-        <div className="max-w-5xl mx-auto px-4 pt-3 pb-3">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background text-foreground pb-24 overflow-x-hidden">
+      {/* ── Royal Blue Hero Header ── */}
+      <header className="sticky top-0 z-30 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm">
+        <div className="max-w-5xl mx-auto px-4 pt-3.5 pb-3.5">
           {/* Top Title Row */}
-          <div className="flex items-center justify-between gap-3 mb-3">
-            <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center gap-2.5 min-w-0 flex-1">
               <button
                 onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/app/dashboard'))}
-                className="p-2 rounded-xl bg-muted/70 hover:bg-muted text-foreground transition-colors"
+                className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 hover:bg-white/25 text-white flex items-center justify-center transition-colors shrink-0"
                 title="Back"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
-              <div>
-                <h1 className="font-extrabold text-lg sm:text-xl text-foreground flex items-center gap-2">
-                  Formulas & Flashcards
+              <div className="min-w-0 flex-1">
+                <h1 className="font-extrabold text-base sm:text-xl text-white truncate">
+                  Formulas &amp; Flashcards
                 </h1>
-                <p className="text-xs text-muted-foreground font-medium">
+                <p className="text-[11px] sm:text-xs text-blue-100 font-medium truncate">
                   {activeTab === 'formulas'
                     ? 'Mathematical rapid retrieval & high-speed skimming'
                     : 'Active recall & NCERT diagram deciphering'}
@@ -164,94 +184,82 @@ export default function FormulaCards() {
               </div>
             </div>
 
-            {/* Streak Badge */}
-            <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-600 dark:text-amber-400 shadow-sm shrink-0">
-              <Flame className="w-4 h-4 fill-amber-500 text-amber-500 animate-pulse" />
-              <span className="text-xs font-bold font-mono">
-                {summaryData?.dailyStreak ?? 14} Day Streak
+            {/* Streak */}
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white shadow-sm shrink-0">
+              <Flame className="w-3.5 h-3.5 fill-amber-300 text-amber-300" />
+              <span className="text-xs font-bold font-mono whitespace-nowrap">
+                {summaryData?.dailyStreak ?? 0}d
               </span>
             </div>
           </div>
 
           {/* ── 2-Tab Segmented Switcher ── */}
-          <div className="grid grid-cols-2 p-1 rounded-2xl bg-muted/80 border border-border mb-3">
+          <div className="grid grid-cols-2 p-1 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 mb-3">
             <button
               type="button"
               onClick={() => switchTab('formulas')}
-              className={`py-2 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+              className={`py-2 px-2 sm:px-3 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
                 activeTab === 'formulas'
-                  ? 'bg-blue-600 text-white shadow-md'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'bg-[#0F172A] text-white shadow-sm'
+                  : 'text-blue-100 hover:text-white'
               }`}
             >
-              <Zap className="w-4 h-4" />
-              <span>🧮 Formulas (Skim)</span>
+              <Zap className="w-3.5 h-3.5 shrink-0" />
+              <span>Formulas (Skim)</span>
             </button>
 
             <button
               type="button"
               onClick={() => switchTab('flashcards')}
-              className={`py-2 px-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all ${
+              className={`py-2 px-2 sm:px-3 rounded-lg font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
                 activeTab === 'flashcards'
-                  ? 'bg-emerald-600 text-white shadow-md'
-                  : 'text-muted-foreground hover:text-foreground'
+                  ? 'bg-[#0F172A] text-white shadow-sm'
+                  : 'text-blue-100 hover:text-white'
               }`}
             >
-              <BookOpen className="w-4 h-4" />
-              <span>🗂️ Flashcards (Recall)</span>
+              <BookOpen className="w-3.5 h-3.5 shrink-0" />
+              <span>Flashcards (Recall)</span>
             </button>
           </div>
 
-          {/* ── Subject Filter Pills ── */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
-            {['all', 'biology', 'chemistry', 'physics'].map((sub) => {
-              const isSelected = selectedSubject === sub;
-              return (
-                <button
-                  key={sub}
-                  type="button"
-                  onClick={() => setSelectedSubject(sub)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition-all border ${
-                    isSelected
-                      ? activeTab === 'formulas'
-                        ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
-                        : 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
-                      : 'bg-card text-muted-foreground border-border hover:bg-muted/80 hover:text-foreground'
-                  }`}
-                >
-                  {sub === 'all'
-                    ? 'All Subjects'
-                    : sub.charAt(0).toUpperCase() + sub.slice(1)}
-                </button>
-              );
-            })}
-          </div>
+          <SubjectContextBar
+            showAll
+            allLabel="All Subjects"
+            showBioSub={false}
+            value={selectedSubject}
+            onChange={handleSubjectChange}
+          />
         </div>
       </header>
 
       {/* ── Main Content Area ── */}
       <main className="max-w-5xl mx-auto px-4 pt-4 space-y-6">
         {/* ── Spaced Repetition Due Today Hero Card ── */}
-        {summaryData && summaryData.dailyDueCount > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="p-4 sm:p-5 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/15 via-emerald-500/10 to-transparent flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm"
-          >
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-base">⚡</span>
-                <h3 className="font-extrabold text-sm sm:text-base text-foreground">
-                  Spaced Repetition Due Today
-                </h3>
+        {(() => {
+          const activeDueCount =
+            activeTab === 'formulas'
+              ? (summaryData?.formulaDueCount ?? summaryData?.dailyDueCount ?? 0)
+              : (summaryData?.flashcardDueCount ?? summaryData?.dailyDueCount ?? 0);
+          return summaryData && activeDueCount > 0 ? (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="p-4 sm:p-5 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/15 via-emerald-500/10 to-transparent flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm"
+            >
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="text-base">⚡</span>
+                  <h3 className="font-extrabold text-sm sm:text-base text-foreground">
+                    Spaced Repetition Due Today
+                  </h3>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  <span className="font-bold text-amber-600 dark:text-amber-400">
+                    {activeDueCount} cards
+                  </span>{' '}
+                  scheduled by the SM-2 retention engine for memory consolidation.
+                </p>
               </div>
-              <p className="text-xs text-muted-foreground">
-                <span className="font-bold text-amber-600 dark:text-amber-400">
-                  {summaryData.dailyDueCount} cards
-                </span>{' '}
-                scheduled by the SM-2 retention engine for memory consolidation.
-              </p>
-            </div>
 
             <button
               onClick={() =>
@@ -270,7 +278,8 @@ export default function FormulaCards() {
               <span>Start Blitz ▶</span>
             </button>
           </motion.div>
-        )}
+          ) : null;
+        })()}
 
         {/* ── Subjects & Chapters Grid / Carousels ── */}
         {loading ? (

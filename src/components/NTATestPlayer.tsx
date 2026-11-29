@@ -114,7 +114,11 @@ interface RendererProps {
 }
 
 const MCQRenderer: React.FC<RendererProps> = ({ question, answerPayload, onChange, readOnly }) => {
-  const options = Array.isArray(question.typeData?.options) ? question.typeData.options : [];
+  const options = Array.isArray(question.typeData?.options)
+    ? question.typeData.options
+    : Array.isArray(question.options)
+      ? question.options
+      : [];
   const selected = answerPayload?.kind === 'mcq' ? answerPayload.selectedOption : null;
   const correctIdx = getCorrectOptionIndex(question);
   const labels = ['A', 'B', 'C', 'D'];
@@ -122,6 +126,7 @@ const MCQRenderer: React.FC<RendererProps> = ({ question, answerPayload, onChang
   return (
     <div className="space-y-2.5">
       {options.map((opt: string, i: number) => {
+        if (!String(opt || '').trim()) return null;
         const isSelected = selected === i;
         let row = 'flex items-start gap-3 p-3.5 rounded-xl border-2 transition-all duration-150 cursor-pointer select-none ';
         if (readOnly) {
@@ -171,24 +176,24 @@ const MatchRenderer: React.FC<RendererProps> = ({ question, answerPayload, onCha
   };
 
   return (
-    <div className="grid gap-3 md:grid-cols-2">
-      <div className="rounded-xl border border-border bg-card p-3 space-y-2">
+    <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+      <div className="rounded-xl border border-border bg-card p-2.5 sm:p-3 space-y-2 min-w-0">
         <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Column A</p>
         {pairs.map((pair) => (
-          <button key={pair.id} disabled={readOnly} onClick={() => setActiveLeft(pair.id)} className={`w-full rounded-lg border px-3 py-2 text-left text-sm ${activeLeft === pair.id ? 'border-primary bg-primary/10' : 'border-border bg-background'}`}>
-            <div className="font-medium text-foreground whitespace-pre-wrap">{pair.left}</div>
-            <div className="mt-1 text-xs text-muted-foreground">{selectedPairs[pair.id] ? `Matched: ${selectedPairs[pair.id]}` : 'Select this row, then choose from Column B'}</div>
+          <button key={pair.id} disabled={readOnly} onClick={() => setActiveLeft(pair.id)} className={`w-full rounded-lg border px-2.5 sm:px-3 py-2 text-left text-xs sm:text-sm ${activeLeft === pair.id ? 'border-primary bg-primary/10' : 'border-border bg-background'}`}>
+            <div className="font-medium text-foreground whitespace-pre-wrap break-words">{pair.left}</div>
+            <div className="mt-1 text-[11px] sm:text-xs text-muted-foreground">{selectedPairs[pair.id] ? `Matched: ${selectedPairs[pair.id]}` : 'Select this row, then choose from Column B'}</div>
           </button>
         ))}
       </div>
-      <div className="rounded-xl border border-border bg-card p-3 space-y-2">
+      <div className="rounded-xl border border-border bg-card p-2.5 sm:p-3 space-y-2 min-w-0">
         <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Column B</p>
         {rightColumn.map((pair) => {
           const linked = Object.entries(selectedPairs).find(([, value]) => value === pair.right)?.[0];
           return (
-            <button key={`${pair.id}-right`} disabled={readOnly || !activeLeft} onClick={() => activeLeft && assign(activeLeft, pair.right)} className={`w-full rounded-lg border px-3 py-2 text-left text-sm ${linked ? 'border-primary/40 bg-primary/5' : 'border-border bg-background'} ${!activeLeft && !readOnly ? 'opacity-60' : ''}`}>
-              <div className="font-medium text-foreground whitespace-pre-wrap">{pair.right}</div>
-              <div className="mt-1 text-xs text-muted-foreground">{linked ? `Assigned to ${pairs.find((item) => item.id === linked)?.left || 'left item'}` : 'Tap after selecting a left item'}</div>
+            <button key={`${pair.id}-right`} disabled={readOnly || !activeLeft} onClick={() => activeLeft && assign(activeLeft, pair.right)} className={`w-full rounded-lg border px-2.5 sm:px-3 py-2 text-left text-xs sm:text-sm ${linked ? 'border-primary/40 bg-primary/5' : 'border-border bg-background'} ${!activeLeft && !readOnly ? 'opacity-60' : ''}`}>
+              <div className="font-medium text-foreground whitespace-pre-wrap break-words">{pair.right}</div>
+              <div className="mt-1 text-[11px] sm:text-xs text-muted-foreground">{linked ? `Assigned to ${pairs.find((item) => item.id === linked)?.left || 'left item'}` : 'Tap after selecting a left item'}</div>
             </button>
           );
         })}
@@ -579,28 +584,28 @@ const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
   const timerWarning = timeLeft < 900 && !timerUrgent;
 
   return (
-    <div className="flex flex-col h-screen bg-background overflow-hidden">
-      <div className="flex-shrink-0 bg-card border-b border-border px-3 py-2 safe-area-top">
-        <div className="flex items-center justify-between mb-1">
-          <h1 className="text-sm font-bold text-foreground truncate flex-1 mr-2">{title}</h1>
-          <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold ${timerUrgent ? 'bg-destructive/15 text-destructive animate-pulse' : timerWarning ? 'bg-orange-500/15 text-orange-600 dark:text-orange-400' : 'bg-primary/10 text-primary'}`}>
+    <div className="flex flex-col h-screen bg-[#F1F5F9] dark:bg-background overflow-hidden">
+      <div className="flex-shrink-0 bg-gradient-to-r from-[#1E3A8A] to-[#2563EB] text-white border-b border-white/15 px-3 py-2.5 safe-area-top shadow-sm">
+        <div className="flex items-center justify-between mb-1.5">
+          <h1 className="text-sm font-bold text-white truncate flex-1 mr-2">{title}</h1>
+          <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold ${timerUrgent ? 'bg-red-500 text-white animate-pulse' : timerWarning ? 'bg-amber-400 text-slate-950' : 'bg-white/15 text-white border border-white/20'}`}>
             <Clock className="w-3.5 h-3.5" />{formatTime(timeLeft)}
           </div>
         </div>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Badge variant="secondary" className="text-xs font-medium">{currentSection?.emoji} {currentSection?.name}</Badge>
-            <span className="text-xs text-muted-foreground font-medium">Q {currentQ + 1}/{totalQ}</span>
+            <Badge className="text-xs font-semibold bg-white/15 hover:bg-white/20 text-white border border-white/20">{currentSection?.emoji} {currentSection?.name}</Badge>
+            <span className="text-xs text-white/85 font-semibold">Q {currentQ + 1}/{totalQ}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <Sheet open={paletteOpen} onOpenChange={setPaletteOpen}>
-              <SheetTrigger asChild><Button variant="ghost" size="icon" className="h-8 w-8"><Menu className="w-4 h-4" /></Button></SheetTrigger>
+              <SheetTrigger asChild><Button variant="ghost" size="icon" className="h-8 w-8 text-white hover:bg-white/15 hover:text-white"><Menu className="w-4 h-4" /></Button></SheetTrigger>
               <SheetContent side="right" className="w-[85vw] sm:w-[400px] p-0 flex flex-col">
                 <QuestionPalette sections={sections} meta={meta} currentQ={currentQ} totalQ={totalQ} stats={stats} sectionStats={sectionStats} onSelect={goTo} />
               </SheetContent>
             </Sheet>
             {!readOnly && (
-              <Button variant="destructive" size="sm" className="h-8 text-xs font-bold px-3" onClick={() => setShowSubmitDialog(true)} disabled={isSubmitting}>
+              <Button variant="destructive" size="sm" className="h-8 text-xs font-bold px-3 shadow-sm" onClick={() => setShowSubmitDialog(true)} disabled={isSubmitting}>
                 {isSubmitting ? <Loader2 className="w-3.5 h-3.5 mr-1 animate-spin" /> : <Send className="w-3.5 h-3.5 mr-1" />}
                 {isSubmitting ? 'Submitting...' : 'Submit'}
               </Button>
@@ -608,9 +613,9 @@ const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
           </div>
         </div>
       </div>
-      <div className="flex-1 overflow-y-auto px-4 py-4">
+      <div className="flex-1 overflow-y-auto px-3 py-3.5 sm:px-4">
         <AnimatePresence mode="wait">
-          <motion.div key={currentQ} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.15 }}>
+          <motion.div key={currentQ} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.15 }} className="bg-white dark:bg-card rounded-[16px] border border-[#E2E8F0] dark:border-border p-4 shadow-sm">
             <div className="flex items-start justify-between mb-3">
               <span className="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">Question {currentQ + 1}</span>
               <div className="flex items-center gap-1">
@@ -711,23 +716,61 @@ const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
         </AnimatePresence>
       </div>
 
-      <div className="flex-shrink-0 border-t border-border bg-card px-2 py-2 safe-area-bottom">
-        <div className="flex items-center justify-between gap-1 mb-2">
-          <Button variant="outline" size="sm" className="text-xs h-8 flex-1" onClick={clearAnswer} disabled={readOnly || !isAttempted(curMeta?.answerPayload)}><Eraser className="w-3.5 h-3.5 mr-1" />Clear</Button>
-          <Button variant={isMarked ? 'default' : 'outline'} size="sm" className={`text-xs h-8 flex-1 ${isMarked ? 'bg-violet-600 hover:bg-violet-700 text-white' : ''}`} onClick={toggleMarkReview} disabled={readOnly}><Flag className="w-3.5 h-3.5 mr-1" />{isMarked ? 'Unmark' : 'Mark Review'}</Button>
-          <Button variant={curMeta?.bookmarked ? 'default' : 'outline'} size="sm" className={`text-xs h-8 ${curMeta?.bookmarked ? 'bg-amber-500 hover:bg-amber-600 text-white' : ''}`} onClick={toggleBookmark}><Star className="w-3.5 h-3.5" /></Button>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Button variant="outline" size="sm" className="h-10 flex-shrink-0" onClick={() => goTo(currentQ - 1)} disabled={currentQ === 0}><ChevronLeft className="w-4 h-4" /></Button>
-          {!readOnly ? (
-            <>
-              <Button variant="secondary" size="sm" className="h-10 flex-1 text-xs font-bold" onClick={saveAndNext}>Save & Next<ChevronRight className="w-4 h-4 ml-1" /></Button>
-              <Button size="sm" className="h-10 flex-1 text-xs font-bold bg-violet-600 hover:bg-violet-700 text-white" onClick={markAndNext}>Mark & Next<ChevronRight className="w-4 h-4 ml-1" /></Button>
-            </>
-          ) : (
-            <Button variant="secondary" size="sm" className="h-10 flex-1 text-xs font-bold" onClick={() => goTo(currentQ + 1)} disabled={currentQ >= totalQ - 1}>Next<ChevronRight className="w-4 h-4 ml-1" /></Button>
-          )}
-        </div>
+      <div className="flex-shrink-0 border-t border-[#E2E8F0] dark:border-border bg-white dark:bg-card px-3 py-2.5 safe-area-bottom shadow-[0_-2px_10px_rgba(15,23,42,0.04)]">
+        {readOnly ? (
+          <div className="flex items-center gap-2.5">
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-11 flex-1 rounded-xl text-xs font-semibold border-[#E2E8F0] dark:border-border"
+              onClick={() => goTo(currentQ - 1)}
+              disabled={currentQ === 0}
+            >
+              <ChevronLeft className="w-4 h-4 mr-1" />
+              Previous
+            </Button>
+            <Button
+              size="sm"
+              className="h-11 flex-1 rounded-xl text-xs font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
+              onClick={() => goTo(currentQ + 1)}
+              disabled={currentQ >= totalQ - 1}
+            >
+              Next
+              <ChevronRight className="w-4 h-4 ml-1" />
+            </Button>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2.5">
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-11 flex-1 rounded-xl text-xs font-semibold border-[#E2E8F0] dark:border-border"
+              onClick={() => goTo(currentQ - 1)}
+              disabled={currentQ === 0}
+            >
+              <ChevronLeft className="w-4 h-4 mr-1" />
+              Previous
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-11 px-4 rounded-xl text-xs font-semibold border-[#E2E8F0] dark:border-border shrink-0"
+              onClick={clearAnswer}
+              disabled={!isAttempted(curMeta?.answerPayload)}
+            >
+              <Eraser className="w-3.5 h-3.5 mr-1.5" />
+              Clear
+            </Button>
+            <Button
+              size="sm"
+              className="h-11 flex-[1.35] rounded-xl text-xs font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm"
+              onClick={saveAndNext}
+            >
+              {currentQ < totalQ - 1 ? 'Save & Next' : 'Save'}
+              <ChevronRight className="w-4 h-4 ml-1" />
+            </Button>
+          </div>
+        )}
       </div>
 
       <AlertDialog open={showSubmitDialog} onOpenChange={setShowSubmitDialog}>

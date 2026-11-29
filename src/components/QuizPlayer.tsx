@@ -11,6 +11,7 @@ import {
   Lightbulb,
 } from 'lucide-react';
 import QuizInstructionScreen from './QuizInstructionScreen';
+import { trimTrailingEmptyOptions } from '@/lib/questionNormalization';
 
 export interface QuizQuestion {
   _id?: string;
@@ -362,7 +363,8 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
             </div>
           ) : currentQuestion?.type === 'multiple_select' ? (
             <div className="space-y-3 mb-6">
-              {currentQuestion?.options?.map((option: string, index: number) => {
+              {trimTrailingEmptyOptions((currentQuestion?.options || []).map((opt) => String(opt || ''))).map((option: string, index: number) => {
+                if (!option.trim()) return null;
                 const isSelected = Array.isArray(answers[currentQuestionIndex])
                    ? (answers[currentQuestionIndex] as number[]).includes(index)
                   : false;
@@ -400,7 +402,9 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
             </div>
           ) : (
             <div className="space-y-3 mb-6">
-              {currentQuestion?.options?.map((option: string, index: number) => (
+              {trimTrailingEmptyOptions((currentQuestion?.options || []).map((opt) => String(opt || ''))).map((option: string, index: number) => {
+                if (!option.trim()) return null;
+                return (
                 <motion.button
                   key={index}
                   onClick={() => handleAnswerSelect(index)}
@@ -419,7 +423,8 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
                     <span className="text-foreground">{option}</span>
                   </div>
                 </motion.button>
-              ))}
+                );
+              })}
             </div>
           )}
 

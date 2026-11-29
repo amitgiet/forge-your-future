@@ -8,6 +8,7 @@ import { Provider } from 'react-redux';
 import { store } from '@/store';
 import { ThemeProvider } from 'next-themes';
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { StudyProvider } from "@/contexts/StudyContext";
 import { RevisionProvider } from "@/contexts/RevisionContext";
 import { AuthProvider } from "@/contexts/AuthContext";
 import ProtectedRoute from "@/components/ProtectedRoute";
@@ -76,6 +77,7 @@ const FormulaCardViewer = lazy(() => import("./pages/FormulaCardViewer"));
 const FlashcardViewer = lazy(() => import("./pages/FlashcardViewer"));
 const ToppersEssentials = lazy(() => import("./pages/ToppersEssentials"));
 const StudyPlanner = lazy(() => import("./pages/StudyPlanner"));
+const LearnHub = lazy(() => import("./pages/LearnHub"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -109,7 +111,8 @@ const legacyAppRoots = new Set([
   "analytics",
   "practice-session",
   "learning-path",
-  "curriculum-quiz-instructions"
+  "curriculum-quiz-instructions",
+  "learn"
 ]);
 
 const LegacyAppRedirect = () => {
@@ -134,7 +137,8 @@ const App = () => (
         <BrowserRouter>
           <AuthProvider>
             <LanguageProvider>
-              <RevisionProvider>
+              <StudyProvider>
+                <RevisionProvider>
                 <TooltipProvider>
                   <Toaster />
                   <Sonner />
@@ -209,11 +213,14 @@ const App = () => (
                       <Route path="/app/formula-cards/viewer" element={<ProtectedRoute><FormulaCardViewer /></ProtectedRoute>} />
                       <Route path="/app/formula-cards/:chapterId" element={<ProtectedRoute><FormulaChapterDetail /></ProtectedRoute>} />
                       <Route path="/app/toppers-essentials/*" element={<ProtectedRoute><ToppersEssentials /></ProtectedRoute>} />
+                      <Route path="/app/learn" element={<ProtectedRoute><LearnHub /></ProtectedRoute>} />
+                      <Route path="/app/learn/:subject?/:chapterSlug?/:tab?" element={<ProtectedRoute><LearnHub /></ProtectedRoute>} />
                       <Route path="*" element={<LegacyAppRedirect />} />
                     </Routes>
                   </Suspense>
                 </TooltipProvider>
-              </RevisionProvider>
+                </RevisionProvider>
+              </StudyProvider>
             </LanguageProvider>
           </AuthProvider>
         </BrowserRouter>

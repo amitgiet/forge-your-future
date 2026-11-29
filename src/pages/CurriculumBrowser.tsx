@@ -794,9 +794,10 @@ const CurriculumBrowser = () => {
     navigate(-1);
   };
 
-  const startQuiz = async (topicName: string, subTopic: SubTopic, mode: 'practice' | 'test') => {
+  const startQuiz = async (topicName: string, subTopic: SubTopic) => {
     if (!subject || !selectedChapter || !subTopic.uids || subTopic.uids.length === 0) return;
 
+    const mode = 'test' as const;
     setLoading(true);
     setError(null);
     try {
@@ -835,33 +836,18 @@ const CurriculumBrowser = () => {
         mode,
       };
 
-      if (mode === 'test') {
-        navigate('/app/curriculum-quiz-instructions', {
-          state: {
-            questions: rawQuestions,
-            title: `${subTopic.subTopic} – Test`,
-            duration: Math.max(Math.ceil(rawQuestions.length * 1.5), 5),
-            subject,
-            topic: subTopic.subTopic,
-            curriculumRestore: restoreState,
-            curriculumContext,
-            curriculumRun,
-          },
-        });
-      } else {
-        navigate('/app/curriculum-quiz-instructions', {
-          state: {
-            questions: rawQuestions,
-            title: `${subTopic.subTopic} – Practice`,
-            duration: Math.max(Math.ceil(rawQuestions.length * 3), 10),
-            subject,
-            topic: subTopic.subTopic,
-            curriculumRestore: restoreState,
-            curriculumContext,
-            curriculumRun,
-          },
-        });
-      }
+      navigate('/app/curriculum-quiz-instructions', {
+        state: {
+          questions: rawQuestions,
+          title: `${subTopic.subTopic} – Test`,
+          duration: Math.max(Math.ceil(rawQuestions.length * 1.5), 5),
+          subject,
+          topic: subTopic.subTopic,
+          curriculumRestore: restoreState,
+          curriculumContext,
+          curriculumRun,
+        },
+      });
     } catch {
       setError('Could not load questions. Please try again.');
     } finally {
@@ -913,16 +899,25 @@ const CurriculumBrowser = () => {
     };
   };
 
+  const formatChapterDisplayTitle = (value = '') =>
+    String(value || '')
+      .replace(/\bWITH\s+VIDEOS?\b/gi, '')
+      .replace(/\bLECTURE\s+VIDEOS?\b/gi, 'LECTURE')
+      .replace(/\bVIDEOS?\b/gi, '')
+      .replace(/\bPYQ\s+PYQ\b/gi, 'PYQ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
   const panelTitle: Record<Panel, string> = {
     subjects: 'Question Bank',
     chapters: `${subject ? SUBJECT_META[subject].label : ''} Chapters`,
-    topics: selectedChapter?._id || 'Topics',
+    topics: selectedChapter ? formatChapterDisplayTitle(selectedChapter._id) : 'Topics',
     roadmap: selectedTopic || 'Curriculum Roadmap',
   };
 
   const breadcrumb = [
     subject ? SUBJECT_META[subject].label : null,
-    selectedChapter ? selectedChapter._id : null,
+    selectedChapter ? formatChapterDisplayTitle(selectedChapter._id) : null,
     selectedTopic,
   ].filter(Boolean) as string[];
 
@@ -967,7 +962,7 @@ const CurriculumBrowser = () => {
           <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0 text-primary font-bold text-sm">
             {index + 1}
           </div>
-          <span className="flex-1 text-sm font-semibold text-foreground">{chapter._id}</span>
+          <span className="flex-1 text-sm font-semibold text-foreground">{formatChapterDisplayTitle(chapter._id)}</span>
           <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
         </motion.button>
       ))}
@@ -1116,7 +1111,7 @@ const CurriculumBrowser = () => {
 
                             <div className="flex justify-start">
                               <button
-                                onClick={() => startQuiz(topicFlow.topic, sub, 'test')}
+                                onClick={() => startQuiz(topicFlow.topic, sub)}
                                 disabled={loading}
                                 className="w-[40%] flex items-center justify-center gap-1.5 py-2 rounded-xl bg-success/15 text-success border border-success/30 text-xs font-semibold hover:bg-success/25 transition-colors disabled:opacity-50"
                               >
@@ -1145,31 +1140,36 @@ const CurriculumBrowser = () => {
   );
 
   return (
-    <div className="min-h-screen pb-28 relative overflow-hidden">
-      <div className="glow-orb glow-orb-primary w-[350px] h-[350px] -top-32 -right-24 animate-glow-pulse" />
-      <div
-        className="glow-orb glow-orb-secondary w-[250px] h-[250px] bottom-40 -left-20 animate-glow-pulse"
-        style={{ animationDelay: '2s' }}
-      />
-
-      <div className="nf-safe-area p-4 max-w-md mx-auto relative z-10">
-        <div className="flex items-center gap-3 mb-5">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-28">
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white px-4 pt-4 pb-5 shadow-sm">
+        <div className="max-w-md mx-auto flex items-center gap-3">
           <motion.button
             onClick={goBack}
-            className="w-10 h-10 rounded-xl bg-card border-2 border-border flex items-center justify-center flex-shrink-0"
+            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center flex-shrink-0 text-white hover:bg-white/25 transition-colors"
             whileTap={{ scale: 0.93 }}
           >
-            <ArrowLeft className="w-5 h-5 text-foreground" />
+            <ArrowLeft className="w-4 h-4" />
           </motion.button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-xl font-bold text-foreground truncate">{panelTitle[panel]}</h1>
+            <h1 className="text-lg font-extrabold text-white truncate">{panelTitle[panel]}</h1>
             {breadcrumb.length > 0 && (
-              <p className="text-xs text-muted-foreground truncate mt-0.5">{breadcrumb.join(' > ')}</p>
+              <p className="text-xs text-white/80 truncate mt-0.5">{breadcrumb.join(' > ')}</p>
             )}
           </div>
-          {panel === 'subjects' && <BookOpen className="w-6 h-6 text-primary" />}
-          {panel === 'roadmap' && <BookMarked className="w-6 h-6 text-primary" />}
+          {panel === 'subjects' && (
+            <div className="w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+              <BookOpen className="w-4 h-4 text-white" />
+            </div>
+          )}
+          {panel === 'roadmap' && (
+            <div className="w-9 h-9 rounded-full bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+              <BookMarked className="w-4 h-4 text-white" />
+            </div>
+          )}
         </div>
+      </div>
+
+      <div className="nf-safe-area p-4 max-w-md mx-auto relative z-10">
 
         {error && (
           <div className="mb-4 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">

@@ -6,6 +6,9 @@ import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import NeuronzDashboard from '@/components/NeuronzDashboard';
 import BottomNav from '@/components/BottomNav';
 import NTATestPlayer, { type NTAQuestion, type NTASubmitData } from '@/components/NTATestPlayer';
+import { SubjectContextBar } from '@/components/study/SubjectContextBar';
+import { useStudy } from '@/contexts/StudyContext';
+import { normalizeSubject, SUBJECT_META, type StudySubjectFilter } from '@/utils/subjectNormalizer';
 import { buildLocalReportAttempt } from '@/lib/testReportAnalytics';
 import {
   getMasteryProgress,
@@ -92,12 +95,19 @@ const Revision = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { activeSubject, setActiveSubject } = useStudy();
   const { dueQuestions, isLoading, isLevelLoading, levelQuestions, error } = useAppSelector((state) => state.neuronz);
 
+  const [subjectFilter, setSubjectFilter] = useState<StudySubjectFilter>(() => activeSubject);
   const level = Number(searchParams.get('level'));
+  const activeLevelSubject = normalizeSubject(searchParams.get('subject')).subject;
   const isLevelMode = Number.isInteger(level) && level >= 1 && level <= 7;
   const [sessionMode, setSessionMode] = useState<'all' | '50' | null>(null);
   const [quizStarted, setQuizStarted] = useState(false);
+
+  useEffect(() => {
+    setSubjectFilter(activeSubject);
+  }, [activeSubject]);
 
   useEffect(() => {
     if (!isLevelMode) {
@@ -135,8 +145,29 @@ const Revision = () => {
   const normalizedQuestions = useMemo(() => {
     if (!isLevelMode) return [];
     const raw = levelQuestions[level]?.questions || [];
-    return normalizeLevelQuestions(raw);
-  }, [isLevelMode, levelQuestions, level]);
+    const filtered = activeLevelSubject
+      ? raw.filter((q: any) => normalizeSubject(q?.subject || q?.source?.subject).subject === activeLevelSubject)
+      : raw;
+    return normalizeLevelQuestions(filtered);
+  }, [isLevelMode, levelQuestions, level, activeLevelSubject]);
+
+  const subjectDueLevels = useMemo(() => {
+    if (!dueQuestions?.byLevel || subjectFilter === 'all') return [];
+    return [1, 2, 3, 4, 5, 6]
+      .map((lvl) => {
+        const items = dueQuestions.byLevel[`L${lvl}` as keyof typeof dueQuestions.byLevel] || [];
+        const count = items.filter(
+          (item) => normalizeSubject(item.source?.subject).subject === subjectFilter
+        ).length;
+        return { level: lvl, count };
+      })
+      .filter((entry) => entry.count > 0);
+  }, [dueQuestions, subjectFilter]);
+
+  const totalSubjectDue = useMemo(
+    () => subjectDueLevels.reduce((sum, entry) => sum + entry.count, 0),
+    [subjectDueLevels]
+  );
 
   const quizQuestions = useMemo<NTAQuestion[]>(
     () => normalizedQuestions.map((question) => toNTAQuestion(question, level)),
@@ -189,8 +220,67 @@ const Revision = () => {
 
   if (!isLevelMode) {
     return (
-      <div className="min-h-screen bg-background pb-28">
-        <div className="nf-safe-area p-4 max-w-lg mx-auto">
+      <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-28">
+        <div className="sticky top-0 z-20 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm">
+          <div className="max-w-lg mx-auto px-4 pt-3.5 pb-3.5 space-y-3">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/app/dashboard'))}
+                className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
+              >
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+              <div className="min-w-0 flex-1">
+                <h1 className="text-lg font-bold text-white truncate">NeuronZ Revision</h1>
+                <p className="text-xs text-blue-100">Spaced Repetition Ladder</p>
+              </div>
+            </div>
+            <SubjectContextBar
+              showAll
+              showBioSub={false}
+              value={subjectFilter}
+              onChange={(next) => {
+                setSubjectFilter(next);
+                if (next !== 'all') {
+                  setActiveSubject(next);
+                }
+              }}
+            />
+          </div>
+        </div>
+
+        <div className="p-4 max-w-lg mx-auto space-y-4">
+          {subjectFilter !== 'all' && dueQuestions && (
+            <div className="bg-white dark:bg-card rounded-[16px] border border-[#E2E8F0] dark:border-border p-3.5 shadow-sm">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-xs font-semibold text-foreground">
+                  {SUBJECT_META[subjectFilter].label} Due Now
+                </span>
+                <span className="text-xs font-bold text-primary">
+                  {totalSubjectDue} {totalSubjectDue === 1 ? 'question' : 'questions'}
+                </span>
+              </div>
+              {subjectDueLevels.length > 0 ? (
+                <div className="flex flex-wrap gap-2">
+                  {subjectDueLevels.map((entry) => (
+                    <button
+                      key={entry.level}
+                      type="button"
+                      onClick={() => navigate(`/app/revision?level=${entry.level}&subject=${subjectFilter}`)}
+                      className="px-3 py-1 rounded-full border border-border bg-muted/50 hover:border-primary/40 text-xs font-semibold text-foreground transition-colors"
+                    >
+                      L{entry.level} · {entry.count}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-muted-foreground">
+                  No due questions in {SUBJECT_META[subjectFilter].label} right now.
+                </p>
+              )}
+            </div>
+          )}
           <NeuronzDashboard />
         </div>
         <BottomNav />

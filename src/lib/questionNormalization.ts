@@ -203,17 +203,29 @@ const normalizeType = (value: any): QuestionType => {
   return 'mcq';
 };
 
+export const trimTrailingEmptyOptions = (options: string[]): string[] => {
+  let end = options.length;
+  while (end > 0 && !options[end - 1].trim()) {
+    end -= 1;
+  }
+  return options.slice(0, end);
+};
+
 const getOptionsArray = (question: any): string[] => {
   const typeOptions = Array.isArray(question?.typeData?.options) ? question.typeData.options : null;
-  if (typeOptions?.length) return typeOptions.map((value: any) => getText(value));
+  if (typeOptions?.length) return trimTrailingEmptyOptions(typeOptions.map((value: any) => getText(value)));
 
   if (Array.isArray(question?.options)) {
-    return question.options.map((opt: any) => getText(opt?.text || opt?.value || opt));
+    return trimTrailingEmptyOptions(
+      question.options.map((opt: any) => getText(opt?.text ?? opt?.value ?? opt))
+    );
   }
 
   if (question?.options && typeof question.options === 'object') {
-    return ['A', 'B', 'C', 'D'].map((label) =>
-      getText(question.options[label] ?? question.options[label.toLowerCase()] ?? '')
+    return trimTrailingEmptyOptions(
+      ['A', 'B', 'C', 'D'].map((label) =>
+        getText(question.options[label] ?? question.options[label.toLowerCase()] ?? '')
+      )
     );
   }
 
@@ -499,7 +511,9 @@ export const normalizeQuestion = (question: any): NormalizedQuestion => {
     ? question.isFormula
     : clientDetectFormula(questionText.cleanText, optionMap, explanationText.cleanText);
 
-  const correctAnswer = question?.correctAnswer ?? question?.correct_answer ?? question?.correct_option ?? null;
+  const explicitOptionKey = question?.correct_option ?? question?.correctOption ?? question?.typeData?.correctOption ?? null;
+  const explicitAnswerText = question?.correctAnswer ?? question?.correct_answer ?? question?.typeData?.primaryAnswer ?? null;
+  const correctAnswer = explicitAnswerText ?? explicitOptionKey ?? null;
 
   const baseTypeData: Record<string, any> = question?.typeData && typeof question.typeData === 'object'
     ? { ...question.typeData }
@@ -508,7 +522,7 @@ export const normalizeQuestion = (question: any): NormalizedQuestion => {
   if (type === 'mcq') {
     baseTypeData.options = options;
     baseTypeData.optionMap = optionMap;
-    baseTypeData.correctOption = baseTypeData.correctOption || correctAnswer;
+    baseTypeData.correctOption = explicitOptionKey ?? baseTypeData.correctOption ?? correctAnswer;
 
     if (!baseTypeData.kind) {
       const ar = clientParseAssertionReason(questionText.cleanText);
@@ -699,14 +713,57 @@ export const isAnswerPayloadAttempted = (payload: AnswerPayload | null | undefin
   }
 };
 
-export const getCorrectOptionIndex = (question: NormalizedQuestion): number | null => {
-  const correctAnswer = question.typeData?.correctOption ?? question.correctAnswer ?? question.correctOption;
-  if (typeof correctAnswer === 'number' && Number.isFinite(correctAnswer)) return correctAnswer;
-  if (typeof correctAnswer === 'string') {
-    const upper = correctAnswer.trim().toUpperCase();
-    if (/^[A-D]$/.test(upper)) return upper.charCodeAt(0) - 65;
-    const numeric = Number(upper);
-    return Number.isFinite(numeric) ? numeric : null;
+export const getCorrectOptionIndex = (question: any): number | null => {
+  if (!question) return null;
+
+  const candidateKeys = [
+    question?.correct_option,
+    question?.correctOption,
+    question?.typeData?.correctOption,
+    question?.correctAnswer,
+    question?.correct_answer,
+    question?.typeData?.primaryAnswer,
+    question?.answer,
+  ];
+
+  for (const candidate of candidateKeys) {
+    if (typeof candidate === 'number' && Number.isFinite(candidate) && candidate >= 0 && candidate < 10) {
+      return Math.floor(candidate);
+    }
+    if (typeof candidate === 'string') {
+      const trimmed = candidate.trim().toUpperCase();
+      if (!trimmed) continue;
+      if (/^[A-D]$/.test(trimmed)) {
+        return trimmed.charCodeAt(0) - 65;
+      }
+      const num = Number(trimmed);
+      if (Number.isFinite(num) && num >= 0 && num < 10) {
+        return Math.floor(num);
+      }
+    }
   }
+
+  const rawOpts = question?.typeData?.options || question?.options;
+  if (Array.isArray(rawOpts)) {
+    const foundIdx = rawOpts.findIndex((opt: any) => opt && (opt.isCorrect === true || opt.correct === true));
+    if (foundIdx >= 0) return foundIdx;
+  }
+
+  const optionsArr = getOptionsArray(question);
+  if (optionsArr.length > 0) {
+    const textCandidates = [
+      question?.correct_answer,
+      question?.correctAnswer,
+      question?.typeData?.primaryAnswer,
+    ];
+    for (const textVal of textCandidates) {
+      if (typeof textVal === 'string' && textVal.trim()) {
+        const target = textVal.trim().toLowerCase();
+        const foundIdx = optionsArr.findIndex((opt) => opt && opt.trim().toLowerCase() === target);
+        if (foundIdx >= 0) return foundIdx;
+      }
+    }
+  }
+
   return null;
 };

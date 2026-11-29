@@ -92,19 +92,18 @@ const Social = () => {
     (activeTab === 'leaderboard' && leaderboard.length === 0);
 
   return (
-    <div className="min-h-screen bg-background pb-24">
-      {/* Sticky Header */}
-      <div className="sticky top-0 z-20 bg-card border-b border-border" style={{ boxShadow: 'var(--shadow-sm)' }}>
-        <div className="max-w-md mx-auto px-4 py-3">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
+      {/* Royal Blue Hero Header */}
+      <div className="sticky top-0 z-20 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm">
+        <div className="max-w-md mx-auto px-4 py-3.5">
           <div className="flex items-center justify-between mb-3">
             <div>
-              <h1 className="text-lg font-bold text-foreground nf-heading">👥 Social</h1>
-              <p className="text-xs text-muted-foreground">Connect & compete with friends</p>
+              <h1 className="text-lg font-bold text-white nf-heading">Social</h1>
+              <p className="text-xs text-blue-100">Connect &amp; compete with friends</p>
             </div>
             <button
               onClick={() => navigate('/app/add-friend')}
-              className="h-9 px-3 rounded-xl flex items-center gap-1.5 text-xs font-semibold text-primary-foreground transition-all hover:opacity-90"
-              style={{ background: 'var(--gradient-primary)', boxShadow: 'var(--shadow-glow-primary)' }}
+              className="h-9 px-3.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center gap-1.5 text-xs font-semibold text-white hover:bg-white/25 transition-all"
             >
               <UserPlus className="w-4 h-4" />
               Add
@@ -112,7 +111,7 @@ const Social = () => {
           </div>
 
           {/* Tabs */}
-          <div className="flex gap-1 bg-muted rounded-xl p-1">
+          <div className="flex gap-1 bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl p-1">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.key;
@@ -122,14 +121,14 @@ const Social = () => {
                   onClick={() => setActiveTab(tab.key)}
                   className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-all relative ${
                     isActive
-                      ? 'bg-card text-primary shadow-sm'
-                      : 'text-muted-foreground hover:text-foreground'
+                      ? 'bg-[#0F172A] text-white shadow-sm'
+                      : 'text-blue-100 hover:text-white'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span className="hidden min-[340px]:inline">{tab.label}</span>
                   {tab.key === 'requests' && requests.length > 0 && (
-                    <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-destructive text-destructive-foreground text-[9px] font-bold flex items-center justify-center">
+                    <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
                       {requests.length}
                     </span>
                   )}

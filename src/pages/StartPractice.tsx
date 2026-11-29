@@ -8,15 +8,13 @@ import BottomNav from '../components/BottomNav';
 const SUBJECTS = [
   { id: 'physics', name: 'Physics', color: 'bg-blue-500' },
   { id: 'chemistry', name: 'Chemistry', color: 'bg-green-500' },
-  { id: 'biology', name: 'Biology', color: 'bg-red-500' },
-  { id: 'mathematics', name: 'Mathematics', color: 'bg-purple-500' }
+  { id: 'biology', name: 'Biology', color: 'bg-red-500' }
 ];
 
 const POPULAR_TOPICS = {
   physics: ['Thermodynamics', 'Electrostatics', 'Optics', 'Modern Physics', 'Mechanics'],
   chemistry: ['Organic Chemistry', 'Chemical Bonding', 'Equilibrium', 'Electrochemistry', 'Coordination'],
-  biology: ['Cell Biology', 'Genetics', 'Evolution', 'Ecology', 'Human Physiology'],
-  mathematics: ['Calculus', 'Algebra', 'Trigonometry', 'Vectors', 'Probability']
+  biology: ['Cell Biology', 'Genetics', 'Evolution', 'Ecology', 'Human Physiology']
 };
 
 const StartPractice = () => {
@@ -120,7 +118,7 @@ const StartPractice = () => {
               <Brain className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-foreground">Start NeuronZ Practice</h1>
+              <h1 className="text-2xl font-bold text-foreground">Start Topic Revision</h1>
               <p className="text-sm text-muted-foreground">Track a topic and revise mapped NCERT lines</p>
             </div>
           </div>
@@ -259,7 +257,7 @@ const StartPractice = () => {
             className="nf-btn-primary w-full flex items-center justify-center gap-2"
           >
             {loading ? (
-              <>Starting NeuronZ Practice...</>
+              <>Starting Topic Revision...</>
             ) : (
               <>
                 Start Topic Revision

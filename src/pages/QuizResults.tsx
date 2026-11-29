@@ -5,6 +5,7 @@ import { Trophy, TrendingUp, Target, Home, RotateCcw, BookOpen, ArrowLeft, Eye }
 import { trackQuizAttempt } from '@/lib/quizTracking';
 import apiService from '@/lib/apiService';
 import NTATestPlayer from '@/components/NTATestPlayer';
+import { trimTrailingEmptyOptions } from '@/lib/questionNormalization';
 
 type SummaryState = {
   score: number;
@@ -191,10 +192,23 @@ const QuizResults = () => {
   if (showReview && location.state?.questions) {
     return (
       <NTATestPlayer
-        questions={location.state.questions.map((q: any) => ({
-          ...q,
-          correctAnswer: q.correctAnswer ?? null
-        }))}
+        questions={location.state.questions.map((q: any) => {
+          const trimmedTypeOptions = Array.isArray(q?.typeData?.options)
+            ? trimTrailingEmptyOptions(q.typeData.options.map((o: any) => String(o?.text ?? o?.value ?? o ?? '')))
+            : undefined;
+          const trimmedOptions = Array.isArray(q?.options)
+            ? trimTrailingEmptyOptions(q.options.map((o: any) => String(o?.text ?? o?.value ?? o ?? '')))
+            : q?.options && typeof q.options === 'object'
+              ? trimTrailingEmptyOptions(['A', 'B', 'C', 'D'].map((k) => String(q.options[k] ?? q.options[k.toLowerCase()] ?? '')))
+              : undefined;
+          const resolvedOptions = trimmedTypeOptions ?? (trimmedOptions?.length ? trimmedOptions : undefined);
+          return {
+            ...q,
+            ...(trimmedOptions ? { options: trimmedOptions } : {}),
+            ...(resolvedOptions ? { typeData: { ...(q.typeData || {}), options: resolvedOptions } } : {}),
+            correctAnswer: q.correctAnswer ?? null,
+          };
+        })}
         title={(effectiveSubject || 'Quiz') + ' Review'}
         duration={location.state.timeTaken || 0}
         onSubmit={() => setShowReview(false)}
@@ -211,7 +225,7 @@ const QuizResults = () => {
           <div className="text-6xl mb-4">{getMedal()}</div>
           <h1 className="text-3xl font-black text-foreground mb-2">{correctCount}/{safeTotalQuestions}</h1>
           <p className="text-xl font-bold text-primary mb-1">{percentage}% Score</p>
-          <p className="text-sm text-muted-foreground">{effectiveSubject} • {effectiveTopic}</p>
+          <p className="text-sm text-muted-foreground">{effectiveSubject} â€¢ {effectiveTopic}</p>
           {!hasAnswerDetails && summaryState?.attemptedAt && (
             <p className="text-xs text-muted-foreground mt-1">Last attempt: {new Date(summaryState.attemptedAt).toLocaleString()}</p>
           )}

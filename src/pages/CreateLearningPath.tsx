@@ -4,21 +4,22 @@ import { motion } from 'framer-motion';
 import { Plus, X, Target, BookOpen, Calendar, Sparkles } from 'lucide-react';
 import { apiService } from '../lib/apiService';
 import BottomNav from '../components/BottomNav';
-
-const SUBJECTS = ['physics', 'chemistry', 'biology', 'mathematics'];
+import { useStudy } from '@/contexts/StudyContext';
+import { CANONICAL_SUBJECTS, SUBJECT_META } from '@/utils/subjectNormalizer';
 
 const CreateLearningPath = () => {
   const navigate = useNavigate();
+  const { activeSubject } = useStudy();
   const [loading, setLoading] = useState(false);
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [dailyGoal, setDailyGoal] = useState(10);
   const [goals, setGoals] = useState<Array<{ topic: string; subject: string; targetDate?: string }>>([
-    { topic: '', subject: 'physics' }
+    { topic: '', subject: activeSubject }
   ]);
 
   const addGoal = () => {
-    setGoals([...goals, { topic: '', subject: 'physics' }]);
+    setGoals([...goals, { topic: '', subject: activeSubject }]);
   };
 
   const removeGoal = (index: number) => {
@@ -177,8 +178,8 @@ const CreateLearningPath = () => {
                       onChange={(e) => updateGoal(index, 'subject', e.target.value)}
                       className="px-3 py-2 rounded-lg bg-background border border-border text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary capitalize"
                     >
-                      {SUBJECTS.map(subject => (
-                        <option key={subject} value={subject}>{subject}</option>
+                      {CANONICAL_SUBJECTS.map(subject => (
+                        <option key={subject} value={subject}>{SUBJECT_META[subject].label}</option>
                       ))}
                     </select>
 

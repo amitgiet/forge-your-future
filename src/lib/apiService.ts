@@ -21,6 +21,8 @@ export const apiService = {
 
     updateOnboarding: (data: { step: number; completed?: boolean; data?: any }) =>
       api.put('/auth/onboarding', data),
+
+    deleteAccount: () => api.delete('/auth/account'),
   },
 
   billing: {
@@ -174,7 +176,7 @@ export const apiService = {
     // Progress
     getChapterProgress: (chapterTitle: string) => api.get(`/formulas/progress/chapter/${encodeURIComponent(chapterTitle)}`),
     getTopicProgress: (topicTitle: string) => api.get(`/formulas/progress/topic/${encodeURIComponent(topicTitle)}`),
-    updateCardProgress: (cardId: string, data: { status?: string; isBookmarked?: boolean; chapterTitle?: string; topicTitle?: string }) =>
+    updateCardProgress: (cardId: string, data: { status?: string; isBookmarked?: boolean; chapterTitle?: string; topicTitle?: string; quality?: number }) =>
       api.post(`/formulas/progress/${cardId}`, data),
     getDueDeck: (params?: { chapterTitle?: string; topicTitle?: string; limit?: number }) =>
       api.get('/formulas/deck/due', { params }),
@@ -443,6 +445,11 @@ export const apiService = {
 
     getChapters: (subject: string) =>
       api.get(`/curriculum/${subject}/chapters`),
+
+    getChapterQbank: (subject: string, chapterName: string) =>
+      api.get(`/curriculum/${subject}/chapter-qbank`, {
+        params: { chapterName },
+      }),
 
     getTopics: (subject: string, chapterId: string) =>
       api.get(`/curriculum/${subject}/chapters/${encodeURIComponent(chapterId)}/topics`),
