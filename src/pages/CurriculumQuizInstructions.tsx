@@ -8,8 +8,10 @@ interface LocationState {
   duration?: number;
   subject?: string;
   topic?: string;
-  curriculumRun?: { runId: string };
+  curriculumRun?: { runId: string; quickMeta?: any };
   curriculumRestore?: any;
+  quickPool?: any;
+  quickRound?: number;
   curriculumContext?: {
     subject: string;
     chapterId: string;
@@ -55,7 +57,7 @@ export default function CurriculumQuizInstructions() {
           <h1 className="text-xl font-bold text-foreground">Quiz data not found</h1>
           <p className="mt-2 text-sm text-muted-foreground">Please start the quiz again from the curriculum roadmap.</p>
           <button
-            onClick={() => navigate('/app/curriculum-browser')}
+            onClick={() => navigate('/app/qbank')}
             className="mt-5 rounded-xl bg-[#0F172A] px-4 py-2.5 text-sm font-semibold text-white"
           >
             Back to Curriculum
@@ -82,6 +84,11 @@ export default function CurriculumQuizInstructions() {
             <p className="mt-0.5 text-xs text-white/80 truncate">
               {state.title || 'Quiz'} • {state.topic || 'Selected topic'}
             </p>
+            {(state.quickRound ?? 1) >= 2 && (
+              <span className="mt-1.5 inline-flex items-center rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                Round {state.quickRound} · {state.curriculumContext?.subTopic || state.title}
+              </span>
+            )}
           </div>
         </div>
       </div>

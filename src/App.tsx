@@ -66,7 +66,6 @@ const TestStart = lazy(() => import("./pages/TestStart"));
 const AIQuizSession = lazy(() => import("./pages/AIQuizSession"));
 const PYQMarkedNCERT = lazy(() => import("./pages/PYQMarkedNCERT"));
 const PYQTopicViewer = lazy(() => import("./pages/PYQTopicViewer"));
-const CurriculumBrowser = lazy(() => import("./pages/CurriculumBrowser"));
 const CurriculumQuizInstructions = lazy(() => import("./pages/CurriculumQuizInstructions"));
 const Analytics = lazy(() => import("./pages/Analytics"));
 const DoubtForum = lazy(() => import("./pages/DoubtForum"));
@@ -201,7 +200,9 @@ const App = () => (
                       <Route path="/app/ai-quiz-session" element={<ProtectedRoute><AIQuizSession /></ProtectedRoute>} />
                       <Route path="/app/pyq-marked-ncert" element={<ProtectedRoute><PYQMarkedNCERT /></ProtectedRoute>} />
                       <Route path="/app/pyq-marked-ncert/:topicId" element={<ProtectedRoute><PYQTopicViewer /></ProtectedRoute>} />
-                      <Route path="/app/curriculum-browser" element={<ProtectedRoute><CurriculumBrowser /></ProtectedRoute>} />
+                      <Route path="/app/curriculum-browser" element={<Navigate to="/app/qbank" replace />} />
+                      <Route path="/app/qbank" element={<ProtectedRoute><LearnHub qbankOnly /></ProtectedRoute>} />
+                      <Route path="/app/qbank/:subject?/:chapterSlug?" element={<ProtectedRoute><LearnHub qbankOnly /></ProtectedRoute>} />
                       <Route path="/app/curriculum-quiz-instructions" element={<ProtectedRoute><CurriculumQuizInstructions /></ProtectedRoute>} />
                       <Route path="/app/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
                       <Route path="/app/study-plan" element={<ProtectedRoute><StudyPlanner /></ProtectedRoute>} />

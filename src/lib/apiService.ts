@@ -400,7 +400,39 @@ export const apiService = {
       subTopic: string;
       mode: 'practice' | 'test';
       uids: number[];
+      excludeTypes?: string[];
     }) => api.post('/curriculum/runs/start', data),
+
+    quickStartRun: (data: {
+      subject: 'biology' | 'chemistry' | 'physics';
+      kind: 'warmup' | 'weak_fix' | 'pyq' | 'difficulty';
+      count?: number;
+      freshness?: 'fresh' | 'wrong' | 'any';
+      chapterId?: string;
+      topic?: string;
+      filters?: {
+        difficulty?: 'easy' | 'medium' | 'hard' | 'mixed';
+        pyqYear?: number;
+        pyqExam?: string;
+        onlyPyq?: boolean;
+      };
+    }) => api.post('/curriculum/runs/quick-start', data, { timeout: 15000 }),
+
+    getSmartStrip: (subject: string) =>
+      api.get(`/curriculum/${subject}/smart-strip`),
+
+    getPyqFacets: (
+      subject: string,
+      exam?: string | null,
+      scope?: { chapterId?: string; topic?: string }
+    ) =>
+      api.get(`/curriculum/${subject}/pyq-facets`, {
+        params: {
+          ...(exam ? { exam } : {}),
+          ...(scope?.chapterId ? { chapterId: scope.chapterId } : {}),
+          ...(scope?.topic ? { topic: scope.topic } : {}),
+        },
+      }),
 
     getRun: (runId: string) =>
       api.get(`/curriculum/runs/${runId}`),
@@ -454,9 +486,12 @@ export const apiService = {
     getTopics: (subject: string, chapterId: string) =>
       api.get(`/curriculum/${subject}/chapters/${encodeURIComponent(chapterId)}/topics`),
 
-    getSubTopics: (subject: string, chapterId: string, topic?: string) =>
+    getSubTopics: (subject: string, chapterId: string, topic?: string, view?: 'sets' | 'micro') =>
       api.get(`/curriculum/${subject}/chapters/${encodeURIComponent(chapterId)}/subtopics`, {
-        params: topic ? { topic } : {},
+        params: {
+          ...(topic ? { topic } : {}),
+          ...(view === 'sets' ? { view: 'sets' } : {}),
+        },
       }),
 
     logResource: (data: {

@@ -20,8 +20,18 @@ interface LocationState {
   duration?: number; // minutes
   subject?: string;
   topic?: string;
-  curriculumRun?: { runId: string };
+  curriculumRun?: {
+    runId: string;
+    subject?: 'biology' | 'chemistry' | 'physics';
+    chapterId?: string;
+    topic?: string;
+    subTopic?: string;
+    quickMeta?: any;
+  };
   curriculumRestore?: any;
+  returnTo?: string;
+  quickPool?: any;
+  quickRound?: number;
   curriculumContext?: {
     subject: string;
     chapterId: string;
@@ -136,13 +146,28 @@ export default function CustomTestSession() {
         await apiService.tests.submitTest(state.attemptId);
         navigate(`/app/test/report/${state.attemptId}`);
       } else {
+        let curriculumMeta: Record<string, unknown> | undefined;
         if (state.curriculumRun?.runId) {
-          await apiService.curriculum.submitRun(state.curriculumRun.runId, {
+          const submitRes = await apiService.curriculum.submitRun(state.curriculumRun.runId, {
             answers: data.answers,
             questionTimes: data.meta.map((item) => Number(item.timeSpent || 0)),
             elapsedSeconds: Number(data.timeTaken || 0),
             remainingSeconds: null,
           });
+          const respData = submitRes.data?.data;
+          curriculumMeta = {
+            subject: state.curriculumRun.subject || state.curriculumContext?.subject,
+            chapterId: state.curriculumRun.chapterId || state.curriculumContext?.chapterId,
+            topic: state.curriculumRun.topic || state.curriculumContext?.topic,
+            subTopic: state.curriculumRun.subTopic || state.curriculumContext?.subTopic,
+            isQuickRun: respData?.isQuickRun,
+            quickMeta: respData?.run?.quickMeta || state.curriculumRun?.quickMeta || null,
+            wrongCount: Array.isArray(respData?.wrongUids) ? respData.wrongUids.length : 0,
+            pool: state.quickPool || null,
+            round: state.quickRound || 1,
+            streak: respData?.streak || null,
+            milestone: respData?.milestone || null,
+          };
         }
 
         const attemptData = buildLocalReportAttempt(
@@ -156,8 +181,9 @@ export default function CustomTestSession() {
             attemptData,
             meta: data.meta,
             timeTaken: data.timeTaken,
-            returnTo: '/app/curriculum-browser',
-            returnLabel: 'Back to Curriculum',
+            curriculumMeta,
+            returnTo: state.returnTo || '/app/learn',
+            returnLabel: 'Back to Learn Hub',
             returnState: state.curriculumRestore
               ? { curriculumRestore: state.curriculumRestore, refreshRoadmap: true }
               : undefined,

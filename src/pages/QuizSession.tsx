@@ -256,7 +256,7 @@ const QuizSession = () => {
 
   const navigateBackToOrigin = () => {
     if (curriculumRestore) {
-      navigate('/app/curriculum-browser', { state: { curriculumRestore, refreshRoadmap: true } });
+      navigate('/app/qbank', { state: { curriculumRestore, refreshRoadmap: true } });
       return;
     }
     navigate(-1);

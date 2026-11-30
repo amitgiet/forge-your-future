@@ -293,7 +293,7 @@ export default function AIChatBot() {
     const payload = action?.payload || {};
     try {
       if (type === 'resume_curriculum' || type === 'start_curriculum_quiz') {
-        navigate('/curriculum-browser', { state: { selectedSubject: payload.subject, selectedChapterId: payload.chapterId, selectedTopic: payload.topic, selectedSubTopic: payload.subTopic, preferredMode: payload.mode || 'practice', resumeRunId: payload.runId } });
+        navigate(payload.subject ? `/app/qbank/${payload.subject}` : '/app/qbank', { state: { selectedChapterId: payload.chapterId, selectedTopic: payload.topic, selectedSubTopic: payload.subTopic, preferredMode: payload.mode || 'practice', resumeRunId: payload.runId } });
         return;
       }
       if (type === 'open_mock_pdf' && payload.questionPdf) {

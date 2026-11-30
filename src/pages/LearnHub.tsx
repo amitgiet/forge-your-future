@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
   BarChart3,
@@ -18,13 +18,17 @@ import {
   Lock,
   Play,
   RotateCcw,
+  SlidersHorizontal,
   Sparkles,
   ThumbsDown,
   ThumbsUp,
   Trophy,
+  X,
   Zap,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { logEvent } from '@/lib/analytics';
+import { DEFAULT_QBANK_FLAGS, type QbankFlags } from '@/lib/qbankFlags';
 import BottomNav from '@/components/BottomNav';
 import SubjectContextBar from '@/components/study/SubjectContextBar';
 import TaxonomyPopoverOrSheet, { type TaxonomyItem } from '@/components/study/TaxonomyPopoverOrSheet';
@@ -88,13 +92,14 @@ const formatChapterDisplayTitle = (value = '') =>
     .trim();
 
 const ALL_CHAPTERS_VALUE = '__all__';
+const LEARN_SUBJECT_STORAGE_KEY = 'neetforge:learnHubSubject';
 
 const LEARN_TABS: ReadonlyArray<{ value: LearnTab; label: string }> = [
   { value: 'qbank', label: 'Q-Bank' },
   { value: 'flashcards', label: 'Flashcards' },
   { value: 'formulas', label: 'Formulas' },
   { value: 'notes', label: 'Notes & Toppers' },
-  { value: 'pyqs', label: 'PYQs' },
+  { value: 'pyqs', label: 'NCERT PYQs' },
 ];
 
 const parseLearnTab = (raw?: string | null): LearnTab => {
@@ -117,6 +122,8 @@ interface CurriculumChapterRaw {
   order?: number;
   isHidden?: boolean;
   type?: string;
+  question_count?: number;
+  topic_count?: number;
 }
 
 interface MergedChapter {
@@ -129,6 +136,8 @@ interface MergedChapter {
   hasToppers: boolean;
   hasCurriculum: boolean;
   availableResourceTypes?: ResourceTypeKey[];
+  questionCount?: number;
+  topicCount?: number;
 }
 
 interface ReactionEntry {
@@ -149,6 +158,13 @@ interface CurriculumSubTopic {
   subTopic: string;
   uid_count: number;
   uids: number[];
+  kind?: 'single' | 'pack';
+  micro_topics?: string[];
+  micro_count?: number;
+  mcq_count?: number;
+  flashcard_count?: number;
+  other_count?: number;
+  weak?: boolean;
   progress?: {
     hasTaken?: boolean;
     attempts?: number;
@@ -172,7 +188,44 @@ interface CurriculumSubTopic {
 
 interface CurriculumTopicFlow {
   topic: string;
+  difficulty_counts?: { easy: number; medium: number; hard: number };
+  difficulty_new?: { easy: number; medium: number; hard: number };
+  difficulty_wrong?: { easy: number; medium: number; hard: number };
   sub_topics: CurriculumSubTopic[];
+}
+
+interface SmartStripData {
+  type: 'resume' | 'weak_fix' | 'warmup' | null;
+  payload: any;
+  streak?: {
+    currentStreak: number;
+    longestStreak: number;
+    streakFreezes: number;
+  };
+  flags?: Partial<QbankFlags>;
+}
+
+interface PyqFacetsData {
+  exams: Array<{ name: string; count: number; new?: number; wrong?: number }>;
+  years: Array<{ year: number; count: number; new?: number; wrong?: number }>;
+  summary?: { total: number; new: number; wrong?: number };
+  yearsByExam?: Record<string, Array<{ year: number; count: number; new?: number; wrong?: number }>>;
+}
+
+interface QuickPoolSummary {
+  total?: number;
+  new?: number;
+  wrong?: number;
+  done?: number;
+  exhausted?: boolean;
+}
+
+interface ApiErrorLike {
+  code?: string;
+  response?: {
+    status?: number;
+    data?: { code?: string; error?: string };
+  };
 }
 
 const normalizeDriveUrl = (raw?: string): string => {
@@ -225,8 +278,10 @@ const REACTION_LABELS: Record<string, string> = {
   flashcards: 'Flashcards',
 };
 
-export default function LearnHub() {
+// qbankOnly: focused Q-Bank screen (/app/qbank) — same page, no tab bar, no notes/formulas/flashcards/pyq loading.
+export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } = {}) {
   const navigate = useNavigate();
+  const location = useLocation();
   const params = useParams<{ subject?: string; chapterSlug?: string; tab?: string }>();
   const [searchParams] = useSearchParams();
   const {
@@ -238,7 +293,7 @@ export default function LearnHub() {
     setLastChapter,
   } = useStudy();
 
-  const initialTab = parseLearnTab(params.tab || searchParams.get('tab'));
+  const initialTab: LearnTab = qbankOnly ? 'qbank' : parseLearnTab(params.tab || searchParams.get('tab'));
   const [activeTab, setActiveTab] = useState<LearnTab>(initialTab);
 
   const [chapters, setChapters] = useState<MergedChapter[]>([]);
@@ -283,13 +338,89 @@ export default function LearnHub() {
       sub_topics: Array<{ subTopic: string }>;
       curriculumChapterId?: string;
       displayTitle?: string;
+      question_count?: number;
+      sub_topic_count?: number;
+      set_count?: number;
+      is_bookmark?: boolean;
     }>
   >([]);
+  const [qbankSummary, setQbankSummary] = useState<{
+    source_count: number;
+    question_count: number;
+  } | null>(null);
   const [expandedQbankTopic, setExpandedQbankTopic] = useState<string | null>(null);
   const [qbankFlowsByTopic, setQbankFlowsByTopic] = useState<Record<string, CurriculumTopicFlow[]>>({});
   const [loadingQbank, setLoadingQbank] = useState(false);
   const [loadingSubTopicKey, setLoadingSubTopicKey] = useState<string | null>(null);
   const [qbankError, setQbankError] = useState<string | null>(null);
+  const [qbankFlags, setQbankFlags] = useState<QbankFlags>(DEFAULT_QBANK_FLAGS);
+  const [smartStrip, setSmartStrip] = useState<SmartStripData | null>(null);
+  const [loadingSmartStrip, setLoadingSmartStrip] = useState(false);
+  const [launchingQuickStart, setLaunchingQuickStart] = useState(false);
+  const [warmupDismissedBySubject, setWarmupDismissedBySubject] = useState<Record<string, boolean>>({});
+  const [streakPopoverOpen, setStreakPopoverOpen] = useState(false);
+  const [pyqFilterOpen, setPyqFilterOpen] = useState(false);
+  const [pyqFacets, setPyqFacets] = useState<PyqFacetsData | null>(null);
+  const [loadingPyqFacets, setLoadingPyqFacets] = useState(false);
+  const [selectedPyqExam, setSelectedPyqExam] = useState<string | null>(null);
+  const [selectedPyqYear, setSelectedPyqYear] = useState<number | null>(null);
+  const [pyqCount, setPyqCount] = useState<10 | 20 | 30 | 50>(30);
+  const [pyqFreshness, setPyqFreshness] = useState<'fresh' | 'wrong' | 'any'>('fresh');
+  const [pyqSheetError, setPyqSheetError] = useState<string | null>(null);
+  const [pyqExhaustedInfo, setPyqExhaustedInfo] = useState<{ total: number; wrong: number; label: string } | null>(null);
+  const [appliedPyqFilter, setAppliedPyqFilter] = useState<{ exam: string | null; year: number | null } | null>(null);
+  const [difficultyByTopic, setDifficultyByTopic] = useState<Record<string, 'all' | 'mixed' | 'easy' | 'medium' | 'hard'>>({});
+  const [difficultyCountByTopic, setDifficultyCountByTopic] = useState<Record<string, 10 | 20 | 25 | 50>>({});
+  const [difficultyErrorByTopic, setDifficultyErrorByTopic] = useState<Record<string, string | null>>({});
+  const [difficultyExhaustedByTopic, setDifficultyExhaustedByTopic] = useState<Record<string, boolean>>({});
+  const [qbankView, setQbankView] = useState<'sets' | 'micro'>(() => {
+    try {
+      return localStorage.getItem('neetforge:qbankView') === 'micro' ? 'micro' : 'sets';
+    } catch {
+      return 'sets';
+    }
+  });
+
+  const handleQbankViewChange = (next: 'sets' | 'micro') => {
+    setQbankView(next);
+    try {
+      localStorage.setItem('neetforge:qbankView', next);
+    } catch {
+      // ignore storage failure
+    }
+  };
+
+  // Learn Hub / Q-Bank opens on its OWN remembered subject (default Physics) instead of whatever subject another
+  // page (tests, NCERT, toppers…) left in the shared study context. A subject in the URL still wins (effect below).
+  const subjectInitDone = useRef(false);
+  useEffect(() => {
+    if (subjectInitDone.current) return;
+    subjectInitDone.current = true;
+    if (params.subject || searchParams.get('subject')) return;
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(LEARN_SUBJECT_STORAGE_KEY);
+    } catch {
+      stored = null;
+    }
+    const restored = normalizeSubject(stored).subject ?? 'physics';
+    if (restored !== activeSubject) setActiveSubject(restored);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const skipFirstSubjectSave = useRef(true);
+  useEffect(() => {
+    // First run carries the stale shared subject; only persist real changes made after mount.
+    if (skipFirstSubjectSave.current) {
+      skipFirstSubjectSave.current = false;
+      return;
+    }
+    try {
+      localStorage.setItem(LEARN_SUBJECT_STORAGE_KEY, activeSubject);
+    } catch {
+      // ignore storage failure
+    }
+  }, [activeSubject]);
 
   useEffect(() => {
     const rawSubject = params.subject || searchParams.get('subject');
@@ -303,10 +434,10 @@ export default function LearnHub() {
       }
     }
     const tabFromUrl = params.tab || searchParams.get('tab');
-    if (tabFromUrl) {
+    if (tabFromUrl && !qbankOnly) {
       setActiveTab(parseLearnTab(tabFromUrl));
     }
-  }, [params.subject, params.tab, searchParams, setActiveSubject, setActiveBioSub]);
+  }, [params.subject, params.tab, searchParams, setActiveSubject, setActiveBioSub, qbankOnly]);
 
   useEffect(() => {
     let cancelled = false;
@@ -322,6 +453,15 @@ export default function LearnHub() {
       setQbankFlowsByTopic({});
       setFormulaTopics([]);
       setFlashcardDeck([]);
+      setPyqFacets(null);
+      setSelectedPyqExam(null);
+      setSelectedPyqYear(null);
+      setAppliedPyqFilter(null);
+      setPyqSheetError(null);
+      setPyqExhaustedInfo(null);
+      setDifficultyByTopic({});
+      setDifficultyErrorByTopic({});
+      setDifficultyExhaustedByTopic({});
 
       const [currRes, toppersRes] = await Promise.allSettled([
         apiService.curriculum.getChapters(activeSubject),
@@ -351,6 +491,8 @@ export default function LearnHub() {
               bioSub: activeSubject === 'biology' ? inferBioSub(item._id, item.type) : 'all',
               hasToppers: false,
               hasCurriculum: true,
+              questionCount: item.question_count,
+              topicCount: item.topic_count,
             });
           });
       }
@@ -503,6 +645,14 @@ export default function LearnHub() {
 
   const syncLearnUrl = useCallback(
     (subject: string, chapter: MergedChapter | null, tab: LearnTab) => {
+      if (qbankOnly) {
+        const qbankBase = `/app/qbank/${subject}`;
+        navigate(
+          chapter ? `${qbankBase}/${encodeURIComponent(chapter.resourceSlug || chapter.key)}` : qbankBase,
+          { replace: true }
+        );
+        return;
+      }
       if (!chapter) {
         navigate(`/app/learn/${subject}?tab=${tab}`, { replace: true });
         return;
@@ -510,7 +660,7 @@ export default function LearnHub() {
       const slug = encodeURIComponent(chapter.resourceSlug || chapter.key);
       navigate(`/app/learn/${subject}/${slug}/${tab}`, { replace: true });
     },
-    [navigate]
+    [navigate, qbankOnly]
   );
 
   const handleSelectChapter = useCallback(
@@ -758,6 +908,7 @@ export default function LearnHub() {
     if (!isChapterReady || !selectedChapter || activeTab !== 'qbank') {
       if (isAllChapters) {
         setQbankTopics([]);
+        setQbankSummary(null);
         setQbankFlowsByTopic({});
         setQbankError(null);
       }
@@ -769,6 +920,7 @@ export default function LearnHub() {
     const loadQbank = async () => {
       setLoadingQbank(true);
       setQbankError(null);
+      setQbankSummary(null);
       setExpandedQbankTopic(null);
       setQbankFlowsByTopic({});
       try {
@@ -784,6 +936,7 @@ export default function LearnHub() {
         const list = res.data?.data || [];
         if (cancelled) return;
         setQbankTopics(list);
+        setQbankSummary(res.data?.summary || null);
         if (list.length > 0) {
           const firstItem = list[0];
           const firstKey = getQbankKey(firstItem);
@@ -793,7 +946,8 @@ export default function LearnHub() {
             const subRes = await apiService.curriculum.getSubTopics(
               activeSubject,
               firstChapterId,
-              firstItem.topic
+              firstItem.topic,
+              qbankView
             );
             if (!cancelled) {
               setQbankFlowsByTopic({ [firstKey]: subRes.data?.data || [] });
@@ -814,7 +968,7 @@ export default function LearnHub() {
     return () => {
       cancelled = true;
     };
-  }, [activeTab, activeSubject, isChapterReady, isAllChapters, selectedChapter]);
+  }, [activeTab, activeSubject, isChapterReady, isAllChapters, selectedChapter, qbankView]);
 
   const subjectFormulaChapters = useMemo(() => {
     const matchedSubject = formulaSubjects.find(
@@ -948,7 +1102,8 @@ export default function LearnHub() {
       const res = await apiService.curriculum.getSubTopics(
         activeSubject,
         chapterId,
-        topicItem.topic
+        topicItem.topic,
+        qbankView
       );
       setQbankFlowsByTopic((prev) => ({
         ...prev,
@@ -976,6 +1131,9 @@ export default function LearnHub() {
         subTopic: subTopic.subTopic,
         mode: 'test',
         uids: subTopic.uids,
+        ...(qbankFlags.qb_quiz_revise && (subTopic.flashcard_count ?? 0) > 0
+          ? { excludeTypes: ['flashcard'] }
+          : {}),
       });
       const rawQuestions = runRes.data?.data?.questions || [];
       const curriculumRun = runRes.data?.data?.run || null;
@@ -985,6 +1143,7 @@ export default function LearnHub() {
       }
       navigate('/app/curriculum-quiz-instructions', {
         state: {
+          returnTo: qbankOnly ? '/app/qbank' : '/app/learn',
           questions: rawQuestions,
           title: `${subTopic.subTopic} – Test`,
           duration: Math.max(Math.ceil(rawQuestions.length * 1.5), 5),
@@ -1007,6 +1166,310 @@ export default function LearnHub() {
       setLoadingSubTopicKey(null);
     }
   };
+
+  const isWarmupDismissed = (subj: CanonicalSubject) => {
+    if (warmupDismissedBySubject[subj]) return true;
+    try {
+      return localStorage.getItem(`neetforge:warmupDismissed:${subj}`) === '1';
+    } catch {
+      return false;
+    }
+  };
+
+  const dismissWarmup = (subj: CanonicalSubject) => {
+    setWarmupDismissedBySubject((prev) => ({ ...prev, [subj]: true }));
+    try {
+      localStorage.setItem(`neetforge:warmupDismissed:${subj}`, '1');
+    } catch {
+    }
+  };
+
+  const fetchSmartStrip = useCallback(async () => {
+    setLoadingSmartStrip(true);
+    try {
+      const res = await apiService.curriculum.getSmartStrip(activeSubject);
+      const data = res.data?.data as SmartStripData | undefined;
+      if (data) {
+        setSmartStrip(data);
+        if (data.flags) {
+          setQbankFlags((prev) => ({ ...prev, ...data.flags }));
+        }
+        if (data.type) {
+          void logEvent('qb_strip_shown', { type: data.type, subject: activeSubject });
+        }
+      }
+    } catch {
+      setSmartStrip(null);
+    } finally {
+      setLoadingSmartStrip(false);
+    }
+  }, [activeSubject]);
+
+  useEffect(() => {
+    if (activeTab !== 'qbank') return;
+    void fetchSmartStrip();
+    const onFocus = () => {
+      void fetchSmartStrip();
+    };
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
+  }, [activeTab, fetchSmartStrip]);
+
+  const navigateWithRun = (
+    run: Record<string, unknown> & { chapterId?: string; topic?: string; subTopic?: string; uids?: number[] } | null,
+    rawQuestions: unknown[],
+    title: string,
+    topicLabel: string,
+    extra?: { pool?: QuickPoolSummary | null; round?: number }
+  ) => {
+    if (!rawQuestions.length) {
+      setQbankError('No matching questions found.');
+      return;
+    }
+    navigate('/app/curriculum-quiz-instructions', {
+      state: {
+        returnTo: qbankOnly ? '/app/qbank' : '/app/learn',
+        questions: rawQuestions,
+        title: `${title} – Test`,
+        duration: Math.max(Math.ceil(rawQuestions.length * 1.5), 5),
+        subject: activeSubject,
+        topic: topicLabel,
+        curriculumContext: {
+          subject: activeSubject,
+          chapterId: run?.chapterId || '__quick__',
+          topic: run?.topic || topicLabel,
+          subTopic: run?.subTopic || title,
+          uids: run?.uids || [],
+          mode: 'test',
+        },
+        curriculumRun: run,
+        quickPool: extra?.pool || null,
+        quickRound: extra?.round || 1,
+      },
+    });
+  };
+
+  const formatQuickStartError = (
+    err: ApiErrorLike,
+    params: {
+      kind: 'warmup' | 'weak_fix' | 'pyq' | 'difficulty';
+      freshness?: 'fresh' | 'wrong' | 'any';
+      topic?: string;
+      filters?: { difficulty?: string; pyqYear?: number; pyqExam?: string };
+    }
+  ): string => {
+    if (err?.code === 'ECONNABORTED') {
+      return 'Taking longer than usual — retry';
+    }
+    if (err?.response?.status === 429) {
+      return 'Please wait a few seconds before starting another quiz.';
+    }
+    if (!err?.response) {
+      return "Couldn't load questions. Check your connection — Retry";
+    }
+    const code = err?.response?.data?.code;
+    if (code === 'NO_MATCH' || err?.response?.status === 404) {
+      if (params.freshness === 'wrong') {
+        return 'No wrong questions left to revise for this selection.';
+      }
+      if (params.kind === 'pyq') {
+        const filterLabel = [params.filters?.pyqExam, params.filters?.pyqYear].filter(Boolean).join(' ');
+        return filterLabel
+          ? `No ${filterLabel} PYQs found in ${subjectMeta.label}. Try another year.`
+          : `No PYQs found in ${subjectMeta.label}. Try another filter.`;
+      }
+      if (params.kind === 'difficulty') {
+        return `No ${params.filters?.difficulty || ''} questions available in ${params.topic || 'this topic'}.`;
+      }
+      return err?.response?.data?.error || 'No matching questions found for this selection.';
+    }
+    return "Couldn't load questions. Please try again.";
+  };
+
+  // Deep link from the AI assistant: /app/qbank with state.resumeRunId resumes that run.
+  const resumeRunIdFromState = (location.state as { resumeRunId?: string } | null)?.resumeRunId;
+  useEffect(() => {
+    if (!resumeRunIdFromState) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await apiService.curriculum.getRun(resumeRunIdFromState);
+        if (cancelled) return;
+        const run = res.data?.data?.run || null;
+        navigateWithRun(run, res.data?.data?.questions || [], run?.subTopic || 'Resume', run?.topic || 'Q-Bank');
+      } catch {
+        if (!cancelled) setQbankError('Could not resume run.');
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resumeRunIdFromState]);
+
+  const launchQuickStart = async (params: {
+    kind: 'warmup' | 'weak_fix' | 'pyq' | 'difficulty';
+    count?: number;
+    freshness?: 'fresh' | 'wrong' | 'any';
+    chapterId?: string;
+    topic?: string;
+    filters?: {
+      difficulty?: 'easy' | 'medium' | 'hard' | 'mixed';
+      pyqYear?: number;
+      pyqExam?: string;
+      onlyPyq?: boolean;
+    };
+    inlineErrorTarget?: 'pyq' | 'difficulty';
+    topicKey?: string;
+  }): Promise<{ ok: boolean; exhausted?: boolean; pool?: QuickPoolSummary | null; error?: string }> => {
+    setLaunchingQuickStart(true);
+    if (params.inlineErrorTarget === 'pyq') {
+      setPyqSheetError(null);
+    } else if (params.inlineErrorTarget === 'difficulty' && params.topicKey) {
+      setDifficultyErrorByTopic((prev) => ({ ...prev, [params.topicKey!]: null }));
+    } else {
+      setQbankError(null);
+    }
+    try {
+      const { inlineErrorTarget: _ignoredTarget, topicKey: _ignoredKey, ...apiParams } = params;
+      const res = await apiService.curriculum.quickStartRun({
+        subject: activeSubject,
+        ...apiParams,
+      });
+      const payload = res.data?.data || {};
+      const run = payload.run || null;
+      const rawQuestions = payload.questions || [];
+      const pool = payload.pool || null;
+      const round = payload.round || 1;
+
+      if (payload.exhausted || !run) {
+        if (params.inlineErrorTarget === 'pyq') {
+          const label = [params.filters?.pyqExam, params.filters?.pyqYear].filter(Boolean).join(' ') || subjectMeta.label;
+          setPyqExhaustedInfo({
+            total: Number(pool?.total || 0),
+            wrong: Number(pool?.wrong || 0),
+            label,
+          });
+        } else if (params.inlineErrorTarget === 'difficulty' && params.topicKey) {
+          setDifficultyExhaustedByTopic((prev) => ({ ...prev, [params.topicKey!]: true }));
+        }
+        return { ok: false, exhausted: true, pool };
+      }
+
+      if (params.kind === 'warmup') void logEvent('qb_warmup_started', { subject: activeSubject });
+      if (params.kind === 'weak_fix') void logEvent('qb_fix_started', { subject: activeSubject, topic: params.topic });
+      if (params.kind === 'pyq') {
+        setAppliedPyqFilter({
+          exam: params.filters?.pyqExam || null,
+          year: params.filters?.pyqYear || null,
+        });
+        setPyqFilterOpen(false);
+        void logEvent('qb_pyq_started', {
+          exam: params.filters?.pyqExam || 'all',
+          year: params.filters?.pyqYear || 0,
+        });
+      }
+      navigateWithRun(run, rawQuestions, run?.subTopic || 'Quick Practice', run?.topic || 'Quick Practice', {
+        pool,
+        round,
+      });
+      return { ok: true, pool };
+    } catch (err: unknown) {
+      const msg = formatQuickStartError(err as ApiErrorLike, params);
+      if (params.inlineErrorTarget === 'pyq') {
+        setPyqSheetError(msg);
+      } else if (params.inlineErrorTarget === 'difficulty' && params.topicKey) {
+        setDifficultyErrorByTopic((prev) => ({ ...prev, [params.topicKey!]: msg }));
+      } else {
+        setQbankError(msg);
+      }
+      return { ok: false, error: msg };
+    } finally {
+      setLaunchingQuickStart(false);
+    }
+  };
+
+  const handleSmartStripClick = async () => {
+    if (!smartStrip?.type || launchingQuickStart) return;
+    void logEvent('qb_strip_clicked', { type: smartStrip.type, subject: activeSubject });
+    if (smartStrip.type === 'resume' && smartStrip.payload?.runId) {
+      setLaunchingQuickStart(true);
+      setQbankError(null);
+      try {
+        const res = await apiService.curriculum.getRun(smartStrip.payload.runId);
+        const run = res.data?.data?.run || null;
+        const rawQuestions = res.data?.data?.questions || [];
+        navigateWithRun(run, rawQuestions, run?.subTopic || 'Resume', run?.topic || 'Q-Bank');
+      } catch (err: unknown) {
+        const apiErr = err as ApiErrorLike;
+        setQbankError(apiErr?.response?.status === 429 ? 'Please wait a few seconds before trying again.' : 'Could not resume run.');
+      } finally {
+        setLaunchingQuickStart(false);
+      }
+      return;
+    }
+    if (smartStrip.type === 'weak_fix') {
+      await launchQuickStart({
+        kind: 'weak_fix',
+        count: 10,
+        chapterId: smartStrip.payload?.chapterId,
+        topic: smartStrip.payload?.topic,
+      });
+      return;
+    }
+    if (smartStrip.type === 'warmup') {
+      await launchQuickStart({ kind: 'warmup', count: 10 });
+    }
+  };
+
+  // Chapter scope for the PYQ sheet: a source doc (curriculumChapterId) or, for merged chapters, the chapter name.
+  const pyqScope = useMemo<{ chapterId?: string; topic?: string }>(() => {
+    if (!selectedChapter) return {};
+    return selectedChapter.curriculumChapterId
+      ? { chapterId: selectedChapter.curriculumChapterId }
+      : { topic: selectedChapter.title };
+  }, [selectedChapter]);
+
+  // Facets are fetched ONCE per sheet open (all exams + years per exam); exam/year taps filter client-side,
+  // so nothing reloads or blanks while the user picks.
+  const fetchPyqFacets = useCallback(async () => {
+    setLoadingPyqFacets(true);
+    setPyqSheetError(null);
+    try {
+      const res = await apiService.curriculum.getPyqFacets(activeSubject, null, pyqScope);
+      setPyqFacets(res.data?.data || { exams: [], years: [] });
+    } catch {
+      setPyqFacets({ exams: [], years: [] });
+      setPyqSheetError("Couldn't load PYQ filters. Check your connection — Retry");
+    } finally {
+      setLoadingPyqFacets(false);
+    }
+  }, [activeSubject, pyqScope]);
+
+  const handleOpenPyqFilter = useCallback(async () => {
+    setPyqFilterOpen(true);
+    setPyqSheetError(null);
+    setPyqExhaustedInfo(null);
+    setPyqFacets(null);
+    void logEvent('qb_filter_opened', { subject: activeSubject });
+    await fetchPyqFacets();
+  }, [activeSubject, fetchPyqFacets]);
+
+  const handleSelectPyqExam = (nextExam: string | null) => {
+    setSelectedPyqExam(nextExam);
+    setSelectedPyqYear(null);
+    setPyqExhaustedInfo(null);
+    setPyqSheetError(null);
+  };
+
+  // ?openPyq=1 deep link opens the sheet once — not again on every selection.
+  const openPyqHandled = useRef(false);
+  useEffect(() => {
+    if (searchParams.get('openPyq') === '1' && activeTab === 'qbank' && !openPyqHandled.current) {
+      openPyqHandled.current = true;
+      void handleOpenPyqFilter();
+    }
+  }, [searchParams, activeTab, handleOpenPyqFilter]);
 
   const pyqFiltered = useMemo(() => {
     const raw = pyqDataBySubject[activeSubject] || [];
@@ -1086,13 +1549,40 @@ export default function LearnHub() {
               <ArrowLeft className="h-4 w-4" />
             </button>
             <div className="min-w-0 flex-1">
-              <h1 className="text-base sm:text-lg font-bold text-foreground truncate">Learn Hub</h1>
+              <h1 className="text-base sm:text-lg font-bold text-foreground truncate">{qbankOnly ? 'Q-Bank' : 'Learn Hub'}</h1>
               <p className="text-xs text-slate-600 dark:text-muted-foreground truncate">
                 {selectedChapter
                   ? `${subjectMeta.label} · ${selectedChapter.title}`
                   : `${subjectMeta.label} · All Chapters`}
               </p>
             </div>
+            {qbankFlags.qb_streak && (smartStrip?.streak?.currentStreak ?? 0) >= 1 && (
+              <div className="relative shrink-0">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStreakPopoverOpen((v) => !v);
+                    void logEvent('streak_chip_tapped', { streak: smartStrip?.streak?.currentStreak || 0 });
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 text-xs font-bold text-amber-700 dark:text-amber-300"
+                >
+                  <Flame className="h-3.5 w-3.5 text-amber-500" />
+                  <span>{smartStrip?.streak?.currentStreak}</span>
+                </button>
+                {streakPopoverOpen && (
+                  <div className="absolute right-0 mt-1.5 w-48 rounded-xl border border-border bg-card p-3 shadow-lg z-40 text-xs">
+                    <p className="font-bold text-foreground">
+                      {smartStrip?.streak?.currentStreak}-day streak · longest {smartStrip?.streak?.longestStreak || smartStrip?.streak?.currentStreak}
+                    </p>
+                    {(smartStrip?.streak?.streakFreezes ?? 0) > 0 && (
+                      <p className="mt-1 text-[11px] text-muted-foreground">
+                        {smartStrip?.streak?.streakFreezes} streak freeze{smartStrip?.streak?.streakFreezes === 1 ? '' : 's'} available
+                      </p>
+                    )}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           <SubjectContextBar
@@ -1121,6 +1611,7 @@ export default function LearnHub() {
 
       <main className="mx-auto max-w-4xl px-4 pt-4">
         <Tabs value={activeTab} onValueChange={handleTabChange}>
+          {!qbankOnly && (
           <TabsList className="w-full h-auto justify-start overflow-x-auto no-scrollbar rounded-xl bg-slate-200/85 dark:bg-muted/80 p-1 gap-1">
             {LEARN_TABS.map((tab) => (
               <TabsTrigger
@@ -1132,6 +1623,7 @@ export default function LearnHub() {
               </TabsTrigger>
             ))}
           </TabsList>
+          )}
 
           {loadingChapters ? (
             <div className="flex justify-center py-12">
@@ -1954,14 +2446,115 @@ export default function LearnHub() {
                   </div>
                 )}
 
+                {(() => {
+                  const stripType = smartStrip?.type;
+                  const showStrip =
+                    Boolean(stripType) &&
+                    !(stripType === 'warmup' && isWarmupDismissed(activeSubject)) &&
+                    ((stripType === 'warmup' && qbankFlags.qb_warmup) ||
+                      (stripType === 'resume' && qbankFlags.qb_resume_strip) ||
+                      (stripType === 'weak_fix' && qbankFlags.qb_weak_fix));
+
+                  if (!showStrip && !loadingSmartStrip) return null;
+                  if (loadingSmartStrip && !smartStrip) {
+                    return <div className="h-[68px] rounded-2xl bg-muted/50 animate-pulse" />;
+                  }
+                  if (!showStrip || !smartStrip) return null;
+
+                  const isResume = stripType === 'resume';
+                  const isWeak = stripType === 'weak_fix';
+                  const titleText = isResume
+                    ? `Resume ${smartStrip.payload?.title || 'Test'}`
+                    : isWeak
+                      ? `Strengthen ${smartStrip.payload?.topic || 'weak topic'}`
+                      : 'Quick warm-up · 10 easy Qs';
+                  const subText = isResume
+                    ? `${smartStrip.payload?.attempted || 0}/${smartStrip.payload?.total || 0} done`
+                    : isWeak
+                      ? `Scored ${smartStrip.payload?.percentage ?? 0}% · 10 targeted Qs`
+                      : '~8 min · mixed easy tour';
+                  const ctaLabel = isResume ? 'Resume' : isWeak ? 'Practice' : 'Start';
+
+                  return (
+                    <div className="rounded-2xl border border-primary/25 bg-primary/5 px-3.5 py-2.5 flex items-center gap-3 min-h-[64px]">
+                      <div className="h-9 w-9 rounded-xl bg-primary/15 text-primary flex items-center justify-center shrink-0">
+                        {isResume ? (
+                          <Play className="h-4 w-4" />
+                        ) : isWeak ? (
+                          <Sparkles className="h-4 w-4" />
+                        ) : (
+                          <Zap className="h-4 w-4" />
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs sm:text-sm font-bold text-foreground truncate">{titleText}</p>
+                        <p className="text-[11px] text-muted-foreground truncate">{subText}</p>
+                      </div>
+                      <button
+                        type="button"
+                        disabled={launchingQuickStart}
+                        onClick={() => void handleSmartStripClick()}
+                        className="rounded-xl bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90 transition-colors shrink-0 disabled:opacity-50"
+                      >
+                        {launchingQuickStart ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : ctaLabel}
+                      </button>
+                      {stripType === 'warmup' && (
+                        <button
+                          type="button"
+                          onClick={() => dismissWarmup(activeSubject)}
+                          aria-label="Dismiss warm-up"
+                          className="p-1 text-muted-foreground hover:text-foreground shrink-0"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })()}
+
+                {qbankFlags.qb_pyq_filter && appliedPyqFilter && (
+                  <div className="flex items-center justify-between rounded-xl border border-border bg-card px-3 py-2 text-xs">
+                    <span className="font-semibold text-foreground">
+                      PYQ Mode · {[appliedPyqFilter.exam, appliedPyqFilter.year].filter(Boolean).join(' ') || 'All PYQs'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setAppliedPyqFilter(null)}
+                      className="text-muted-foreground hover:text-foreground font-medium"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                )}
+
                 {isAllChapters ? (
                   curriculumChapters.length > 0 ? (
                     <div className="space-y-2.5">
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <p className="text-xs font-semibold text-muted-foreground">
                           {subjectMeta.label} Q-Bank Chapters ({curriculumChapters.length})
                         </p>
-                        <span className="text-[11px] font-medium text-muted-foreground">Test Mode</span>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] font-medium text-muted-foreground">
+                            {(() => {
+                              const total = curriculumChapters.reduce(
+                                (sum, ch) => sum + Number(ch.questionCount || 0),
+                                0
+                              );
+                              return total > 0 ? `${total.toLocaleString()} questions` : 'Test Mode';
+                            })()}
+                          </span>
+                          {qbankFlags.qb_pyq_filter && (
+                            <button
+                              type="button"
+                              onClick={() => void handleOpenPyqFilter()}
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted/50 transition-colors"
+                            >
+                              <SlidersHorizontal className="h-3.5 w-3.5" />
+                              Filters
+                            </button>
+                          )}
+                        </div>
                       </div>
                       <div className="space-y-2">
                         {curriculumChapters.map((ch, index) => (
@@ -1977,9 +2570,18 @@ export default function LearnHub() {
                               {index + 1}
                             </div>
                             <div className="flex-1 min-w-0">
-                              <p className="text-sm font-semibold text-foreground truncate">{ch.title}</p>
+                              <div className="flex items-center gap-2">
+                                <p className="text-sm font-semibold text-foreground truncate">{ch.title}</p>
+                                {index === 0 && (
+                                  <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 shrink-0">
+                                    Recommended start
+                                  </span>
+                                )}
+                              </div>
                               <p className="text-[11px] text-muted-foreground mt-0.5">
-                                Topic roadmap &amp; sub-topic tests
+                                {typeof ch.questionCount === 'number' && typeof ch.topicCount === 'number'
+                                  ? `${ch.topicCount} topics · ${ch.questionCount.toLocaleString()} questions`
+                                  : 'Topic roadmap & sub-topic tests'}
                               </p>
                             </div>
                             <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0" />
@@ -1994,7 +2596,7 @@ export default function LearnHub() {
                       action={
                         <button
                           type="button"
-                          onClick={() => navigate('/app/curriculum-browser')}
+                          onClick={() => navigate('/app/qbank')}
                           className="rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground"
                         >
                           Open Classic Q-Bank
@@ -2011,31 +2613,101 @@ export default function LearnHub() {
                     {qbankChapterStats.total > 0 && (
                       <div className="glass-card rounded-2xl border border-border p-4">
                         <div className="flex items-center justify-between gap-3">
-                          <div>
+                          <div className="min-w-0 flex-1">
                             <p className="text-xs text-muted-foreground">Chapter Roadmap Progress</p>
                             <p className="text-base sm:text-lg font-bold text-foreground">
                               {qbankChapterStats.completed}/{qbankChapterStats.total} sub-topics completed
                             </p>
-                          </div>
-                          <div className="text-right">
-                            <p className="text-sm font-semibold text-primary">
-                              {qbankChapterStats.completionPercent}% complete
-                            </p>
-                            <p className="text-xs text-muted-foreground">
+                            <p className="text-xs text-muted-foreground mt-0.5">
                               Avg best score: {qbankChapterStats.averageBest}%
                             </p>
                           </div>
-                        </div>
-                        <div className="mt-3 h-2 rounded-full bg-muted overflow-hidden">
-                          <motion.div
-                            className="h-full bg-primary"
-                            initial={{ width: 0 }}
-                            animate={{ width: `${qbankChapterStats.completionPercent}%` }}
-                            transition={{ duration: 0.4 }}
-                          />
+                          <div className="relative flex items-center justify-center w-14 h-14 shrink-0">
+                            <svg className="w-14 h-14 -rotate-90" viewBox="0 0 48 48">
+                              <circle
+                                cx="24"
+                                cy="24"
+                                r="20"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="4"
+                                className="text-muted/60"
+                              />
+                              <circle
+                                cx="24"
+                                cy="24"
+                                r="20"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="4"
+                                strokeLinecap="round"
+                                strokeDasharray={2 * Math.PI * 20}
+                                strokeDashoffset={
+                                  2 * Math.PI * 20 * (1 - Math.min(100, Math.max(0, qbankChapterStats.completionPercent)) / 100)
+                                }
+                                className="text-primary transition-all duration-500"
+                              />
+                            </svg>
+                            <span className="absolute text-[11px] font-bold text-foreground">
+                              {qbankChapterStats.completionPercent}%
+                            </span>
+                          </div>
                         </div>
                       </div>
                     )}
+
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                      {!selectedChapter?.curriculumChapterId && selectedChapter ? (
+                        <p className="text-xs font-semibold text-muted-foreground">
+                          {(() => {
+                            const nonBookmark = qbankTopics.filter((t) => !t.is_bookmark);
+                            const sources = qbankSummary?.source_count ?? nonBookmark.length;
+                            const total =
+                              qbankSummary?.question_count ??
+                              nonBookmark.reduce((sum, t) => sum + Number(t.question_count || 0), 0);
+                            return `${selectedChapter.title} · ${sources} sources · ${total.toLocaleString()} questions`;
+                          })()}
+                        </p>
+                      ) : (
+                        <span className="text-xs font-medium text-muted-foreground">View mode</span>
+                      )}
+                      <div className="flex items-center gap-2 self-start sm:self-auto">
+                        {qbankFlags.qb_pyq_filter && (
+                          <button
+                            type="button"
+                            onClick={() => void handleOpenPyqFilter()}
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted/50 transition-colors shrink-0"
+                          >
+                            <SlidersHorizontal className="h-3.5 w-3.5" />
+                            Filters
+                          </button>
+                        )}
+                      <div className="inline-flex self-start sm:self-auto rounded-xl border border-border bg-muted/50 p-1 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => handleQbankViewChange('sets')}
+                          className={`whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                            qbankView === 'sets'
+                              ? 'bg-primary text-primary-foreground shadow-sm'
+                              : 'text-muted-foreground hover:text-foreground'
+                          }`}
+                        >
+                          Practice Sets
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleQbankViewChange('micro')}
+                          className={`whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                            qbankView === 'micro'
+                              ? 'bg-primary text-primary-foreground shadow-sm'
+                              : 'text-muted-foreground hover:text-foreground'
+                          }`}
+                        >
+                          All micro-topics
+                        </button>
+                      </div>
+                      </div>
+                    </div>
 
                     {qbankTopics.map((topicItem) => {
                       const itemKey = getQbankKey(topicItem);
@@ -2063,7 +2735,9 @@ export default function LearnHub() {
                               <p className="text-xs text-muted-foreground mt-0.5">
                                 {validSubs.length > 0
                                   ? `${completedSubs}/${validSubs.length} completed`
-                                  : `${topicItem.sub_topics?.length || 0} sub-topics · Test Mode`}
+                                  : typeof topicItem.question_count === 'number'
+                                    ? `${topicItem.question_count.toLocaleString()} questions · ${topicItem.set_count ?? topicItem.sub_topic_count ?? 0} sets`
+                                    : `${topicItem.sub_topics?.length || 0} sub-topics · Test Mode`}
                               </p>
                             </div>
                             {validSubs.length > 0 && (
@@ -2081,98 +2755,398 @@ export default function LearnHub() {
 
                           {isExpanded && (
                             <div className="border-t border-border bg-background/50 p-4 space-y-3">
-                              {validSubs.length === 0 ? (
-                                <div className="flex items-center justify-center py-4 gap-2 text-xs text-muted-foreground">
-                                  <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                                  <span>Loading sub-topics...</span>
-                                </div>
-                              ) : (
-                                validSubs.map((sub, index) => {
-                                  const isStarting = loadingSubTopicKey === `${itemKey}::${sub.subTopic}`;
-                                  const progress = sub.progress;
-                                  const completed = Boolean(progress?.completed);
-                                  const testRun = sub.activeRuns?.test || (sub.activeRun?.mode === 'test' ? sub.activeRun : null);
-                                  const status = getSubTopicStatus(progress, sub.activeRun, testRun);
-                                  const showResume = Boolean(testRun) || (Boolean(progress?.hasTaken) && !completed);
-                                  const buttonLabel = completed ? 'Retake Test' : showResume ? 'Resume Test' : 'Start Test';
-                                  const ButtonIcon = completed ? RotateCcw : showResume ? Play : GraduationCap;
-                                  const alignRight = index % 2 === 1;
+                              {(() => {
+                                const hasWeak = qbankFlags.qb_weak_fix && validSubs.some((s) => s.weak);
+                                const diffCounts = flows[0]?.difficulty_counts || { easy: 0, medium: 0, hard: 0 };
+                                const diffNew = flows[0]?.difficulty_new || diffCounts;
+                                const diffWrong = flows[0]?.difficulty_wrong || { easy: 0, medium: 0, hard: 0 };
+                                const visibleTiers = (['easy', 'medium', 'hard'] as const).filter((t) => diffCounts[t] >= 5);
+                                const showDifficultyControl = qbankFlags.qb_difficulty && visibleTiers.length >= 2;
+                                const rawSelectedTier = difficultyByTopic[itemKey] || 'all';
+                                const selectedTier =
+                                  showDifficultyControl &&
+                                  (rawSelectedTier === 'all' ||
+                                    rawSelectedTier === 'mixed' ||
+                                    visibleTiers.includes(rawSelectedTier))
+                                    ? rawSelectedTier
+                                    : 'all';
+                                const diffCount = difficultyCountByTopic[itemKey] || 20;
+                                const tierError = difficultyErrorByTopic[itemKey];
+                                const tierTotal =
+                                  selectedTier === 'mixed'
+                                    ? visibleTiers.reduce((sum, t) => sum + diffCounts[t], 0)
+                                    : selectedTier === 'all'
+                                      ? 0
+                                      : diffCounts[selectedTier];
+                                const tierNew =
+                                  selectedTier === 'mixed'
+                                    ? visibleTiers.reduce((sum, t) => sum + diffNew[t], 0)
+                                    : selectedTier === 'all'
+                                      ? 0
+                                      : diffNew[selectedTier];
+                                const tierWrong =
+                                  selectedTier === 'mixed'
+                                    ? visibleTiers.reduce((sum, t) => sum + diffWrong[t], 0)
+                                    : selectedTier === 'all'
+                                      ? 0
+                                      : diffWrong[selectedTier];
+                                const tierDone = Math.max(0, tierTotal - tierNew);
+                                const tierPct = tierTotal > 0 ? Math.round((tierDone / tierTotal) * 100) : 0;
+                                const tierLabel =
+                                  selectedTier === 'all'
+                                    ? ''
+                                    : selectedTier.charAt(0).toUpperCase() + selectedTier.slice(1);
+                                const nextTier =
+                                  selectedTier !== 'all'
+                                    ? visibleTiers.find((t) => t !== selectedTier && diffNew[t] > 0) || null
+                                    : null;
+                                const isTierExhausted =
+                                  selectedTier !== 'all' &&
+                                  tierTotal > 0 &&
+                                  (tierNew === 0 || Boolean(difficultyExhaustedByTopic[itemKey]));
+                                return (
+                                  <>
+                                    {hasWeak && (
+                                      <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-500/25 bg-amber-500/5 px-3 py-2">
+                                        <span className="text-xs text-muted-foreground">
+                                          Strengthen weak sets in this topic
+                                        </span>
+                                        <button
+                                          type="button"
+                                          disabled={launchingQuickStart}
+                                          onClick={() =>
+                                            void launchQuickStart({
+                                              kind: 'weak_fix',
+                                              count: 10,
+                                              chapterId: topicItem.curriculumChapterId || selectedChapter?.curriculumChapterId || undefined,
+                                              topic: topicItem.topic,
+                                            })
+                                          }
+                                          className="text-xs font-semibold text-amber-700 dark:text-amber-300 hover:underline shrink-0"
+                                        >
+                                          Practice weak sets
+                                        </button>
+                                      </div>
+                                    )}
 
-                                  return (
-                                    <motion.div
-                                      key={`${topicItem.topic}-${sub.subTopic}`}
-                                      initial={{ opacity: 0, y: 8 }}
-                                      animate={{ opacity: 1, y: 0 }}
-                                      transition={{ delay: index * 0.03 }}
-                                      className={`flex ${alignRight ? 'justify-end' : 'justify-start'}`}
-                                    >
-                                      <div className="w-full sm:w-[94%]">
-                                        <div className={`rounded-2xl border p-3.5 ${status.node}`}>
-                                          <div className="flex items-start gap-3">
-                                            <div className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${status.node}`}>
-                                              {completed ? (
-                                                <CheckCircle2 className="w-4 h-4 text-success" />
-                                              ) : progress?.hasTaken || Boolean(testRun) ? (
-                                                <Trophy className="w-4 h-4 text-warning" />
-                                              ) : (
-                                                <CircleDashed className="w-4 h-4 text-muted-foreground" />
+                                    {showDifficultyControl && (
+                                      <div className="flex flex-wrap items-center gap-1.5">
+                                        {(['all', 'mixed', ...visibleTiers] as const).map((tier) => {
+                                          const active = selectedTier === tier;
+                                          const label =
+                                            tier === 'all'
+                                              ? 'All'
+                                              : tier === 'mixed'
+                                                ? 'Mixed'
+                                                : `${tier.charAt(0).toUpperCase() + tier.slice(1)} ${diffCounts[tier]} · ${diffNew[tier]} new`;
+                                          return (
+                                            <button
+                                              key={tier}
+                                              type="button"
+                                              disabled={launchingQuickStart}
+                                              onClick={() => {
+                                                setDifficultyByTopic((prev) => ({ ...prev, [itemKey]: tier }));
+                                                setDifficultyErrorByTopic((prev) => ({ ...prev, [itemKey]: null }));
+                                                setDifficultyExhaustedByTopic((prev) => ({ ...prev, [itemKey]: false }));
+                                                void logEvent('qb_difficulty_selected', { tier });
+                                              }}
+                                              className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors disabled:opacity-50 ${
+                                                active
+                                                  ? 'bg-primary text-primary-foreground border-primary'
+                                                  : 'bg-card text-muted-foreground border-border hover:text-foreground'
+                                              }`}
+                                            >
+                                              {label}
+                                            </button>
+                                          );
+                                        })}
+                                      </div>
+                                    )}
+
+                                    {showDifficultyControl && selectedTier !== 'all' ? (
+                                      <div
+                                        className={`rounded-2xl border border-primary/30 bg-primary/5 p-4 space-y-3 ${
+                                          launchingQuickStart ? 'opacity-80 pointer-events-none' : ''
+                                        }`}
+                                      >
+                                        <div className="space-y-1.5">
+                                          <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                                            <span>{formatChapterDisplayTitle(topicItem.displayTitle || topicItem.topic)}</span>
+                                            <span className="font-semibold text-foreground">{tierDone}/{tierTotal} done</span>
+                                          </div>
+                                          <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                                            <div
+                                              className="h-full rounded-full bg-primary transition-all"
+                                              style={{ width: `${Math.min(100, tierPct)}%` }}
+                                            />
+                                          </div>
+                                        </div>
+
+                                        {isTierExhausted ? (
+                                          <div className="space-y-2.5">
+                                            <p className="text-sm font-bold text-foreground">
+                                              You&apos;ve finished {tierLabel} 🎉
+                                              {nextTier ? ` — try ${nextTier.charAt(0).toUpperCase() + nextTier.slice(1)}` : ''}
+                                            </p>
+                                            <div className="flex flex-wrap items-center gap-2">
+                                              {nextTier && (
+                                                <button
+                                                  type="button"
+                                                  disabled={launchingQuickStart}
+                                                  onClick={() => {
+                                                    setDifficultyByTopic((prev) => ({ ...prev, [itemKey]: nextTier }));
+                                                    setDifficultyExhaustedByTopic((prev) => ({ ...prev, [itemKey]: false }));
+                                                  }}
+                                                  className="rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+                                                >
+                                                  Try {nextTier.charAt(0).toUpperCase() + nextTier.slice(1)}
+                                                </button>
                                               )}
-                                            </div>
-
-                                            <div className="flex-1 min-w-0">
-                                              <div className="flex items-center justify-between gap-2 mb-1">
-                                                <p className="text-sm font-semibold text-foreground leading-snug">
-                                                  {sub.subTopic}
-                                                </p>
-                                                <span className={`text-[10px] px-2 py-0.5 rounded-full border shrink-0 ${status.chip}`}>
-                                                  {status.label}
-                                                </span>
-                                              </div>
-
-                                              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground mb-2.5">
-                                                <span className="flex items-center gap-1">
-                                                  <Hash className="w-3 h-3" />
-                                                  {sub.uid_count} questions
-                                                </span>
-                                                <span>Attempts: {progress?.attempts ?? 0}</span>
-                                                <span>Best: {progress?.bestScore ?? 0}%</span>
-                                                {progress?.hasTaken && progress?.lastScore !== undefined && (
-                                                  <span>Last: {progress.lastScore}%</span>
-                                                )}
-                                                {testRun && (
-                                                  <span className="text-primary font-semibold">
-                                                    Resume Test ({testRun.attemptedQuestions}/{testRun.totalQuestions})
-                                                  </span>
-                                                )}
-                                                {progress?.lastAttemptAt && (
-                                                  <span className="flex items-center gap-1">
-                                                    <Clock3 className="w-3 h-3" />
-                                                    {new Date(progress.lastAttemptAt).toLocaleDateString()}
-                                                  </span>
-                                                )}
-                                              </div>
-
+                                              {tierWrong > 0 && (
+                                                <button
+                                                  type="button"
+                                                  disabled={launchingQuickStart}
+                                                  onClick={() =>
+                                                    void launchQuickStart({
+                                                      kind: 'difficulty',
+                                                      count: diffCount,
+                                                      freshness: 'wrong',
+                                                      chapterId: topicItem.curriculumChapterId || selectedChapter?.curriculumChapterId || undefined,
+                                                      topic: topicItem.topic,
+                                                      filters: { difficulty: selectedTier },
+                                                      inlineErrorTarget: 'difficulty',
+                                                      topicKey: itemKey,
+                                                    })
+                                                  }
+                                                  className="rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted/50 disabled:opacity-50"
+                                                >
+                                                  Revise wrong ({tierWrong})
+                                                </button>
+                                              )}
                                               <button
                                                 type="button"
-                                                disabled={isStarting}
-                                                onClick={() => launchQbankTest(topicItem, sub)}
-                                                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-success/15 text-success border border-success/30 text-xs font-semibold hover:bg-success/25 transition-colors disabled:opacity-50"
+                                                disabled={launchingQuickStart}
+                                                onClick={() =>
+                                                  void launchQuickStart({
+                                                    kind: 'difficulty',
+                                                    count: diffCount,
+                                                    freshness: 'any',
+                                                    chapterId: topicItem.curriculumChapterId || selectedChapter?.curriculumChapterId || undefined,
+                                                    topic: topicItem.topic,
+                                                    filters: { difficulty: selectedTier },
+                                                    inlineErrorTarget: 'difficulty',
+                                                    topicKey: itemKey,
+                                                  })
+                                                }
+                                                className="rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted/50 disabled:opacity-50"
                                               >
-                                                {isStarting ? (
-                                                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                                                ) : (
-                                                  <ButtonIcon className="w-3.5 h-3.5" />
-                                                )}
-                                                {buttonLabel}
+                                                Start over
                                               </button>
                                             </div>
                                           </div>
-                                        </div>
+                                        ) : (
+                                          <>
+                                            <div className="flex flex-wrap items-center justify-between gap-3">
+                                              <div>
+                                                <p className="text-sm font-bold text-foreground">
+                                                  Practice next {Math.min(diffCount, tierNew)} {tierLabel}
+                                                </p>
+                                                <p className="text-xs text-muted-foreground">
+                                                  {tierNew < diffCount && tierTotal >= diffCount
+                                                    ? `Only ${tierNew} new — rest will be revisited`
+                                                    : `${tierNew} new of ${tierTotal} available`}
+                                                </p>
+                                              </div>
+                                              <button
+                                                type="button"
+                                                disabled={launchingQuickStart || tierTotal === 0}
+                                                onClick={() =>
+                                                  void launchQuickStart({
+                                                    kind: 'difficulty',
+                                                    count: diffCount,
+                                                    freshness: 'fresh',
+                                                    chapterId: topicItem.curriculumChapterId || selectedChapter?.curriculumChapterId || undefined,
+                                                    topic: topicItem.topic,
+                                                    filters: { difficulty: selectedTier },
+                                                    inlineErrorTarget: 'difficulty',
+                                                    topicKey: itemKey,
+                                                  })
+                                                }
+                                                className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+                                              >
+                                                {launchingQuickStart ? (
+                                                  <>
+                                                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                                    <span>Starting…</span>
+                                                  </>
+                                                ) : (
+                                                  'Start Test'
+                                                )}
+                                              </button>
+                                            </div>
+
+                                            <div className="flex items-center gap-1.5">
+                                              <span className="text-[11px] font-semibold text-muted-foreground mr-1">Questions:</span>
+                                              {([10, 20, 25, 50] as const).map((c) => {
+                                                const active = diffCount === c;
+                                                return (
+                                                  <button
+                                                    key={c}
+                                                    type="button"
+                                                    disabled={launchingQuickStart}
+                                                    onClick={() => setDifficultyCountByTopic((prev) => ({ ...prev, [itemKey]: c }))}
+                                                    className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
+                                                      active
+                                                        ? 'bg-primary text-primary-foreground border-primary'
+                                                        : 'bg-card text-foreground border-border hover:bg-muted/50'
+                                                    }`}
+                                                  >
+                                                    {c}
+                                                  </button>
+                                                );
+                                              })}
+                                            </div>
+                                          </>
+                                        )}
+
+                                        {tierError && (
+                                          <p className="text-xs text-destructive font-medium">{tierError}</p>
+                                        )}
                                       </div>
-                                    </motion.div>
-                                  );
-                                })
-                              )}
+                                    ) : validSubs.length === 0 ? (
+                                      <div className="flex items-center justify-center py-4 gap-2 text-xs text-muted-foreground">
+                                        <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                                        <span>Loading sub-topics...</span>
+                                      </div>
+                                    ) : (
+                                      validSubs.map((sub, index) => {
+                                        const isStarting = loadingSubTopicKey === `${itemKey}::${sub.subTopic}`;
+                                        const progress = sub.progress;
+                                        const completed = Boolean(progress?.completed);
+                                        const testRun = sub.activeRuns?.test || (sub.activeRun?.mode === 'test' ? sub.activeRun : null);
+                                        const status = getSubTopicStatus(progress, sub.activeRun, testRun);
+                                        const showResume = Boolean(testRun) || (Boolean(progress?.hasTaken) && !completed);
+                                        const buttonLabel = completed ? 'Retake Test' : showResume ? 'Resume Test' : 'Start Test';
+                                        const ButtonIcon = completed ? RotateCcw : showResume ? Play : GraduationCap;
+                                        const alignRight = index % 2 === 1;
+                                        const mcqCount = sub.mcq_count ?? sub.uid_count;
+                                        const flashcardCount = sub.flashcard_count ?? 0;
+                                        const showQuizBtn = !qbankFlags.qb_quiz_revise || mcqCount > 0 || flashcardCount === 0;
+                                        const showReviseBtn = qbankFlags.qb_quiz_revise && flashcardCount > 0;
+
+                                        return (
+                                          <motion.div
+                                            key={`${topicItem.topic}-${sub.subTopic}`}
+                                            initial={{ opacity: 0, y: 8 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            transition={{ delay: index * 0.03 }}
+                                            className={`flex ${alignRight ? 'justify-end' : 'justify-start'}`}
+                                          >
+                                            <div className="w-full sm:w-[94%]">
+                                              <div className={`rounded-2xl border p-3.5 ${status.node}`}>
+                                                <div className="flex items-start gap-3">
+                                                  <div className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${status.node}`}>
+                                                    {completed ? (
+                                                      <CheckCircle2 className="w-4 h-4 text-success" />
+                                                    ) : progress?.hasTaken || Boolean(testRun) ? (
+                                                      <Trophy className="w-4 h-4 text-warning" />
+                                                    ) : (
+                                                      <CircleDashed className="w-4 h-4 text-muted-foreground" />
+                                                    )}
+                                                  </div>
+
+                                                  <div className="flex-1 min-w-0">
+                                                    <div className="flex items-center justify-between gap-2 mb-1">
+                                                      <p className="text-sm font-semibold text-foreground leading-snug">
+                                                        {sub.subTopic}
+                                                      </p>
+                                                      <span className={`text-[10px] px-2 py-0.5 rounded-full border shrink-0 ${status.chip}`}>
+                                                        {status.label}
+                                                      </span>
+                                                    </div>
+
+                                                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground mb-2.5">
+                                                      <span className="flex items-center gap-1">
+                                                        <Hash className="w-3 h-3" />
+                                                        {qbankFlags.qb_quiz_revise && flashcardCount > 0
+                                                          ? `${mcqCount} MCQ`
+                                                          : `${sub.uid_count} questions`}
+                                                        {(sub.micro_count ?? 1) > 1 ? ` · ${sub.micro_count} micro-topics` : ''}
+                                                        {flashcardCount > 0 && (
+                                                          <span className="text-muted-foreground/80">
+                                                            {' '}· +{flashcardCount} flashcards
+                                                          </span>
+                                                        )}
+                                                      </span>
+                                                      <span>Attempts: {progress?.attempts ?? 0}</span>
+                                                      <span>Best: {progress?.bestScore ?? 0}%</span>
+                                                      {progress?.hasTaken && progress?.lastScore !== undefined && (
+                                                        <span>Last: {progress.lastScore}%</span>
+                                                      )}
+                                                      {testRun && (
+                                                        <span className="text-primary font-semibold">
+                                                          Resume Test ({testRun.attemptedQuestions}/{testRun.totalQuestions})
+                                                        </span>
+                                                      )}
+                                                      {progress?.lastAttemptAt && (
+                                                        <span className="flex items-center gap-1">
+                                                          <Clock3 className="w-3 h-3" />
+                                                          {new Date(progress.lastAttemptAt).toLocaleDateString()}
+                                                        </span>
+                                                      )}
+                                                    </div>
+
+                                                    <div className="flex flex-wrap items-center gap-2">
+                                                      {showQuizBtn && (
+                                                        <button
+                                                          type="button"
+                                                          disabled={isStarting}
+                                                          onClick={() => launchQbankTest(topicItem, sub)}
+                                                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-success/15 text-success border border-success/30 text-xs font-semibold hover:bg-success/25 transition-colors disabled:opacity-50"
+                                                        >
+                                                          {isStarting ? (
+                                                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                                          ) : (
+                                                            <ButtonIcon className="w-3.5 h-3.5" />
+                                                          )}
+                                                          {buttonLabel}
+                                                        </button>
+                                                      )}
+                                                      {showReviseBtn && (
+                                                        <button
+                                                          type="button"
+                                                          onClick={() => handleTabChange('flashcards')}
+                                                          className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-colors"
+                                                        >
+                                                          <Layers className="w-3.5 h-3.5" />
+                                                          Revise cards
+                                                        </button>
+                                                      )}
+                                                    </div>
+
+                                                    {sub.kind === 'pack' && sub.micro_topics && sub.micro_topics.length > 1 && (
+                                                      <details className="mt-2 text-[11px] text-muted-foreground">
+                                                        <summary className="cursor-pointer select-none hover:text-foreground">
+                                                          Includes {sub.micro_topics.length} micro-topics
+                                                        </summary>
+                                                        <ul className="mt-1 pl-4 list-disc space-y-0.5">
+                                                          {sub.micro_topics.map((mt, mtIdx) => (
+                                                            <li key={mtIdx}>{mt}</li>
+                                                          ))}
+                                                        </ul>
+                                                      </details>
+                                                    )}
+                                                  </div>
+                                                </div>
+                                              </div>
+                                            </div>
+                                          </motion.div>
+                                        );
+                                      })
+                                    )}
+                                  </>
+                                );
+                              })()}
                             </div>
                           )}
                         </div>
@@ -2186,7 +3160,7 @@ export default function LearnHub() {
                     action={
                       <button
                         type="button"
-                        onClick={() => navigate('/app/curriculum-browser')}
+                        onClick={() => navigate('/app/qbank')}
                         className="rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground"
                       >
                         Open Classic Q-Bank
@@ -2219,6 +3193,356 @@ export default function LearnHub() {
       >
         {renderToppersModalContent()}
       </ResourceViewerModal>
+
+      {pyqFilterOpen && (() => {
+        const visibleYears =
+          (selectedPyqExam ? pyqFacets?.yearsByExam?.[selectedPyqExam] : null) ?? pyqFacets?.years ?? [];
+        const selectedYearFacet = selectedPyqYear
+          ? visibleYears.find((y) => y.year === selectedPyqYear) || null
+          : null;
+        const selectedExamFacet = selectedPyqExam
+          ? pyqFacets?.exams?.find((e) => e.name === selectedPyqExam) || null
+          : null;
+        const totalAll = pyqFacets?.summary?.total ?? pyqFacets?.exams?.reduce((s, e) => s + e.count, 0) ?? 0;
+        const newAll = pyqFacets?.summary?.new ?? pyqFacets?.exams?.reduce((s, e) => s + (e.new ?? e.count), 0) ?? totalAll;
+        const wrongAll = pyqFacets?.summary?.wrong ?? pyqFacets?.exams?.reduce((s, e) => s + (e.wrong ?? 0), 0) ?? 0;
+
+        const activeTotal = selectedYearFacet
+          ? selectedYearFacet.count
+          : selectedExamFacet
+            ? selectedExamFacet.count
+            : totalAll;
+        const activeNew = selectedYearFacet
+          ? (selectedYearFacet.new ?? selectedYearFacet.count)
+          : selectedExamFacet
+            ? (selectedExamFacet.new ?? selectedExamFacet.count)
+            : newAll;
+        const activeWrong = selectedYearFacet
+          ? (selectedYearFacet.wrong ?? 0)
+          : selectedExamFacet
+            ? (selectedExamFacet.wrong ?? 0)
+            : wrongAll;
+
+        const selectionTitle = [selectedPyqExam, selectedPyqYear].filter(Boolean).join(' ') || (selectedChapter ? selectedChapter.title : `All ${subjectMeta.label}`);
+        const availableForMode =
+          pyqFreshness === 'wrong'
+            ? activeWrong
+            : activeTotal;
+        const buttonCount = Math.min(pyqCount, availableForMode);
+        const showAllDone =
+          !loadingPyqFacets &&
+          pyqFreshness === 'fresh' &&
+          activeTotal > 0 &&
+          (activeNew === 0 || Boolean(pyqExhaustedInfo));
+        const allDoneTotal = pyqExhaustedInfo?.total || activeTotal;
+        const allDoneWrong = pyqExhaustedInfo?.wrong ?? activeWrong;
+        const allDoneLabel = pyqExhaustedInfo?.label || selectionTitle;
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-4">
+            <div className="w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-xl space-y-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h2 className="text-base font-bold text-foreground">
+                    Filters{selectedChapter ? ` · ${selectedChapter.title}` : ''}
+                  </h2>
+                  {!loadingPyqFacets && activeTotal > 0 && (
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      {selectionTitle} · {activeTotal} total · {activeNew} new
+                    </p>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  disabled={launchingQuickStart}
+                  onClick={() => setPyqFilterOpen(false)}
+                  className="p-1 rounded-lg text-muted-foreground hover:text-foreground disabled:opacity-40"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              {loadingPyqFacets && !pyqFacets ? (
+                <div className="flex justify-center py-8">
+                  <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                </div>
+              ) : (
+                <>
+                  {(pyqFacets?.exams?.length ?? 0) > 0 && (
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-semibold text-muted-foreground">Exam</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {pyqFacets?.exams.map((ex) => {
+                          const active = selectedPyqExam === ex.name;
+                          return (
+                            <button
+                              key={ex.name}
+                              type="button"
+                              disabled={launchingQuickStart}
+                              onClick={() => handleSelectPyqExam(active ? null : ex.name)}
+                              className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors disabled:opacity-50 ${
+                                active
+                                  ? 'bg-primary text-primary-foreground border-primary'
+                                  : 'bg-background text-foreground border-border hover:bg-muted/50'
+                              }`}
+                            >
+                              {ex.name} {ex.count}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {visibleYears.length > 0 && (
+                    <div className="space-y-1.5">
+                      <p className="text-xs font-semibold text-muted-foreground">Year</p>
+                      <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
+                        {visibleYears.map((yr) => {
+                          const active = selectedPyqYear === yr.year;
+                          const yrNew = yr.new ?? yr.count;
+                          return (
+                            <button
+                              key={yr.year}
+                              type="button"
+                              disabled={launchingQuickStart}
+                              onClick={() => {
+                                setSelectedPyqYear(active ? null : yr.year);
+                                setPyqExhaustedInfo(null);
+                                setPyqSheetError(null);
+                              }}
+                              className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors disabled:opacity-50 ${
+                                active
+                                  ? 'bg-primary text-primary-foreground border-primary'
+                                  : 'bg-background text-foreground border-border hover:bg-muted/50'
+                              }`}
+                            >
+                              {yr.year} · {yrNew} new
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {(pyqFacets?.exams?.length ?? 0) === 0 && (pyqFacets?.years?.length ?? 0) === 0 && (
+                    <p className="text-xs text-muted-foreground">No PYQ metadata available for this subject.</p>
+                  )}
+
+                  <div className="space-y-1.5">
+                    <p className="text-xs font-semibold text-muted-foreground">Questions</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {([10, 20, 30, 50] as const).map((cnt) => {
+                        const active = pyqCount === cnt;
+                        return (
+                          <button
+                            key={cnt}
+                            type="button"
+                            disabled={launchingQuickStart}
+                            onClick={() => setPyqCount(cnt)}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors disabled:opacity-50 ${
+                              active
+                                ? 'bg-primary text-primary-foreground border-primary'
+                                : 'bg-background text-foreground border-border hover:bg-muted/50'
+                            }`}
+                          >
+                            {cnt}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <p className="text-xs font-semibold text-muted-foreground">Show me</p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {([
+                        { id: 'fresh', label: 'New only' },
+                        { id: 'wrong', label: `My wrong ones (${activeWrong})` },
+                      ] as const).map((mode) => {
+                        const active = pyqFreshness === mode.id;
+                        return (
+                          <button
+                            key={mode.id}
+                            type="button"
+                            disabled={launchingQuickStart || (mode.id === 'wrong' && activeWrong === 0)}
+                            onClick={() => {
+                              setPyqFreshness(mode.id);
+                              setPyqExhaustedInfo(null);
+                              setPyqSheetError(null);
+                            }}
+                            className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors disabled:opacity-50 ${
+                              active
+                                ? 'bg-primary text-primary-foreground border-primary'
+                                : 'bg-background text-foreground border-border hover:bg-muted/50'
+                            }`}
+                          >
+                            {mode.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {!showAllDone && pyqFreshness === 'fresh' && activeNew > 0 && activeNew < pyqCount && activeTotal >= pyqCount && (
+                    <p className="text-xs text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2">
+                      {activeWrong > 0
+                        ? `Only ${activeNew} new — rest will be questions you got wrong earlier`
+                        : `Only ${activeNew} new — rest will be revisited questions`}
+                    </p>
+                  )}
+
+                  {!showAllDone && availableForMode > 0 && availableForMode < pyqCount && (
+                    <p className="text-xs text-muted-foreground">
+                      Only {availableForMode} questions match
+                    </p>
+                  )}
+
+                  {pyqSheetError && (
+                    <div className="rounded-xl border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive flex items-center justify-between gap-2">
+                      <span>{pyqSheetError}</span>
+                      <button
+                        type="button"
+                        disabled={launchingQuickStart}
+                        onClick={() =>
+                          void launchQuickStart({
+                            kind: 'pyq',
+                            count: pyqCount,
+                            freshness: pyqFreshness,
+                            chapterId: selectedChapter?.curriculumChapterId || undefined,
+                            topic: pyqScope.topic,
+                            filters: {
+                              pyqExam: selectedPyqExam || undefined,
+                              pyqYear: selectedPyqYear || undefined,
+                              onlyPyq: true,
+                            },
+                            inlineErrorTarget: 'pyq',
+                          })
+                        }
+                        className="font-semibold underline shrink-0"
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  )}
+
+                  {showAllDone ? (
+                    <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-3.5 space-y-2.5">
+                      <p className="text-sm font-bold text-foreground">
+                        🎉 You&apos;ve solved all {allDoneTotal} {allDoneLabel} PYQs
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {allDoneWrong > 0 && (
+                          <button
+                            type="button"
+                            disabled={launchingQuickStart}
+                            onClick={() =>
+                              void launchQuickStart({
+                                kind: 'pyq',
+                                count: pyqCount,
+                                freshness: 'wrong',
+                                chapterId: selectedChapter?.curriculumChapterId || undefined,
+                            topic: pyqScope.topic,
+                                filters: {
+                                  pyqExam: selectedPyqExam || undefined,
+                                  pyqYear: selectedPyqYear || undefined,
+                                  onlyPyq: true,
+                                },
+                                inlineErrorTarget: 'pyq',
+                              })
+                            }
+                            className="rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+                          >
+                            {launchingQuickStart ? (
+                              <Loader2 className="h-3.5 w-3.5 animate-spin inline mr-1" />
+                            ) : null}
+                            Revise my wrong ones ({allDoneWrong})
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          disabled={launchingQuickStart}
+                          onClick={() =>
+                            void launchQuickStart({
+                              kind: 'pyq',
+                              count: pyqCount,
+                              freshness: 'any',
+                              chapterId: selectedChapter?.curriculumChapterId || undefined,
+                            topic: pyqScope.topic,
+                              filters: {
+                                pyqExam: selectedPyqExam || undefined,
+                                pyqYear: selectedPyqYear || undefined,
+                                onlyPyq: true,
+                              },
+                              inlineErrorTarget: 'pyq',
+                            })
+                          }
+                          className="rounded-xl border border-border bg-card px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-muted/50 disabled:opacity-50"
+                        >
+                          Start over (ignore history)
+                        </button>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground">Your history stays saved.</p>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                      <button
+                        type="button"
+                        disabled={launchingQuickStart}
+                        onClick={() => {
+                          setSelectedPyqExam(null);
+                          setSelectedPyqYear(null);
+                          setPyqCount(30);
+                          setPyqFreshness('fresh');
+                          setPyqSheetError(null);
+                          setPyqExhaustedInfo(null);
+                          setAppliedPyqFilter(null);
+                        }}
+                        className="px-3 py-2 rounded-xl text-xs font-semibold text-muted-foreground hover:text-foreground disabled:opacity-40"
+                      >
+                        Reset
+                      </button>
+                      <button
+                        type="button"
+                        disabled={launchingQuickStart || buttonCount === 0}
+                        onClick={() =>
+                          void launchQuickStart({
+                            kind: 'pyq',
+                            count: pyqCount,
+                            freshness: pyqFreshness,
+                            chapterId: selectedChapter?.curriculumChapterId || undefined,
+                            topic: pyqScope.topic,
+                            filters: {
+                              pyqExam: selectedPyqExam || undefined,
+                              pyqYear: selectedPyqYear || undefined,
+                              onlyPyq: true,
+                            },
+                            inlineErrorTarget: 'pyq',
+                          })
+                        }
+                        className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+                      >
+                        {launchingQuickStart ? (
+                          <>
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                            <span>Preparing your questions…</span>
+                          </>
+                        ) : pyqFreshness === 'wrong' ? (
+                          `Revise ${buttonCount} wrong Qs`
+                        ) : pyqFreshness === 'fresh' && activeNew > 0 && activeNew < pyqCount && activeTotal >= pyqCount ? (
+                          `Practice ${buttonCount} Qs (${activeNew} new)`
+                        ) : (
+                          `Practice ${buttonCount} Qs`
+                        )}
+                      </button>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        );
+      })()}
 
       <BottomNav />
     </div>

@@ -1,5 +1,5 @@
 import {
-  BarChart3,
+  FileText,
   BookMarked,
   BookOpen,
   Brain,
@@ -63,7 +63,8 @@ const Dashboard = () => {
     totalQuestionsAttempted: 0,
     overallAccuracy: 0,
   });
-  const [totalBankQuestions, setTotalBankQuestions] = useState<number>(92999);
+  // Questions reachable in the Q-Bank (backend qbankStats); null until loaded — never show a made-up total.
+  const [totalBankQuestions, setTotalBankQuestions] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
 
   const dueCount =
@@ -98,8 +99,8 @@ const Dashboard = () => {
         totalQuestionsAttempted: Number(profileData?.analytics?.totalQuestionsAttempted || 0),
         overallAccuracy: Number(profileData?.analytics?.overallAccuracy || 0),
       });
-      if (profileData?.totalQuestionsInBank) {
-        setTotalBankQuestions(Number(profileData.totalQuestionsInBank));
+      if (Number(profileData?.qbankStats?.totalQuestions) > 0) {
+        setTotalBankQuestions(Number(profileData.qbankStats.totalQuestions));
       }
 
       if (topicRes.status === 'fulfilled' && topicRes.value.data?.success && topicRes.value.data?.data?.topics) {
@@ -119,17 +120,21 @@ const Dashboard = () => {
 
   const activeSubjectMeta = SUBJECT_META[activeSubject];
   const userInitial = (user?.name?.trim()?.charAt(0) || 'A').toUpperCase();
-  const practicedPercent = Math.min(
-    100,
-    Math.max(
-      userStats.totalQuestionsAttempted > 0 ? 8 : 0,
-      Math.round((userStats.totalQuestionsAttempted / totalBankQuestions) * 100)
-    )
-  );
+  const practicedPercent =
+    totalBankQuestions && userStats.totalQuestionsAttempted > 0
+      ? Math.min(100, Math.round((userStats.totalQuestionsAttempted / totalBankQuestions) * 100))
+      : 0;
   const bankLabel =
-    totalBankQuestions >= 1000
-      ? `${Math.round(totalBankQuestions / 1000)}K`
-      : totalBankQuestions;
+    totalBankQuestions === null
+      ? null
+      : totalBankQuestions >= 1000
+        ? `${Math.round(totalBankQuestions / 1000)}K`
+        : String(totalBankQuestions);
+  const firstName = user?.name?.trim()?.split(/\s+/)[0] || '';
+  const focusTopics = topicSummary
+    .filter((t) => t.totalTracked >= 5)
+    .sort((a, b) => a.masteryPercent - b.masteryPercent)
+    .slice(0, 3);
 
   return (
     <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-28 relative overflow-hidden">
@@ -138,7 +143,10 @@ const Dashboard = () => {
         <div className="max-w-md mx-auto flex items-center justify-between">
           <div>
             <h1 className="nf-heading text-2xl text-white tracking-tighter">NEETFORGE</h1>
-            <p className="text-xs text-blue-100 mt-0.5">Let's crush today's goals 💪</p>
+            <p className="text-xs text-blue-100 mt-0.5">
+              {firstName ? `Hi ${firstName}` : 'Welcome back'}
+              {streak > 0 ? ` · ${streak}-day streak 🔥` : ' · ready for a quick warm-up?'}
+            </p>
           </div>
           <div className="flex items-center gap-2">
             <div className="rounded-full bg-white/15 backdrop-blur-sm border border-white/25 p-0.5 [&_button]:w-8 [&_button]:h-8 [&_button]:text-white [&_button]:hover:bg-white/15">
@@ -198,7 +206,7 @@ const Dashboard = () => {
                   <div className="text-lg font-extrabold text-foreground inline-flex items-baseline justify-center gap-1">
                     <Target className="w-4 h-4 text-sky-400 self-center" />
                     <span>{userStats.totalQuestionsAttempted}</span>
-                    <span className="text-xs font-semibold text-muted-foreground">/ {bankLabel}</span>
+                    {bankLabel && <span className="text-xs font-semibold text-muted-foreground">/ {bankLabel}</span>}
                   </div>
                   <div className="text-[11px] text-muted-foreground">Practiced</div>
                   <div className="w-4/5 mx-auto h-1 rounded-full bg-slate-100 dark:bg-muted overflow-hidden mt-1.5">
@@ -221,6 +229,24 @@ const Dashboard = () => {
                 </button>
               </div>
             </motion.div>
+
+            {focusTopics.length > 0 && (
+              <div className="bg-white dark:bg-card rounded-[16px] border border-[#E2E8F0] dark:border-border p-3.5 shadow-sm">
+                <div className="text-xs font-bold text-foreground mb-2">Focus today</div>
+                <div className="flex flex-wrap gap-2">
+                  {focusTopics.map((t) => (
+                    <button
+                      key={t.topicId}
+                      type="button"
+                      onClick={() => navigate(t.dueNow > 0 ? '/app/revision' : `/app/qbank/${t.subject}`)}
+                      className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/50"
+                    >
+                      {t.topic} · {Math.round(t.masteryPercent)}%
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Daily DPP */}
             <div>
@@ -255,7 +281,7 @@ const Dashboard = () => {
                 <motion.button
                   type="button"
                   variants={fadeUp}
-                  onClick={() => navigate('/app/curriculum-browser')}
+                  onClick={() => navigate('/app/qbank')}
                   className="bg-white dark:bg-card p-3.5 rounded-[16px] border border-[#E2E8F0] dark:border-border shadow-sm text-left hover:border-[#2563EB]/60 transition-colors"
                   whileTap={{ scale: 0.98 }}
                 >
@@ -264,7 +290,7 @@ const Dashboard = () => {
                       <BookOpen className="w-4 h-4" />
                     </div>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-[#4F46E5] dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/50">
-                      93K Qs
+                      {bankLabel ? `${bankLabel} Qs` : 'Q-Bank'}
                     </span>
                   </div>
                   <div className="text-xs font-bold text-foreground mt-2.5">Q-Bank</div>
@@ -274,20 +300,20 @@ const Dashboard = () => {
                 <motion.button
                   type="button"
                   variants={fadeUp}
-                  onClick={() => navigate('/app/analytics')}
+                  onClick={() => navigate('/app/tests')}
                   className="bg-white dark:bg-card p-3.5 rounded-[16px] border border-[#E2E8F0] dark:border-border shadow-sm text-left hover:border-[#2563EB]/60 transition-colors"
                   whileTap={{ scale: 0.98 }}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="w-8 h-8 rounded-xl bg-amber-500/10 text-[#D97706] dark:text-amber-400 flex items-center justify-center">
-                      <BarChart3 className="w-4 h-4" />
+                      <FileText className="w-4 h-4" />
                     </div>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-muted text-slate-600 dark:text-muted-foreground">
-                      Insights
+                      Mocks
                     </span>
                   </div>
-                  <div className="text-xs font-bold text-foreground mt-2.5">Analytics</div>
-                  <div className="text-[11px] text-muted-foreground">Weakness Stats</div>
+                  <div className="text-xs font-bold text-foreground mt-2.5">Mock Tests</div>
+                  <div className="text-[11px] text-muted-foreground">Full-length practice</div>
                 </motion.button>
 
                 <motion.button

@@ -3,11 +3,12 @@ import { motion } from 'framer-motion';
 import {
   Trophy, Clock, Target, AlertCircle, CheckCircle, XCircle,
   ArrowRight, ArrowLeft, BarChart3, Timer, Zap, BookOpen, Flag, RotateCcw,
-  PieChart as PieChartIcon, Gauge, BrainCircuit, Filter
+  PieChart as PieChartIcon, Gauge, BrainCircuit, Filter, Flame, Share2, Sparkles
 } from 'lucide-react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, XAxis, YAxis } from 'recharts';
 import apiService from '../lib/apiService';
+import { logEvent } from '@/lib/analytics';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
@@ -198,12 +199,70 @@ export default function TestReport() {
   const [filterStatus, setFilterStatus] = useState<'all' | 'incorrect' | 'skipped' | 'correct'>('all');
   const [filterSubject, setFilterSubject] = useState<'all' | string>('all');
   const returnTo: string | null = (location.state as any)?.returnTo ?? null;
-  const returnLabel: string = (location.state as any)?.returnLabel ?? 'Back';
+  const rawReturnLabel: string | undefined = (location.state as any)?.returnLabel;
+  const returnLabel: string =
+    returnTo === '/app/learn' || returnTo === '/app/qbank'
+      ? rawReturnLabel && rawReturnLabel !== 'Back to Curriculum'
+        ? rawReturnLabel
+        : returnTo === '/app/qbank' ? 'Back to Q-Bank' : 'Back to Learn Hub'
+      : (rawReturnLabel ?? 'Back');
   const returnState: Record<string, unknown> | null = (location.state as any)?.returnState ?? null;
   const retryTo: string | null = (location.state as any)?.retryTo ?? null;
   const retryState: Record<string, unknown> | null = (location.state as any)?.retryState ?? null;
   const ntaMeta: QuestionMeta[] | null = (location.state as any)?.meta ?? null;
   const totalTimeTaken: number = (location.state as any)?.timeTaken ?? 0;
+  const curriculumMeta: {
+    subject?: 'biology' | 'chemistry' | 'physics';
+    chapterId?: string;
+    topic?: string;
+    subTopic?: string;
+    isQuickRun?: boolean;
+    quickMeta?: {
+      kind: 'warmup' | 'weak_fix' | 'pyq' | 'difficulty';
+      filters?: {
+        difficulty?: 'easy' | 'medium' | 'hard' | 'mixed';
+        pyqYear?: number;
+        pyqExam?: string;
+        onlyPyq?: boolean;
+      };
+      topic?: string | null;
+      chapterId?: string | null;
+      count?: number;
+      freshness?: 'fresh' | 'wrong' | 'any';
+    } | null;
+    wrongCount?: number;
+    pool?: { total?: number; new?: number; wrong?: number; exhausted?: boolean } | null;
+    round?: number;
+    streak?: { currentStreak: number; streakIncreased?: boolean; milestoneStreak?: number | null } | null;
+    milestone?: { type: string; label: string; shareable?: boolean } | null;
+  } | null = (location.state as any)?.curriculumMeta ?? null;
+  const [showConfetti, setShowConfetti] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
+  const [launchingFix, setLaunchingFix] = useState(false);
+  const [launchingQuickNext, setLaunchingQuickNext] = useState(false);
+  const [quickExhausted, setQuickExhausted] = useState(
+    Boolean(curriculumMeta?.pool?.exhausted && curriculumMeta?.quickMeta?.freshness === 'fresh')
+  );
+  const [quickActionError, setQuickActionError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!curriculumMeta) return;
+    if (curriculumMeta.subTopic === 'Quick warm-up') {
+      void logEvent('qb_warmup_completed', { subject: curriculumMeta.subject });
+    } else if (curriculumMeta.subTopic?.startsWith('Fix:')) {
+      void logEvent('qb_fix_completed', { subject: curriculumMeta.subject, topic: curriculumMeta.topic });
+    }
+    if (curriculumMeta.milestone) {
+      const reduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      if (!reduced) {
+        setShowConfetti(true);
+        const t = setTimeout(() => setShowConfetti(false), 1200);
+        return () => clearTimeout(t);
+      }
+    }
+  }, [curriculumMeta]);
 
   const toggleExplanation = (key: string) => {
     setOpenExplanations((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -924,6 +983,23 @@ export default function TestReport() {
                     {results?.marksObtained ?? 0} / {results?.totalMarks ?? 0} marks
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
+                    {(curriculumMeta?.round ?? 1) >= 2 && (
+                      <Badge variant="secondary" className="bg-primary/10 text-primary">
+                        Round {curriculumMeta?.round} · {curriculumMeta?.subTopic || 'Quick Practice'}
+                      </Badge>
+                    )}
+                    {curriculumMeta?.milestone && (
+                      <Badge className="bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30">
+                        <Sparkles className="w-3.5 h-3.5 mr-1" />
+                        {curriculumMeta.milestone.label}
+                      </Badge>
+                    )}
+                    {curriculumMeta?.streak?.streakIncreased && (curriculumMeta.streak.currentStreak || 0) >= 1 && (
+                      <Badge className="bg-orange-500/15 text-orange-700 dark:text-orange-300 border border-orange-500/30">
+                        <Flame className="w-3.5 h-3.5 mr-1" />
+                        {curriculumMeta.streak.currentStreak}-day streak!
+                      </Badge>
+                    )}
                     {results?.rank && (
                       <Badge variant="secondary" className="bg-card">
                         Rank #{results.rank}
@@ -940,6 +1016,212 @@ export default function TestReport() {
                       </Badge>
                     )}
                   </div>
+                  {(() => {
+                    const qm = curriculumMeta?.quickMeta;
+                    const wrongN = Number(curriculumMeta?.wrongCount ?? results?.incorrect ?? 0);
+                    const showWrongRetry = Boolean(curriculumMeta && scorePercent < 60 && wrongN > 0 && curriculumMeta.subject);
+                    const quickLabel = qm
+                      ? qm.kind === 'pyq'
+                        ? [qm.filters?.pyqExam, qm.filters?.pyqYear, 'PYQs'].filter(Boolean).join(' ') || curriculumMeta?.subTopic || 'PYQs'
+                        : qm.kind === 'difficulty'
+                          ? `${qm.topic || 'Topic'} · ${String(qm.filters?.difficulty || 'medium')}`
+                          : qm.kind === 'warmup'
+                            ? 'Warm-up'
+                            : qm.topic || 'Weak topics'
+                      : '';
+                    const hasAnyAction = Boolean(qm || showWrongRetry || curriculumMeta?.milestone?.shareable);
+                    if (!hasAnyAction) return null;
+
+                    const launchNextQuick = async (overrideFreshness: 'fresh' | 'wrong') => {
+                      if (!curriculumMeta?.subject || !qm) return;
+                      const isRetry = overrideFreshness === 'wrong';
+                      if (isRetry) setLaunchingFix(true);
+                      else setLaunchingQuickNext(true);
+                      setQuickActionError(null);
+                      try {
+                        const res = await apiService.curriculum.quickStartRun({
+                          subject: curriculumMeta.subject,
+                          kind: qm.kind,
+                          count: qm.count,
+                          chapterId: qm.chapterId || undefined,
+                          topic: qm.topic || undefined,
+                          filters: qm.filters || undefined,
+                          freshness: overrideFreshness,
+                        });
+                        const payload = res.data?.data || {};
+                        const run = payload.run;
+                        const qs = payload.questions || [];
+                        if (payload.exhausted || !run) {
+                          setQuickExhausted(true);
+                          return;
+                        }
+                        if (qs.length > 0 && run) {
+                          navigate('/app/curriculum-quiz-instructions', {
+                            state: {
+                              questions: qs,
+                              title: `${run.subTopic} – Test`,
+                              duration: Math.max(Math.ceil(qs.length * 1.5), 5),
+                              subject: curriculumMeta.subject,
+                              topic: run.topic,
+                              curriculumContext: {
+                                subject: curriculumMeta.subject,
+                                chapterId: run.chapterId,
+                                topic: run.topic,
+                                subTopic: run.subTopic,
+                                uids: run.uids || [],
+                                mode: 'test',
+                              },
+                              curriculumRun: run,
+                              quickPool: payload.pool || null,
+                              quickRound: payload.round || 1,
+                            },
+                          });
+                        }
+                      } catch (err: unknown) {
+                        const apiErr = err as { code?: string; response?: { status?: number; data?: { error?: string } } };
+                        if (apiErr?.response?.status === 429) {
+                          setQuickActionError('Please wait a few seconds before starting another quiz.');
+                        } else if (apiErr?.code === 'ECONNABORTED') {
+                          setQuickActionError('Taking longer than usual — retry');
+                        } else {
+                          setQuickActionError(apiErr?.response?.data?.error || "Couldn't load questions. Please try again.");
+                        }
+                      } finally {
+                        setLaunchingFix(false);
+                        setLaunchingQuickNext(false);
+                      }
+                    };
+
+                    return (
+                      <div className="mt-4 space-y-2">
+                        <div className="flex flex-wrap items-center gap-2">
+                          {qm && curriculumMeta?.subject && (
+                            quickExhausted ? (
+                              <Button
+                                size="sm"
+                                onClick={() =>
+                                  navigate(
+                                    qm.kind === 'pyq'
+                                      ? `/app/learn?tab=qbank&openPyq=1&subject=${curriculumMeta.subject}`
+                                      : `/app/learn?tab=qbank&subject=${curriculumMeta.subject}`
+                                  )
+                                }
+                              >
+                                {qm.kind === 'pyq' ? 'All done 🎉 — choose another year' : 'All done 🎉 — back to Learn Hub'}
+                              </Button>
+                            ) : (
+                              <Button
+                                size="sm"
+                                disabled={launchingQuickNext || launchingFix}
+                                onClick={() => void launchNextQuick('fresh')}
+                              >
+                                {launchingQuickNext ? 'Preparing…' : `Next ${qm.count || 20} fresh · ${quickLabel}`}
+                              </Button>
+                            )
+                          )}
+                          {showWrongRetry && (
+                            <Button
+                              size="sm"
+                              variant={qm && !quickExhausted ? 'outline' : 'default'}
+                              disabled={launchingFix || launchingQuickNext}
+                              onClick={async () => {
+                                if (qm) {
+                                  await launchNextQuick('wrong');
+                                  return;
+                                }
+                                setLaunchingFix(true);
+                                setQuickActionError(null);
+                                try {
+                                  const res = await apiService.curriculum.quickStartRun({
+                                    subject: curriculumMeta!.subject!,
+                                    kind: 'weak_fix',
+                                    count: 10,
+                                    chapterId: curriculumMeta!.chapterId,
+                                    topic: curriculumMeta!.topic,
+                                  });
+                                  const payload = res.data?.data || {};
+                                  const run = payload.run;
+                                  const qs = payload.questions || [];
+                                  if (qs.length > 0 && run) {
+                                    void logEvent('qb_fix_started', {
+                                      subject: curriculumMeta!.subject,
+                                      topic: curriculumMeta!.topic,
+                                    });
+                                    navigate('/app/curriculum-quiz-instructions', {
+                                      state: {
+                                        questions: qs,
+                                        title: `${run.subTopic} – Test`,
+                                        duration: Math.max(Math.ceil(qs.length * 1.5), 5),
+                                        subject: curriculumMeta!.subject,
+                                        topic: run.topic,
+                                        curriculumContext: {
+                                          subject: curriculumMeta!.subject,
+                                          chapterId: run.chapterId,
+                                          topic: run.topic,
+                                          subTopic: run.subTopic,
+                                          uids: run.uids || [],
+                                          mode: 'test',
+                                        },
+                                        curriculumRun: run,
+                                        quickPool: payload.pool || null,
+                                        quickRound: payload.round || 1,
+                                      },
+                                    });
+                                  }
+                                } catch {
+                                  setQuickActionError("Couldn't load questions. Please try again.");
+                                } finally {
+                                  setLaunchingFix(false);
+                                }
+                              }}
+                            >
+                              {`Retry my ${wrongN} wrong ones`}
+                            </Button>
+                          )}
+                          {curriculumMeta?.milestone?.shareable && (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              onClick={async () => {
+                                void logEvent('result_share_clicked', {
+                                  milestone: curriculumMeta.milestone?.type,
+                                });
+                                const text = `I scored ${results?.correct ?? 0}/${results?.totalQuestions ?? 0} in ${curriculumMeta.subTopic || testId?.title || 'NEETFORGE'} on NEETFORGE 🔥`;
+                                try {
+                                  if (navigator.share) {
+                                    await navigator.share({ text, url: window.location.origin });
+                                  } else {
+                                    await navigator.clipboard.writeText(text);
+                                    setShareCopied(true);
+                                    setTimeout(() => setShareCopied(false), 2000);
+                                  }
+                                } catch {
+                                }
+                              }}
+                            >
+                              <Share2 className="w-3.5 h-3.5 mr-1.5" />
+                              {shareCopied ? 'Copied!' : 'Share'}
+                            </Button>
+                          )}
+                        </div>
+                        {quickActionError && (
+                          <p className="text-xs text-destructive font-medium">{quickActionError}</p>
+                        )}
+                      </div>
+                    );
+                  })()}
+                  {showConfetti && (
+                    <div className="pointer-events-none fixed inset-0 z-50 flex items-start justify-center overflow-hidden pt-16">
+                      <motion.div
+                        initial={{ opacity: 1, scale: 0.8, y: 0 }}
+                        animate={{ opacity: 0, scale: 1.4, y: -24 }}
+                        transition={{ duration: 1.1 }}
+                        className="rounded-full bg-amber-500/20 border border-amber-400/50 px-5 py-2 text-sm font-bold text-amber-600 dark:text-amber-300 shadow-lg"
+                      >
+                        🎉 {curriculumMeta?.milestone?.label}
+                      </motion.div>
+                    </div>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
