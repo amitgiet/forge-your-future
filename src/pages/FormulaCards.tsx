@@ -52,7 +52,7 @@ export default function FormulaCards() {
   );
   const [selectedSubject, setSelectedSubject] = useState<StudySubjectFilter>(() => {
     const fromQuery = normalizeSubject(searchParams.get('subject')).subject;
-    return fromQuery ?? activeSubject;
+    return fromQuery ?? 'all';
   });
   const [formulaSubjects, setFormulaSubjects] = useState<any[]>([]);
   const [flashcardSubjects, setFlashcardSubjects] = useState<any[]>([]);
