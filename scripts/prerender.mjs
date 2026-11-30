@@ -13,7 +13,7 @@ const homeSchema = {
       "@type": "Organization",
       "@id": "https://neetforge.in/#organization",
       "name": "NEETFORGE",
-      "url": "https://neetforge.in",
+      "url": "https://neetforge.in/",
       "logo": {
         "@type": "ImageObject",
         "url": "https://neetforge.in/apple-touch-icon.png",
@@ -35,7 +35,8 @@ const homeSchema = {
       "@type": "WebSite",
       "@id": "https://neetforge.in/#website",
       "name": "NEETFORGE",
-      "url": "https://neetforge.in",
+      "url": "https://neetforge.in/",
+      "inLanguage": ["en", "hi"],
       "publisher": {
         "@id": "https://neetforge.in/#organization"
       }
@@ -44,8 +45,12 @@ const homeSchema = {
       "@type": "SoftwareApplication",
       "@id": "https://neetforge.in/#app",
       "name": "NEETFORGE",
+      "url": "https://neetforge.in/",
+      "image": "https://neetforge.in/og-image.png",
       "applicationCategory": "EducationalApplication",
-      "operatingSystem": "Android, iOS, Web",
+      "operatingSystem": "Web, Android, iOS",
+      "inLanguage": ["en", "hi"],
+      "description": "AI-powered NEET 2027 preparation platform featuring 93,000+ NCERT Q-Bank, 344+ NTA-style mock tests, bilingual EN/HI flashcards, Toppers' Essentials, and NeuronZ spaced repetition.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -122,51 +127,51 @@ const faqSchema = {
 const routes = [
   {
     path: "/",
-    title: "NEETFORGE — AI-Powered NEET Preparation App 2025",
-    description: "NEETFORGE is India's smartest NEET preparation app. Daily DPP, NTA-style mock tests, AI weak-area detection, spaced repetition revision (NeuronZ), and formula cards. Free to start.",
+    title: "NEETFORGE — NEET 2027 Mock Tests, 93K+ Q-Bank & NCERT Flashcards",
+    description: "Crack NEET 2027 with 93,000+ NCERT Q-Bank, 344+ NTA mock tests, bilingual EN/HI flashcards, daily DPP & NeuronZ spaced repetition. Free to start.",
     canonical: "https://neetforge.in/",
-    h1: "Convert Effort Into Marks: AI-Powered NEET 2025 Preparation App",
-    content: "Prepare for NEET 2025 with AI-guided chapter-wise daily practice problems, full-length NTA pattern mock tests, spaced repetition revision, and detailed negative marking analytics.",
+    h1: "NEETFORGE — Convert Effort Into Marks for NEET 2027",
+    content: "Prepare for NEET UG 2027 with 93,000+ NCERT Q-Bank, 344+ NTA-pattern mock tests, bilingual EN/HI flashcards, Toppers' Essentials, and NeuronZ 7-level spaced repetition.",
     schema: homeSchema
   },
   {
     path: "/neet-daily-practice",
-    title: "NEET Daily Practice Problems (DPP) 2025 — Chapter-Wise Consistency Engine | NEETFORGE",
-    description: "Master NEET with curated daily practice problems. Chapter-wise Physics, Chemistry, and Biology questions aligned to the latest NTA NEET syllabus.",
+    title: "NEET Daily Practice Problems (DPP) 2027 — 93K+ NCERT Q-Bank | NEETFORGE",
+    description: "Master NEET 2027 with daily practice problems (DPP). Solve 93,000+ NCERT questions across Physics, Chemistry & Biology with bilingual EN/HI explanations.",
     canonical: "https://neetforge.in/neet-daily-practice",
-    h1: "NEET Daily Practice Problems (DPP) — Chapter-Wise Consistency Engine",
-    content: "Daily consistency is the #1 predictor of NEET success. Practice chapter-wise NCERT-aligned questions daily with instant step-by-step explanations and accuracy tracking."
+    h1: "NEET Daily Practice Problems (DPP) 2027 — 93K+ Question Consistency Engine",
+    content: "Daily consistency is the #1 predictor of NEET 2027 success. Practice chapter-wise NCERT-aligned questions daily with bilingual EN/HI step-by-step explanations and accuracy tracking."
   },
   {
     path: "/neet-mock-tests",
-    title: "NEET Mock Tests 2025: NTA Pattern 720-Mark Full Syllabus Series | NEETFORGE",
-    description: "Take authentic NTA pattern NEET mock tests with standard 720-mark scoring, negative marking calculation, national percentile benchmarking, and in-depth question analysis.",
+    title: "NEET Mock Tests 2027: 344+ NTA Pattern 720-Mark Full Syllabus Series | NEETFORGE",
+    description: "Attempt 344+ authentic NTA pattern NEET 2027 mock tests with 720-mark scoring, negative marking calculation, bilingual EN/HI questions, and All-India benchmarking.",
     canonical: "https://neetforge.in/neet-mock-tests",
-    h1: "NEET Mock Tests 2025: NTA Pattern 720-Mark Full Syllabus Series",
-    content: "Experience real NEET exam pressure before the big day. Our full-length 720-mark mock tests simulate NTA exam timing, section gating, and sectional cutoff requirements."
+    h1: "NEET Mock Tests 2027: 344+ NTA Pattern 720-Mark Full Syllabus Series",
+    content: "Experience real NEET 2027 exam pressure before the big day. Our 344+ full-length 720-mark mock tests simulate NTA exam timing, section gating, and sectional cutoff requirements."
   },
   {
     path: "/neet-ai-analysis",
-    title: "NEET AI Analysis: Pinpoint Weak Chapters & Negative Marking Trends | NEETFORGE",
-    description: "Stop repeating the same mistakes. NEETFORGE AI analyzes your test attempts to uncover hidden syllabus blindspots, guess-pattern penalties, and time-trap questions.",
+    title: "NEET AI Analysis: Pinpoint Weak Chapters & Negative Marking | NEETFORGE",
+    description: "AI-driven test analysis for NEET 2027. Analyze test attempts across 93K+ Q-Bank to uncover hidden syllabus blindspots, guess-pattern penalties, and time traps.",
     canonical: "https://neetforge.in/neet-ai-analysis",
     h1: "NEET AI Analysis: Pinpoint Weak Chapters & Negative Marking Trends",
-    content: "Transform raw test attempts into clear score improvement plans. Pinpoint exactly which sub-topics leak marks and get personalized recovery quizzes."
+    content: "Transform raw test attempts into clear score improvement plans for NEET 2027. Pinpoint exactly which sub-topics leak marks and get personalized recovery quizzes."
   },
   {
     path: "/neet-formula-cards",
     title: "NEET Formula Cards: Physics, Chemistry & Biology Rapid Revision | NEETFORGE",
-    description: "Review all essential NEET formulas, constants, and reaction mechanisms with digital high-yield formula flashcards designed for rapid pre-test recall.",
+    description: "Review all essential NEET 2027 formulas, constants, and reactions with bilingual EN/HI digital flashcards designed for rapid recall and spaced repetition.",
     canonical: "https://neetforge.in/neet-formula-cards",
     h1: "NEET Formula Cards: Physics, Chemistry & Biology Rapid Revision",
-    content: "High-yield digital formula flashcards covering Mechanics, Electrodynamics, Organic Named Reactions, Physical Chemistry formulas, and Biology diagrams."
+    content: "High-yield digital formula flashcards covering Mechanics, Electrodynamics, Organic Named Reactions, Physical Chemistry formulas, and Biology diagrams for NEET 2027."
   },
   {
     path: "/neet-revision",
-    title: "NEET Revision System (NeuronZ): Spaced Repetition for 650+ Score | NEETFORGE",
-    description: "Beat the Ebbinghaus forgetting curve. NEETFORGE's NeuronZ revision algorithm automatically schedules question reviews at optimal intervals for permanent retention.",
+    title: "NEET Revision System (NeuronZ): Spaced Repetition for 650+ Score in NEET 2027 | NEETFORGE",
+    description: "Beat the Ebbinghaus forgetting curve for NEET 2027. NeuronZ 7-level spaced repetition algorithm automatically schedules reviews at optimal intervals for permanent retention.",
     canonical: "https://neetforge.in/neet-revision",
-    h1: "NEET Revision System (NeuronZ): Spaced Repetition for 650+ Score",
+    h1: "NEET Revision System (NeuronZ): Spaced Repetition for 650+ Score in NEET 2027",
     content: "Spaced repetition engineered specifically for medical aspirants. Never forget complex organic pathways or genetics formulas again."
   },
   {
@@ -206,7 +211,7 @@ const routes = [
     title: "NEETFORGE FAQ — All Your NEET Prep & Subscription Questions Answered | NEETFORGE",
     description: "Frequently asked questions regarding NEETFORGE daily practice problems, NTA mock tests, AI score analysis, pro subscriptions, and platform access.",
     canonical: "https://neetforge.in/faq",
-    h1: "Frequently Asked Questions on NEETFORGE & NEET 2025 Preparation",
+    h1: "Frequently Asked Questions on NEETFORGE & NEET 2027 Preparation",
     content: "Find quick answers to common questions about test series patterns, free tier access, subscription cancellation, and mobile app availability.",
     schema: faqSchema,
     faqs: faqs
@@ -251,7 +256,11 @@ for (const route of routes) {
 
   if (route.schema) {
     const schemaBlock = `<script type="application/ld+json" id="route-schema-jsonld">${JSON.stringify(route.schema)}</script>`;
-    html = html.replace("</head>", `  ${schemaBlock}\n</head>`);
+    if (html.includes('id="route-schema-jsonld"')) {
+      html = html.replace(/<script type="application\/ld\+json" id="route-schema-jsonld">[\s\S]*?<\/script>/i, schemaBlock);
+    } else {
+      html = html.replace("</head>", `  ${schemaBlock}\n</head>`);
+    }
   }
 
   let semanticDom = `
