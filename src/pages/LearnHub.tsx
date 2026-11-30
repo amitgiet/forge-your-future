@@ -337,7 +337,7 @@ export default function LearnHub() {
           ? currRes.value.data.data
           : [];
         list
-          .filter((item) => !item.isHidden)
+          .filter((item) => !item.isHidden && !/\bLECTURE\s+VIDEOS?\b/i.test(item._id) && item.type !== 'video')
           .sort((a, b) => (a.order ?? 999) - (b.order ?? 999))
           .forEach((item, index) => {
             const key = normalizeChapterKey(item._id);
