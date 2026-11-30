@@ -25,7 +25,7 @@ export interface LastChapterRef {
 export type ActiveClassFilter = 11 | 12 | 'all';
 
 export interface StudyContextState {
-  version: 1;
+  version: 2;
   activeSubject: CanonicalSubject;
   activeBioSub: BioSubFilter;
   activeClass: ActiveClassFilter;
@@ -45,8 +45,8 @@ export interface StudyContextValue {
 }
 
 const DEFAULT_STUDY_STATE: StudyContextState = {
-  version: 1,
-  activeSubject: 'biology',
+  version: 2,
+  activeSubject: 'physics',
   activeBioSub: 'all',
   activeClass: 'all',
   lastChapterBySubject: {},
@@ -87,14 +87,14 @@ const readStudyContextFromStorage = (): StudyContextState => {
     if (!raw) return DEFAULT_STUDY_STATE;
 
     const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || parsed.version !== 1) {
+    if (!parsed || typeof parsed !== 'object' || parsed.version !== 2) {
       return DEFAULT_STUDY_STATE;
     }
 
     const normalizedSubject = normalizeSubject(
       typeof parsed.activeSubject === 'string' ? parsed.activeSubject : null,
     );
-    const activeSubject: CanonicalSubject = normalizedSubject.subject ?? 'biology';
+    const activeSubject: CanonicalSubject = normalizedSubject.subject ?? 'physics';
     const rawBioSub = isBioSubFilter(parsed.activeBioSub) ? parsed.activeBioSub : 'all';
     const activeBioSub: BioSubFilter =
       activeSubject === 'biology' ? rawBioSub : 'all';
@@ -115,7 +115,7 @@ const readStudyContextFromStorage = (): StudyContextState => {
     }
 
     return {
-      version: 1,
+      version: 2,
       activeSubject,
       activeBioSub,
       activeClass,
