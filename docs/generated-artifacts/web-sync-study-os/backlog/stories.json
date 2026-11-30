@@ -1,0 +1,350 @@
+[
+  {
+    "storyRef": "Story-1",
+    "storyKey": null,
+    "epicRef": "Web Mobile Parity and Unified Study OS Redesign",
+    "title": "Hide Incomplete AI Features and Enforce Test Mode",
+    "description": "Students see only ready navigation tabs and experience Test Mode consistently across curriculum quizzes, weak-area remediation, and topic practice flows.",
+    "userJourney": "1. Student navigates via BottomNav without the incomplete AI tab. 2. Student launches topic or curriculum quizzes. 3. System hides Practice Mode toggles and starts directly in Test Mode.",
+    "uiScreens": [
+      "Bottom Navigation Bar",
+      "Curriculum Browser",
+      "Curriculum Quiz Instructions",
+      "Quiz Start",
+      "Start Topic Revision"
+    ],
+    "designLinks": [],
+    "businessRules": [
+      "The AI bottom navigation tab is hidden until AI features are approved for production release.",
+      "Practice Mode selectors are hidden across Curriculum Browser, Quiz Instructions, Quiz Start, and topic revision entry points.",
+      "All curriculum and topic quizzes default and lock to Test Mode.",
+      "Legacy mathematics subject options are excluded so only Physics, Chemistry, and Biology appear."
+    ],
+    "validationMessages": [
+      "Please select subject and topic"
+    ],
+    "acceptanceCriteria": [
+      "Given an authenticated student views the bottom navigation bar, When navigation items render, Then the AI tab is hidden and Home, Tests, Social, and Profile remain active.",
+      "Given a student opens Curriculum Browser, Quiz Instructions, Quiz Start, or Start Topic Revision, When mode controls render, Then Practice Mode is hidden and sessions start in Test Mode.",
+      "Given a student opens Start Topic Revision, When subjects display, Then only Physics, Chemistry, and Biology appear with mathematics removed."
+    ],
+    "acScenarioIds": [
+      "AC-WS001-01",
+      "AC-WS001-02",
+      "AC-WS001-03"
+    ],
+    "testApproach": "Inspect BottomNav links, launch curriculum and topic quizzes across modes, and confirm mathematics is absent from StartPractice.",
+    "priority": "High",
+    "labels": [
+      "web-sync-study-os",
+      "mobile-parity"
+    ],
+    "dependencies": [],
+    "linkedFRs": [
+      "REQ-WS-001"
+    ],
+    "grooming": {
+      "status": "not-groomed",
+      "lastSyncedAt": null,
+      "changes": []
+    },
+    "version": "1.0"
+  },
+  {
+    "storyRef": "Story-2",
+    "storyKey": null,
+    "epicRef": "Web Mobile Parity and Unified Study OS Redesign",
+    "title": "Add Profile Account Deletion and Hide Pro Upgrade",
+    "description": "Students can permanently delete their account from Profile with confirmation, experience clean English defaults, and no longer see unfinished Razorpay upgrade prompts.",
+    "userJourney": "1. Student opens Profile. 2. Upgrade banners and Razorpay modal triggers are absent. 3. Student taps Delete Account, confirms in dialog, and is logged out cleanly.",
+    "uiScreens": [
+      "Profile Screen",
+      "Delete Account Confirmation Dialog"
+    ],
+    "designLinks": [],
+    "businessRules": [
+      "Unlock Pro and Razorpay checkout banners are hidden from the Profile screen for now.",
+      "Delete Account requires explicit confirmation before calling DELETE /api/v1/auth/account.",
+      "Successful account deletion clears session credentials and redirects the student to the login screen.",
+      "Default application language resolves to English ('en') when no valid language preference is stored."
+    ],
+    "validationMessages": [
+      "Failed to delete account"
+    ],
+    "acceptanceCriteria": [
+      "Given a free-tier student opens Profile, When the page loads, Then Unlock Pro and Razorpay checkout banners are hidden.",
+      "Given a student confirms Delete Account in the confirmation dialog, When the request succeeds, Then the account is deleted, local session state clears, and the student returns to login.",
+      "Given no language preference exists in storage or user profile, When the app initializes, Then the active language defaults to English ('en')."
+    ],
+    "acScenarioIds": [
+      "AC-WS002-01",
+      "AC-WS002-02",
+      "AC-WS002-03"
+    ],
+    "testApproach": "Verify Pro banner removal, test Delete Account confirmation flow with API mock/live call and logout redirect, and verify English default initialization.",
+    "priority": "Critical",
+    "labels": [
+      "web-sync-study-os",
+      "mobile-parity"
+    ],
+    "dependencies": [],
+    "linkedFRs": [
+      "REQ-WS-002"
+    ],
+    "grooming": {
+      "status": "not-groomed",
+      "lastSyncedAt": null,
+      "changes": []
+    },
+    "version": "1.0"
+  },
+  {
+    "storyRef": "Story-3",
+    "storyKey": null,
+    "epicRef": "Web Mobile Parity and Unified Study OS Redesign",
+    "title": "Fix True-False Blank Options, Match Columns, and Test Report",
+    "description": "Students view True/False questions without blank C and D options, interactive side-by-side Match Columns, and crisp Test Reports free of percentile predictions.",
+    "userJourney": "1. Student takes a test with True/False and Match-Column questions. 2. Only valid A/B options and side-by-side columns appear. 3. Student opens Test Report with clean card borders and working Fix links.",
+    "uiScreens": [
+      "NTA Test Player",
+      "Quiz Session Player",
+      "Quiz Results",
+      "Test Report"
+    ],
+    "designLinks": [],
+    "businessRules": [
+      "Trailing empty options are trimmed before rendering so 2-option True/False questions never show blank C or D rows.",
+      "Match-Column questions render List-I and List-II side-by-side in two columns across mobile and desktop screen sizes.",
+      "Test Report omits AIR Prediction, NEET Percentile badges, and Diagnostic Focus Required cards.",
+      "Every Test Report card renders a clean visible border, and Weak Topic Fix buttons route to valid /app paths in Test Mode."
+    ],
+    "validationMessages": [],
+    "acceptanceCriteria": [
+      "Given a True/False question has empty C and D options, When rendered in any test player or Test Report review, Then only options A and B render.",
+      "Given a Match-Column question displays on mobile or desktop viewports, When rendered, Then List-I and List-II align side-by-side in two columns.",
+      "Given a student opens Test Report, When analytics and review cards render, Then AIR Prediction, Percentile, and Diagnostic Focus cards are absent, card borders are crisp, and Fix links route cleanly in Test Mode."
+    ],
+    "acScenarioIds": [
+      "AC-WS003-01",
+      "AC-WS003-02",
+      "AC-WS003-03"
+    ],
+    "testApproach": "Test True/False normalization unit cases, responsive 375px/1280px Match-Column layout, and Test Report rendering and weak-area Fix navigation.",
+    "priority": "Critical",
+    "labels": [
+      "web-sync-study-os",
+      "mobile-parity",
+      "question-rendering"
+    ],
+    "dependencies": [],
+    "linkedFRs": [
+      "REQ-WS-003"
+    ],
+    "grooming": {
+      "status": "not-groomed",
+      "lastSyncedAt": null,
+      "changes": []
+    },
+    "version": "1.0"
+  },
+  {
+    "storyRef": "Story-4",
+    "storyKey": null,
+    "epicRef": "Web Mobile Parity and Unified Study OS Redesign",
+    "title": "Create Subject Normalizer, Study Context, and Standard Pickers",
+    "description": "Students keep consistent Physics, Chemistry, and Biology with Botany/Zoology filtering across routes through normalized subjects, persistent StudyContext, and searchable chapter pickers.",
+    "userJourney": "1. Student picks Biology and Zoology in SubjectContextBar. 2. Student searches and selects a chapter in TaxonomyPopoverOrSheet. 3. Selection persists across page reloads and routes.",
+    "uiScreens": [
+      "Subject Context Bar",
+      "Searchable Taxonomy Picker"
+    ],
+    "designLinks": [],
+    "businessRules": [
+      "Canonical subjects are strictly physics, chemistry, and biology, with progressive bioSub filtering (all, botany, zoology) when biology is active.",
+      "Subject normalization maps Botany/Zoology inputs to canonical biology plus corresponding bioSub and rejects mathematics.",
+      "StudyContext persists activeSubject, activeBioSub, activeClass, and lastChapterBySubject in localStorage.",
+      "SubjectContextBar uses Physics Blue, Chemistry Amber, and Biology Emerald color tokens with optional All/General toggle.",
+      "TaxonomyPopoverOrSheet provides instant search filtering for chapters and classes across mobile and desktop screens."
+    ],
+    "validationMessages": [],
+    "acceptanceCriteria": [
+      "Given raw subject variants or chapter keys, When normalized, Then canonical physics, chemistry, or biology plus bioSub values return consistently without mathematics.",
+      "Given a student changes subject, bioSub, class, or chapter, When navigating or reloading, Then StudyContext restores the saved state from localStorage.",
+      "Given SubjectContextBar and TaxonomyPopoverOrSheet render, When Biology is selected, Then Botany/Zoology pills expand and search filtering narrows chapters immediately."
+    ],
+    "acScenarioIds": [
+      "AC-WS004-01",
+      "AC-WS004-02",
+      "AC-WS004-03"
+    ],
+    "testApproach": "Unit test subjectNormalizer mappings, verify StudyContext localStorage persistence, and verify SubjectContextBar and TaxonomyPopoverOrSheet interactions.",
+    "priority": "High",
+    "labels": [
+      "web-sync-study-os",
+      "study-os"
+    ],
+    "dependencies": [],
+    "linkedFRs": [
+      "REQ-WS-004"
+    ],
+    "grooming": {
+      "status": "not-groomed",
+      "lastSyncedAt": null,
+      "changes": []
+    },
+    "version": "1.0"
+  },
+  {
+    "storyRef": "Story-5",
+    "storyKey": null,
+    "epicRef": "Web Mobile Parity and Unified Study OS Redesign",
+    "title": "Build Unified Learn Hub Merging Toppers and Chapter Resources",
+    "description": "Students explore NCERT, Notes and Toppers, Formulas, Flashcards, PYQs, and Q-Bank in one chapter workspace while legacy links continue routing smoothly.",
+    "userJourney": "1. Student opens /app/learn. 2. Student picks subject and chapter once. 3. Student switches across all six resource tabs including merged Toppers and PYQ Biology/Botany views.",
+    "uiScreens": [
+      "Unified Learn Hub (/app/learn)",
+      "PYQ Marked NCERT"
+    ],
+    "designLinks": [],
+    "businessRules": [
+      "Learn Hub follows a single hierarchy: SubjectContextBar -> Chapter Picker -> 6 Resource Tabs (NCERT, Notes & Toppers, Formulas, Flashcards, PYQs, Q-Bank).",
+      "Notes & Toppers merges chapter-resources endpoints and curriculum reactions via Promise.allSettled so one endpoint failure never blocks available items.",
+      "PYQ biology data maps cleanly under canonical biology with Botany and Zoology sub-filters instead of mislabeling biology as botany.",
+      "Legacy study routes (/app/curriculum-browser, /app/formula-cards, /app/pyq-marked-ncert, /app/toppers-essentials, /app/ncert-search) remain functional or deep-link cleanly."
+    ],
+    "validationMessages": [
+      "No chapter resources available for this selection."
+    ],
+    "acceptanceCriteria": [
+      "Given a student opens /app/learn, When choosing a subject and chapter, Then all six resource tabs load in place without losing chapter selection.",
+      "Given Notes & Toppers loads when one backend source fails, When Promise.allSettled completes, Then the healthy source renders normally without crashing the page.",
+      "Given a student views PYQs for Biology, When toggling All Biology, Botany, or Zoology, Then Botany and Zoology topics filter accurately and legacy routes still work."
+    ],
+    "acScenarioIds": [
+      "AC-WS005-01",
+      "AC-WS005-02",
+      "AC-WS005-03"
+    ],
+    "testApproach": "Verify /app/learn 6-tab switching, Promise.allSettled partial failure handling, Biology/Botany/Zoology PYQ mapping, and legacy route continuity.",
+    "priority": "High",
+    "labels": [
+      "web-sync-study-os",
+      "study-os"
+    ],
+    "dependencies": [
+      "Story-4"
+    ],
+    "linkedFRs": [
+      "REQ-WS-005"
+    ],
+    "grooming": {
+      "status": "not-groomed",
+      "lastSyncedAt": null,
+      "changes": []
+    },
+    "version": "1.0"
+  },
+  {
+    "storyRef": "Story-6",
+    "storyKey": null,
+    "epicRef": "Web Mobile Parity and Unified Study OS Redesign",
+    "title": "Declutter Home Dashboard and Wire Typed Study Deep-Links",
+    "description": "Students land on a focused Study OS Dashboard featuring Mastery Hero, today's 1-tap Study Plan resume, Daily DPP, four actions, and Learn entry.",
+    "userJourney": "1. Student opens Dashboard. 2. Student sees Mastery Hero, 1-Tap Study Plan Resume, Daily DPP, four core actions, and Learn banner. 3. Tapping resume or Study Plan tasks opens exact subject and chapter in Test Mode.",
+    "uiScreens": [
+      "Home Dashboard",
+      "Study Planner"
+    ],
+    "designLinks": [],
+    "businessRules": [
+      "Dashboard removes Today's Progress, redundant Streak/Score/Rank clutter cards, Scorecard AI Scan, AI Quiz Generator, and AI Tutor tiles.",
+      "Dashboard displays Mastery Hero, Today's Study Plan 1-Tap Resume Card, Daily DPP, four core quick actions (Tests, Revision, Analytics, Doubts), and an Explore All Chapters Learn banner.",
+      "All Dashboard and Study Planner navigation targets use valid /app/... routes.",
+      "StudyPlan and Dashboard 1-Tap Resume pass typed { subject, chapterId, mode: 'test' } deep-link parameters."
+    ],
+    "validationMessages": [],
+    "acceptanceCriteria": [
+      "Given a student opens /app/dashboard, When the screen renders, Then Today's Progress, extra Streak/Score/Rank clutter, Scorecard AI Scan, AI Quiz, and AI Tutor tiles are hidden.",
+      "Given /app/dashboard renders, When inspecting cards and actions, Then Mastery Hero, Today's Study Plan 1-Tap Resume Card, Daily DPP, 4 valid quick actions, and Explore All Chapters Learn banner appear.",
+      "Given a student clicks a Study Plan task CTA or Dashboard 1-Tap Resume, When navigation triggers, Then target /app/learn or /app/tests opens with { subject, chapterId, mode } pre-selected."
+    ],
+    "acScenarioIds": [
+      "AC-WS006-01",
+      "AC-WS006-02",
+      "AC-WS006-03"
+    ],
+    "testApproach": "Verify Dashboard card hierarchy, confirm zero broken relative routes, and verify typed deep-link query/state handoff from Dashboard and StudyPlanner.",
+    "priority": "High",
+    "labels": [
+      "web-sync-study-os",
+      "mobile-parity",
+      "study-os"
+    ],
+    "dependencies": [
+      "Story-1",
+      "Story-4",
+      "Story-5"
+    ],
+    "linkedFRs": [
+      "REQ-WS-006"
+    ],
+    "grooming": {
+      "status": "not-groomed",
+      "lastSyncedAt": null,
+      "changes": []
+    },
+    "version": "1.0"
+  },
+  {
+    "storyRef": "Story-7",
+    "storyKey": null,
+    "epicRef": "Web Mobile Parity and Unified Study OS Redesign",
+    "title": "Sync Secondary Study Pages with Context and Searchable Pickers",
+    "description": "Students use searchable pickers and synchronized Physics, Chemistry, and Biology context across NCERT Search, Tests, Revision, Analytics, Doubts, and Learning Paths.",
+    "userJourney": "1. Student selects Physics in Tests or NCERT Search. 2. Student picks chapters via searchable picker instead of native select. 3. Analytics, Doubts, and Revision automatically reflect Physics.",
+    "uiScreens": [
+      "NCERT Search",
+      "Test Series",
+      "Analytics",
+      "Doubt Forum",
+      "Revision",
+      "Quiz Start",
+      "Create Learning Path"
+    ],
+    "designLinks": [],
+    "businessRules": [
+      "Plain HTML select dropdowns on NCERT Search and Test Series are replaced by SubjectContextBar and searchable TaxonomyPopoverOrSheet.",
+      "Tests, Analytics, Doubts, Revision, QuizStart, and NCERTSearch read and update shared StudyContext.",
+      "CreateLearningPath and secondary pickers normalize subjects to physics, chemistry, and biology without mathematics."
+    ],
+    "validationMessages": [],
+    "acceptanceCriteria": [
+      "Given a student opens NCERT Search, Test Series, or Quiz Start, When filtering by subject, class, or chapter, Then SubjectContextBar and searchable TaxonomyPopoverOrSheet replace plain HTML select inputs.",
+      "Given a student switches activeSubject in StudyContext, When opening Tests, Analytics, Doubts, or Revision, Then each page initializes and updates in sync with StudyContext.",
+      "Given a student opens Create Learning Path, When selecting subjects, Then only canonical Physics, Chemistry, and Biology options appear."
+    ],
+    "acScenarioIds": [
+      "AC-WS007-01",
+      "AC-WS007-02"
+    ],
+    "testApproach": "Verify plain select removal, test cross-route StudyContext synchronization across all seven secondary pages, and verify CreateLearningPath subjects.",
+    "priority": "Medium",
+    "labels": [
+      "web-sync-study-os",
+      "study-os"
+    ],
+    "dependencies": [
+      "Story-1",
+      "Story-4"
+    ],
+    "linkedFRs": [
+      "REQ-WS-007"
+    ],
+    "grooming": {
+      "status": "not-groomed",
+      "lastSyncedAt": null,
+      "changes": []
+    },
+    "version": "1.0"
+  }
+]

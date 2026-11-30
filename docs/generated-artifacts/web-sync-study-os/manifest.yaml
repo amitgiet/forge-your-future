@@ -1,0 +1,26 @@
+version: "1.0"
+specId: "SPEC-20261129-001"
+feature: "Web Mobile Parity & Study OS Redesign"
+featureSlug: "web-sync-study-os"
+status: development-package-ready
+generatedAt: "2026-11-29T10:05:00Z"
+artifacts:
+  requirements.md:          { path: "requirements.md", version: "1.0" }
+  functional-acceptance.md: { path: "acceptance/functional-acceptance.md", version: "1.0" }
+  technical-acceptance.md:  { path: "acceptance/technical-acceptance.md", version: "1.0" }
+  traceability.md:          { path: "acceptance/traceability.md", version: "1.0" }
+  architecture.md:          { path: "architecture/architecture.md", version: "1.0" }
+  epic.json:                { path: "backlog/epic.json", version: "1.0" }
+  stories.json:             { path: "backlog/stories.json", version: "1.0" }
+  subtasks.json:            { path: "backlog/subtasks.json", version: "1.0" }
+  dev-summary.md:           { path: "planning/dev-summary.md", version: "1.0" }
+  STOPS-before-code.md:     { path: "planning/STOPS-before-code.md", version: "1.0" }
+  tasks.md:                 { path: "planning/tasks.md", version: "1.1" }
+publish:
+  local:      complete
+  jira:       skipped  # Local pipeline batch — Jira disabled by workflow instructions
+  confluence: skipped  # Local pipeline batch — Confluence disabled by workflow instructions
+approvedAt: "2026-11-29T09:55:15Z"
+approvedBy: "local-pipeline-batch"
+publishedAt: null
+lastGroomingSyncAt: null

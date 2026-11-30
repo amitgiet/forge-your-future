@@ -1,0 +1,34 @@
+{
+  "specId": "SPEC-20261129-001",
+  "featureName": "Web Mobile Parity & Study OS Redesign",
+  "featureSlug": "web-sync-study-os",
+  "version": "1.0",
+  "status": "stories-ready",
+  "createdAt": "2026-11-29T09:55:15Z",
+  "author": "planning-agent",
+  "sourceType": "codebase-audit",
+  "sourceUrl": "forge-your-future + client-app-v2",
+  "publishProfile": "local-only",
+  "artifacts": [
+    "requirements.md",
+    "acceptance/functional-acceptance.md",
+    "backlog/epic.json",
+    "backlog/stories.json",
+    "planning/tasks.md",
+    "planning/stories/story-1..7/story.md"
+  ],
+  "jiraEpicKey": null,
+  "jiraStoryKeys": {
+    "Story-1": null,
+    "Story-2": null,
+    "Story-3": null,
+    "Story-4": null,
+    "Story-5": null,
+    "Story-6": null,
+    "Story-7": null
+  },
+  "confluenceUrls": {},
+  "approvedAt": "2026-11-29T09:55:15Z",
+  "publishedAt": null,
+  "lastGroomingSyncAt": null
+}

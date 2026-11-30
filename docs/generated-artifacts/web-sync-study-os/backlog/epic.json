@@ -1,0 +1,29 @@
+{
+  "epicKey": null,
+  "title": "Web Mobile Parity and Unified Study OS Redesign",
+  "description": "Synchronizes the NEETFORGE React web app with mobile launch parity and introduces the unified Study OS architecture featuring persistent Subject Context, searchable pickers, a 6-tab Learn Hub, and a decluttered Dashboard.",
+  "problemStatement": "The React web app still exposes unfinished AI/Razorpay surfaces, Practice Mode splits, blank True/False options C and D, stacked Match-Column tables, percentile clutter on Test Reports, Biology vs Botany mapping bugs, plain select dropdowns, and fragmented study routes.",
+  "businessValue": "Students experience identical launch-ready quality across mobile and web while navigating Physics, Chemistry, and Biology chapters seamlessly from one unified Study OS workspace.",
+  "successMetrics": [
+    "100% of incomplete AI tabs, Razorpay upgrade banners, Practice Mode toggles, and percentile predictions hidden from student navigation.",
+    "0 blank C/D options on True/False questions and 100% side-by-side 2-column Match-Column rendering across players and reports.",
+    "100% of Profile account deletion, language default ('en'), and PYQ Biology/Botany mappings verified against backend contracts.",
+    "All 6 study resource tabs accessible under /app/learn with persistent StudyContext and searchable taxonomy pickers."
+  ],
+  "outOfScope": [
+    "Backend API modifications in core-api-v2",
+    "External production credentials (Firebase, Android keystore, Razorpay live keys)",
+    "Re-enabling Razorpay checkout or AI Tutor / AI Quiz Generator features",
+    "Public marketing pages under src/marketing/"
+  ],
+  "requirementsRef": "docs/generated-artifacts/web-sync-study-os/requirements.md",
+  "designRef": "",
+  "priority": "Critical",
+  "labels": [
+    "web-sync-study-os",
+    "mobile-parity",
+    "study-os"
+  ],
+  "specId": "SPEC-20261129-001",
+  "version": "1.0"
+}

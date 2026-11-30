@@ -1,0 +1,172 @@
+[
+  {
+    "storyRef": "Story-1",
+    "batch": 1,
+    "subtasks": [
+      {
+        "id": "ST-1-FE-1",
+        "discipline": "frontend",
+        "title": "Hide AI tab in BottomNav and enforce Test Mode across CurriculumBrowser, CurriculumQuizInstructions, QuizStart, and StartPractice",
+        "files": [
+          "src/components/BottomNav.tsx",
+          "src/pages/CurriculumBrowser.tsx",
+          "src/pages/CurriculumQuizInstructions.tsx",
+          "src/pages/QuizStart.tsx",
+          "src/pages/StartPractice.tsx"
+        ]
+      },
+      {
+        "id": "ST-1-QA-1",
+        "discipline": "qa",
+        "title": "Verify AI nav removal, Test Mode lock, and mathematics removal",
+        "acIds": ["AC-WS001-01", "AC-WS001-02", "AC-WS001-03"]
+      }
+    ]
+  },
+  {
+    "storyRef": "Story-2",
+    "batch": 1,
+    "subtasks": [
+      {
+        "id": "ST-2-FE-1",
+        "discipline": "frontend",
+        "title": "Add auth.deleteAccount, hide Pro/Razorpay in Profile with AlertDialog deletion, and enforce 'en' language parity across LanguageContext and AuthContext",
+        "files": [
+          "src/lib/apiService.ts",
+          "src/pages/Profile.tsx",
+          "src/contexts/LanguageContext.tsx",
+          "src/contexts/AuthContext.tsx"
+        ]
+      },
+      {
+        "id": "ST-2-QA-1",
+        "discipline": "qa",
+        "title": "Verify Pro hiding, Delete Account confirmation/logout cleanup, and English default parity",
+        "acIds": ["AC-WS002-01", "AC-WS002-02", "AC-WS002-03"]
+      }
+    ]
+  },
+  {
+    "storyRef": "Story-3",
+    "batch": 1,
+    "subtasks": [
+      {
+        "id": "ST-3-FE-1",
+        "discipline": "frontend",
+        "title": "Port trimTrailingEmptyOptions, enforce side-by-side Match-Column 2-column layout, and clean up TestReport cards and Fix links",
+        "files": [
+          "src/lib/questionNormalization.ts",
+          "src/components/questions/MatchColumnRenderer.tsx",
+          "src/components/QuestionRenderer.tsx",
+          "src/components/NTATestPlayer.tsx",
+          "src/components/QuizPlayer.tsx",
+          "src/pages/QuizSession.tsx",
+          "src/pages/QuizResults.tsx",
+          "src/pages/TestReport.tsx"
+        ]
+      },
+      {
+        "id": "ST-3-QA-1",
+        "discipline": "qa",
+        "title": "Verify True/False blank option trimming, 375px/1280px Match-Column 2-col layout, and TestReport parity",
+        "acIds": ["AC-WS003-01", "AC-WS003-02", "AC-WS003-03"]
+      }
+    ]
+  },
+  {
+    "storyRef": "Story-4",
+    "batch": 1,
+    "subtasks": [
+      {
+        "id": "ST-4-FE-1",
+        "discipline": "frontend",
+        "title": "Create subjectNormalizer, StudyContext, SubjectContextBar, TaxonomyPopoverOrSheet, and wire StudyProvider in App.tsx",
+        "files": [
+          "src/utils/subjectNormalizer.ts",
+          "src/contexts/StudyContext.tsx",
+          "src/components/study/SubjectContextBar.tsx",
+          "src/components/study/TaxonomyPopoverOrSheet.tsx",
+          "src/App.tsx"
+        ]
+      },
+      {
+        "id": "ST-4-QA-1",
+        "discipline": "qa",
+        "title": "Verify subject normalization, StudyContext localStorage persistence, and picker interactions",
+        "acIds": ["AC-WS004-01", "AC-WS004-02", "AC-WS004-03"]
+      }
+    ]
+  },
+  {
+    "storyRef": "Story-5",
+    "batch": 2,
+    "subtasks": [
+      {
+        "id": "ST-5-FE-1",
+        "discipline": "frontend",
+        "title": "Build LearnHub (/app/learn) with Promise.allSettled Dual Toppers merge, fix PYQ biology/botany mapping, and bridge legacy routes",
+        "files": [
+          "src/pages/LearnHub.tsx",
+          "src/pages/PYQMarkedNCERT.tsx",
+          "src/pages/ToppersEssentials.tsx",
+          "src/pages/FormulaCards.tsx",
+          "src/App.tsx"
+        ]
+      },
+      {
+        "id": "ST-5-QA-1",
+        "discipline": "qa",
+        "title": "Verify 6-tab LearnHub, Promise.allSettled resilience, Biology/Botany/Zoology PYQ filter, and legacy routes",
+        "acIds": ["AC-WS005-01", "AC-WS005-02", "AC-WS005-03"]
+      }
+    ]
+  },
+  {
+    "storyRef": "Story-7",
+    "batch": 2,
+    "subtasks": [
+      {
+        "id": "ST-7-FE-1",
+        "discipline": "frontend",
+        "title": "Replace native selects with TaxonomyPopoverOrSheet and sync StudyContext across secondary study pages",
+        "files": [
+          "src/pages/NCERTSearch.tsx",
+          "src/pages/TestSeries.tsx",
+          "src/pages/Analytics.tsx",
+          "src/pages/DoubtForum.tsx",
+          "src/pages/Revision.tsx",
+          "src/pages/QuizStart.tsx",
+          "src/pages/CreateLearningPath.tsx"
+        ]
+      },
+      {
+        "id": "ST-7-QA-1",
+        "discipline": "qa",
+        "title": "Verify native select removal, cross-page StudyContext sync, and canonical subjects in CreateLearningPath",
+        "acIds": ["AC-WS007-01", "AC-WS007-02"]
+      }
+    ]
+  },
+  {
+    "storyRef": "Story-6",
+    "batch": 3,
+    "subtasks": [
+      {
+        "id": "ST-6-FE-1",
+        "discipline": "frontend",
+        "title": "Declutter Dashboard, wire typed StudyPlanner deep-links, and add Learn tab to BottomNav",
+        "files": [
+          "src/pages/Dashboard.tsx",
+          "src/pages/StudyPlanner.tsx",
+          "src/components/BottomNav.tsx"
+        ]
+      },
+      {
+        "id": "ST-6-QA-1",
+        "discipline": "qa",
+        "title": "Verify Dashboard declutter hierarchy, Learn BottomNav tab, and typed deep-links",
+        "acIds": ["AC-WS006-01", "AC-WS006-02", "AC-WS006-03"]
+      }
+    ]
+  }
+]
