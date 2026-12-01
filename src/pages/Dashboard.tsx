@@ -3,6 +3,7 @@ import {
   BookMarked,
   BookOpen,
   Brain,
+  BarChart3,
   Flame,
   Target,
   Zap,
@@ -249,7 +250,7 @@ const Dashboard = () => {
                       <BookMarked className="w-4 h-4" />
                     </div>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-[#2563EB] dark:text-blue-300 border border-blue-200/80 dark:border-blue-800/50">
-                      PCM
+                      PCB
                     </span>
                   </div>
                   <div className="text-xs font-bold text-foreground mt-2.5">Formulas</div>
@@ -297,20 +298,20 @@ const Dashboard = () => {
                 <motion.button
                   type="button"
                   variants={fadeUp}
-                  onClick={() => navigate('/app/revision')}
+                  onClick={() => navigate('/app/analytics')}
                   className="bg-white dark:bg-card p-3.5 rounded-[16px] border border-[#E2E8F0] dark:border-border shadow-sm text-left hover:border-[#2563EB]/60 transition-colors"
                   whileTap={{ scale: 0.98 }}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-[#059669] dark:text-emerald-400 flex items-center justify-center">
-                      <Brain className="w-4 h-4" />
+                      <BarChart3 className="w-4 h-4" />
                     </div>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-[#059669] dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800/50">
-                      {dueCount} due
+                      {userStats.overallAccuracy}% acc
                     </span>
                   </div>
-                  <div className="text-xs font-bold text-foreground mt-2.5">NeuronZ Revision</div>
-                  <div className="text-[11px] text-muted-foreground">Spaced Repetition</div>
+                  <div className="text-xs font-bold text-foreground mt-2.5">Analytics</div>
+                  <div className="text-[11px] text-muted-foreground">Performance Insights</div>
                 </motion.button>
               </div>
             </motion.div>

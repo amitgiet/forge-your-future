@@ -181,6 +181,13 @@ const scoreTone = (value: number) => {
   return 'text-destructive';
 };
 
+const barColor = (accuracy: number) => {
+  if (accuracy >= 80) return 'bg-emerald-500';
+  if (accuracy >= 60) return 'bg-blue-500';
+  if (accuracy >= 40) return 'bg-amber-500';
+  return 'bg-red-500';
+};
+
 const chapterTone = (accuracy: number) => {
   if (accuracy >= 80) return 'text-emerald-600 dark:text-emerald-400';
   if (accuracy >= 60) return 'text-primary';
@@ -198,6 +205,7 @@ export default function TestReport() {
   const [reviewQuestions, setReviewQuestions] = useState<any[]>([]);
   const [filterStatus, setFilterStatus] = useState<'all' | 'incorrect' | 'skipped' | 'correct'>('all');
   const [filterSubject, setFilterSubject] = useState<'all' | string>('all');
+  const [showAllChapters, setShowAllChapters] = useState(false);
   const returnTo: string | null = (location.state as any)?.returnTo ?? null;
   const rawReturnLabel: string | undefined = (location.state as any)?.returnLabel;
   const returnLabel: string =
@@ -484,7 +492,9 @@ export default function TestReport() {
       }))
       .sort((a, b) => a.accuracy - b.accuracy);
 
+    // Only chapters that are genuinely weak: the fallback list is every chapter, so a 100% chapter could be labelled "weak".
     const weakTopics = (attempt.weakAreas?.length ? attempt.weakAreas : chapterBreakdown)
+      .filter((item: any) => Number(item.accuracy ?? 0) < 60)
       .slice(0, 6)
       .map((item: any) => ({
         chapter: String(item.chapter || 'General'),
@@ -495,7 +505,7 @@ export default function TestReport() {
 
     const strongTopics = [...chapterBreakdown]
       .sort((a, b) => b.accuracy - a.accuracy)
-      .filter((item) => item.total > 0)
+      .filter((item) => item.total > 0 && item.accuracy >= 70)
       .slice(0, 6)
       .map((item) => ({
         chapter: item.chapter,
@@ -932,7 +942,6 @@ export default function TestReport() {
   const scorePercent = Number(results?.percentage ?? 0);
   const scoreColor = scoreTone(scorePercent);
   const summaryCards = [
-    { icon: Target, label: 'Total Questions', value: results?.totalQuestions ?? 0, tone: 'text-primary' },
     { icon: CheckCircle, label: 'Correct', value: results?.correct ?? 0, tone: 'text-emerald-600' },
     { icon: XCircle, label: 'Incorrect', value: results?.incorrect ?? 0, tone: 'text-destructive' },
     { icon: AlertCircle, label: 'Skipped', value: results?.skipped ?? 0, tone: 'text-amber-500' },
@@ -1239,16 +1248,17 @@ export default function TestReport() {
         </motion.div>
 
         {analytics && (
-          <motion.div {...anim(0.08)} className="grid grid-cols-1 gap-4 xl:grid-cols-[1.15fr_0.85fr]">
+          <motion.div {...anim(0.08)} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {/* ── Outcome: one donut, one legend ── */}
             <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm overflow-hidden min-w-0">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center gap-2">
                   <PieChartIcon className="w-4 h-4 text-[#2563EB]" />
-                  Attempt Outcome
+                  How your answers split
                 </CardTitle>
               </CardHeader>
-              <CardContent className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_0.9fr] items-center min-w-0">
-                <div className="relative min-w-0 flex items-center justify-center">
+              <CardContent className="flex items-center gap-4 min-w-0">
+                <div className="relative shrink-0">
                   <ChartContainer
                     config={{
                       Correct: { label: 'Correct', color: OUTCOME_COLORS[0] },
@@ -1256,15 +1266,15 @@ export default function TestReport() {
                       Skipped: { label: 'Skipped', color: OUTCOME_COLORS[2] },
                       Partial: { label: 'Partial', color: OUTCOME_COLORS[3] },
                     }}
-                    className="h-[210px] w-full max-w-[260px] mx-auto"
+                    className="h-[150px] w-[150px]"
                   >
                     <PieChart>
                       <Pie
                         data={analytics.outcomeChartData}
                         dataKey="value"
                         nameKey="name"
-                        innerRadius={56}
-                        outerRadius={82}
+                        innerRadius={42}
+                        outerRadius={64}
                         paddingAngle={analytics.outcomeChartData.length > 1 ? 3 : 0}
                         strokeWidth={0}
                       >
@@ -1276,114 +1286,36 @@ export default function TestReport() {
                     </PieChart>
                   </ChartContainer>
                   <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-                    <span className="text-xl font-extrabold text-foreground leading-none">{results?.totalQuestions ?? 0}</span>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mt-1">Questions</span>
+                    <span className="text-lg font-extrabold text-foreground leading-none">{results?.totalQuestions ?? 0}</span>
+                    <span className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground mt-0.5">Questions</span>
                   </div>
                 </div>
-
-                <div className="space-y-2.5 min-w-0">
-                  {analytics.outcomeChartData.map((item) => (
-                    <div key={item.name} className="flex items-center justify-between rounded-xl border border-[#E2E8F0] dark:border-border bg-[#F8FAFC] dark:bg-muted/30 px-3 py-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: item.fill }} />
-                        <span className="text-sm font-medium text-foreground truncate">{item.name}</span>
+                <div className="flex-1 space-y-2 min-w-0">
+                  {analytics.outcomeChartData.map((item) => {
+                    const pct = (results?.totalQuestions ?? 0) > 0 ? Math.round((item.value / (results?.totalQuestions ?? 1)) * 100) : 0;
+                    return (
+                      <div key={item.name} className="flex items-center justify-between gap-2 text-sm">
+                        <span className="flex items-center gap-2 min-w-0">
+                          <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: item.fill }} />
+                          <span className="text-foreground truncate">{item.name}</span>
+                        </span>
+                        <span className="shrink-0 font-bold text-foreground">
+                          {item.value} <span className="text-[11px] font-medium text-muted-foreground">({pct}%)</span>
+                        </span>
                       </div>
-                      <span className="text-sm font-bold text-foreground shrink-0">{item.value}</span>
-                    </div>
-                  ))}
-                  <div className="rounded-xl border border-[#E2E8F0] dark:border-border bg-blue-50/70 dark:bg-primary/5 px-3 py-2.5 flex items-center justify-between">
-                    <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Accuracy</p>
-                    <p className={`text-xl font-extrabold ${scoreColor}`}>{scorePercent.toFixed(1)}%</p>
-                  </div>
+                    );
+                  })}
                 </div>
               </CardContent>
             </Card>
 
-            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm overflow-hidden min-w-0">
+            {/* ── Time & pace ── */}
+            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm min-w-0">
               <CardHeader className="pb-2">
-                <CardTitle className="text-sm flex items-center gap-2">
-                  <BarChart3 className="w-4 h-4 text-[#2563EB]" />
-                  Subject Performance
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4 min-w-0">
-                <ChartContainer
-                  config={{
-                    accuracy: { label: 'Accuracy %', color: '#2563eb' },
-                  }}
-                  className="h-[230px] w-full min-w-0"
-                >
-                  <BarChart data={analytics.subjectChartData}>
-                    <CartesianGrid vertical={false} />
-                    <XAxis dataKey="subject" tickLine={false} axisLine={false} />
-                    <YAxis domain={[0, 100]} tickLine={false} axisLine={false} width={30} />
-                    <ChartTooltip content={<ChartTooltipContent />} />
-                    <Bar dataKey="accuracy" radius={[8, 8, 0, 0]} fill="var(--color-accuracy)" />
-                  </BarChart>
-                </ChartContainer>
-
-                <div className="space-y-3">
-                  {analytics.subjectInsights.map((item) => (
-                    <div key={item.subject} className="rounded-xl border border-border bg-muted/30 p-3 space-y-2.5">
-                      <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5 min-w-0">
-                          <span className="text-base select-none">{item.emoji}</span>
-                          <p className="text-sm font-bold text-foreground truncate">{item.subject}</p>
-                        </div>
-                        <div className="flex items-center gap-2 shrink-0">
-                          <span className="text-xs font-bold text-primary">{item.marks} / {item.maxMarks}</span>
-                          <Badge variant="secondary" className="text-[10px] px-1.5 py-0 h-5">Eff {item.efficiencyScore}</Badge>
-                        </div>
-                      </div>
-
-                      <Progress value={item.progressPercent} className="h-1.5" />
-
-                      {/* Responsive 2x2 Sub-Grid */}
-                      <div className="grid grid-cols-2 gap-2">
-                        <div className="rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1.5 flex items-center gap-1.5 min-w-0">
-                          <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 truncate">
-                            +{item.correct * 4} ({item.correct} correct)
-                          </span>
-                        </div>
-
-                        <div className="rounded-lg border border-destructive/25 bg-destructive/10 px-2.5 py-1.5 flex items-center gap-1.5 min-w-0">
-                          <XCircle className="w-3.5 h-3.5 text-destructive shrink-0" />
-                          <span className="text-xs font-semibold text-destructive truncate">
-                            -{item.incorrect} ({item.incorrect} wrong)
-                          </span>
-                        </div>
-
-                        <div className="rounded-lg border border-amber-500/25 bg-amber-500/10 px-2.5 py-1.5 flex items-center gap-1.5 min-w-0">
-                          <AlertCircle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
-                          <span className="text-xs font-semibold text-amber-600 dark:text-amber-400 truncate">
-                            {item.skipped} skipped
-                          </span>
-                        </div>
-
-                        <div className="rounded-lg border border-primary/25 bg-primary/10 px-2.5 py-1.5 flex items-center gap-1.5 min-w-0">
-                          <Target className="w-3.5 h-3.5 text-primary shrink-0" />
-                          <span className="text-xs font-bold text-foreground truncate">
-                            {Math.round(item.accuracy)}% • {Math.round(item.avgTime || 0)}s
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </motion.div>
-        )}
-
-        {analytics && (
-          <motion.div {...anim(0.14)} className="grid gap-4 lg:grid-cols-[1fr_1fr_0.9fr]">
-            <Card className="border border-border">
-              <CardHeader className="pb-2">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <CardTitle className="text-sm flex items-center gap-2">
-                    <Timer className="w-4 h-4 text-primary" />
-                    Time & Pace Analysis
+                    <Timer className="w-4 h-4 text-[#2563EB]" />
+                    Time &amp; pace
                   </CardTitle>
                   {(analytics.bookmarked > 0 || analytics.markedReview > 0) && (
                     <span className="text-[10px] text-muted-foreground">
@@ -1395,195 +1327,184 @@ export default function TestReport() {
                 </div>
               </CardHeader>
               <CardContent className="space-y-3">
-                <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                  <div className="rounded-xl border border-border bg-muted/30 p-2.5 sm:p-3">
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-muted-foreground uppercase">
-                      <Clock className="w-3 h-3 text-sky-500 shrink-0" />
-                      <span className="truncate">Total Time</span>
-                    </div>
-                    <p className="mt-1 text-base sm:text-lg font-bold text-foreground truncate">
-                      {formatDuration(analytics.totalTime)}
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-border bg-muted/30 p-2.5 sm:p-3">
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-muted-foreground uppercase">
-                      <Gauge className="w-3 h-3 text-purple-500 shrink-0" />
-                      <span className="truncate">Avg Speed / Q</span>
-                    </div>
-                    <p className="mt-1 text-base sm:text-lg font-bold text-foreground truncate">
-                      {Math.round(analytics.avgTime)}s
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-2.5 sm:p-3">
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase">
-                      <Zap className="w-3 h-3 text-emerald-500 shrink-0" />
-                      <span className="truncate">Fastest</span>
-                    </div>
-                    <p className="mt-1 text-xs sm:text-sm font-bold text-foreground truncate">
-                      {analytics.fastest ? `${analytics.fastest.label} • ${formatDuration(analytics.fastest.timeSpent)}` : 'N/A'}
-                    </p>
-                  </div>
-                  <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-2.5 sm:p-3">
-                    <div className="flex items-center gap-1.5 text-[10px] sm:text-[11px] font-semibold text-amber-600 dark:text-amber-400 uppercase">
-                      <Timer className="w-3 h-3 text-amber-500 shrink-0" />
-                      <span className="truncate">Slowest</span>
-                    </div>
-                    <p className="mt-1 text-xs sm:text-sm font-bold text-foreground truncate">
-                      {analytics.slowest ? `${analytics.slowest.label} • ${formatDuration(analytics.slowest.timeSpent)}` : 'N/A'}
-                    </p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-
-            <Card className="border border-border">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm flex items-center gap-2">
-                  <Gauge className="w-4 h-4 text-primary" />
-                  Time Efficiency
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                {analytics.subjectInsights.map((item) => (
-                  <div key={`eff-${item.subject}`} className="rounded-xl border border-border bg-muted/30 p-3">
-                    <div className="flex items-center justify-between">
-                      <p className="text-sm font-semibold text-foreground">{item.subject}</p>
-                      <span className="text-sm font-bold text-primary">{item.efficiencyScore}</span>
-                    </div>
-                    <div className="mt-2">
-                      <Progress value={item.efficiencyScore} className="h-2" />
-                    </div>
-                    <div className="mt-2 flex items-center justify-between text-[11px] text-muted-foreground">
-                      <span>{item.accuracy.toFixed(0)}% accuracy</span>
-                      <span>{Math.round(item.avgTime || 0)}s avg</span>
-                    </div>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-
-            <Card className="border border-border">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-primary" />
-                  Over-Time Questions
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {analytics.overTimeQuestions.length > 0 ? analytics.overTimeQuestions.map((item) => (
-                  <div key={`slow-${item.id}`} className="rounded-xl border border-border bg-muted/30 p-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-semibold text-foreground">{item.label}</p>
-                      <span className="text-sm font-bold text-destructive">{formatDuration(item.timeSpent)}</span>
-                    </div>
-                    <p className="mt-1 text-[11px] text-muted-foreground line-clamp-2">{item.question}</p>
-                    <p className="mt-1 text-[11px] text-muted-foreground">{item.subject} • {item.chapter}</p>
-                  </div>
-                )) : (
-                  <div className="rounded-xl border border-border bg-muted/30 p-3 text-sm text-muted-foreground">
-                    No question ran unusually long in this attempt.
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </motion.div>
-        )}
-
-        {analytics && (
-          <motion.div {...anim(0.2)} className="grid gap-4 lg:grid-cols-2">
-            <Card className="border-destructive/20">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm flex items-center gap-2 text-destructive">
-                  <Target className="w-4 h-4" />
-                  Weak Topics
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {analytics.weakTopics.length > 0 ? analytics.weakTopics.map((area) => (
-                  <div key={`weak-${area.subject}-${area.chapter}`} className="flex items-center justify-between bg-destructive/5 rounded-xl p-3">
-                    <div className="flex-1 min-w-0 mr-3">
-                      <p className="text-xs font-semibold text-foreground truncate">{area.chapter}</p>
-                      <p className="text-[10px] text-muted-foreground">
-                        {area.subject} • {area.questionsWrong} wrong • {area.accuracy.toFixed(0)}%
-                      </p>
-                    </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="h-7 text-[10px] flex-shrink-0"
-                      onClick={() =>
-                        navigate(
-                          `/app/start-practice?subject=${encodeURIComponent(area.subject || '')}&topic=${encodeURIComponent(area.chapter || '')}&mode=test`
-                        )
-                      }
-                    >
-                      Fix <ArrowRight className="w-3 h-3 ml-1" />
-                    </Button>
-                  </div>
-                )) : (
-                  <div className="rounded-xl border border-border bg-muted/30 p-3 text-sm text-muted-foreground">
-                    No weak topics were detected in this attempt.
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-
-            <Card className="border-emerald-500/20">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
-                  <BrainCircuit className="w-4 h-4" />
-                  Strong Topics
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2">
-                {analytics.strongTopics.length > 0 ? analytics.strongTopics.map((area) => (
-                  <div key={`strong-${area.subject}-${area.chapter}`} className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-xs font-semibold text-foreground truncate">{area.chapter}</p>
-                      <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">{area.accuracy.toFixed(0)}%</span>
-                    </div>
-                    <p className="mt-1 text-[10px] text-muted-foreground">{area.subject}</p>
-                  </div>
-                )) : (
-                  <div className="rounded-xl border border-border bg-muted/30 p-3 text-sm text-muted-foreground">
-                    Strong topics will show up after more graded questions.
-                  </div>
-                )}
-              </CardContent>
-            </Card>
-          </motion.div>
-        )}
-
-        {analytics?.chapterBreakdown?.length > 0 && (
-          <motion.div {...anim(0.24)}>
-            <Card className="border border-border">
-              <CardHeader className="pb-2">
-                <CardTitle className="text-sm flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-primary" />
-                  Chapter Breakdown
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
-                  {analytics.chapterBreakdown.map((chapter) => (
-                    <div key={`${chapter.subject}-${chapter.chapter}`} className="bg-muted/50 rounded-xl p-3">
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="min-w-0">
-                          <p className="text-xs font-semibold text-foreground truncate">{chapter.chapter}</p>
-                          <p className="text-[10px] text-muted-foreground">{chapter.subject}</p>
-                        </div>
-                        <span className={`text-xs font-bold ${chapterTone(chapter.accuracy)}`}>{chapter.accuracy.toFixed(0)}%</span>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    { label: 'Total time', value: formatDuration(analytics.totalTime), icon: Clock, tone: 'text-sky-500' },
+                    { label: 'Avg per question', value: `${Math.round(analytics.avgTime)}s`, icon: Gauge, tone: 'text-purple-500' },
+                    { label: 'Fastest', value: analytics.fastest ? `${analytics.fastest.label} · ${formatDuration(analytics.fastest.timeSpent)}` : '—', icon: Zap, tone: 'text-emerald-500' },
+                    { label: 'Slowest', value: analytics.slowest ? `${analytics.slowest.label} · ${formatDuration(analytics.slowest.timeSpent)}` : '—', icon: Timer, tone: 'text-amber-500' },
+                  ].map((m) => (
+                    <div key={m.label} className="rounded-xl border border-border bg-muted/30 p-2.5 min-w-0">
+                      <div className="flex items-center gap-1.5 text-[10px] font-semibold text-muted-foreground uppercase">
+                        <m.icon className={`w-3 h-3 shrink-0 ${m.tone}`} />
+                        <span className="truncate">{m.label}</span>
                       </div>
-                      <div className="mt-2">
-                        <Progress value={chapter.accuracy} className="h-2" />
-                      </div>
-                      <div className="mt-2 flex items-center justify-between text-[10px] text-muted-foreground">
-                        <span>{chapter.correct}/{chapter.total} correct</span>
-                        <span>{chapter.incorrect} wrong</span>
-                      </div>
+                      <p className="mt-1 text-sm font-bold text-foreground truncate">{m.value}</p>
                     </div>
                   ))}
                 </div>
+
+                {analytics.overTimeQuestions.length > 0 && (
+                  <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 space-y-2">
+                    <p className="text-xs font-bold text-amber-700 dark:text-amber-400">
+                      ⏱ {analytics.overTimeQuestions.length} question{analytics.overTimeQuestions.length === 1 ? '' : 's'} took unusually long
+                    </p>
+                    {analytics.overTimeQuestions.slice(0, 3).map((item) => (
+                      <div key={`slow-${item.id}`} className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-foreground">{item.label} <span className="font-normal text-muted-foreground">· {item.subject}</span></p>
+                          <p className="text-[11px] text-muted-foreground line-clamp-1">{item.question}</p>
+                        </div>
+                        <span className="text-xs font-bold text-destructive shrink-0">{formatDuration(item.timeSpent)}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </motion.div>
+        )}
+
+        {/* ── By subject: marks, accuracy and speed in one place ── */}
+        {analytics && analytics.subjectInsights.length > 1 && (
+          <motion.div {...anim(0.14)}>
+            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm flex items-center gap-2">
+                  <BarChart3 className="w-4 h-4 text-[#2563EB]" />
+                  Subject-wise performance
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+                {analytics.subjectInsights.map((item) => {
+                  const acc = Math.round(item.accuracy);
+                  return (
+                    <div key={item.subject} className="rounded-xl border border-border bg-muted/30 p-3.5 space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="text-lg select-none">{item.emoji}</span>
+                          <p className="text-sm font-bold text-foreground truncate capitalize">{item.subject}</p>
+                        </div>
+                        <span className={`text-lg font-extrabold ${chapterTone(acc)}`}>{acc}%</span>
+                      </div>
+                      <div className="h-2 rounded-full bg-muted overflow-hidden">
+                        <div className={`h-full rounded-full ${barColor(acc)}`} style={{ width: `${Math.min(100, acc)}%` }} />
+                      </div>
+                      <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+                        <span><span className="font-bold text-foreground">{item.marks}</span> / {item.maxMarks} marks</span>
+                        <span>{Math.round(item.avgTime || 0)}s per question</span>
+                      </div>
+                      <div className="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">✓ {item.correct}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-destructive/10 text-destructive">✗ {item.incorrect}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400">⊘ {item.skipped}</span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </CardContent>
+            </Card>
+          </motion.div>
+        )}
+
+        {/* ── What to do next: weak topics (actionable) + strong chips ── */}
+        {analytics && (analytics.weakTopics.length > 0 || analytics.strongTopics.length > 0) && (
+          <motion.div {...anim(0.2)}>
+            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm flex items-center gap-2">
+                  <Target className="w-4 h-4 text-destructive" />
+                  Work on these next
+                </CardTitle>
+                <p className="text-[11px] text-muted-foreground">Chapters where you lost the most marks. Tap Fix to practise them.</p>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                {analytics.weakTopics.length > 0 ? (
+                  <div className="grid gap-2 md:grid-cols-2">
+                    {analytics.weakTopics.map((area) => (
+                      <div key={`weak-${area.subject}-${area.chapter}`} className="flex items-center justify-between gap-3 bg-destructive/5 border border-destructive/15 rounded-xl p-3">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-xs font-semibold text-foreground truncate">{area.chapter}</p>
+                          <p className="text-[11px] text-muted-foreground">
+                            <span className="capitalize">{area.subject}</span> · {area.questionsWrong} wrong · <span className="font-bold text-destructive">{area.accuracy.toFixed(0)}%</span>
+                          </p>
+                        </div>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="h-8 text-[11px] shrink-0"
+                          onClick={() =>
+                            navigate(
+                              `/app/start-practice?subject=${encodeURIComponent(area.subject || '')}&topic=${encodeURIComponent(area.chapter || '')}&mode=test`
+                            )
+                          }
+                        >
+                          Fix <ArrowRight className="w-3 h-3 ml-1" />
+                        </Button>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-muted-foreground rounded-xl border border-border bg-muted/30 p-3">No clearly weak chapters in this attempt. 🎉</p>
+                )}
+
+                {analytics.strongTopics.length > 0 && (
+                  <div className="pt-3 border-t border-border/60">
+                    <p className="text-[11px] font-semibold text-muted-foreground mb-2 flex items-center gap-1.5">
+                      <BrainCircuit className="w-3.5 h-3.5 text-emerald-500" /> You did well in
+                    </p>
+                    <div className="flex flex-wrap gap-1.5">
+                      {analytics.strongTopics.map((area) => (
+                        <span key={`strong-${area.subject}-${area.chapter}`} className="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+                          {area.chapter} · {area.accuracy.toFixed(0)}%
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </motion.div>
+        )}
+
+        {/* ── All chapters (collapsed by default) ── */}
+        {analytics?.chapterBreakdown?.length > 0 && (
+          <motion.div {...anim(0.24)}>
+            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm">
+              <CardHeader className="pb-2">
+                <CardTitle className="text-sm flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[#2563EB]" />
+                  Chapter breakdown
+                  <span className="text-xs font-normal text-muted-foreground">({analytics.chapterBreakdown.length})</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+                  {(showAllChapters ? analytics.chapterBreakdown : analytics.chapterBreakdown.slice(0, 6)).map((chapter) => (
+                    <div key={`${chapter.subject}-${chapter.chapter}`} className="bg-muted/40 rounded-xl p-3">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <p className="text-xs font-semibold text-foreground truncate">{chapter.chapter}</p>
+                          <p className="text-[10px] text-muted-foreground capitalize">{chapter.subject}</p>
+                        </div>
+                        <span className={`text-xs font-bold ${chapterTone(chapter.accuracy)}`}>{chapter.accuracy.toFixed(0)}%</span>
+                      </div>
+                      <div className="mt-2 h-1.5 rounded-full bg-muted overflow-hidden">
+                        <div className={`h-full rounded-full ${barColor(chapter.accuracy)}`} style={{ width: `${Math.min(100, chapter.accuracy)}%` }} />
+                      </div>
+                      <p className="mt-1.5 text-[10px] text-muted-foreground">{chapter.correct}/{chapter.total} correct · {chapter.incorrect} wrong</p>
+                    </div>
+                  ))}
+                </div>
+                {analytics.chapterBreakdown.length > 6 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllChapters((v) => !v)}
+                    className="w-full pt-1 text-xs font-semibold text-primary hover:underline"
+                  >
+                    {showAllChapters ? 'Show fewer' : `Show all ${analytics.chapterBreakdown.length} chapters`}
+                  </button>
+                )}
               </CardContent>
             </Card>
           </motion.div>

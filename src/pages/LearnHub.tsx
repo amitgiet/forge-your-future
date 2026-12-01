@@ -2289,26 +2289,52 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                             Deck Preview ({Math.min(4, flashcardDeck.length)} of {flashcardDeck.length})
                           </p>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            {flashcardDeck.slice(0, 4).map((card, index) => (
-                              <div
-                                key={card._id || index}
-                                className="rounded-xl border border-border bg-card p-3.5 space-y-1.5"
-                              >
-                                <div className="flex items-center justify-between gap-2">
-                                  <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-                                    Card #{index + 1}
-                                  </span>
-                                  {card.topicTitle && (
-                                    <span className="text-[10px] text-muted-foreground truncate max-w-[160px]">
-                                      {card.topicTitle}
+                            {flashcardDeck.slice(0, 4).map((card, index) => {
+                              const previewText =
+                                card.front?.prompt ||
+                                card.front?.text ||
+                                card.question ||
+                                card.title ||
+                                card.conceptSummary ||
+                                '';
+                              const previewImg = normalizeDriveUrl(
+                                card.front?.diagramUrl || card.diagramUrl || card.imgUrl || card.back?.diagramUrl
+                              );
+                              return (
+                                <div
+                                  key={card._id || index}
+                                  className="rounded-xl border border-border bg-card p-3.5 space-y-2"
+                                >
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                                      Card #{index + 1}
                                     </span>
+                                    {card.topicTitle && (
+                                      <span className="text-[10px] text-muted-foreground truncate max-w-[160px]">
+                                        {card.topicTitle}
+                                      </span>
+                                    )}
+                                  </div>
+                                  {previewImg && (
+                                    <div className="rounded-lg bg-muted/40 border border-border/60 flex items-center justify-center overflow-hidden h-28">
+                                      <img
+                                        src={previewImg}
+                                        alt={previewText || `Card ${index + 1}`}
+                                        loading="lazy"
+                                        referrerPolicy="no-referrer"
+                                        className="max-h-full max-w-full object-contain"
+                                        onError={(e) => { (e.currentTarget.parentElement as HTMLElement).style.display = 'none'; }}
+                                      />
+                                    </div>
                                   )}
+                                  {previewText ? (
+                                    <p className="text-xs font-medium text-foreground line-clamp-2">{previewText}</p>
+                                  ) : !previewImg ? (
+                                    <p className="text-xs text-muted-foreground">Tap Launch Deck to view this card</p>
+                                  ) : null}
                                 </div>
-                                <p className="text-xs font-medium text-foreground line-clamp-2">
-                                  {card.front?.text || card.question || card.topicTitle || 'Flashcard item'}
-                                </p>
-                              </div>
-                            ))}
+                              );
+                            })}
                           </div>
                         </div>
                       </div>
@@ -2452,8 +2478,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                     Boolean(stripType) &&
                     !(stripType === 'warmup' && isWarmupDismissed(activeSubject)) &&
                     ((stripType === 'warmup' && qbankFlags.qb_warmup) ||
-                      (stripType === 'resume' && qbankFlags.qb_resume_strip) ||
-                      (stripType === 'weak_fix' && qbankFlags.qb_weak_fix));
+                      (stripType === 'resume' && qbankFlags.qb_resume_strip));
 
                   if (!showStrip && !loadingSmartStrip) return null;
                   if (loadingSmartStrip && !smartStrip) {
@@ -2462,26 +2487,19 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                   if (!showStrip || !smartStrip) return null;
 
                   const isResume = stripType === 'resume';
-                  const isWeak = stripType === 'weak_fix';
                   const titleText = isResume
                     ? `Resume ${smartStrip.payload?.title || 'Test'}`
-                    : isWeak
-                      ? `Strengthen ${smartStrip.payload?.topic || 'weak topic'}`
-                      : 'Quick warm-up · 10 easy Qs';
+                    : 'Quick warm-up · 10 easy Qs';
                   const subText = isResume
                     ? `${smartStrip.payload?.attempted || 0}/${smartStrip.payload?.total || 0} done`
-                    : isWeak
-                      ? `Scored ${smartStrip.payload?.percentage ?? 0}% · 10 targeted Qs`
-                      : '~8 min · mixed easy tour';
-                  const ctaLabel = isResume ? 'Resume' : isWeak ? 'Practice' : 'Start';
+                    : '~8 min · mixed easy tour';
+                  const ctaLabel = isResume ? 'Resume' : 'Start';
 
                   return (
                     <div className="rounded-2xl border border-primary/25 bg-primary/5 px-3.5 py-2.5 flex items-center gap-3 min-h-[64px]">
                       <div className="h-9 w-9 rounded-xl bg-primary/15 text-primary flex items-center justify-center shrink-0">
                         {isResume ? (
                           <Play className="h-4 w-4" />
-                        ) : isWeak ? (
-                          <Sparkles className="h-4 w-4" />
                         ) : (
                           <Zap className="h-4 w-4" />
                         )}
@@ -2756,7 +2774,6 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                           {isExpanded && (
                             <div className="border-t border-border bg-background/50 p-4 space-y-3">
                               {(() => {
-                                const hasWeak = qbankFlags.qb_weak_fix && validSubs.some((s) => s.weak);
                                 const diffCounts = flows[0]?.difficulty_counts || { easy: 0, medium: 0, hard: 0 };
                                 const diffNew = flows[0]?.difficulty_new || diffCounts;
                                 const diffWrong = flows[0]?.difficulty_wrong || { easy: 0, medium: 0, hard: 0 };
@@ -2806,29 +2823,6 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                                   (tierNew === 0 || Boolean(difficultyExhaustedByTopic[itemKey]));
                                 return (
                                   <>
-                                    {hasWeak && (
-                                      <div className="flex items-center justify-between gap-2 rounded-xl border border-amber-500/25 bg-amber-500/5 px-3 py-2">
-                                        <span className="text-xs text-muted-foreground">
-                                          Strengthen weak sets in this topic
-                                        </span>
-                                        <button
-                                          type="button"
-                                          disabled={launchingQuickStart}
-                                          onClick={() =>
-                                            void launchQuickStart({
-                                              kind: 'weak_fix',
-                                              count: 10,
-                                              chapterId: topicItem.curriculumChapterId || selectedChapter?.curriculumChapterId || undefined,
-                                              topic: topicItem.topic,
-                                            })
-                                          }
-                                          className="text-xs font-semibold text-amber-700 dark:text-amber-300 hover:underline shrink-0"
-                                        >
-                                          Practice weak sets
-                                        </button>
-                                      </div>
-                                    )}
-
                                     {showDifficultyControl && (
                                       <div className="flex flex-wrap items-center gap-1.5">
                                         {(['all', 'mixed', ...visibleTiers] as const).map((tier) => {
@@ -3223,15 +3217,16 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
             ? (selectedExamFacet.wrong ?? 0)
             : wrongAll;
 
+        const freshness = pyqFreshness === 'wrong' && activeWrong === 0 ? 'fresh' : pyqFreshness;
         const selectionTitle = [selectedPyqExam, selectedPyqYear].filter(Boolean).join(' ') || (selectedChapter ? selectedChapter.title : `All ${subjectMeta.label}`);
         const availableForMode =
-          pyqFreshness === 'wrong'
+          freshness === 'wrong'
             ? activeWrong
             : activeTotal;
         const buttonCount = Math.min(pyqCount, availableForMode);
         const showAllDone =
           !loadingPyqFacets &&
-          pyqFreshness === 'fresh' &&
+          freshness === 'fresh' &&
           activeTotal > 0 &&
           (activeNew === 0 || Boolean(pyqExhaustedInfo));
         const allDoneTotal = pyqExhaustedInfo?.total || activeTotal;
@@ -3239,8 +3234,11 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
         const allDoneLabel = pyqExhaustedInfo?.label || selectionTitle;
 
         return (
-          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-4">
-            <div className="w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-xl space-y-4">
+          <div
+            className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/50 sm:p-4"
+            onClick={(e) => { if (e.target === e.currentTarget && !launchingQuickStart) setPyqFilterOpen(false); }}
+          >
+            <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-2xl border border-border bg-card p-5 pb-0 shadow-xl space-y-4">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-base font-bold text-foreground">
@@ -3360,7 +3358,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                         { id: 'fresh', label: 'New only' },
                         { id: 'wrong', label: `My wrong ones (${activeWrong})` },
                       ] as const).map((mode) => {
-                        const active = pyqFreshness === mode.id;
+                        const active = freshness === mode.id;
                         return (
                           <button
                             key={mode.id}
@@ -3384,7 +3382,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                     </div>
                   </div>
 
-                  {!showAllDone && pyqFreshness === 'fresh' && activeNew > 0 && activeNew < pyqCount && activeTotal >= pyqCount && (
+                  {!showAllDone && freshness === 'fresh' && activeNew > 0 && activeNew < pyqCount && activeTotal >= pyqCount && (
                     <p className="text-xs text-amber-700 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2">
                       {activeWrong > 0
                         ? `Only ${activeNew} new — rest will be questions you got wrong earlier`
@@ -3408,7 +3406,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                           void launchQuickStart({
                             kind: 'pyq',
                             count: pyqCount,
-                            freshness: pyqFreshness,
+                            freshness: freshness,
                             chapterId: selectedChapter?.curriculumChapterId || undefined,
                             topic: pyqScope.topic,
                             filters: {
@@ -3485,7 +3483,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                       <p className="text-[11px] text-muted-foreground">Your history stays saved.</p>
                     </div>
                   ) : (
-                    <div className="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                    <div className="sticky bottom-0 -mx-5 flex items-center justify-between gap-2 border-t border-border bg-card px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
                       <button
                         type="button"
                         disabled={launchingQuickStart}
@@ -3509,7 +3507,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                           void launchQuickStart({
                             kind: 'pyq',
                             count: pyqCount,
-                            freshness: pyqFreshness,
+                            freshness: freshness,
                             chapterId: selectedChapter?.curriculumChapterId || undefined,
                             topic: pyqScope.topic,
                             filters: {
@@ -3527,9 +3525,9 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
                             <span>Preparing your questions…</span>
                           </>
-                        ) : pyqFreshness === 'wrong' ? (
+                        ) : freshness === 'wrong' ? (
                           `Revise ${buttonCount} wrong Qs`
-                        ) : pyqFreshness === 'fresh' && activeNew > 0 && activeNew < pyqCount && activeTotal >= pyqCount ? (
+                        ) : freshness === 'fresh' && activeNew > 0 && activeNew < pyqCount && activeTotal >= pyqCount ? (
                           `Practice ${buttonCount} Qs (${activeNew} new)`
                         ) : (
                           `Practice ${buttonCount} Qs`
