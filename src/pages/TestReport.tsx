@@ -14,7 +14,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import BottomNav from '@/components/BottomNav';
-import DiagramGallery from '@/components/questions/DiagramGallery';
+import DiagramGallery, { uniqueDiagrams } from '@/components/questions/DiagramGallery';
 import DiagramLightboxViewer from '@/components/questions/DiagramLightboxViewer';
 import MathMarkdown from '@/components/MathMarkdown';
 import type { QuestionMeta } from '@/components/NTATestPlayer';
@@ -1830,7 +1830,7 @@ export default function TestReport() {
                             </div>
                           ) : null}
 
-                          <DiagramGallery diagrams={q.resolvedQuestionDiagrams} className="mb-3" />
+                          <DiagramGallery diagrams={uniqueDiagrams(q.resolvedQuestionDiagrams, [q.imageUrl])} className="mb-3" />
 
                           {/* Polymorphic Answer Review */}
                           {renderAnswerReview(q)}
@@ -1869,7 +1869,7 @@ export default function TestReport() {
                                   />
                                 </div>
                               ) : null}
-                              <DiagramGallery diagrams={q.resolvedExplanationDiagrams} className="mt-2.5" />
+                              <DiagramGallery diagrams={uniqueDiagrams(q.resolvedExplanationDiagrams, [q.explanationImageUrl])} className="mt-2.5" />
                             </div>
                           )}
                         </div>

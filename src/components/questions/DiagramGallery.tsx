@@ -7,6 +7,20 @@ interface DiagramGalleryProps {
   className?: string;
 }
 
+// Drop gallery diagrams whose image is already shown above (or repeated), so one figure never renders twice.
+export const uniqueDiagrams = <T extends { imageUrl?: string | null; status?: string }>(
+  diagrams: T[] | undefined,
+  alreadyShown: Array<string | null | undefined>,
+): T[] => {
+  const seen = new Set(alreadyShown.filter(Boolean) as string[]);
+  return (diagrams || []).filter((d) => {
+    if (!d.imageUrl) return d.status !== 'missing' || seen.size === 0;
+    if (seen.has(d.imageUrl)) return false;
+    seen.add(d.imageUrl);
+    return true;
+  });
+};
+
 const DiagramGallery: React.FC<DiagramGalleryProps> = ({ diagrams = [], className = '' }) => {
   const visibleDiagrams = diagrams.filter((entry) => entry && (entry.imageUrl || entry.status === 'missing' || entry.status === 'error'));
 

@@ -18,7 +18,7 @@ import {
   AnswerPayload, NormalizedQuestion, MatchPair, OrderItem,
   isAnswerPayloadAttempted, getCorrectOptionIndex,
 } from '@/lib/questionNormalization';
-import DiagramGallery from '@/components/questions/DiagramGallery';
+import DiagramGallery, { uniqueDiagrams } from '@/components/questions/DiagramGallery';
 import { DiagramLightboxViewer } from '@/components/questions/DiagramLightboxViewer';
 import { MatchColumnRenderer } from '@/components/questions/MatchColumnRenderer';
 import { SyllableChipAssembler } from '@/components/questions/SyllableChipAssembler';
@@ -678,11 +678,12 @@ const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
             ) : null}
 
             {/* Only show DiagramGallery for diagrams that are NOT already covered by the main imageUrl fallback */}
-            <DiagramGallery 
-              diagrams={q?.resolvedQuestionDiagrams?.filter(d => 
-                d.status !== 'missing' || (!(q?.imageUrl || fetchedImages[String(q.questionId)]))
-              )} 
-              className="mb-4" 
+            <DiagramGallery
+              diagrams={uniqueDiagrams(
+                q?.resolvedQuestionDiagrams,
+                [q?.imageUrl || fetchedImages[String(q?.questionId)]],
+              )}
+              className="mb-4"
             />
 
             <QuestionRenderer
@@ -709,7 +710,7 @@ const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
                     />
                   </div>
                 ) : null}
-                <DiagramGallery diagrams={q?.resolvedExplanationDiagrams} className="mt-3" />
+                <DiagramGallery diagrams={uniqueDiagrams(q?.resolvedExplanationDiagrams, [q?.explanationImageUrl])} className="mt-3" />
               </div>
             )}
           </motion.div>
