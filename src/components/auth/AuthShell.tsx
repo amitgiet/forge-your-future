@@ -23,7 +23,7 @@ const AuthShell = ({ title, subtitle, children }: { title: string; subtitle: str
   }, []);
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="min-h-screen bg-background relative overflow-clip">
       <div className="glow-orb glow-orb-primary w-[420px] h-[420px] -top-48 -right-24 opacity-60" />
       <div className="glow-orb glow-orb-secondary w-[320px] h-[320px] -bottom-40 -left-24 opacity-60" />
 

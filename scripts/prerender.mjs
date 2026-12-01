@@ -2,6 +2,8 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
+import { getAllContentPages, buildPageSchema } from "../src/marketing/content/site.js";
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const distDir = path.resolve(__dirname, "../dist");
@@ -283,6 +285,58 @@ const routes = [
   }
 ];
 
+
+// ---- content pages (blog, guides, subject hubs, chapter pages) ----
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const inlineHtml = (t) =>
+  esc(t)
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+const blocksHtml = (blocks) =>
+  blocks
+    .map((b) => {
+      if (b.type === "h2") return `<h2>${esc(b.text)}</h2>`;
+      if (b.type === "h3") return `<h3>${esc(b.text)}</h3>`;
+      if (b.type === "ul") return `<ul>${b.items.map((i) => `<li>${inlineHtml(i)}</li>`).join("")}</ul>`;
+      if (b.type === "tip") return `<blockquote>${inlineHtml(b.text)}</blockquote>`;
+      if (b.type === "table")
+        return `<table><thead><tr>${b.rows[0].map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
+          .slice(1)
+          .map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`)
+          .join("")}</tbody></table>`;
+      return `<p>${inlineHtml(b.text)}</p>`;
+    })
+    .join("\n");
+
+const chaptersPath = path.resolve(__dirname, "../src/marketing/content/chapters.json");
+const chapterData = fs.existsSync(chaptersPath) ? JSON.parse(fs.readFileSync(chaptersPath, "utf-8")) : [];
+const contentPages = getAllContentPages(chapterData);
+for (const page of contentPages) {
+  routes.push({
+    path: page.path,
+    title: page.title,
+    description: page.description,
+    canonical: `https://neetforge.in${page.path}`,
+    h1: page.h1,
+    content: "",
+    schema: buildPageSchema(page),
+    bodyHtml:
+      blocksHtml(page.blocks) +
+      (page.faqs.length
+        ? `<section><h2>Frequently asked questions</h2><dl>${page.faqs.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("")}</dl></section>`
+        : ""),
+    lang: page.lang,
+    kind: page.kind,
+  });
+}
+
+// Crawlable links from the home page to the new sections.
+const homeRoute = routes.find((r) => r.path === "/");
+homeRoute.bodyHtml = `<nav aria-label="Explore NEET preparation resources"><h2>NEET preparation resources</h2><ul>
+<li><a href="/neet-physics">NEET Physics chapters</a></li><li><a href="/neet-chemistry">NEET Chemistry chapters</a></li><li><a href="/neet-biology">NEET Biology chapters</a></li>
+<li><a href="/blog">NEET preparation blog and guides</a></li><li><a href="/guide/neet-exam-pattern-marking-scheme">NEET exam pattern and marking scheme</a></li>
+<li><a href="/neet-marks-calculator">NEET marks calculator</a></li></ul></nav>`;
+
 const templatePath = path.join(distDir, "index.html");
 if (!fs.existsSync(templatePath)) {
   console.error("dist/index.html not found! Run vite build first.");
@@ -302,6 +356,8 @@ for (const route of routes) {
   html = html.replace(/<meta\s+property="og:title"[\s\S]*?\/?>/i, `<meta property="og:title" content="${route.title}" />`);
   html = html.replace(/<meta\s+name="twitter:title"[\s\S]*?\/?>/i, `<meta name="twitter:title" content="${route.title}" />`);
   html = html.replace(/<meta\s+property="og:url"[\s\S]*?\/?>/i, `<meta property="og:url" content="${route.canonical}" />`);
+
+  if (route.lang === "hi") html = html.replace(/<html[^>]*lang="[^"]*"/i, '<html lang="hi"');
 
   if (route.schema) {
     const schemaBlock = `<script type="application/ld+json" id="route-schema-jsonld">${JSON.stringify(route.schema)}</script>`;
@@ -326,6 +382,7 @@ for (const route of routes) {
     </section>
   `;
   }
+  if (route.bodyHtml) semanticDom += `    ${route.bodyHtml}\n`;
   semanticDom += `  </main>`;
 
   html = html.replace('<div id="root"></div>', `<div id="root">${semanticDom}</div>`);
@@ -344,3 +401,14 @@ for (const route of routes) {
 }
 
 console.log("Pre-rendering complete for all canonical marketing routes.");
+
+// Sitemap covering every prerendered route (overrides the static public/sitemap.xml in dist).
+const today = new Date().toISOString().slice(0, 10);
+const priorityFor = (r) => (r.path === "/" ? "1.0" : r.kind === "chapter" ? "0.6" : r.kind === "hub" || r.kind === "index" ? "0.8" : r.kind === "article" ? "0.7" : "0.8");
+const skip = new Set(["/careers", "/campus"]);
+const urls = routes
+  .filter((r) => !skip.has(r.path))
+  .map((r) => `  <url>\n    <loc>https://neetforge.in${r.path === "/" ? "/" : r.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.kind === "chapter" ? "monthly" : "weekly"}</changefreq>\n    <priority>${priorityFor(r)}</priority>\n  </url>`)
+  .join("\n");
+fs.writeFileSync(path.join(distDir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, "utf-8");
+console.log(`Sitemap written with ${routes.length} URLs.`);

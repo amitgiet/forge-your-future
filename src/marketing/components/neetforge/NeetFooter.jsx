@@ -13,6 +13,10 @@ const links = {
     { label: "AI Analysis", href: "/neet-ai-analysis" },
     { label: "Formula Cards", href: "/neet-formula-cards" },
     { label: "Marks Calculator", href: "/neet-marks-calculator" },
+    { label: "NEET Physics Chapters", href: "/neet-physics" },
+    { label: "NEET Chemistry Chapters", href: "/neet-chemistry" },
+    { label: "NEET Biology Chapters", href: "/neet-biology" },
+    { label: "Blog & Guides", href: "/blog" },
     { label: "Revision System", href: "/neet-revision" },
   ],
   Company: [

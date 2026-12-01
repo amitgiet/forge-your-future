@@ -1,0 +1,7704 @@
+[
+ {
+  "subject": "physics",
+  "slug": "units-and-measurements",
+  "name": "Units and Measurements",
+  "classLevel": 11,
+  "questions": 370,
+  "difficulty": {
+   "easy": 256,
+   "medium": 83,
+   "hard": 31
+  },
+  "pyq": {
+   "total": 11,
+   "years": [
+    {
+     "year": 2025,
+     "count": 3
+    },
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 2
+    },
+    {
+     "year": 2022,
+     "count": 3
+    }
+   ]
+  },
+  "concepts": [
+   "Significant figures",
+   "Dimensional formula",
+   "Errors and precision",
+   "Conversion of units",
+   "Units of different quantities",
+   "Dimensional Analysis",
+   "Measuring devices",
+   "Measurement of physical quantitites",
+   "Significant digits",
+   "Rounding off",
+   "Measurement",
+   "Errors in measurement",
+   "Thermal conductivity",
+   "Damping force",
+   "Screw gauge",
+   "Percentage error",
+   "Vernier caliper",
+   "Stress",
+   "Impulse",
+   "Angular momentum",
+   "Work",
+   "Surface tension",
+   "Torque",
+   "kinetic Energy",
+   "Potential Energy",
+   "Force",
+   "Units of mesurements",
+   "Dimension"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "kinematics-motion-in-a-straight-line-and-a-plane",
+  "name": "Kinematics: Motion in a Straight Line and a Plane",
+  "classLevel": 11,
+  "questions": 778,
+  "difficulty": {
+   "easy": 467,
+   "medium": 261,
+   "hard": 50
+  },
+  "pyq": {
+   "total": 59,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 2
+    },
+    {
+     "year": 2023,
+     "count": 3
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 3
+    },
+    {
+     "year": 2017,
+     "count": 2
+    },
+    {
+     "year": 2016,
+     "count": 3
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 2
+    },
+    {
+     "year": 2011,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2009,
+     "count": 2
+    },
+    {
+     "year": 2008,
+     "count": 2
+    },
+    {
+     "year": 2007,
+     "count": 2
+    },
+    {
+     "year": 2006,
+     "count": 3
+    },
+    {
+     "year": 2005,
+     "count": 2
+    },
+    {
+     "year": 2003,
+     "count": 2
+    },
+    {
+     "year": 2001,
+     "count": 2
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1997,
+     "count": 3
+    },
+    {
+     "year": 1996,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 2
+    },
+    {
+     "year": 1994,
+     "count": 3
+    },
+    {
+     "year": 1993,
+     "count": 1
+    },
+    {
+     "year": 1992,
+     "count": 1
+    },
+    {
+     "year": 1991,
+     "count": 1
+    },
+    {
+     "year": 1990,
+     "count": 1
+    },
+    {
+     "year": 1989,
+     "count": 1
+    },
+    {
+     "year": 1988,
+     "count": 2
+    }
+   ]
+  },
+  "concepts": [
+   "Displacement-time graph",
+   "Vertical motion",
+   "1-D motion",
+   "Average speed",
+   "Velocity time graph",
+   "Accelaration",
+   "Scalar product",
+   "Scalar and vector quantity",
+   "Resultant of vectors",
+   "Projectile motion",
+   "2-D motion",
+   "Uniform circular motion",
+   "Vector product",
+   "Motion in a straight line",
+   "Equations of motion",
+   "Motion under gravity",
+   "Position time Graph",
+   "Acceleration time Graph",
+   "Non-uniform circular motion",
+   "Relative velocity in 1-D",
+   "Relative velocity in 2-D",
+   "Vector",
+   "Frame of reference",
+   "Distance and Displacement",
+   "Speed and Velocity",
+   "Instantaneous speed and Instantaneous velocity",
+   "Average speed and Average velocity",
+   "Acceleration"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "laws-of-motion",
+  "name": "Laws of Motion",
+  "classLevel": 11,
+  "questions": 531,
+  "difficulty": {
+   "easy": 405,
+   "medium": 85,
+   "hard": 41
+  },
+  "pyq": {
+   "total": 10,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2019,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Newton's First law of motion",
+   "Newton's Second law of Motion",
+   "Law of conservation of momentum",
+   "Friction",
+   "Impulse",
+   "Resultant of force",
+   "Apparent weight",
+   "Centripetal force",
+   "Free Body diagram",
+   "Conservation of momentum",
+   "Real & apparent weight",
+   "Equilibrium",
+   "Tension",
+   "Motion of connected bodies",
+   "Contact force",
+   "Motion in a vertical Circle",
+   "Momentum of a falling object",
+   "Law of conservation of linear momentum",
+   "Second law of motion",
+   "Force of friction",
+   "Circular dynamics",
+   "Velocity in terms of range",
+   "Force and inertia",
+   "First law of motion",
+   "Impulse and Momentum",
+   "Third law of motion",
+   "Contact forces"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "work-energy-and-power",
+  "name": "Work, Energy and Power",
+  "classLevel": 11,
+  "questions": 517,
+  "difficulty": {
+   "easy": 436,
+   "medium": 57,
+   "hard": 24
+  },
+  "pyq": {
+   "total": 44,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2023,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2019,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 7
+    },
+    {
+     "year": 2012,
+     "count": 3
+    },
+    {
+     "year": 2011,
+     "count": 2
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2009,
+     "count": 1
+    },
+    {
+     "year": 2007,
+     "count": 1
+    },
+    {
+     "year": 2006,
+     "count": 1
+    },
+    {
+     "year": 2004,
+     "count": 2
+    },
+    {
+     "year": 2003,
+     "count": 2
+    },
+    {
+     "year": 2001,
+     "count": 2
+    },
+    {
+     "year": 2000,
+     "count": 2
+    },
+    {
+     "year": 1999,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 2
+    },
+    {
+     "year": 1997,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 1
+    },
+    {
+     "year": 1994,
+     "count": 2
+    },
+    {
+     "year": 1993,
+     "count": 1
+    },
+    {
+     "year": 1992,
+     "count": 1
+    },
+    {
+     "year": 1990,
+     "count": 1
+    },
+    {
+     "year": 1989,
+     "count": 1
+    },
+    {
+     "year": 1988,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Mechanical Energy",
+   "Work done",
+   "Collision",
+   "Power",
+   "Collision in 1D",
+   "Collision in 2D",
+   "work",
+   "Kinetic energy",
+   "Potential energy",
+   "Vertical circular motion",
+   "Equilibrium",
+   "Recoil velocity",
+   "Dot product",
+   "Cross product",
+   "Change in kinetic energy",
+   "Vector work done",
+   "Kinetic energy in terms of momentum",
+   "work done in terms of integral",
+   "Law of conservation of mechanical energy",
+   "Potential energy in spring",
+   "Vector form of Power",
+   "Power in terms of delivered time",
+   "Work - energy theorem"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "gravitation",
+  "name": "Gravitation",
+  "classLevel": 11,
+  "questions": 418,
+  "difficulty": {
+   "easy": 344,
+   "medium": 57,
+   "hard": 17
+  },
+  "pyq": {
+   "total": 9,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 2
+    },
+    {
+     "year": 2023,
+     "count": 2
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2014,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Newton's law of gravitation",
+   "Gravitational Energy",
+   "Kepler’s law",
+   "Satellite",
+   "Gravitational field",
+   "Variation of g",
+   "Forces of nature",
+   "Newton's law",
+   "Superposition Principle",
+   "Acceleration due to gravity of earth",
+   "Gravitational P.E",
+   "Gravitational Potential",
+   "Escape velocity",
+   "Energy of a Satellite",
+   "Kepler's laws",
+   "weightlessness",
+   "Gravitational force",
+   "Time period of planet",
+   "Gravitational force on the surface of shell",
+   "Gravitational force outside the shell",
+   "Gravitational potential at height h",
+   "escapes velocity",
+   "Escape velocity of the body from the surface of earth is",
+   "Time period of Geostationary satellite",
+   "Orbital speed of the satellite",
+   "kinetic energy of satellite",
+   "Potential energy of satellite",
+   "Orbital speed of satellite"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "system-of-particles-and-rotational-motion",
+  "name": "System of Particles and Rotational Motion",
+  "classLevel": 11,
+  "questions": 726,
+  "difficulty": {
+   "easy": 614,
+   "medium": 71,
+   "hard": 41
+  },
+  "pyq": {
+   "total": 35,
+   "years": [
+    {
+     "year": 2025,
+     "count": 4
+    },
+    {
+     "year": 2024,
+     "count": 2
+    },
+    {
+     "year": 2023,
+     "count": 4
+    },
+    {
+     "year": 2022,
+     "count": 3
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 2
+    },
+    {
+     "year": 2018,
+     "count": 4
+    },
+    {
+     "year": 2017,
+     "count": 3
+    },
+    {
+     "year": 2016,
+     "count": 4
+    },
+    {
+     "year": 2013,
+     "count": 2
+    },
+    {
+     "year": 2012,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2009,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Centre of mass",
+   "Angular momentum",
+   "Moment of inertia",
+   "Torque",
+   "Angular displacement",
+   "Center of mass",
+   "Rigid body",
+   "Equations of Rotation",
+   "Rotational equilibrium",
+   "Couple",
+   "Theorems",
+   "Continuous system",
+   "Radius of gyration",
+   "Kinetic energy",
+   "Pure Rolling motion",
+   "Moment of inertia of a circular disc",
+   "Moment of inertia of the shell about its diameter",
+   "Parallel Axis theorem",
+   "Solid cylinder",
+   "Inertial torque",
+   "Moment of inertia of a solid sphere",
+   "Moment of inertia of a hollow cylinder about its axis",
+   "Tangential acceleration",
+   "Radial acceleration",
+   "Linear velocity in terms of angular velocity",
+   "Angular retardation",
+   "Rotational kinetic energy"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "mechanical-properties-of-solids",
+  "name": "Mechanical Properties of Solids",
+  "classLevel": 11,
+  "questions": 193,
+  "difficulty": {
+   "easy": 136,
+   "medium": 48,
+   "hard": 9
+  },
+  "pyq": {
+   "total": 2,
+   "years": [
+    {
+     "year": 2015,
+     "count": 1
+    },
+    {
+     "year": 2014,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Modulus of rigidity",
+   "Stress",
+   "Modulus of elasticity",
+   "Strain",
+   "Stress- strain graph",
+   "Bulk modulus",
+   "Hooke's law",
+   "stress strain curve",
+   "Young's Modulus",
+   "Shear Modulus",
+   "Potential energy of streched string",
+   "Poisson's Ratio",
+   "Stress-strain graph"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "mechanical-properties-of-fluids",
+  "name": "Mechanical Properties of Fluids",
+  "classLevel": 11,
+  "questions": 370,
+  "difficulty": {
+   "easy": 307,
+   "medium": 58,
+   "hard": 5
+  },
+  "pyq": {
+   "total": 5,
+   "years": [
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 2
+    }
+   ]
+  },
+  "concepts": [
+   "Viscocity",
+   "Terminal velocity",
+   "Capillary action",
+   "Surface tension",
+   "Surgace energy",
+   "Pressure",
+   "Fluids",
+   "Thrust",
+   "Density",
+   "Specific gravity",
+   "Pascal's law",
+   "Buoyancy",
+   "Real weight & apparent weight",
+   "Floatation",
+   "Viscosity",
+   "Stoke's law",
+   "Streamline & Turbulent flow",
+   "Equation of Continuity",
+   "Energies",
+   "Bernoulli's theorem",
+   "Surface energy",
+   "Pressure difference",
+   "Cohesive force & Adhesive force",
+   "Concave meniscus",
+   "Convex meniscus",
+   "Plane meniscus",
+   "Angle of contact",
+   "Capillarity"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "thermal-properties-of-matter",
+  "name": "Thermal Properties of Matter",
+  "classLevel": 11,
+  "questions": 343,
+  "difficulty": {
+   "easy": 254,
+   "medium": 76,
+   "hard": 13
+  },
+  "pyq": {
+   "total": 36,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 2
+    },
+    {
+     "year": 2023,
+     "count": 3
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2014,
+     "count": 1
+    },
+    {
+     "year": 2013,
+     "count": 1
+    },
+    {
+     "year": 2012,
+     "count": 3
+    },
+    {
+     "year": 2010,
+     "count": 3
+    },
+    {
+     "year": 2009,
+     "count": 2
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2007,
+     "count": 1
+    },
+    {
+     "year": 2006,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 1
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 5
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1992,
+     "count": 1
+    },
+    {
+     "year": 1990,
+     "count": 1
+    },
+    {
+     "year": 1988,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Thermal expansion",
+   "Calorimetry's principle",
+   "Heat",
+   "Thermal conductivity",
+   "Temperature measuring intruments",
+   "Temperature and heat",
+   "Thermal stress",
+   "Calorimetry",
+   "Heat transfer",
+   "Heat absorb by the ice",
+   "Thermal capacity",
+   "Gravitational potential energy at height",
+   "Change in state",
+   "Conversion of Celsius scale into Fahrenheit scale",
+   "Conversion of Fahrenheit scale into Celsius scale",
+   "Conversion of Celsius scale into kelvin scale",
+   "Conversion of kelvin scale into Celsius scale",
+   "Wien's law",
+   "Stefan Boltzmann law",
+   "Current",
+   "Heat generated due to current flow",
+   "Newton law of cooling",
+   "Energy flow",
+   "Fahrenheit to Kelvin",
+   "Kelvin to Fahrenheit",
+   "Percentage efficiency of a heat engine"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "kinetic-theory-of-gases",
+  "name": "Kinetic Theory of Gases",
+  "classLevel": 11,
+  "questions": 330,
+  "difficulty": {
+   "easy": 305,
+   "medium": 22,
+   "hard": 3
+  },
+  "pyq": {
+   "total": 2,
+   "years": [
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2016,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "RMS velocity of gas molecules",
+   "Gas laws",
+   "Kinetic energy",
+   "Mean free path",
+   "Boyle's law",
+   "Charles's law",
+   "Gay-Lussac's law",
+   "Ideal gas equation",
+   "Boltzmann's constant",
+   "Universal gas constant",
+   "Kinetic theory of ideal gas",
+   "Kinetic energy of a gas",
+   "Graham's law",
+   "Velocities",
+   "Degrees of freedom",
+   "Law of equipartition of energy",
+   "Specific heat",
+   "Brownian Motion",
+   "Density",
+   "Ideal gas",
+   "Molecular weight of the ideal gas",
+   "Root mean square velocity",
+   "Energy for monoatomic gas",
+   "Energy of per degree of freedom",
+   "Mean free path of a gas"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "thermodynamics",
+  "name": "Thermodynamics",
+  "classLevel": 11,
+  "questions": 424,
+  "difficulty": {
+   "easy": 335,
+   "medium": 82,
+   "hard": 7
+  },
+  "pyq": {
+   "total": 51,
+   "years": [
+    {
+     "year": 2025,
+     "count": 3
+    },
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 1
+    },
+    {
+     "year": 2016,
+     "count": 2
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2014,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 2
+    },
+    {
+     "year": 2012,
+     "count": 4
+    },
+    {
+     "year": 2011,
+     "count": 4
+    },
+    {
+     "year": 2010,
+     "count": 3
+    },
+    {
+     "year": 2009,
+     "count": 2
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2007,
+     "count": 1
+    },
+    {
+     "year": 2006,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 2
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1996,
+     "count": 2
+    },
+    {
+     "year": 1995,
+     "count": 1
+    },
+    {
+     "year": 1992,
+     "count": 1
+    },
+    {
+     "year": 1991,
+     "count": 1
+    },
+    {
+     "year": 1990,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Thermodynamic process",
+   "P-V graph",
+   "Adiabatic process",
+   "Zeroth law of thermodyanimcs",
+   "First law of thermodynamics",
+   "Thermodynamics processes",
+   "Heat engine",
+   "Specific heat capacity",
+   "Specific heat capacity at constant volume",
+   "Specific heat capacity at constant pressure",
+   "Equation of state",
+   "Meyer's formula",
+   "Ideal gas equation for adiabatic process",
+   "Work done of adiabatic process",
+   "Work done of isothermal process",
+   "Work done of the isobaric process",
+   "Efficiency of ideal heat Engine",
+   "Coefficient of performance of a refrigerator",
+   "Ideal gas",
+   "Efficiency of heat engine",
+   "Work done in terms of heat",
+   "Work done in terms of Coefficient of performance",
+   "Work to be done per second",
+   "Volume from ideal gas equation",
+   "Pressure from ideal gas equation"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "waves",
+  "name": "Waves",
+  "classLevel": 11,
+  "questions": 551,
+  "difficulty": {
+   "easy": 414,
+   "medium": 103,
+   "hard": 34
+  },
+  "pyq": {
+   "total": 4,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2023,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Waves",
+   "Wave motion",
+   "Progressive wave",
+   "Stationary waves",
+   "Organ pipe",
+   "Speed of Transverse and Longitudinal Wave",
+   "Boundary effect and stationary wave",
+   "Stretched string",
+   "Closed and open pipe",
+   "Beats",
+   "Doppler effect",
+   "Wavelength and frequency relation",
+   "Equation of wave",
+   "Angular frequency",
+   "Speed of sound in a medium",
+   "Speed of sound in liquid",
+   "Loudness of sound",
+   "Resultant of two waves",
+   "Frequency of open organ pipe",
+   "Length of open organ pipe",
+   "Frequency of closed organ pipe",
+   "Length of closed organ pipe",
+   "Tension of the string"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "oscillations-shm",
+  "name": "Oscillations (SHM)",
+  "classLevel": 11,
+  "questions": 531,
+  "difficulty": {
+   "easy": 475,
+   "medium": 37,
+   "hard": 19
+  },
+  "pyq": {
+   "total": 49,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 2
+    },
+    {
+     "year": 2023,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 1
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 1
+    },
+    {
+     "year": 2014,
+     "count": 1
+    },
+    {
+     "year": 2011,
+     "count": 2
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2009,
+     "count": 2
+    },
+    {
+     "year": 2008,
+     "count": 2
+    },
+    {
+     "year": 2007,
+     "count": 2
+    },
+    {
+     "year": 2006,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 1
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 3
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 2
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1997,
+     "count": 2
+    },
+    {
+     "year": 1996,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 2
+    },
+    {
+     "year": 1994,
+     "count": 4
+    },
+    {
+     "year": 1992,
+     "count": 2
+    },
+    {
+     "year": 1991,
+     "count": 2
+    },
+    {
+     "year": 1990,
+     "count": 2
+    },
+    {
+     "year": 1989,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Simple harmonic motion",
+   "Periodic motion",
+   "Oscillation",
+   "Equation of SHM",
+   "SHM as projection of UCM",
+   "Mechanical Energy in SHM",
+   "Spring Mass System",
+   "Simple Pendulum",
+   "Damped Oscillations",
+   "Advanced Concepts",
+   "Time period",
+   "Displacement in S.H.M.",
+   "Velocity in S.H.M.",
+   "Maximum velocity in S.H.M.",
+   "Acceleration in S.H.M.",
+   "Maximum acceleration in S.H.M.",
+   "Kinetic energy in S.H.M.",
+   "Potential energy in S.H.M.",
+   "Total energy in S.H.M.",
+   "Oscillating spring",
+   "Oscillating spring in series",
+   "Oscillating spring in parallel"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "current-electricity",
+  "name": "Current Electricity",
+  "classLevel": 12,
+  "questions": 816,
+  "difficulty": {
+   "easy": 672,
+   "medium": 104,
+   "hard": 40
+  },
+  "pyq": {
+   "total": 107,
+   "years": [
+    {
+     "year": 2025,
+     "count": 3
+    },
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 4
+    },
+    {
+     "year": 2022,
+     "count": 3
+    },
+    {
+     "year": 2020,
+     "count": 6
+    },
+    {
+     "year": 2019,
+     "count": 2
+    },
+    {
+     "year": 2018,
+     "count": 2
+    },
+    {
+     "year": 2017,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 6
+    },
+    {
+     "year": 2014,
+     "count": 3
+    },
+    {
+     "year": 2013,
+     "count": 3
+    },
+    {
+     "year": 2012,
+     "count": 7
+    },
+    {
+     "year": 2011,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2009,
+     "count": 3
+    },
+    {
+     "year": 2008,
+     "count": 6
+    },
+    {
+     "year": 2007,
+     "count": 1
+    },
+    {
+     "year": 2006,
+     "count": 3
+    },
+    {
+     "year": 2005,
+     "count": 3
+    },
+    {
+     "year": 2004,
+     "count": 5
+    },
+    {
+     "year": 2003,
+     "count": 4
+    },
+    {
+     "year": 2002,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 5
+    },
+    {
+     "year": 2000,
+     "count": 4
+    },
+    {
+     "year": 1999,
+     "count": 2
+    },
+    {
+     "year": 1998,
+     "count": 2
+    },
+    {
+     "year": 1997,
+     "count": 5
+    },
+    {
+     "year": 1996,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 3
+    },
+    {
+     "year": 1994,
+     "count": 4
+    },
+    {
+     "year": 1993,
+     "count": 2
+    },
+    {
+     "year": 1991,
+     "count": 1
+    },
+    {
+     "year": 1990,
+     "count": 2
+    },
+    {
+     "year": 1989,
+     "count": 3
+    },
+    {
+     "year": 1988,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Ohm's Law",
+   "EMF",
+   "Metre Bridge",
+   "Dtift Velocity",
+   "Kirchoff's Law",
+   "Wheatstone Bridge",
+   "Potentiometer",
+   "Power",
+   "Combination of Resistors",
+   "Conductance",
+   "Current density",
+   "Colour coding of carbon resistors",
+   "Drift velocity",
+   "Mobility",
+   "Superconductivity",
+   "Internal resistance of cell",
+   "Cells in series",
+   "Cells in parallel",
+   "Energy loss",
+   "Power in a circuit",
+   "Electrical energy",
+   "Power in series and parallel",
+   "Kirchhoff's law",
+   "Wheatstone's Bridge",
+   "Domestic circuit",
+   "Current & current density",
+   "Resistance of a Conductor",
+   "Resistivity of a Conductor"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "electric-charges-and-fields",
+  "name": "Electric Charges and Fields",
+  "classLevel": 12,
+  "questions": 415,
+  "difficulty": {
+   "easy": 344,
+   "medium": 63,
+   "hard": 8
+  },
+  "pyq": {
+   "total": 21,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2023,
+     "count": 3
+    },
+    {
+     "year": 2022,
+     "count": 1
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2012,
+     "count": 1
+    },
+    {
+     "year": 2011,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2007,
+     "count": 2
+    },
+    {
+     "year": 2006,
+     "count": 2
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 2
+    },
+    {
+     "year": 1994,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Gauss's theroem",
+   "Coulumb force",
+   "Electric field",
+   "Electric flux",
+   "Electric dipole",
+   "Surface charge density",
+   "Quantisation of charges",
+   "Charge",
+   "Coulomb's law",
+   "Principle of superposition",
+   "Electric field lines",
+   "Charge Distribution",
+   "Vector area",
+   "Gauss law",
+   "Dipole",
+   "Electrostatic potential",
+   "Relationship between electric field & electric potential",
+   "Equipotential surfaces",
+   "Potential Energy",
+   "Relationship between potential & potential Energy",
+   "Conductor vs insulator",
+   "Capacitor & capacitance",
+   "Parallel Plate Capacitor",
+   "Energy density",
+   "Redistribution of charges",
+   "Dielectric & polarization",
+   "Effectof Dielectric",
+   "Effect of Dielectric"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "dual-nature-of-radiation-and-matter",
+  "name": "Dual Nature of Radiation and Matter",
+  "classLevel": 12,
+  "questions": 333,
+  "difficulty": {
+   "easy": 204,
+   "medium": 100,
+   "hard": 29
+  },
+  "pyq": {
+   "total": 27,
+   "years": [
+    {
+     "year": 2025,
+     "count": 3
+    },
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 2
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2015,
+     "count": 1
+    },
+    {
+     "year": 2012,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2009,
+     "count": 1
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2007,
+     "count": 2
+    },
+    {
+     "year": 2002,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 1
+    },
+    {
+     "year": 1996,
+     "count": 3
+    },
+    {
+     "year": 1993,
+     "count": 1
+    },
+    {
+     "year": 1989,
+     "count": 1
+    },
+    {
+     "year": 1988,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Wave Nature of Matter",
+   "Einstein's Photoelectric Equation",
+   "Davisson-Germer Experiment",
+   "Photoelectric Emission",
+   "Work function",
+   "Emission",
+   "Photoelectric current & intensity",
+   "Photoelectric current & Anode potential",
+   "Relationship between frequency & stopping potential",
+   "Stopping potential & frequency",
+   "Laws of Photoelectric emission",
+   "Dual nature of radiation",
+   "De broglie λ of electron",
+   "Planck's equation",
+   "Emitted photon",
+   "Energy momentum relation of a photon",
+   "Inverse square law for intensity",
+   "Stopping potential equation",
+   "Work function of a metal",
+   "De Broglie Equation",
+   "De Broglie wavelength of an accelerated electron"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "ray-optics-and-optical-instruments",
+  "name": "Ray Optics and Optical Instruments",
+  "classLevel": 12,
+  "questions": 635,
+  "difficulty": {
+   "easy": 502,
+   "medium": 130,
+   "hard": 3
+  },
+  "pyq": {
+   "total": 43,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2023,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2016,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 1
+    },
+    {
+     "year": 2014,
+     "count": 2
+    },
+    {
+     "year": 2012,
+     "count": 4
+    },
+    {
+     "year": 2011,
+     "count": 4
+    },
+    {
+     "year": 2010,
+     "count": 4
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2007,
+     "count": 1
+    },
+    {
+     "year": 2006,
+     "count": 2
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 2
+    },
+    {
+     "year": 2001,
+     "count": 3
+    },
+    {
+     "year": 2000,
+     "count": 3
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1997,
+     "count": 2
+    },
+    {
+     "year": 1996,
+     "count": 1
+    },
+    {
+     "year": 1994,
+     "count": 3
+    },
+    {
+     "year": 1988,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Refraction through a prism",
+   "Refraction",
+   "Refraction by prism",
+   "Refraction through glass slab",
+   "Thin lens",
+   "Atmospheric Refraction",
+   "Total internal reflection",
+   "Mirror",
+   "Magnifying glass",
+   "Telescope",
+   "Len's Makers formula",
+   "laws of reflection",
+   "Spherical mirrors",
+   "Mirror formula",
+   "Magnification",
+   "Refraction of light",
+   "Laws of Refraction",
+   "Glass slab",
+   "Real depth & Apparent depth",
+   "Spherical lenses",
+   "Refraction at a spherical surface",
+   "lens Maker's formula",
+   "Rules",
+   "Power of lens",
+   "Combination of thin lenses",
+   "Prism",
+   "Optical instruments",
+   "simple microscope"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "wave-optics",
+  "name": "Wave Optics",
+  "classLevel": 12,
+  "questions": 364,
+  "difficulty": {
+   "easy": 310,
+   "medium": 51,
+   "hard": 3
+  },
+  "pyq": {
+   "total": 23,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2015,
+     "count": 3
+    },
+    {
+     "year": 2014,
+     "count": 1
+    },
+    {
+     "year": 2013,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 1
+    },
+    {
+     "year": 1996,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 1
+    },
+    {
+     "year": 1993,
+     "count": 2
+    },
+    {
+     "year": 1991,
+     "count": 3
+    },
+    {
+     "year": 1989,
+     "count": 1
+    },
+    {
+     "year": 1988,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Intensity of light",
+   "Diffraction",
+   "Snell's law",
+   "YDSE",
+   "Wavefront",
+   "Huygen's principle",
+   "Polaroid",
+   "Brewster's law",
+   "Resolvung power",
+   "Theories",
+   "Wave locus",
+   "Ray",
+   "Huygen's theory",
+   "Principle of superposition",
+   "Young's double slit experiment",
+   "Fringe width",
+   "Resolving Power",
+   "Polarization",
+   "De Broglie formula",
+   "Total intensity formula",
+   "Phase difference formula",
+   "Bright fringe formula",
+   "Dark fringe formula",
+   "Minima in single slit diffraction formula",
+   "Formula of resolving power of telescope"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "atoms",
+  "name": "Atoms",
+  "classLevel": 12,
+  "questions": 286,
+  "difficulty": {
+   "easy": 154,
+   "medium": 129,
+   "hard": 3
+  },
+  "pyq": {
+   "total": 16,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2023,
+     "count": 3
+    },
+    {
+     "year": 2022,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 1
+    },
+    {
+     "year": 2012,
+     "count": 2
+    },
+    {
+     "year": 2010,
+     "count": 1
+    },
+    {
+     "year": 2009,
+     "count": 2
+    },
+    {
+     "year": 2007,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Bohr Model",
+   "Binding enrgy",
+   "Nuclear force",
+   "Balmer series",
+   "Lyman series",
+   "Nuclear Radius",
+   "Thomson experiment",
+   "Rutherford experiment",
+   "Impact parameters",
+   "Advantage of Rutherford experiment",
+   "Bohr theory of H-atom",
+   "Excitation Energy & Ionization energy",
+   "KE of alpha particle",
+   "Coulomb's force",
+   "Energy of a photon",
+   "Distance of closest approach",
+   "Bohr Atomic Model",
+   "Potential energy of electrons",
+   "Paschen Series",
+   "Bracket Series",
+   "P-Fund Series"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "nuclei",
+  "name": "Nuclei",
+  "classLevel": 12,
+  "questions": 372,
+  "difficulty": {
+   "easy": 354,
+   "medium": 16,
+   "hard": 2
+  },
+  "pyq": {
+   "total": 8,
+   "years": [
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 1
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 1
+    },
+    {
+     "year": 2013,
+     "count": 1
+    },
+    {
+     "year": 2012,
+     "count": 1
+    },
+    {
+     "year": 2011,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Radioactivity",
+   "Nuclear Binding Energy",
+   "Nuclear Fission",
+   "Nuclear Fusion",
+   "Constituents",
+   "Constituents Terms",
+   "Atomic mass unit",
+   "Nuclear size",
+   "Nuclear density",
+   "Discovery of neutrons",
+   "Nuclear force",
+   "Mass defect",
+   "Binding energy",
+   "Soddy & Fajan displacement law",
+   "Radioactive decay law",
+   "Half life",
+   "Mean life",
+   "Activity of a R.A.S",
+   "The formula of the atomic number",
+   "Radius of an atom",
+   "The formula for half life of an element",
+   "The kinetic energy of alpha particles",
+   "The fraction of nuclei left undecayed after n half-lives",
+   "Binding energy per nucleon",
+   "Activity of radioactive material",
+   "de Broglie wavelength of a particle",
+   "Volume of a nucleus of an atom",
+   "Disintegration energy of a radioactive emmision"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "magnetism-and-matter",
+  "name": "Magnetism and Matter",
+  "classLevel": 12,
+  "questions": 385,
+  "difficulty": {
+   "easy": 345,
+   "medium": 36,
+   "hard": 4
+  },
+  "pyq": {
+   "total": 26,
+   "years": [
+    {
+     "year": 2024,
+     "count": 4
+    },
+    {
+     "year": 2023,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 2
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 1
+    },
+    {
+     "year": 2016,
+     "count": 1
+    },
+    {
+     "year": 2014,
+     "count": 2
+    },
+    {
+     "year": 2012,
+     "count": 2
+    },
+    {
+     "year": 2011,
+     "count": 2
+    },
+    {
+     "year": 2010,
+     "count": 4
+    },
+    {
+     "year": 2007,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 2
+    },
+    {
+     "year": 2002,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Bar Magnet",
+   "Toroid",
+   "Earth Magnetism",
+   "Magnetic properties",
+   "Gauss's law",
+   "Magnetic field",
+   "Shielding",
+   "Coulomb's law",
+   "Magnetic field of bar magnet",
+   "Torque on Magnetic dipole in bar field",
+   "Potential energy",
+   "Current loop as magnetic dipole",
+   "Dipole moment of revolving electron",
+   "Solenoid vs bar magnet",
+   "Gauss law in Magnetism",
+   "Magnetism of earth",
+   "Angle of dip",
+   "Magnetising field",
+   "Magnetic field intensity",
+   "Magnetic induction",
+   "Intensity of magnetization",
+   "Permeability",
+   "Susceptibility",
+   "Diamagnetism",
+   "Paramagnetism",
+   "Ferromagnetism",
+   "Hysteresis",
+   "Axial field of the bar magnet"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "moving-charges-and-magnetism",
+  "name": "Moving Charges and Magnetism",
+  "classLevel": 12,
+  "questions": 566,
+  "difficulty": {
+   "easy": 496,
+   "medium": 50,
+   "hard": 20
+  },
+  "pyq": {
+   "total": 65,
+   "years": [
+    {
+     "year": 2025,
+     "count": 4
+    },
+    {
+     "year": 2024,
+     "count": 2
+    },
+    {
+     "year": 2023,
+     "count": 2
+    },
+    {
+     "year": 2022,
+     "count": 4
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 2
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 3
+    },
+    {
+     "year": 2014,
+     "count": 1
+    },
+    {
+     "year": 2013,
+     "count": 1
+    },
+    {
+     "year": 2012,
+     "count": 5
+    },
+    {
+     "year": 2011,
+     "count": 2
+    },
+    {
+     "year": 2010,
+     "count": 3
+    },
+    {
+     "year": 2009,
+     "count": 4
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2007,
+     "count": 2
+    },
+    {
+     "year": 2005,
+     "count": 2
+    },
+    {
+     "year": 2004,
+     "count": 2
+    },
+    {
+     "year": 2002,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 3
+    },
+    {
+     "year": 2000,
+     "count": 2
+    },
+    {
+     "year": 1999,
+     "count": 3
+    },
+    {
+     "year": 1998,
+     "count": 3
+    },
+    {
+     "year": 1997,
+     "count": 2
+    },
+    {
+     "year": 1996,
+     "count": 2
+    },
+    {
+     "year": 1994,
+     "count": 1
+    },
+    {
+     "year": 1993,
+     "count": 1
+    },
+    {
+     "year": 1992,
+     "count": 2
+    },
+    {
+     "year": 1991,
+     "count": 1
+    },
+    {
+     "year": 1990,
+     "count": 1
+    },
+    {
+     "year": 1988,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Uniform magnetic field",
+   "Bio- Savart law",
+   "Magnetic moment",
+   "Lorentz force",
+   "Cyclotron",
+   "Ampere's circuital law",
+   "Magnetic force",
+   "Conversion of Galvantometer",
+   "Magnetic field of long conductor",
+   "Right hand thumb rule",
+   "Magnetic field of circular conductor",
+   "Solenoid",
+   "Force on a moving charge in B",
+   "work done on a moving charge in B",
+   "A charge in B",
+   "Force on current carrying conductor",
+   "Force between two conductor that are parallel",
+   "Loop",
+   "Moving coil galvanometer",
+   "Conversion of galvanometer to ammeter & galvanometer to voltmeter",
+   "Magnetic Force on moving charge",
+   "Magnetic Flux",
+   "Ampere’s circuital law",
+   "Force on a current-carrying conductor",
+   "Force between two parallel current carrying conductors",
+   "The magnetic field due to a long straight conductor carrying current",
+   "The magnetic field strength at the centre of a circular loop",
+   "Cyclotron frequency"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "semiconductor-electronics",
+  "name": "Semiconductor Electronics",
+  "classLevel": 12,
+  "questions": 457,
+  "difficulty": {
+   "easy": 388,
+   "medium": 64,
+   "hard": 5
+  },
+  "pyq": {
+   "total": 38,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 3
+    },
+    {
+     "year": 2022,
+     "count": 3
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2014,
+     "count": 1
+    },
+    {
+     "year": 2012,
+     "count": 2
+    },
+    {
+     "year": 2011,
+     "count": 3
+    },
+    {
+     "year": 2009,
+     "count": 1
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2006,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 1
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 2
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 2
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1996,
+     "count": 3
+    },
+    {
+     "year": 1993,
+     "count": 2
+    },
+    {
+     "year": 1989,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Semiconductor Conductivity",
+   "p-n junction",
+   "Logic Gates",
+   "Transistor",
+   "Zener diode",
+   "Rectifier",
+   "Amplifiers",
+   "Solid state electronic device vs Vacuum tubes",
+   "Classifications of Conductors",
+   "Classifications of Semiconductors",
+   "Valence bond model of intrinsic Semiconductors",
+   "Doping",
+   "Valence bond model of extrinsic Semiconductors",
+   "Rate of recommendation",
+   "Energy bands",
+   "Mobility",
+   "p-n junction diode",
+   "Rectification",
+   "photonic pn-junction diode",
+   "Photodiode",
+   "LED",
+   "Solar cell",
+   "Junction Transistor",
+   "Emitter current in an npn transistor",
+   "Current gain in an npn transistor with common emitter configuration",
+   "Voltage gain in an npn transistor with common emitter configuration",
+   "Power gain in an npn transistor with common emitter configuration",
+   "OR gate"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "electromagnetic-induction",
+  "name": "Electromagnetic Induction",
+  "classLevel": 12,
+  "questions": 296,
+  "difficulty": {
+   "easy": 245,
+   "medium": 47,
+   "hard": 4
+  },
+  "pyq": {
+   "total": 29,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2023,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2012,
+     "count": 3
+    },
+    {
+     "year": 2010,
+     "count": 1
+    },
+    {
+     "year": 2009,
+     "count": 2
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2006,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1996,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 1
+    },
+    {
+     "year": 1993,
+     "count": 2
+    },
+    {
+     "year": 1992,
+     "count": 2
+    },
+    {
+     "year": 1991,
+     "count": 4
+    },
+    {
+     "year": 1990,
+     "count": 2
+    }
+   ]
+  },
+  "concepts": [
+   "Magnetic flux",
+   "Faraday's Laws",
+   "Lenz's law",
+   "Self Inductance",
+   "Eddy currents",
+   "Mutual Inductance",
+   "Motional emf",
+   "Methods of producing EMF",
+   "Self induction",
+   "Mutual induction",
+   "Eddy current",
+   "Induced Emf",
+   "Induced Current",
+   "Induced Charge Flow",
+   "Motional Induced Emf",
+   "Force exerted on a wire",
+   "Power dissipated",
+   "Series sum of inductance",
+   "Parallel sum of inductance",
+   "Time constant in L-R circuits",
+   "Magnetic Energy of an Inductor",
+   "Magnetic Energy of a Solenoid",
+   "Magnetic Energy",
+   "Resistance and Motional EMF",
+   "Current growth in L-R circuits",
+   "Current decay in L-R circuits",
+   "EMF on a rotating wire"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "electromagnetic-waves",
+  "name": "Electromagnetic Waves",
+  "classLevel": 12,
+  "questions": 300,
+  "difficulty": {
+   "easy": 240,
+   "medium": 57,
+   "hard": 3
+  },
+  "pyq": {
+   "total": 23,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2018,
+     "count": 2
+    },
+    {
+     "year": 2015,
+     "count": 1
+    },
+    {
+     "year": 2014,
+     "count": 1
+    },
+    {
+     "year": 2012,
+     "count": 2
+    },
+    {
+     "year": 2011,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2003,
+     "count": 2
+    },
+    {
+     "year": 2002,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 1
+    },
+    {
+     "year": 1994,
+     "count": 1
+    },
+    {
+     "year": 1993,
+     "count": 1
+    },
+    {
+     "year": 1992,
+     "count": 1
+    },
+    {
+     "year": 1991,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "EM Spectrum",
+   "EM Wave",
+   "Radiation Pressure",
+   "Energy Density",
+   "Maxwell's Equation",
+   "Poynting Vector",
+   "Ampere circuital law",
+   "Hertz experiment",
+   "Intensity",
+   "Momentum",
+   "Velocity of EM Wave",
+   "Equation of sinusoidal Electric field",
+   "Equation of sinusoidal Magnetic field",
+   "Momentum and Radiation Pressure",
+   "Intensity of Electromagnetic Radiation",
+   "Energy of a photon",
+   "Relation between E and B",
+   "speed of electromagnetic wave in a medium",
+   "Energy density due to electric field",
+   "Energy density due to magnetic field"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "alternating-current",
+  "name": "Alternating Current",
+  "classLevel": 12,
+  "questions": 501,
+  "difficulty": {
+   "easy": 390,
+   "medium": 88,
+   "hard": 23
+  },
+  "pyq": {
+   "total": 42,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 5
+    },
+    {
+     "year": 2023,
+     "count": 4
+    },
+    {
+     "year": 2022,
+     "count": 3
+    },
+    {
+     "year": 2015,
+     "count": 1
+    },
+    {
+     "year": 2013,
+     "count": 1
+    },
+    {
+     "year": 2012,
+     "count": 1
+    },
+    {
+     "year": 2011,
+     "count": 3
+    },
+    {
+     "year": 2010,
+     "count": 3
+    },
+    {
+     "year": 2009,
+     "count": 1
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2007,
+     "count": 2
+    },
+    {
+     "year": 2006,
+     "count": 2
+    },
+    {
+     "year": 2005,
+     "count": 1
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1997,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 2
+    },
+    {
+     "year": 1994,
+     "count": 3
+    },
+    {
+     "year": 1992,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "AC circuit",
+   "LR circuit",
+   "LCR circuit",
+   "Alternating current",
+   "Alternating current Circuit with Resistor only",
+   "Alternating current Circuit with inductor only",
+   "Alternating current Circuit with capacitor only",
+   "L-R series circuit",
+   "R-C series circuit",
+   "R-L-C series circuit",
+   "Q factor",
+   "Power in Ac circuit",
+   "Energy loss",
+   "L-C Oscillations",
+   "Transformer",
+   "Ac generator",
+   "Transformer Ratio",
+   "Efficiency of Transformers",
+   "Quality Factor of series resonant circuit",
+   "Quality Factor of parallel resonant circuits",
+   "Impedance of an RLC series circuit",
+   "Intensity of Electromagnetic wave",
+   "Impedance of an RLC parallel circuit",
+   "Current of an RLC parallel circuit",
+   "Voltage of an RLC series circuit",
+   "Phase Difference of an RLC parallel circuit",
+   "Phase Difference of an RLC Series Circuit",
+   "Average energy density of Electromagnetic wave"
+  ]
+ },
+ {
+  "subject": "physics",
+  "slug": "electrostatic-potential-and-capacitance",
+  "name": "Electrostatic Potential and Capacitance",
+  "classLevel": 12,
+  "questions": 308,
+  "difficulty": {
+   "easy": 280,
+   "medium": 24,
+   "hard": 4
+  },
+  "pyq": {
+   "total": 37,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 2
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 1
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 3
+    },
+    {
+     "year": 2014,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 1
+    },
+    {
+     "year": 2012,
+     "count": 4
+    },
+    {
+     "year": 2011,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 1
+    },
+    {
+     "year": 2009,
+     "count": 2
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2006,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 1
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 2
+    },
+    {
+     "year": 2000,
+     "count": 2
+    },
+    {
+     "year": 1999,
+     "count": 2
+    },
+    {
+     "year": 1994,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Coulomb's law",
+   "Charge quantization",
+   "Charge conservation",
+   "Electric Field from coulomb's law",
+   "Electric Field Intensity",
+   "Electric Dipole moment",
+   "Torque",
+   "Electric Field axial line",
+   "Electric Field along equatorial line",
+   "Linear charge density",
+   "Surface charge density",
+   "Volume charge density",
+   "Linear charge density and Electric field",
+   "Electric Flux and Gauss law",
+   "Work Done from electrostatic potential",
+   "electric potential in a uniformly charged spherical shell",
+   "Potential with electric dipole",
+   "Electric potential energy",
+   "Voltage drop",
+   "Energy in capacitors",
+   "Parallel plates Capacitance"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "some-basic-concepts-of-chemistry",
+  "name": "Some Basic Concepts of Chemistry",
+  "classLevel": 11,
+  "questions": 596,
+  "difficulty": {
+   "easy": 379,
+   "medium": 176,
+   "hard": 41
+  },
+  "pyq": {
+   "total": 79,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 7
+    },
+    {
+     "year": 2023,
+     "count": 3
+    },
+    {
+     "year": 2022,
+     "count": 7
+    },
+    {
+     "year": 2021,
+     "count": 1
+    },
+    {
+     "year": 2020,
+     "count": 2
+    },
+    {
+     "year": 2019,
+     "count": 1
+    },
+    {
+     "year": 2018,
+     "count": 2
+    },
+    {
+     "year": 2016,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 6
+    },
+    {
+     "year": 2014,
+     "count": 3
+    },
+    {
+     "year": 2013,
+     "count": 3
+    },
+    {
+     "year": 2011,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2009,
+     "count": 1
+    },
+    {
+     "year": 2008,
+     "count": 4
+    },
+    {
+     "year": 2007,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 1
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 2
+    },
+    {
+     "year": 2001,
+     "count": 4
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 3
+    },
+    {
+     "year": 1998,
+     "count": 7
+    },
+    {
+     "year": 1996,
+     "count": 2
+    },
+    {
+     "year": 1995,
+     "count": 2
+    },
+    {
+     "year": 1994,
+     "count": 1
+    },
+    {
+     "year": 1993,
+     "count": 1
+    },
+    {
+     "year": 1990,
+     "count": 3
+    },
+    {
+     "year": 1989,
+     "count": 3
+    },
+    {
+     "year": 1988,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Development of Chemistry",
+   "Importance of Chemistry",
+   "Classification of matter",
+   "Uncertainty in Measurement",
+   "Laws Of Chemical Combinations",
+   "Dalton's Atomic Theory",
+   "Atomic And Molecular Masses",
+   "Mole Concept And Molar Masses",
+   "Percentage Composition",
+   "Stoichiometry And Stoichiometric Calculations",
+   "Most Challenging Questions",
+   "NCERT Exemplar",
+   "Numerical Questions",
+   "JEE MAINS",
+   "Assertion Reason Questions",
+   "NCERT exercise",
+   "NCERT Examplar"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "structure-of-atom",
+  "name": "Structure of Atom",
+  "classLevel": 11,
+  "questions": 563,
+  "difficulty": {
+   "easy": 175,
+   "medium": 201,
+   "hard": 187
+  },
+  "pyq": {
+   "total": 2,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    }
+   ]
+  },
+  "concepts": [
+   "Discovery of Electron",
+   "Charge to Mass Ratio of Electron",
+   "Charge on the Electron",
+   "Discovery of Protons and Neutrons",
+   "Atomic models",
+   "Thomson Model of Atom",
+   "Rutherford’s Nuclear Model of Atom",
+   "Atomic Number and Mass Number",
+   "Isobars and Isotopes",
+   "Drawbacks of Rutherford Model",
+   "Wave nature of electromagnetic radiations",
+   "Developments leading to the Bohr's model of atom - Problem",
+   "Evidence for the quantized Electronic Energy Levels: Atomic spectra",
+   "Bohr's model for hydrogen atom",
+   "Towards quantum mechanical model of the atom",
+   "Quantum mechanical model of atom",
+   "Quantum mechanical model of atom - Orbitals and Quantum Numbers",
+   "Quantum mechanical model of atom - Shapes of Atomic Orbitals",
+   "Quantum mechanical model of atom - Energies of Orbitals",
+   "Quantum mechanical model of atom - Filling of Orbitals in Atom",
+   "Quantum mechanical model of atom - Electronic Configuration of Atoms",
+   "Causes of Stability of Completely Filled and Half-filled Subshells",
+   "NCERT exercise",
+   "Most Challenging Questions",
+   "NCERT Examplar",
+   "JEE MAINS",
+   "Numerical questions",
+   "Assertion and Reason"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "chemical-bonding-and-molecular-structure",
+  "name": "Chemical Bonding and Molecular Structure",
+  "classLevel": 11,
+  "questions": 657,
+  "difficulty": {
+   "easy": 221,
+   "medium": 354,
+   "hard": 82
+  },
+  "pyq": {
+   "total": 5,
+   "years": [
+    {
+     "year": 2025,
+     "count": 3
+    },
+    {
+     "year": 2024,
+     "count": 2
+    }
+   ]
+  },
+  "concepts": [
+   "Kossel-lewis approach",
+   "Lewis Symbols",
+   "Octet rule",
+   "Covalent bond",
+   "Lewis structure",
+   "Formal charge",
+   "Limitations of octet rule",
+   "Ionic or electrovalent bond",
+   "Lattice enthalpy",
+   "Bond parameters-Bond length",
+   "Bond parameters-Bond angle",
+   "Bond parameters-Bond Enthalpy",
+   "Bond parameters-Bond Order",
+   "Resonance structures",
+   "Polarity of bonds",
+   "VSEPR theory",
+   "VB theory",
+   "VB theory-Directional properties of bonds",
+   "VB theory-Overlapping of atomic orbitals",
+   "VB theory-Nature of covalent bond",
+   "VB theory-Hybridization",
+   "MO theory",
+   "MO theory-LCAO",
+   "MO theory-Types of MO",
+   "MO theory-Behaviour of molecules",
+   "MO theory-Bonding in diatomic molecule",
+   "H-bond",
+   "Exercise"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "chemical-thermodynamics",
+  "name": "Chemical Thermodynamics",
+  "classLevel": 11,
+  "questions": 544,
+  "difficulty": {
+   "easy": 206,
+   "medium": 254,
+   "hard": 84
+  },
+  "pyq": {
+   "total": 4,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 2
+    }
+   ]
+  },
+  "concepts": [
+   "Thermodynamics terms",
+   "Work",
+   "Enthalpy",
+   "Reaction enthalpy",
+   "Enthalpies for different types of reactions",
+   "Spontaneity",
+   "Gibbs energy change and Equilibrium",
+   "Advanced Questions",
+   "JEE MAINS",
+   "NCERT Examplar",
+   "NCERT Exercise",
+   "Assertion and Reason"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "equilibrium",
+  "name": "Equilibrium",
+  "classLevel": 11,
+  "questions": 437,
+  "difficulty": {
+   "easy": 160,
+   "medium": 239,
+   "hard": 38
+  },
+  "pyq": {
+   "total": 5,
+   "years": [
+    {
+     "year": 2025,
+     "count": 4
+    },
+    {
+     "year": 2024,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Overview",
+   "Physical processes",
+   "Chemical processes",
+   "Application of equilibrium constants",
+   "Factors Affecting Equilibria",
+   "Acids, Bases and Salts",
+   "Ionization of Acids and Bases",
+   "Buffer Solutions",
+   "Solubility Equilibria Of Sparingly Soluble Salts",
+   "Exercise questions",
+   "Most challenging questions",
+   "JEE MAINS",
+   "NCERT Examplar",
+   "NCERT Exercise",
+   "Assertion-Reason Questions"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "solutions",
+  "name": "Solutions",
+  "classLevel": 12,
+  "questions": 449,
+  "difficulty": {
+   "easy": 167,
+   "medium": 221,
+   "hard": 61
+  },
+  "pyq": {
+   "total": 9,
+   "years": [
+    {
+     "year": 2025,
+     "count": 3
+    },
+    {
+     "year": 2024,
+     "count": 2
+    },
+    {
+     "year": 2019,
+     "count": 1
+    },
+    {
+     "year": 2016,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 2
+    }
+   ]
+  },
+  "concepts": [
+   "Introduction and Types of Solutions",
+   "Concentration of Solutions",
+   "Solubility",
+   "Vapour pressure",
+   "Ideal & Non-ideal solutions",
+   "Colligative properties",
+   "Abnormal Molar Mass",
+   "Advanced questions",
+   "JEE MAINS",
+   "NCERT Examplar",
+   "NCERT Exercise",
+   "Assertion & Reason"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "redox-reactions",
+  "name": "Redox Reactions",
+  "classLevel": 11,
+  "questions": 441,
+  "difficulty": {
+   "easy": 188,
+   "medium": 170,
+   "hard": 83
+  },
+  "pyq": {
+   "total": 3,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Classical Idea",
+   "Electron Transfer",
+   "Oxidation Number",
+   "Types of Redox Reactions",
+   "Paradox of Fractional Oxidation number",
+   "Redox Balancing",
+   "Electrode processes",
+   "Most Challenging Questions",
+   "Exemplar Questions",
+   "JEE Mains",
+   "Exercise Questions",
+   "AR and Advanced Questions"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "chemical-kinetics",
+  "name": "Chemical Kinetics",
+  "classLevel": 12,
+  "questions": 348,
+  "difficulty": {
+   "easy": 156,
+   "medium": 115,
+   "hard": 77
+  },
+  "pyq": {
+   "total": 6,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 5
+    }
+   ]
+  },
+  "concepts": [
+   "Rate of reaction",
+   "Factors influencing rate of a reaction",
+   "Order of a reaction",
+   "Molecularity of a reaction",
+   "Integrated rate equations",
+   "Temperature dependence of the rate of a reaction",
+   "Collision theory of chemical reactions",
+   "NCERT exercise",
+   "JEE Mains",
+   "NCERT Exercises",
+   "NCERT Examplar",
+   "Assertion & Reason"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "classification-of-elements-and-periodicity-in-properties",
+  "name": "Classification of Elements and Periodicity in Properties",
+  "classLevel": 11,
+  "questions": 363,
+  "difficulty": {
+   "easy": 187,
+   "medium": 131,
+   "hard": 45
+  },
+  "pyq": {
+   "total": 6,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 4
+    }
+   ]
+  },
+  "concepts": [
+   "Genesis of Periodic Classification",
+   "Modern periodic law",
+   "Nomenclature of elements",
+   "Electronic Configuration of Elements",
+   "Electronic Configuration Groupwise",
+   "Metals, Non-Metals and Metalloids",
+   "Atomic radius",
+   "Ionic Radius",
+   "Ionisation enthalpy",
+   "Electron gain enthalpy",
+   "Electronegativity",
+   "Oxidation states",
+   "Anomalous properties of second period",
+   "Periodic Trends and Chemical reactivity",
+   "Exercises",
+   "NCERT Exemplar Questions",
+   "JEE Questions",
+   "NCERT Box Questions and Intext Questions",
+   "Assertion-Reason Questions"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "the-d-and-f-block-elements",
+  "name": "The d- and f-Block Elements",
+  "classLevel": 12,
+  "questions": 604,
+  "difficulty": {
+   "easy": 229,
+   "medium": 284,
+   "hard": 91
+  },
+  "pyq": {
+   "total": 19,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 2
+    },
+    {
+     "year": 2023,
+     "count": 2
+    },
+    {
+     "year": 2022,
+     "count": 3
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2016,
+     "count": 1
+    },
+    {
+     "year": 2013,
+     "count": 2
+    },
+    {
+     "year": 2012,
+     "count": 1
+    },
+    {
+     "year": 2006,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 1
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Electronic configuration of d-block Elements",
+   "Physical properties",
+   "Variation in Atomic and Ionic Sizes of Transition Metals",
+   "Ionisation Enthalpy",
+   "Oxidation states",
+   "Trends in Standard Electrode Potentials",
+   "Trends in Stability of Higher Oxidation States",
+   "Chemical Reactivity",
+   "Magnetic Properties",
+   "Formation of Coloured Ions",
+   "Formation of Complex Compounds",
+   "Catalytic properties",
+   "Interstitial Compounds and Alloy formation",
+   "Oxides and Oxoanions of Metals",
+   "Inner Transition Elements",
+   "Lanthanoid Electronic Configuration and Atomic Size",
+   "Lanthanoid Oxidation States",
+   "General Characterisitics of Lanthanoids",
+   "Actinoids Electronic Configuration and Ionic Size",
+   "Actinoids Oxidation states",
+   "General Characterisitics of Actinoids",
+   "Some Applications of d- and f-Block Elements",
+   "Most challenging Questions",
+   "Ncert Exemplar",
+   "JEE Mains",
+   "Assertion & Reason"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "some-basic-principles-and-techniques-of-organic-chemistry",
+  "name": "Some Basic Principles and Techniques of Organic Chemistry",
+  "classLevel": 11,
+  "questions": 648,
+  "difficulty": {
+   "easy": 263,
+   "medium": 215,
+   "hard": 170
+  },
+  "pyq": {
+   "total": 7,
+   "years": [
+    {
+     "year": 2025,
+     "count": 6
+    },
+    {
+     "year": 2024,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "General introduction",
+   "Tetravalence of carbon and shapes of compounds",
+   "Structural representation of organic compounds",
+   "Classification of organic compounds",
+   "Nomenclature of organic compounds",
+   "Nomenclature of organic compounds with functional group",
+   "Nomenclature of Substituted Benzene Compounds",
+   "Isomerism",
+   "Concepts in organic reaction mechanism",
+   "Electron movement and effects",
+   "Methods of purification of organic compounds",
+   "Qualitative and quantitative of organic compounds",
+   "NCERT Exemplar Questions",
+   "JEE Mains",
+   "Assertion- Reason Questions",
+   "NCERT Exercise"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "hydrocarbons",
+  "name": "Hydrocarbons",
+  "classLevel": 11,
+  "questions": 539,
+  "difficulty": {
+   "easy": 179,
+   "medium": 173,
+   "hard": 187
+  },
+  "pyq": {
+   "total": 7,
+   "years": [
+    {
+     "year": 2025,
+     "count": 3
+    },
+    {
+     "year": 2024,
+     "count": 4
+    }
+   ]
+  },
+  "concepts": [
+   "Classification",
+   "Alkanes",
+   "Alkenes",
+   "Alkynes",
+   "Aromatic Hydrocarbons",
+   "Most Challenging Questions",
+   "Exemplar Based Questions",
+   "JEE Mains",
+   "NCERT Reactions",
+   "Conversion Reactions",
+   "Assertion Reason Questions",
+   "New PYQ Questions",
+   "NCERT Exercise"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "biomolecules",
+  "name": "Biomolecules",
+  "classLevel": 12,
+  "questions": 360,
+  "difficulty": {
+   "easy": 128,
+   "medium": 174,
+   "hard": 58
+  },
+  "pyq": {
+   "total": 7,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 2
+    }
+   ]
+  },
+  "concepts": [
+   "Carbohydrates",
+   "Glucose",
+   "Fructose",
+   "Disaccharides",
+   "Polysaccharides",
+   "Importance of Carbohydrates",
+   "Proteins",
+   "Classification of amino acids",
+   "Structure of proteins",
+   "Enzymes and Vitamins",
+   "Nucleic Acids",
+   "Most Challenging Questions",
+   "Exemplar Based Questions",
+   "JEE Mains"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "organic-compounds-containing-nitrogen-amines",
+  "name": "Organic Compounds Containing Nitrogen (Amines)",
+  "classLevel": 12,
+  "questions": 343,
+  "difficulty": {
+   "easy": 112,
+   "medium": 116,
+   "hard": 115
+  },
+  "pyq": {
+   "total": 6,
+   "years": [
+    {
+     "year": 2025,
+     "count": 3
+    },
+    {
+     "year": 2024,
+     "count": 3
+    }
+   ]
+  },
+  "concepts": [
+   "Amines",
+   "Structure of amines",
+   "Classification of Amines",
+   "Amines Nomenclature",
+   "Preparation of Amines",
+   "Physical properties of Amines",
+   "Chemical reactions of Amines",
+   "Methods of preparation of diazonium salts",
+   "Diazonium salts and their Chemical reactions",
+   "Exemplar based Advanced Questions",
+   "Named Reactions",
+   "NCERT Reactions",
+   "Conversion Reactions",
+   "JEE Mains",
+   "Assertion Reason Questions"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "the-p-block-elements-class-11",
+  "name": "The p-Block Elements (Class 11)",
+  "classLevel": 11,
+  "questions": 333,
+  "difficulty": {
+   "easy": 146,
+   "medium": 132,
+   "hard": 55
+  },
+  "pyq": {
+   "total": 0,
+   "years": []
+  },
+  "concepts": [
+   "group 13- elements-The Boron Family",
+   "Group 13-elements-Electronic Configuration",
+   "Group 13-Atomic radii",
+   "Group 13-Ionization energy",
+   "Group 13-Electronegativity",
+   "Group 13-Physical properties",
+   "Group 13-Chemical properties",
+   "Group 13-Reactivity towards air",
+   "Group 13-Reactivity towards acids and bases",
+   "Group 13-Reactivity towards halogens",
+   "Group 13-elements-Important trends and anomalous properties of boron",
+   "Group 13- elements-Borax",
+   "Group 13- elements-Boric acid",
+   "Group 13- elements-Diboranes",
+   "Group 13- elements-Uses of B and Al compounds",
+   "Group 14-elements-Introduction",
+   "Group 14-elements-Electronic Configuration",
+   "Group 14-elements-Ionization Energy",
+   "Group 14-elements-Physical Properties",
+   "Group 14-elements-Oxidation state and trends in chemical reactivity",
+   "Group 14-elements-Reactivity towards Oxygen",
+   "Group 14-elements-Reactivity towards Halogens",
+   "Group 14-elements-Important trends and anomalous behaviour of carbon",
+   "Group 14-elements-Diamond",
+   "Group 14-elements-Graphite",
+   "Group 14-elements-Fullerenes",
+   "Group 14-elements-uses of Carbon",
+   "Group 14-elements-CO"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "the-p-block-elements-class-12",
+  "name": "The p-Block Elements (Class 12)",
+  "classLevel": 12,
+  "questions": 710,
+  "difficulty": {
+   "easy": 238,
+   "medium": 291,
+   "hard": 181
+  },
+  "pyq": {
+   "total": 3,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 2
+    }
+   ]
+  },
+  "concepts": [
+   "Group -15 Elements",
+   "Group -15 Elements - Occurance",
+   "Group -15 Elements - Electronic Configuration",
+   "Group -15 Elements - Ionization Enthalpy and Electronegativity",
+   "Group -15 Elements - Physical properties",
+   "Group -15 Elements - Chemical properties",
+   "Dinitrogen",
+   "Ammonia - Preparation",
+   "Ammonia - Properties",
+   "Oxides of Nitrogen",
+   "Nitric acid - Preparation",
+   "Nitric acid - Properties",
+   "Phosphorus Allotropic Forms",
+   "Phosphine",
+   "Phosphorus halides-Phosphorus trichloride",
+   "Phosphorus halides-Phosphorus pentachloride",
+   "Oxo-acids of Phosphorus",
+   "Group 16 Elements - Occurance",
+   "Group 16 Elements - Physical Properties",
+   "Group 16 Elements - Chemical Properties",
+   "Dioxides - Preparation",
+   "Dioxides - Properties",
+   "Simple Oxides",
+   "Ozone",
+   "Sulphur -Allotropic Forms",
+   "Sulphur oxides",
+   "Oxoacids of Sulphur",
+   "Sulphuric Acid - Manufacture"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "coordination-compounds",
+  "name": "Coordination Compounds",
+  "classLevel": 12,
+  "questions": 512,
+  "difficulty": {
+   "easy": 153,
+   "medium": 260,
+   "hard": 99
+  },
+  "pyq": {
+   "total": 7,
+   "years": [
+    {
+     "year": 2025,
+     "count": 3
+    },
+    {
+     "year": 2024,
+     "count": 4
+    }
+   ]
+  },
+  "concepts": [
+   "Werner's Theory of Coordination Compounds",
+   "Definition of terms pertaining to Coordination Compounds",
+   "Formulas of Mononuclear Coordination entities",
+   "Naming of Coordination Compounds",
+   "Isomerism in Coordination Compounds",
+   "Valence Bond Theory",
+   "Magnetic Properties of Coordination Compounds",
+   "Crystal Field Theory",
+   "Colour in Coordination Compounds",
+   "Bonding in Metal Carbonyls",
+   "Importance and Application of Coordination Compounds",
+   "Most Challenging Questions",
+   "JEE MAINS",
+   "NCERT Examplar",
+   "Assertion & Reason",
+   "NCERT Exemplar Questions"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "haloalkanes-and-haloarenes",
+  "name": "Haloalkanes and Haloarenes",
+  "classLevel": 12,
+  "questions": 540,
+  "difficulty": {
+   "easy": 181,
+   "medium": 110,
+   "hard": 249
+  },
+  "pyq": {
+   "total": 3,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Classification",
+   "Nomenclature",
+   "Nature of C-X bond",
+   "Methods of preparation of Haloalkanes",
+   "Physical Properties",
+   "Chemical Reactions",
+   "Chemical Reactions 2",
+   "Chemical Reactions 3",
+   "Polyhalogen Compounds",
+   "Advanced Questions",
+   "Exemplar Based Questions",
+   "Named Reactions",
+   "NCERT Reactions",
+   "Conversion Reactions",
+   "JEE Mains Questions",
+   "Haloalkane",
+   "Reaction of Haloarene"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "alcohols-phenols-and-ethers",
+  "name": "Alcohols, Phenols and Ethers",
+  "classLevel": 12,
+  "questions": 426,
+  "difficulty": {
+   "easy": 256,
+   "medium": 108,
+   "hard": 62
+  },
+  "pyq": {
+   "total": 3,
+   "years": [
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2020,
+     "count": 2
+    }
+   ]
+  },
+  "concepts": [
+   "Classification",
+   "Nomenclature",
+   "Structures of Functional Groups",
+   "Alcohols and Phenols",
+   "Alcohols and Phenols 2",
+   "Some Commercially Important Alcohols",
+   "Ethers",
+   "undefined",
+   "Examplar Based Advanced Questions",
+   "Named Reactions",
+   "NCERT Reactions",
+   "Conversion Reactions",
+   "JEE Mains",
+   "Assertion & Reason Questions"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "aldehydes-ketones-and-carboxylic-acids",
+  "name": "Aldehydes, Ketones and Carboxylic Acids",
+  "classLevel": 12,
+  "questions": 514,
+  "difficulty": {
+   "easy": 162,
+   "medium": 134,
+   "hard": 218
+  },
+  "pyq": {
+   "total": 2,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    }
+   ]
+  },
+  "concepts": [
+   "Nomenclature and Structure of Carbonyl Group",
+   "Preparation of Aldehydes and Ketones",
+   "Physical properties",
+   "Chemical properties",
+   "Uses of Aldehydes and Ketones",
+   "Nomenclature and Structure of Carboxyl Group",
+   "Methods of Preparation of Carboxylic Acids",
+   "Physical Properties of Carboxylic Acids",
+   "Exemplar based Advanced Questions",
+   "JEE Mains Questions",
+   "Named Reactions",
+   "NCERT Reactions",
+   "Conversion Reactions",
+   "Assertion & Reason Questions"
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "slug": "electrochemistry",
+  "name": "Electrochemistry",
+  "classLevel": 12,
+  "questions": 342,
+  "difficulty": {
+   "easy": 137,
+   "medium": 153,
+   "hard": 52
+  },
+  "pyq": {
+   "total": 3,
+   "years": [
+    {
+     "year": 2024,
+     "count": 3
+    }
+   ]
+  },
+  "concepts": [
+   "Electrochemical Cells",
+   "Galvanic Cells",
+   "Measurement of Electrode Potential",
+   "Nernst Equation",
+   "Conductance of Electrolytic Solutions",
+   "Measurement of the Conductivity of Ionic Solutions",
+   "Variation of Conductivity and Molar Conductivity with Concentration",
+   "Electrolytic cells and electrolysis",
+   "Batteries,fuel cells and corrosion",
+   "Most Challenging Questions",
+   "JEE MAINS",
+   "NCERT Examplar",
+   "NCERT Exercise"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "the-living-world",
+  "name": "The Living World",
+  "classLevel": 11,
+  "questions": 189,
+  "difficulty": {
+   "easy": 57,
+   "medium": 33,
+   "hard": 99
+  },
+  "pyq": {
+   "total": 11,
+   "years": [
+    {
+     "year": 2023,
+     "count": 2
+    },
+    {
+     "year": 2022,
+     "count": 1
+    },
+    {
+     "year": 2021,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 1
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2016,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 2
+    },
+    {
+     "year": 2003,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Definition Of Living (Old NCERT) and Biodiversity",
+   "Binomial Nomenclature",
+   "Taxonomic Categories",
+   "Taxonomic Aids (Old NCERT)",
+   "Assertion Reason and Multiple Statement Questions",
+   "Indepth questions (Syllabus reduction)",
+   "Most Challenging Questions"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "biological-classification",
+  "name": "Biological Classification",
+  "classLevel": 11,
+  "questions": 526,
+  "difficulty": {
+   "easy": 50,
+   "medium": 226,
+   "hard": 250
+  },
+  "pyq": {
+   "total": 73,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 4
+    },
+    {
+     "year": 2019,
+     "count": 3
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 6
+    },
+    {
+     "year": 2016,
+     "count": 10
+    },
+    {
+     "year": 2015,
+     "count": 9
+    },
+    {
+     "year": 2014,
+     "count": 7
+    },
+    {
+     "year": 2013,
+     "count": 4
+    },
+    {
+     "year": 2012,
+     "count": 6
+    },
+    {
+     "year": 2011,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2009,
+     "count": 1
+    },
+    {
+     "year": 2008,
+     "count": 2
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1997,
+     "count": 1
+    },
+    {
+     "year": 1996,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 1
+    },
+    {
+     "year": 1994,
+     "count": 1
+    },
+    {
+     "year": 1991,
+     "count": 1
+    },
+    {
+     "year": 1989,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Introduction And Classifications",
+   "Five Kingdom Classification",
+   "Kingdom Monera",
+   "Kingdom Protista",
+   "Protozoans & Fungi",
+   "Kingdom Fungi",
+   "Acellular Organisms And Lichens",
+   "Multiple Statement Questions",
+   "Assertion and Reason and Multiple Statement Questions Part 1",
+   "Assertion and Reason and Multiple Statement Questions Part 2",
+   "Assertion and Reason and Multiple Statement Questions Part 3",
+   "Indepth questions (Syllabus reduction)",
+   "Most Challenging Questions"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "plant-kingdom",
+  "name": "Plant Kingdom",
+  "classLevel": 11,
+  "questions": 467,
+  "difficulty": {
+   "easy": 80,
+   "medium": 290,
+   "hard": 97
+  },
+  "pyq": {
+   "total": 132,
+   "years": [
+    {
+     "year": 2025,
+     "count": 5
+    },
+    {
+     "year": 2024,
+     "count": 6
+    },
+    {
+     "year": 2023,
+     "count": 4
+    },
+    {
+     "year": 2022,
+     "count": 3
+    },
+    {
+     "year": 2021,
+     "count": 5
+    },
+    {
+     "year": 2020,
+     "count": 3
+    },
+    {
+     "year": 2019,
+     "count": 4
+    },
+    {
+     "year": 2018,
+     "count": 2
+    },
+    {
+     "year": 2017,
+     "count": 4
+    },
+    {
+     "year": 2016,
+     "count": 4
+    },
+    {
+     "year": 2015,
+     "count": 4
+    },
+    {
+     "year": 2014,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 8
+    },
+    {
+     "year": 2012,
+     "count": 5
+    },
+    {
+     "year": 2011,
+     "count": 6
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2009,
+     "count": 4
+    },
+    {
+     "year": 2008,
+     "count": 3
+    },
+    {
+     "year": 2007,
+     "count": 5
+    },
+    {
+     "year": 2006,
+     "count": 3
+    },
+    {
+     "year": 2005,
+     "count": 3
+    },
+    {
+     "year": 2004,
+     "count": 2
+    },
+    {
+     "year": 2003,
+     "count": 3
+    },
+    {
+     "year": 2002,
+     "count": 2
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 3
+    },
+    {
+     "year": 1999,
+     "count": 5
+    },
+    {
+     "year": 1998,
+     "count": 5
+    },
+    {
+     "year": 1997,
+     "count": 5
+    },
+    {
+     "year": 1996,
+     "count": 2
+    },
+    {
+     "year": 1995,
+     "count": 3
+    },
+    {
+     "year": 1994,
+     "count": 2
+    },
+    {
+     "year": 1993,
+     "count": 6
+    },
+    {
+     "year": 1992,
+     "count": 4
+    },
+    {
+     "year": 1991,
+     "count": 1
+    },
+    {
+     "year": 1989,
+     "count": 3
+    }
+   ]
+  },
+  "concepts": [
+   "Algae",
+   "Bryophytes",
+   "Pteridophytes",
+   "Gymnosperms",
+   "Angiosperms",
+   "Plant Life Cycles",
+   "Multiple statement Questions",
+   "Indepth questions (Syllabus reduction)",
+   "Assertion and Reason",
+   "Most Challenging Questions",
+   "Assertion Reason and Multiple statement Questions"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "animal-kingdom",
+  "name": "Animal Kingdom",
+  "classLevel": 11,
+  "questions": 588,
+  "difficulty": {
+   "easy": 39,
+   "medium": 261,
+   "hard": 288
+  },
+  "pyq": {
+   "total": 39,
+   "years": [
+    {
+     "year": 2025,
+     "count": 4
+    },
+    {
+     "year": 2024,
+     "count": 6
+    },
+    {
+     "year": 2023,
+     "count": 5
+    },
+    {
+     "year": 2022,
+     "count": 4
+    },
+    {
+     "year": 2021,
+     "count": 1
+    },
+    {
+     "year": 2020,
+     "count": 2
+    },
+    {
+     "year": 2019,
+     "count": 2
+    },
+    {
+     "year": 2018,
+     "count": 3
+    },
+    {
+     "year": 2017,
+     "count": 3
+    },
+    {
+     "year": 2016,
+     "count": 3
+    },
+    {
+     "year": 2015,
+     "count": 3
+    },
+    {
+     "year": 2013,
+     "count": 3
+    }
+   ]
+  },
+  "concepts": [
+   "Basis of Classification",
+   "Porifera,Coelenterata,Ctenophora",
+   "Platyhelminthes, Aschelminthes, Annelida",
+   "Arthropoda,Mollusca,Echinodermata",
+   "Hemichordata,Protochordates",
+   "Cyclostomata and Pisces",
+   "Class Tetrapoda",
+   "Summary",
+   "Assertion Reason and Multiple Statement Questions",
+   "Indepth questions (Syllabus reduction)",
+   "Most Challenging Questions"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "morphology-of-flowering-plants",
+  "name": "Morphology of Flowering Plants",
+  "classLevel": 11,
+  "questions": 432,
+  "difficulty": {
+   "easy": 53,
+   "medium": 233,
+   "hard": 146
+  },
+  "pyq": {
+   "total": 100,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 9
+    },
+    {
+     "year": 2023,
+     "count": 6
+    },
+    {
+     "year": 2022,
+     "count": 5
+    },
+    {
+     "year": 2021,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 3
+    },
+    {
+     "year": 2016,
+     "count": 9
+    },
+    {
+     "year": 2015,
+     "count": 7
+    },
+    {
+     "year": 2014,
+     "count": 5
+    },
+    {
+     "year": 2013,
+     "count": 7
+    },
+    {
+     "year": 2012,
+     "count": 7
+    },
+    {
+     "year": 2011,
+     "count": 4
+    },
+    {
+     "year": 2010,
+     "count": 5
+    },
+    {
+     "year": 2009,
+     "count": 4
+    },
+    {
+     "year": 2008,
+     "count": 5
+    },
+    {
+     "year": 2007,
+     "count": 1
+    },
+    {
+     "year": 2006,
+     "count": 4
+    },
+    {
+     "year": 2005,
+     "count": 2
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 2
+    },
+    {
+     "year": 2001,
+     "count": 6
+    },
+    {
+     "year": 2000,
+     "count": 4
+    }
+   ]
+  },
+  "concepts": [
+   "The Root",
+   "The Stem",
+   "The Leaf",
+   "The Inflorescence And Flower",
+   "The Fruit",
+   "The Seed",
+   "Families",
+   "Assertion and Reasoning",
+   "indepth questions (syllabus reduction)",
+   "Most Challenging Questions"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "anatomy-of-flowering-plants",
+  "name": "Anatomy of Flowering Plants",
+  "classLevel": 11,
+  "questions": 426,
+  "difficulty": {
+   "easy": 82,
+   "medium": 239,
+   "hard": 105
+  },
+  "pyq": {
+   "total": 119,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 10
+    },
+    {
+     "year": 2023,
+     "count": 3
+    },
+    {
+     "year": 2022,
+     "count": 6
+    },
+    {
+     "year": 2021,
+     "count": 3
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 5
+    },
+    {
+     "year": 2018,
+     "count": 4
+    },
+    {
+     "year": 2017,
+     "count": 4
+    },
+    {
+     "year": 2016,
+     "count": 3
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2014,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 6
+    },
+    {
+     "year": 2012,
+     "count": 5
+    },
+    {
+     "year": 2011,
+     "count": 2
+    },
+    {
+     "year": 2010,
+     "count": 3
+    },
+    {
+     "year": 2009,
+     "count": 4
+    },
+    {
+     "year": 2008,
+     "count": 2
+    },
+    {
+     "year": 2007,
+     "count": 2
+    },
+    {
+     "year": 2006,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 1
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 6
+    },
+    {
+     "year": 2002,
+     "count": 4
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 2
+    },
+    {
+     "year": 1997,
+     "count": 1
+    },
+    {
+     "year": 1996,
+     "count": 1
+    },
+    {
+     "year": 1994,
+     "count": 4
+    },
+    {
+     "year": 1993,
+     "count": 6
+    },
+    {
+     "year": 1992,
+     "count": 3
+    },
+    {
+     "year": 1991,
+     "count": 3
+    },
+    {
+     "year": 1990,
+     "count": 7
+    },
+    {
+     "year": 1989,
+     "count": 3
+    },
+    {
+     "year": 1988,
+     "count": 5
+    }
+   ]
+  },
+  "concepts": [
+   "Meristematic Tissues",
+   "Permanent Tissues",
+   "Complex Tissues",
+   "Tissue Systems",
+   "Anatomy of Dicots and Monocots",
+   "Secondary Growth",
+   "Assertion Reason and Multiple Statement Questions",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "structural-organisation-in-animals",
+  "name": "Structural Organisation in Animals",
+  "classLevel": 11,
+  "questions": 457,
+  "difficulty": {
+   "easy": 89,
+   "medium": 291,
+   "hard": 77
+  },
+  "pyq": {
+   "total": 105,
+   "years": [
+    {
+     "year": 2025,
+     "count": 4
+    },
+    {
+     "year": 2024,
+     "count": 12
+    },
+    {
+     "year": 2023,
+     "count": 7
+    },
+    {
+     "year": 2022,
+     "count": 3
+    },
+    {
+     "year": 2021,
+     "count": 3
+    },
+    {
+     "year": 2017,
+     "count": 3
+    },
+    {
+     "year": 2016,
+     "count": 3
+    },
+    {
+     "year": 2015,
+     "count": 4
+    },
+    {
+     "year": 2014,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 4
+    },
+    {
+     "year": 2012,
+     "count": 2
+    },
+    {
+     "year": 2011,
+     "count": 3
+    },
+    {
+     "year": 2009,
+     "count": 5
+    },
+    {
+     "year": 2008,
+     "count": 2
+    },
+    {
+     "year": 2007,
+     "count": 2
+    },
+    {
+     "year": 2006,
+     "count": 5
+    },
+    {
+     "year": 2005,
+     "count": 1
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 2
+    },
+    {
+     "year": 2001,
+     "count": 5
+    },
+    {
+     "year": 2000,
+     "count": 4
+    },
+    {
+     "year": 1999,
+     "count": 3
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1997,
+     "count": 9
+    },
+    {
+     "year": 1994,
+     "count": 1
+    },
+    {
+     "year": 1993,
+     "count": 4
+    },
+    {
+     "year": 1992,
+     "count": 1
+    },
+    {
+     "year": 1991,
+     "count": 2
+    },
+    {
+     "year": 1990,
+     "count": 2
+    },
+    {
+     "year": 1989,
+     "count": 4
+    }
+   ]
+  },
+  "concepts": [
+   "Epithelial Tissue",
+   "Connective Tissue",
+   "Muscle And Neural Tissue",
+   "Earthworm",
+   "Cockroach",
+   "Frog",
+   "Assertion Reason and Multiple Statement Questions",
+   "Indepth questions (syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "cell-the-unit-of-life",
+  "name": "Cell: the Unit of Life",
+  "classLevel": 11,
+  "questions": 512,
+  "difficulty": {
+   "easy": 89,
+   "medium": 291,
+   "hard": 132
+  },
+  "pyq": {
+   "total": 95,
+   "years": [
+    {
+     "year": 2025,
+     "count": 4
+    },
+    {
+     "year": 2024,
+     "count": 7
+    },
+    {
+     "year": 2023,
+     "count": 6
+    },
+    {
+     "year": 2022,
+     "count": 1
+    },
+    {
+     "year": 2021,
+     "count": 2
+    },
+    {
+     "year": 2016,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 4
+    },
+    {
+     "year": 2014,
+     "count": 1
+    },
+    {
+     "year": 2013,
+     "count": 4
+    },
+    {
+     "year": 2012,
+     "count": 3
+    },
+    {
+     "year": 2011,
+     "count": 3
+    },
+    {
+     "year": 2010,
+     "count": 4
+    },
+    {
+     "year": 2009,
+     "count": 2
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2007,
+     "count": 5
+    },
+    {
+     "year": 2006,
+     "count": 5
+    },
+    {
+     "year": 2005,
+     "count": 3
+    },
+    {
+     "year": 2004,
+     "count": 2
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 2
+    },
+    {
+     "year": 2001,
+     "count": 5
+    },
+    {
+     "year": 2000,
+     "count": 7
+    },
+    {
+     "year": 1999,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1997,
+     "count": 1
+    },
+    {
+     "year": 1994,
+     "count": 3
+    },
+    {
+     "year": 1993,
+     "count": 4
+    },
+    {
+     "year": 1992,
+     "count": 3
+    },
+    {
+     "year": 1991,
+     "count": 3
+    },
+    {
+     "year": 1990,
+     "count": 1
+    },
+    {
+     "year": 1989,
+     "count": 4
+    },
+    {
+     "year": 1988,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Introduction And Cell Theory",
+   "Prokaryotic Cell and Eukaryotic Cell",
+   "Cell Membrane And Cell Wall",
+   "Endomembrane System",
+   "Cell Organelles",
+   "Filaments For Locomotion And Support",
+   "Nucleus",
+   "An Overview of Cell",
+   "Assertion Reason and Multiple Statement Questions",
+   "Indepth questions (Syllabus reduction)",
+   "Most Challenging Questions"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "biomolecules",
+  "name": "Biomolecules",
+  "classLevel": 11,
+  "questions": 519,
+  "difficulty": {
+   "easy": 66,
+   "medium": 327,
+   "hard": 126
+  },
+  "pyq": {
+   "total": 57,
+   "years": [
+    {
+     "year": 2025,
+     "count": 3
+    },
+    {
+     "year": 2024,
+     "count": 12
+    },
+    {
+     "year": 2023,
+     "count": 11
+    },
+    {
+     "year": 2022,
+     "count": 4
+    },
+    {
+     "year": 2021,
+     "count": 4
+    },
+    {
+     "year": 2020,
+     "count": 3
+    },
+    {
+     "year": 2019,
+     "count": 3
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 2
+    },
+    {
+     "year": 2016,
+     "count": 5
+    },
+    {
+     "year": 2013,
+     "count": 6
+    },
+    {
+     "year": 2003,
+     "count": 2
+    },
+    {
+     "year": 1999,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Chemical Composition",
+   "Amino acids",
+   "Lipids and Nitrogen Bases",
+   "Primary and Secondary Metabolites & Biomacromolecules",
+   "Polysaccharides and Nucleic Acids",
+   "Proteins and Structure of Proteins",
+   "Nature of Bond Linking Monomers in a Polymer [Refer old NCERT]",
+   "Concept of Metabolism [Refer old NCERT]",
+   "Metabolic Basis for Living and The Living State [Refer old NCERT]",
+   "Enzymes and Chemical Reactions",
+   "Classification of Enzymes and Co-factors",
+   "Assertion Reason and Multiple Statement Questions Part 1",
+   "Assertion Reason and Multiple Statement Questions Part 2",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "cell-cycle-and-division",
+  "name": "Cell Cycle and Division",
+  "classLevel": 11,
+  "questions": 285,
+  "difficulty": {
+   "easy": 52,
+   "medium": 80,
+   "hard": 153
+  },
+  "pyq": {
+   "total": 97,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 7
+    },
+    {
+     "year": 2023,
+     "count": 12
+    },
+    {
+     "year": 2022,
+     "count": 6
+    },
+    {
+     "year": 2021,
+     "count": 4
+    },
+    {
+     "year": 2020,
+     "count": 4
+    },
+    {
+     "year": 2019,
+     "count": 4
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 2
+    },
+    {
+     "year": 2016,
+     "count": 6
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2014,
+     "count": 3
+    },
+    {
+     "year": 2013,
+     "count": 7
+    },
+    {
+     "year": 2012,
+     "count": 3
+    },
+    {
+     "year": 2011,
+     "count": 3
+    },
+    {
+     "year": 2010,
+     "count": 3
+    },
+    {
+     "year": 2009,
+     "count": 1
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 2
+    },
+    {
+     "year": 2004,
+     "count": 3
+    },
+    {
+     "year": 2002,
+     "count": 3
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 3
+    },
+    {
+     "year": 1999,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 2
+    },
+    {
+     "year": 1997,
+     "count": 2
+    },
+    {
+     "year": 1996,
+     "count": 2
+    },
+    {
+     "year": 1994,
+     "count": 3
+    },
+    {
+     "year": 1993,
+     "count": 1
+    },
+    {
+     "year": 1992,
+     "count": 1
+    },
+    {
+     "year": 1991,
+     "count": 2
+    },
+    {
+     "year": 1990,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Cell Cycle and Phases of Cell Cycle",
+   "M Phase",
+   "Prophase and Metaphase",
+   "Anaphase and Telophase",
+   "Cytokinesis and Significance of Mitosis",
+   "Meiosis & Meiosis I ( Part 1)",
+   "Meiosis& Meiosis I (Part 2)",
+   "Meiosis II and Significance of Meiosis",
+   "Important Questions",
+   "Indepth questions (Syllabus update)",
+   "Most Challenging Questions",
+   "Assertion Reason and Multiple Statement Questions"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "photosynthesis-in-higher-plants",
+  "name": "Photosynthesis in Higher Plants",
+  "classLevel": 11,
+  "questions": 444,
+  "difficulty": {
+   "easy": 248,
+   "medium": 119,
+   "hard": 77
+  },
+  "pyq": {
+   "total": 88,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 9
+    },
+    {
+     "year": 2023,
+     "count": 4
+    },
+    {
+     "year": 2022,
+     "count": 4
+    },
+    {
+     "year": 2021,
+     "count": 2
+    },
+    {
+     "year": 2020,
+     "count": 3
+    },
+    {
+     "year": 2019,
+     "count": 2
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 2
+    },
+    {
+     "year": 2016,
+     "count": 2
+    },
+    {
+     "year": 2015,
+     "count": 1
+    },
+    {
+     "year": 2014,
+     "count": 1
+    },
+    {
+     "year": 2013,
+     "count": 2
+    },
+    {
+     "year": 2012,
+     "count": 2
+    },
+    {
+     "year": 2010,
+     "count": 3
+    },
+    {
+     "year": 2009,
+     "count": 3
+    },
+    {
+     "year": 2008,
+     "count": 4
+    },
+    {
+     "year": 2007,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 2
+    },
+    {
+     "year": 2004,
+     "count": 2
+    },
+    {
+     "year": 2003,
+     "count": 3
+    },
+    {
+     "year": 2002,
+     "count": 2
+    },
+    {
+     "year": 2001,
+     "count": 2
+    },
+    {
+     "year": 2000,
+     "count": 2
+    },
+    {
+     "year": 1999,
+     "count": 2
+    },
+    {
+     "year": 1998,
+     "count": 2
+    },
+    {
+     "year": 1997,
+     "count": 3
+    },
+    {
+     "year": 1996,
+     "count": 5
+    },
+    {
+     "year": 1995,
+     "count": 2
+    },
+    {
+     "year": 1994,
+     "count": 2
+    },
+    {
+     "year": 1993,
+     "count": 2
+    },
+    {
+     "year": 1992,
+     "count": 1
+    },
+    {
+     "year": 1991,
+     "count": 3
+    },
+    {
+     "year": 1990,
+     "count": 1
+    },
+    {
+     "year": 1989,
+     "count": 2
+    },
+    {
+     "year": 1988,
+     "count": 2
+    }
+   ]
+  },
+  "concepts": [
+   "Early Experiments",
+   "Pigments involved in Photosynthesis and Light Reaction",
+   "The Electron Transport",
+   "Cyclic and Non-cyclic Photophosphorylation",
+   "Chemiosmotic Hypothesis",
+   "Where are ATP and NADPH used ?",
+   "The Calvin Cycle",
+   "The C₄ Pathway",
+   "Photorespiration",
+   "Factors Affecting Photosynthesis",
+   "Assertion Reason and Multiple Statement Questions",
+   "Indepth questions (Syllabus reduction)",
+   "Assertion Reason and Multiple Statement Questions Part 1"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "respiration-in-plants",
+  "name": "Respiration in Plants",
+  "classLevel": 11,
+  "questions": 268,
+  "difficulty": {
+   "easy": 18,
+   "medium": 176,
+   "hard": 74
+  },
+  "pyq": {
+   "total": 51,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 4
+    },
+    {
+     "year": 2023,
+     "count": 4
+    },
+    {
+     "year": 2022,
+     "count": 6
+    },
+    {
+     "year": 2021,
+     "count": 1
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 3
+    },
+    {
+     "year": 2018,
+     "count": 2
+    },
+    {
+     "year": 2017,
+     "count": 1
+    },
+    {
+     "year": 2016,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 2
+    },
+    {
+     "year": 2007,
+     "count": 1
+    },
+    {
+     "year": 2006,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2001,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1997,
+     "count": 4
+    },
+    {
+     "year": 1996,
+     "count": 2
+    },
+    {
+     "year": 1994,
+     "count": 2
+    },
+    {
+     "year": 1993,
+     "count": 2
+    },
+    {
+     "year": 1992,
+     "count": 5
+    },
+    {
+     "year": 1990,
+     "count": 2
+    },
+    {
+     "year": 1988,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Do Plants Breathe?",
+   "Glycolysis",
+   "Fermentation",
+   "Aerobic Respiration",
+   "Tricarboxylic Acid Cycle",
+   "Electron Transport System (ETS) and Oxidative Phosphorylation",
+   "Respiratory Balance Sheet",
+   "Amphibolic Pathway",
+   "Respiratory Quotient",
+   "Assertion Reason and Multiple Statement Questions",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "plant-growth-and-development",
+  "name": "Plant Growth and Development",
+  "classLevel": 11,
+  "questions": 377,
+  "difficulty": {
+   "easy": 40,
+   "medium": 217,
+   "hard": 120
+  },
+  "pyq": {
+   "total": 25,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 5
+    },
+    {
+     "year": 2023,
+     "count": 2
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2021,
+     "count": 3
+    },
+    {
+     "year": 2020,
+     "count": 4
+    },
+    {
+     "year": 2019,
+     "count": 2
+    },
+    {
+     "year": 2017,
+     "count": 1
+    },
+    {
+     "year": 2016,
+     "count": 1
+    },
+    {
+     "year": 2013,
+     "count": 2
+    },
+    {
+     "year": 1991,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Introduction and Growth",
+   "Growth is measurable and phases of Growth",
+   "Growth Rates",
+   "Conditions for Growth",
+   "Differentiation, Dedifferentiation and Redifferentiation",
+   "Development",
+   "Plant Growth Regulators Characteristics",
+   "The Discovery of Plant Growth Regulators",
+   "Auxins",
+   "Gibberellins",
+   "Cytokinin",
+   "Ethylene",
+   "Abscisic acid",
+   "Photoperiodism",
+   "Vernalisation",
+   "Seed Dormancy",
+   "Assertion Reasoning question",
+   "Mutliple statement questions",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "breathing-and-exchange-of-gases",
+  "name": "Breathing & Exchange of Gases",
+  "classLevel": 11,
+  "questions": 217,
+  "difficulty": {
+   "easy": 56,
+   "medium": 102,
+   "hard": 59
+  },
+  "pyq": {
+   "total": 38,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 2
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2021,
+     "count": 2
+    },
+    {
+     "year": 2020,
+     "count": 2
+    },
+    {
+     "year": 2019,
+     "count": 3
+    },
+    {
+     "year": 2018,
+     "count": 3
+    },
+    {
+     "year": 2016,
+     "count": 4
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2012,
+     "count": 3
+    },
+    {
+     "year": 2011,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 1
+    },
+    {
+     "year": 2009,
+     "count": 1
+    },
+    {
+     "year": 2006,
+     "count": 1
+    },
+    {
+     "year": 1999,
+     "count": 2
+    },
+    {
+     "year": 1996,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 2
+    },
+    {
+     "year": 1994,
+     "count": 1
+    },
+    {
+     "year": 1993,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Respiratory Organs",
+   "Human Respiratory System",
+   "Mechanism of Breathing",
+   "Respiratory Volumes and Capacities",
+   "Exchange of Gases and Transport of Gases",
+   "Transport of Oxygen",
+   "Transport of CO₂",
+   "Regulation of Respiration",
+   "Disorders of Respiratory System",
+   "Assertion Reason and Multiple statement Questions",
+   "Indepth questions (Syllabus reduced)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "body-fluids-and-circulation",
+  "name": "Body Fluids & Circulation",
+  "classLevel": 11,
+  "questions": 405,
+  "difficulty": {
+   "easy": 49,
+   "medium": 243,
+   "hard": 113
+  },
+  "pyq": {
+   "total": 80,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 6
+    },
+    {
+     "year": 2023,
+     "count": 4
+    },
+    {
+     "year": 2022,
+     "count": 3
+    },
+    {
+     "year": 2021,
+     "count": 2
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 1
+    },
+    {
+     "year": 2016,
+     "count": 4
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2014,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 1
+    },
+    {
+     "year": 2012,
+     "count": 2
+    },
+    {
+     "year": 2011,
+     "count": 5
+    },
+    {
+     "year": 2010,
+     "count": 3
+    },
+    {
+     "year": 2009,
+     "count": 4
+    },
+    {
+     "year": 2008,
+     "count": 2
+    },
+    {
+     "year": 2007,
+     "count": 4
+    },
+    {
+     "year": 2006,
+     "count": 1
+    },
+    {
+     "year": 2005,
+     "count": 1
+    },
+    {
+     "year": 2004,
+     "count": 3
+    },
+    {
+     "year": 2003,
+     "count": 2
+    },
+    {
+     "year": 2002,
+     "count": 3
+    },
+    {
+     "year": 2000,
+     "count": 2
+    },
+    {
+     "year": 1999,
+     "count": 4
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1997,
+     "count": 4
+    },
+    {
+     "year": 1996,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 3
+    },
+    {
+     "year": 1994,
+     "count": 1
+    },
+    {
+     "year": 1993,
+     "count": 1
+    },
+    {
+     "year": 1991,
+     "count": 2
+    },
+    {
+     "year": 1990,
+     "count": 1
+    },
+    {
+     "year": 1989,
+     "count": 2
+    },
+    {
+     "year": 1988,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Blood and Plasma",
+   "Formed elements",
+   "ABO grouping",
+   "Rh grouping",
+   "Coagulation of blood",
+   "Lymph",
+   "Circulatory pathways",
+   "Human circulatory system",
+   "Cardiac cycle",
+   "ECG",
+   "Double circulation",
+   "Regulation of cardiac activity",
+   "Disorders of circulatory system",
+   "Indepth questions (Syllabus reduction)",
+   "Assertion Reason and Multiple statement questions"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "excretory-products-and-their-elimination",
+  "name": "Excretory Products & their Elimination",
+  "classLevel": 11,
+  "questions": 205,
+  "difficulty": {
+   "easy": 109,
+   "medium": 70,
+   "hard": 26
+  },
+  "pyq": {
+   "total": 25,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 2
+    },
+    {
+     "year": 2022,
+     "count": 1
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 3
+    },
+    {
+     "year": 2017,
+     "count": 2
+    },
+    {
+     "year": 2016,
+     "count": 2
+    },
+    {
+     "year": 2015,
+     "count": 1
+    },
+    {
+     "year": 2014,
+     "count": 1
+    },
+    {
+     "year": 2013,
+     "count": 1
+    },
+    {
+     "year": 2012,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2007,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 2
+    },
+    {
+     "year": 1998,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Human Excretory System",
+   "Urine formation",
+   "Function of the Tubules",
+   "Mechanism of Concentration of the Filtrate",
+   "Regulation of Kidney Function",
+   "Micturition",
+   "Role of Other Organs in Excretion",
+   "Disorders of The Excretory system"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "locomotion-and-movement",
+  "name": "Locomotion & Movement",
+  "classLevel": 11,
+  "questions": 291,
+  "difficulty": {
+   "easy": 172,
+   "medium": 81,
+   "hard": 38
+  },
+  "pyq": {
+   "total": 14,
+   "years": [
+    {
+     "year": 2024,
+     "count": 4
+    },
+    {
+     "year": 2022,
+     "count": 1
+    },
+    {
+     "year": 2021,
+     "count": 2
+    },
+    {
+     "year": 2019,
+     "count": 2
+    },
+    {
+     "year": 2016,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 2
+    },
+    {
+     "year": 1990,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Types of Movement",
+   "Muscle 1",
+   "Muscle 2",
+   "Structure of Contractile Proteins",
+   "Mechanism of Muscle Contraction",
+   "Skeletal system 1",
+   "Skeletal system 2",
+   "Skeletal system 3",
+   "Skeletal system 4",
+   "Joints",
+   "Disorders of Muscular and Skeletal systems",
+   "Assertion Reason and Multiple statement questions",
+   "Indepth Questions (Syllabus Reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "neural-control-and-coordination",
+  "name": "Neural Control & Coordination",
+  "classLevel": 11,
+  "questions": 458,
+  "difficulty": {
+   "easy": 80,
+   "medium": 210,
+   "hard": 168
+  },
+  "pyq": {
+   "total": 65,
+   "years": [
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 3
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2019,
+     "count": 1
+    },
+    {
+     "year": 2018,
+     "count": 2
+    },
+    {
+     "year": 2017,
+     "count": 2
+    },
+    {
+     "year": 2016,
+     "count": 2
+    },
+    {
+     "year": 2015,
+     "count": 1
+    },
+    {
+     "year": 2014,
+     "count": 1
+    },
+    {
+     "year": 2013,
+     "count": 5
+    },
+    {
+     "year": 2012,
+     "count": 4
+    },
+    {
+     "year": 2011,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 1
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 2007,
+     "count": 4
+    },
+    {
+     "year": 2006,
+     "count": 2
+    },
+    {
+     "year": 2005,
+     "count": 2
+    },
+    {
+     "year": 2004,
+     "count": 3
+    },
+    {
+     "year": 2003,
+     "count": 4
+    },
+    {
+     "year": 2002,
+     "count": 2
+    },
+    {
+     "year": 2001,
+     "count": 2
+    },
+    {
+     "year": 2000,
+     "count": 2
+    },
+    {
+     "year": 1999,
+     "count": 6
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1997,
+     "count": 2
+    },
+    {
+     "year": 1996,
+     "count": 1
+    },
+    {
+     "year": 1995,
+     "count": 1
+    },
+    {
+     "year": 1992,
+     "count": 1
+    },
+    {
+     "year": 1990,
+     "count": 2
+    },
+    {
+     "year": 1989,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Human Neural System",
+   "Neuron",
+   "Generation and Conduction of Nerve Impulse",
+   "Transmission of Impulses",
+   "CNS 1",
+   "CNS 2",
+   "Reflex Action",
+   "Sense organs",
+   "The Eye 1",
+   "The Eye 2",
+   "The Ear 1",
+   "The Ear 2",
+   "Assertion Reason and Multiple Statement Questions",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "chemical-coordination-and-integration",
+  "name": "Chemical Coordination & Integration",
+  "classLevel": 11,
+  "questions": 291,
+  "difficulty": {
+   "easy": 24,
+   "medium": 135,
+   "hard": 132
+  },
+  "pyq": {
+   "total": 26,
+   "years": [
+    {
+     "year": 2025,
+     "count": 4
+    },
+    {
+     "year": 2024,
+     "count": 5
+    },
+    {
+     "year": 2023,
+     "count": 3
+    },
+    {
+     "year": 2021,
+     "count": 1
+    },
+    {
+     "year": 2020,
+     "count": 2
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 3
+    },
+    {
+     "year": 2016,
+     "count": 4
+    },
+    {
+     "year": 2013,
+     "count": 3
+    }
+   ]
+  },
+  "concepts": [
+   "Introduction, Hormones and Endocrine Glands",
+   "Human Endocrine system",
+   "The Hypothalamus",
+   "The Pituitary gland",
+   "The Pineal Gland",
+   "Thyroid Gland",
+   "Parathyroid Gland",
+   "Thymus",
+   "Adrenal Gland",
+   "Pancreas",
+   "Testis",
+   "Ovary",
+   "Hormones of Heart, Kidney and Gastrointestinal Tract",
+   "Mechanism of Hormone Action",
+   "Assertion Reason and Multiple Statement Questions",
+   "Indepth questions (Syllabus Reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "sexual-reproduction-in-flowering-plants",
+  "name": "Sexual Reproduction in Flowering Plants",
+  "classLevel": 12,
+  "questions": 534,
+  "difficulty": {
+   "easy": 95,
+   "medium": 181,
+   "hard": 258
+  },
+  "pyq": {
+   "total": 78,
+   "years": [
+    {
+     "year": 2025,
+     "count": 6
+    },
+    {
+     "year": 2024,
+     "count": 5
+    },
+    {
+     "year": 2023,
+     "count": 6
+    },
+    {
+     "year": 2022,
+     "count": 3
+    },
+    {
+     "year": 2021,
+     "count": 3
+    },
+    {
+     "year": 2020,
+     "count": 2
+    },
+    {
+     "year": 2019,
+     "count": 6
+    },
+    {
+     "year": 2018,
+     "count": 6
+    },
+    {
+     "year": 2017,
+     "count": 4
+    },
+    {
+     "year": 2016,
+     "count": 9
+    },
+    {
+     "year": 2015,
+     "count": 10
+    },
+    {
+     "year": 2014,
+     "count": 5
+    },
+    {
+     "year": 2013,
+     "count": 12
+    },
+    {
+     "year": 1998,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Stamen",
+   "Microsporangium",
+   "Pollen grain",
+   "The Pistil",
+   "The Megasporangium",
+   "Embryo sac",
+   "pollen pistil interactions",
+   "Pollination and Kinds of Pollination",
+   "Pollination and Agents of Pollination",
+   "Outbreeding Devices and Pollen-pistil Interaction",
+   "Double Fertilisation",
+   "Endosperm",
+   "Embryo",
+   "Seed",
+   "Other Important Questions",
+   "Assertion Reason and Multiple statement questions part 1",
+   "Assertion Reason and Multiple statement questions part 2",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "human-reproduction",
+  "name": "Human Reproduction",
+  "classLevel": 12,
+  "questions": 370,
+  "difficulty": {
+   "easy": 72,
+   "medium": 175,
+   "hard": 123
+  },
+  "pyq": {
+   "total": 102,
+   "years": [
+    {
+     "year": 2025,
+     "count": 5
+    },
+    {
+     "year": 2024,
+     "count": 10
+    },
+    {
+     "year": 2023,
+     "count": 4
+    },
+    {
+     "year": 2022,
+     "count": 5
+    },
+    {
+     "year": 2021,
+     "count": 2
+    },
+    {
+     "year": 2020,
+     "count": 3
+    },
+    {
+     "year": 2019,
+     "count": 3
+    },
+    {
+     "year": 2018,
+     "count": 3
+    },
+    {
+     "year": 2017,
+     "count": 1
+    },
+    {
+     "year": 2016,
+     "count": 9
+    },
+    {
+     "year": 2015,
+     "count": 9
+    },
+    {
+     "year": 2014,
+     "count": 4
+    },
+    {
+     "year": 2013,
+     "count": 6
+    },
+    {
+     "year": 2012,
+     "count": 5
+    },
+    {
+     "year": 2011,
+     "count": 2
+    },
+    {
+     "year": 2010,
+     "count": 2
+    },
+    {
+     "year": 2009,
+     "count": 4
+    },
+    {
+     "year": 2007,
+     "count": 2
+    },
+    {
+     "year": 2006,
+     "count": 3
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2002,
+     "count": 2
+    },
+    {
+     "year": 1999,
+     "count": 2
+    },
+    {
+     "year": 1997,
+     "count": 3
+    },
+    {
+     "year": 1995,
+     "count": 1
+    },
+    {
+     "year": 1994,
+     "count": 3
+    },
+    {
+     "year": 1993,
+     "count": 2
+    },
+    {
+     "year": 1992,
+     "count": 1
+    },
+    {
+     "year": 1991,
+     "count": 2
+    },
+    {
+     "year": 1990,
+     "count": 3
+    }
+   ]
+  },
+  "concepts": [
+   "The Male Reproductive System 1",
+   "The Male Reproductive System 2",
+   "The Female Reproductive System 1",
+   "The Female Reproductive System 2",
+   "Gametogenesis 1",
+   "Sexual Reproduction",
+   "Gametogenesis 2",
+   "Menstrual Cycle",
+   "Fertilisation and Implantation",
+   "Pregnancy And Embryonic Development",
+   "Parturition And Lactation",
+   "Assertion Reason and Multiple statement questions",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "reproductive-health",
+  "name": "Reproductive Health",
+  "classLevel": 12,
+  "questions": 228,
+  "difficulty": {
+   "easy": 58,
+   "medium": 67,
+   "hard": 103
+  },
+  "pyq": {
+   "total": 56,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 5
+    },
+    {
+     "year": 2023,
+     "count": 7
+    },
+    {
+     "year": 2022,
+     "count": 3
+    },
+    {
+     "year": 2021,
+     "count": 3
+    },
+    {
+     "year": 2020,
+     "count": 2
+    },
+    {
+     "year": 2019,
+     "count": 4
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 2
+    },
+    {
+     "year": 2016,
+     "count": 5
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2014,
+     "count": 3
+    },
+    {
+     "year": 2013,
+     "count": 6
+    },
+    {
+     "year": 2012,
+     "count": 2
+    },
+    {
+     "year": 2011,
+     "count": 1
+    },
+    {
+     "year": 2010,
+     "count": 3
+    },
+    {
+     "year": 2004,
+     "count": 1
+    },
+    {
+     "year": 2003,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 1
+    },
+    {
+     "year": 1997,
+     "count": 1
+    },
+    {
+     "year": 1994,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Population Stabilisation",
+   "Birth control and Barriers methods",
+   "Birth control and IUDs",
+   "Birth control and Oral Contraceptives",
+   "Birth control and Surgical Methods",
+   "Medical Termination of Pregnancy (MTP)",
+   "Sexually Transmitted Infections(STIs)",
+   "Infertility",
+   "Assertion Reason and Multiple Statement Questions",
+   "Indepth questions (Syllabus reduction)",
+   "Most Challenging Questions"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "principles-of-inheritance-and-variation",
+  "name": "Principles of Inheritance and Variation",
+  "classLevel": 12,
+  "questions": 657,
+  "difficulty": {
+   "easy": 84,
+   "medium": 346,
+   "hard": 227
+  },
+  "pyq": {
+   "total": 72,
+   "years": [
+    {
+     "year": 2025,
+     "count": 3
+    },
+    {
+     "year": 2024,
+     "count": 8
+    },
+    {
+     "year": 2023,
+     "count": 7
+    },
+    {
+     "year": 2022,
+     "count": 6
+    },
+    {
+     "year": 2021,
+     "count": 2
+    },
+    {
+     "year": 2020,
+     "count": 8
+    },
+    {
+     "year": 2019,
+     "count": 8
+    },
+    {
+     "year": 2018,
+     "count": 5
+    },
+    {
+     "year": 2017,
+     "count": 5
+    },
+    {
+     "year": 2016,
+     "count": 5
+    },
+    {
+     "year": 2015,
+     "count": 9
+    },
+    {
+     "year": 2014,
+     "count": 3
+    },
+    {
+     "year": 2013,
+     "count": 3
+    }
+   ]
+  },
+  "concepts": [
+   "Mendel's Laws Of Inheritance",
+   "Inheritance Of One Gene",
+   "Monohybrid Cross",
+   "Laws of Inheritance",
+   "Codominance and Inheritance of Two Genes",
+   "Chromosomal Theory of Inheritance",
+   "Linkage and Recombination",
+   "Gene linkage",
+   "Polygenic Inheritance and Pleiotropy",
+   "Sex Determination",
+   "Mutation and Pedigree Analysis",
+   "Mendelian Disorders",
+   "Thalassemia and Chromosomal Disorders",
+   "Assertion Reason and Multiple Statement Questions 1",
+   "Assertion Reason and Multiple Statement Questions 2",
+   "Indepth questions (Syllabus reduction)",
+   "Most Challenging Questions"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "molecular-basis-of-inheritance",
+  "name": "Molecular Basis of Inheritance",
+  "classLevel": 12,
+  "questions": 651,
+  "difficulty": {
+   "easy": 116,
+   "medium": 406,
+   "hard": 129
+  },
+  "pyq": {
+   "total": 79,
+   "years": [
+    {
+     "year": 2025,
+     "count": 8
+    },
+    {
+     "year": 2024,
+     "count": 12
+    },
+    {
+     "year": 2023,
+     "count": 10
+    },
+    {
+     "year": 2022,
+     "count": 3
+    },
+    {
+     "year": 2021,
+     "count": 9
+    },
+    {
+     "year": 2020,
+     "count": 4
+    },
+    {
+     "year": 2019,
+     "count": 7
+    },
+    {
+     "year": 2018,
+     "count": 6
+    },
+    {
+     "year": 2017,
+     "count": 6
+    },
+    {
+     "year": 2016,
+     "count": 9
+    },
+    {
+     "year": 2013,
+     "count": 5
+    }
+   ]
+  },
+  "concepts": [
+   "Structure of Polynucleotide Chain",
+   "Packaging of DNA Helix",
+   "Transforming Principle",
+   "Biochemical Characterisation of Transforming Principle",
+   "The Genetic Material is DNA",
+   "Properties of Genetic Material (DNA Vs RNA)",
+   "RNA World",
+   "The Experimental Proof",
+   "The Machinery and the Enzymes",
+   "Transcription",
+   "Transcription Unit",
+   "Transcription Unit and Gene",
+   "Types of RNA and the process of Transcription",
+   "Genetic Code",
+   "Mutations and Genetic Code",
+   "tRNA the Adapter Molecule",
+   "Translation",
+   "Regulation of Gene Expression",
+   "The Lac Operon",
+   "Human Genome Project",
+   "Salient Features of Human Genome",
+   "DNA Fingerprinting",
+   "Assertion Reason and Multiple Statement Questions part 1",
+   "Assertion Reason and Multiple Statement Questions part 2",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "evolution",
+  "name": "Evolution",
+  "classLevel": 12,
+  "questions": 286,
+  "difficulty": {
+   "easy": 31,
+   "medium": 112,
+   "hard": 143
+  },
+  "pyq": {
+   "total": 60,
+   "years": [
+    {
+     "year": 2025,
+     "count": 1
+    },
+    {
+     "year": 2024,
+     "count": 7
+    },
+    {
+     "year": 2023,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 4
+    },
+    {
+     "year": 2021,
+     "count": 2
+    },
+    {
+     "year": 2020,
+     "count": 5
+    },
+    {
+     "year": 2019,
+     "count": 6
+    },
+    {
+     "year": 2018,
+     "count": 3
+    },
+    {
+     "year": 2017,
+     "count": 2
+    },
+    {
+     "year": 2016,
+     "count": 9
+    },
+    {
+     "year": 2015,
+     "count": 5
+    },
+    {
+     "year": 2014,
+     "count": 4
+    },
+    {
+     "year": 2013,
+     "count": 10
+    },
+    {
+     "year": 1999,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Origin of Life",
+   "Evolution of life forms-A theory",
+   "What are the evidences of Evolution?",
+   "Adaptive Radiation",
+   "Biological Evolution",
+   "Mechanism of Evolution",
+   "Hardy-Weinberg Principle",
+   "A brief account of Evolution",
+   "Origin and Evolution of Man",
+   "Assertion Reason and Multiple statement questions",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "human-health-and-disease",
+  "name": "Human Health and Disease",
+  "classLevel": 12,
+  "questions": 377,
+  "difficulty": {
+   "easy": 66,
+   "medium": 224,
+   "hard": 87
+  },
+  "pyq": {
+   "total": 23,
+   "years": [
+    {
+     "year": 2025,
+     "count": 5
+    },
+    {
+     "year": 2024,
+     "count": 5
+    },
+    {
+     "year": 2023,
+     "count": 4
+    },
+    {
+     "year": 2020,
+     "count": 2
+    },
+    {
+     "year": 2019,
+     "count": 3
+    },
+    {
+     "year": 2018,
+     "count": 3
+    },
+    {
+     "year": 2016,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Common Diseases in Humans 1",
+   "Common Diseases in Humans 2",
+   "Innate Immunity",
+   "Acquired Immunity",
+   "Active and Passive immunity",
+   "Vaccination and Immunisation",
+   "Allergies",
+   "Autoimmunity",
+   "Immune System in the Body",
+   "AIDS",
+   "Cancer",
+   "Drugs and Alcohol Abuse",
+   "Adolescence and Drug",
+   "Addiction and Dependence",
+   "Prevention and control",
+   "Assertion Reason and Multiple Statement Questions",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "microbes-in-human-welfare",
+  "name": "Microbes in Human Welfare",
+  "classLevel": 12,
+  "questions": 296,
+  "difficulty": {
+   "easy": 68,
+   "medium": 199,
+   "hard": 29
+  },
+  "pyq": {
+   "total": 34,
+   "years": [
+    {
+     "year": 2025,
+     "count": 4
+    },
+    {
+     "year": 2024,
+     "count": 1
+    },
+    {
+     "year": 2022,
+     "count": 1
+    },
+    {
+     "year": 2021,
+     "count": 1
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 4
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 4
+    },
+    {
+     "year": 2016,
+     "count": 1
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2014,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 2
+    },
+    {
+     "year": 2012,
+     "count": 4
+    },
+    {
+     "year": 2011,
+     "count": 3
+    },
+    {
+     "year": 2010,
+     "count": 1
+    },
+    {
+     "year": 2000,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Microbes In Household products",
+   "Microbes in Industrial Products",
+   "Antibiotics",
+   "Chemicals, Enzymes and other Bioactive Molecules",
+   "Microbes in Sewage Treatment",
+   "Microbes in production of biogas",
+   "Microbes as biocontrol agents",
+   "Microbes as Biofertilizers",
+   "Assertion Reason and Mutliple statement questions",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "biotechnology-principles-and-processes",
+  "name": "Biotechnology: Principles and Processes",
+  "classLevel": 12,
+  "questions": 367,
+  "difficulty": {
+   "easy": 88,
+   "medium": 187,
+   "hard": 92
+  },
+  "pyq": {
+   "total": 78,
+   "years": [
+    {
+     "year": 2025,
+     "count": 5
+    },
+    {
+     "year": 2024,
+     "count": 9
+    },
+    {
+     "year": 2023,
+     "count": 8
+    },
+    {
+     "year": 2022,
+     "count": 6
+    },
+    {
+     "year": 2021,
+     "count": 6
+    },
+    {
+     "year": 2020,
+     "count": 11
+    },
+    {
+     "year": 2019,
+     "count": 9
+    },
+    {
+     "year": 2018,
+     "count": 2
+    },
+    {
+     "year": 2017,
+     "count": 7
+    },
+    {
+     "year": 2016,
+     "count": 6
+    },
+    {
+     "year": 2015,
+     "count": 3
+    },
+    {
+     "year": 2013,
+     "count": 4
+    },
+    {
+     "year": 2008,
+     "count": 1
+    },
+    {
+     "year": 1998,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Principles Of Biotechnology",
+   "Restriction enzymes",
+   "Cloning Vectors",
+   "Competent Host",
+   "Isolation of the Genetic Material (DNA)",
+   "Cutting of DNA at Specific Locations",
+   "Biotechnology : Amplification of Gene of Interest using PCR",
+   "Insertion of Recombinant DNA",
+   "Obtaining the Foreign Gene Product",
+   "Downstream Processing",
+   "Multiple statement question and Assertion Reason",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "biotechnology-and-its-applications",
+  "name": "Biotechnology and its Applications",
+  "classLevel": 12,
+  "questions": 257,
+  "difficulty": {
+   "easy": 47,
+   "medium": 105,
+   "hard": 105
+  },
+  "pyq": {
+   "total": 54,
+   "years": [
+    {
+     "year": 2025,
+     "count": 4
+    },
+    {
+     "year": 2024,
+     "count": 10
+    },
+    {
+     "year": 2023,
+     "count": 2
+    },
+    {
+     "year": 2022,
+     "count": 3
+    },
+    {
+     "year": 2021,
+     "count": 5
+    },
+    {
+     "year": 2020,
+     "count": 3
+    },
+    {
+     "year": 2019,
+     "count": 3
+    },
+    {
+     "year": 2018,
+     "count": 3
+    },
+    {
+     "year": 2017,
+     "count": 1
+    },
+    {
+     "year": 2016,
+     "count": 4
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 3
+    },
+    {
+     "year": 2012,
+     "count": 2
+    },
+    {
+     "year": 2011,
+     "count": 2
+    },
+    {
+     "year": 2009,
+     "count": 4
+    },
+    {
+     "year": 2008,
+     "count": 2
+    },
+    {
+     "year": 2005,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Introduction and Biotechnological Applications In Agriculture",
+   "Bt Cotton and Pest Resistant Plants",
+   "Genetically Engineered Insulin",
+   "Gene Therapy",
+   "Molecular Diagnosis",
+   "Transgenic Animals",
+   "Ethical Issues",
+   "Assertion Reason and Mutliple statement questions",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "organisms-and-populations",
+  "name": "Organisms and Populations",
+  "classLevel": 12,
+  "questions": 404,
+  "difficulty": {
+   "easy": 31,
+   "medium": 244,
+   "hard": 129
+  },
+  "pyq": {
+   "total": 49,
+   "years": [
+    {
+     "year": 2025,
+     "count": 4
+    },
+    {
+     "year": 2024,
+     "count": 5
+    },
+    {
+     "year": 2023,
+     "count": 3
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2021,
+     "count": 4
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 2
+    },
+    {
+     "year": 2018,
+     "count": 6
+    },
+    {
+     "year": 2017,
+     "count": 4
+    },
+    {
+     "year": 2016,
+     "count": 6
+    },
+    {
+     "year": 2015,
+     "count": 4
+    },
+    {
+     "year": 2014,
+     "count": 1
+    },
+    {
+     "year": 2013,
+     "count": 7
+    }
+   ]
+  },
+  "concepts": [
+   "Organism and its Environment",
+   "Major Abiotic factors(Temperature and Water)",
+   "Major Abiotic factors(Light and Soil)",
+   "Responses to Abiotic Factors",
+   "Regulate and Conform",
+   "Migrate and Suspend",
+   "Adaptation",
+   "Population Attributes",
+   "Population Growth",
+   "Exponential Growth",
+   "Logistic Growth",
+   "Life History Variation",
+   "Population Interactions",
+   "Predation",
+   "Competition",
+   "Parasitism",
+   "Commensalism",
+   "Mutualism",
+   "Previous Aiims Year Questions",
+   "Assertion Reason and Multiple Statement Questions 1",
+   "Assertion Reason and Multiple Statement Questions 2",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "ecosystem",
+  "name": "Ecosystem",
+  "classLevel": 12,
+  "questions": 364,
+  "difficulty": {
+   "easy": 90,
+   "medium": 159,
+   "hard": 115
+  },
+  "pyq": {
+   "total": 32,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 3
+    },
+    {
+     "year": 2023,
+     "count": 4
+    },
+    {
+     "year": 2022,
+     "count": 5
+    },
+    {
+     "year": 2021,
+     "count": 2
+    },
+    {
+     "year": 2020,
+     "count": 1
+    },
+    {
+     "year": 2019,
+     "count": 1
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 1
+    },
+    {
+     "year": 2016,
+     "count": 4
+    },
+    {
+     "year": 2015,
+     "count": 2
+    },
+    {
+     "year": 2013,
+     "count": 6
+    }
+   ]
+  },
+  "concepts": [
+   "Ecosystem- Introduction, Structure and Function",
+   "Productivity",
+   "Decomposition",
+   "Energy Flow",
+   "Ecological Pyramids",
+   "Ecological Succession (Old NCERT)",
+   "Nutrient Cycle and Ecosystem Services (Old NCERT)",
+   "Assertion Reason and Mutliple statement questions Part 1",
+   "Assertion Reason and Mutliple statement questions Part 2",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "biodiversity-and-conservation",
+  "name": "Biodiversity and Conservation",
+  "classLevel": 12,
+  "questions": 211,
+  "difficulty": {
+   "easy": 44,
+   "medium": 143,
+   "hard": 24
+  },
+  "pyq": {
+   "total": 45,
+   "years": [
+    {
+     "year": 2025,
+     "count": 2
+    },
+    {
+     "year": 2024,
+     "count": 6
+    },
+    {
+     "year": 2023,
+     "count": 4
+    },
+    {
+     "year": 2022,
+     "count": 2
+    },
+    {
+     "year": 2020,
+     "count": 2
+    },
+    {
+     "year": 2019,
+     "count": 6
+    },
+    {
+     "year": 2018,
+     "count": 1
+    },
+    {
+     "year": 2017,
+     "count": 4
+    },
+    {
+     "year": 2016,
+     "count": 5
+    },
+    {
+     "year": 2015,
+     "count": 1
+    },
+    {
+     "year": 2014,
+     "count": 6
+    },
+    {
+     "year": 2013,
+     "count": 5
+    },
+    {
+     "year": 2012,
+     "count": 1
+    }
+   ]
+  },
+  "concepts": [
+   "Biodiversity Introduction",
+   "Species on Earth and in India",
+   "Patterns of Biodiversity",
+   "Loss of Biodiversity",
+   "Causes of biodiversity losses",
+   "Biodiversity Conservation",
+   "How do we conserve Biodiversity?",
+   "Assertion Reason and Multiple Statement Questions",
+   "Indepth questions (Syllabus reduction)"
+  ]
+ },
+ {
+  "subject": "biology",
+  "slug": "human-health-and-diseases",
+  "name": "Human Health and Diseases",
+  "classLevel": 12,
+  "questions": 60,
+  "difficulty": {
+   "easy": 0,
+   "medium": 6,
+   "hard": 54
+  },
+  "pyq": {
+   "total": 0,
+   "years": []
+  },
+  "concepts": [
+   "Assertion Reason and Multiple Statement Questions"
+  ]
+ }
+]

@@ -6,6 +6,7 @@ const navLinks = [
   { label: "Modules", href: "/#modules" },
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Pricing", href: "/#pricing" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export default function NeetNavbar() {
