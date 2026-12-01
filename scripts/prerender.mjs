@@ -6,6 +6,24 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const distDir = path.resolve(__dirname, "../dist");
 
+const homeFaqs = [
+  { question: "Is NEETFORGE updated for the NEET UG 2027 syllabus?", answer: "Yes. All 38,000+ PCB questions, 344+ NTA-pattern tests, and NCERT-mapped flashcards are aligned with the latest NMC/NTA NEET UG 2027 syllabus." },
+  { question: "How can I practice PYQs on NEETFORGE?", answer: "Open the Learn Hub, pick Physics, Chemistry, or Biology (with Botany/Zoology sub-filters), and tap the PYQs tab to practice NCERT line-mapped Previous Year Questions from 1988–2025." },
+  { question: "How does Bilingual EN / HI mode work?", answer: "You can switch between English and Hindi (Devanagari) with a single tap inside Formula Cards and Flashcards without losing your deck progress." },
+  { question: "What is NeuronZ 7-level spaced repetition?", answer: "NeuronZ automatically schedules questions and flashcards you miss or mark Hard across 7 memory levels so you revise them right before forgetting." },
+  { question: "What is included in the ₹99/month Pro plan?", answer: "Pro unlocks the unlimited 38K+ PCB Q-Bank, all 344+ NTA tests + Custom Test Generator, NeuronZ 7-level spaced repetition, EN/HI formulas & flashcards, Toppers' Essentials, and AI weak-area analytics." },
+  { question: "Can I use NEETFORGE on Android, iOS, and Web?", answer: "Yes. Your streak, accuracy stats, and NeuronZ revision queue stay synced across Android, iOS, and mobile/desktop web browsers." }
+];
+
+const buildFaqSchema = (items) => ({
+  "@type": "FAQPage",
+  "mainEntity": items.map((f) => ({
+    "@type": "Question",
+    "name": f.question,
+    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
+  }))
+});
+
 const homeSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -50,13 +68,14 @@ const homeSchema = {
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Web, Android, iOS",
       "inLanguage": ["en", "hi"],
-      "description": "AI-powered NEET 2027 preparation platform featuring 93,000+ NCERT Q-Bank, 344+ NTA-style mock tests, bilingual EN/HI flashcards, Toppers' Essentials, and NeuronZ spaced repetition.",
+      "description": "AI-powered NEET 2027 preparation platform featuring 38,000+ NCERT Q-Bank, 344+ NTA-style mock tests, bilingual EN/HI flashcards, Toppers' Essentials, and NeuronZ spaced repetition.",
       "offers": {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "INR"
       }
-    }
+    },
+    buildFaqSchema(homeFaqs)
   ]
 };
 
@@ -124,22 +143,29 @@ const faqSchema = {
   }))
 };
 
+const calculatorFaqs = [
+  { question: "How is the NEET UG score calculated?", answer: "Each correct answer gives +4 marks, each incorrect answer deducts 1 mark, and unattempted questions carry no marks. The maximum score is 720 for 180 attempted questions." },
+  { question: "What is the negative marking in NEET?", answer: "NEET UG has negative marking of -1 for every wrong answer, so a wrong answer costs you 5 marks compared with a correct one." },
+  { question: "How many questions can I attempt in NEET?", answer: "You can attempt 180 questions: 45 in Physics, 45 in Chemistry and 90 in Biology (Botany + Zoology). Each subject also has optional questions in Section B." },
+  { question: "Does this calculator predict my rank?", answer: "No. It only calculates your marks and accuracy. Rank depends on the difficulty of the paper and the number of candidates, so check the official NTA result and MCC/state counselling data for ranks and cutoffs." }
+];
+
 const routes = [
   {
     path: "/",
-    title: "NEETFORGE — NEET 2027 Mock Tests, 93K+ Q-Bank & NCERT Flashcards",
-    description: "Crack NEET 2027 with 93,000+ NCERT Q-Bank, 344+ NTA mock tests, bilingual EN/HI flashcards, daily DPP & NeuronZ spaced repetition. Free to start.",
+    title: "NEETFORGE — NEET 2027 Mock Tests, 38K+ Q-Bank & NCERT Flashcards",
+    description: "Crack NEET 2027 with 38,000+ NCERT Q-Bank, 344+ NTA mock tests, bilingual EN/HI flashcards, daily DPP & NeuronZ spaced repetition. Free to start.",
     canonical: "https://neetforge.in/",
     h1: "NEETFORGE — Convert Effort Into Marks for NEET 2027",
-    content: "Prepare for NEET UG 2027 with 93,000+ NCERT Q-Bank, 344+ NTA-pattern mock tests, bilingual EN/HI flashcards, Toppers' Essentials, and NeuronZ 7-level spaced repetition.",
+    content: "Prepare for NEET UG 2027 with 38,000+ NCERT Q-Bank, 344+ NTA-pattern mock tests, bilingual EN/HI flashcards, Toppers' Essentials, and NeuronZ 7-level spaced repetition.",
     schema: homeSchema
   },
   {
     path: "/neet-daily-practice",
-    title: "NEET Daily Practice Problems (DPP) 2027 — 93K+ NCERT Q-Bank | NEETFORGE",
-    description: "Master NEET 2027 with daily practice problems (DPP). Solve 93,000+ NCERT questions across Physics, Chemistry & Biology with bilingual EN/HI explanations.",
+    title: "NEET Daily Practice Problems (DPP) 2027 — 38K+ NCERT Q-Bank | NEETFORGE",
+    description: "Master NEET 2027 with daily practice problems (DPP). Solve 38,000+ NCERT questions across Physics, Chemistry & Biology with bilingual EN/HI explanations.",
     canonical: "https://neetforge.in/neet-daily-practice",
-    h1: "NEET Daily Practice Problems (DPP) 2027 — 93K+ Question Consistency Engine",
+    h1: "NEET Daily Practice Problems (DPP) 2027 — 38K+ Question Consistency Engine",
     content: "Daily consistency is the #1 predictor of NEET 2027 success. Practice chapter-wise NCERT-aligned questions daily with bilingual EN/HI step-by-step explanations and accuracy tracking."
   },
   {
@@ -153,7 +179,7 @@ const routes = [
   {
     path: "/neet-ai-analysis",
     title: "NEET AI Analysis: Pinpoint Weak Chapters & Negative Marking | NEETFORGE",
-    description: "AI-driven test analysis for NEET 2027. Analyze test attempts across 93K+ Q-Bank to uncover hidden syllabus blindspots, guess-pattern penalties, and time traps.",
+    description: "AI-driven test analysis for NEET 2027. Analyze test attempts across 38K+ Q-Bank to uncover hidden syllabus blindspots, guess-pattern penalties, and time traps.",
     canonical: "https://neetforge.in/neet-ai-analysis",
     h1: "NEET AI Analysis: Pinpoint Weak Chapters & Negative Marking Trends",
     content: "Transform raw test attempts into clear score improvement plans for NEET 2027. Pinpoint exactly which sub-topics leak marks and get personalized recovery quizzes."
@@ -165,6 +191,29 @@ const routes = [
     canonical: "https://neetforge.in/neet-formula-cards",
     h1: "NEET Formula Cards: Physics, Chemistry & Biology Rapid Revision",
     content: "High-yield digital formula flashcards covering Mechanics, Electrodynamics, Organic Named Reactions, Physical Chemistry formulas, and Biology diagrams for NEET 2027."
+  },
+  {
+    path: "/neet-marks-calculator",
+    title: "NEET Marks Calculator 2027: Score Calculator with Negative Marking | NEETFORGE",
+    description: "Free NEET UG marks calculator. Enter correct and wrong answers for Physics, Chemistry and Biology to get your score out of 720 with +4 / -1 negative marking and accuracy.",
+    canonical: "https://neetforge.in/neet-marks-calculator",
+    h1: "NEET Marks Calculator 2027",
+    content: "Enter how many questions you got right and wrong in each subject. We apply the NEET UG scheme (+4 for correct, -1 for wrong, 0 for unattempted) and show your score out of 720.",
+    schema: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "NEET Marks Calculator",
+          "url": "https://neetforge.in/neet-marks-calculator",
+          "applicationCategory": "EducationalApplication",
+          "operatingSystem": "Web",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+        },
+        buildFaqSchema(calculatorFaqs)
+      ]
+    },
+    faqs: calculatorFaqs
   },
   {
     path: "/neet-revision",
@@ -294,4 +343,4 @@ for (const route of routes) {
   console.log(`Pre-rendered: ${route.path} -> ${path.relative(distDir, targetFile)}`);
 }
 
-console.log("Pre-rendering complete for all 13 canonical marketing routes.");
+console.log("Pre-rendering complete for all canonical marketing routes.");

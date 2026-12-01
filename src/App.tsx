@@ -23,6 +23,7 @@ const MarketingPrivacyPolicy = lazy(() => import("./marketing/pages/PrivacyPolic
 const MarketingTerms = lazy(() => import("./marketing/pages/Terms"));
 const MarketingNeetRevision = lazy(() => import("./marketing/pages/NeetRevision"));
 const MarketingFormulaCards = lazy(() => import("./marketing/pages/FormulaCards"));
+const MarketingMarksCalculator = lazy(() => import("./marketing/pages/NeetMarksCalculator"));
 const MarketingFAQ = lazy(() => import("./marketing/pages/FAQ"));
 const MarketingContact = lazy(() => import("./marketing/pages/Contact"));
 const MarketingCareers = lazy(() => import("./marketing/pages/Careers"));
@@ -153,6 +154,7 @@ const App = () => (
                       <Route path="/terms" element={<MarketingTerms />} />
                       <Route path="/neet-revision" element={<MarketingNeetRevision />} />
                       <Route path="/neet-formula-cards" element={<MarketingFormulaCards />} />
+                      <Route path="/neet-marks-calculator" element={<MarketingMarksCalculator />} />
                       <Route path="/faq" element={<MarketingFAQ />} />
                       <Route path="/contact" element={<MarketingContact />} />
                       <Route path="/careers" element={<MarketingCareers />} />

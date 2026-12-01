@@ -15,7 +15,7 @@ export default function DailyPractice() {
     return (
         <LandingLayout>
             <Seo
-                title="NEET Daily Practice Problems (DPP) 2025 — Chapter-Wise Consistency Engine | NEETFORGE"
+                title="NEET Daily Practice Problems (DPP) 2027 — Chapter-Wise Consistency Engine | NEETFORGE"
                 description="Master NEET with curated daily practice problems. Chapter-wise Physics, Chemistry, and Biology questions aligned to the latest NTA NEET syllabus."
                 canonicalPath="/neet-daily-practice"
             />

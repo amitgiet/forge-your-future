@@ -12,6 +12,7 @@ const links = {
     { label: "Mock Tests", href: "/neet-mock-tests" },
     { label: "AI Analysis", href: "/neet-ai-analysis" },
     { label: "Formula Cards", href: "/neet-formula-cards" },
+    { label: "Marks Calculator", href: "/neet-marks-calculator" },
     { label: "Revision System", href: "/neet-revision" },
   ],
   Company: [

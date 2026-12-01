@@ -15,7 +15,7 @@ export default function MockTests() {
     return (
         <LandingLayout>
             <Seo
-                title="NEET Mock Tests 2025: NTA Pattern 720-Mark Full Syllabus Series | NEETFORGE"
+                title="NEET Mock Tests 2027: NTA Pattern 720-Mark Full Syllabus Series | NEETFORGE"
                 description="Take authentic NTA pattern NEET mock tests with standard 720-mark scoring, negative marking calculation, national percentile benchmarking, and in-depth question analysis."
                 canonicalPath="/neet-mock-tests"
             />
@@ -27,7 +27,7 @@ export default function MockTests() {
                         NTA-Pattern Mock Tests
                     </span>
                     <h1 className="text-4xl md:text-5xl font-black text-[#0f172a] leading-tight mb-5">
-                        NEET Mock Tests 2025<br />
+                        NEET Mock Tests 2027<br />
                         <span className="text-[#2563EB]">Full Length. Real Pattern. Deep Analysis.</span>
                     </h1>
                     <p className="text-gray-500 text-lg leading-relaxed mb-8 max-w-2xl mx-auto">

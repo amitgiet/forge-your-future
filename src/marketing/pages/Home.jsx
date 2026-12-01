@@ -28,7 +28,7 @@ const homeSchema = {
       "@id": "https://neetforge.in/#website",
       "url": "https://neetforge.in",
       "name": "NEETFORGE",
-      "description": "AI-powered NEET UG 2027 preparation platform with 93K+ PCB Q-Bank, 344+ NTA Tests, Bilingual EN/HI Flashcards & NeuronZ Spaced Repetition.",
+      "description": "AI-powered NEET UG 2027 preparation platform with 38K+ PCB Q-Bank, 344+ NTA Tests, Bilingual EN/HI Flashcards & NeuronZ Spaced Repetition.",
       "publisher": { "@id": "https://neetforge.in/#organization" }
     }
   ]
@@ -109,11 +109,11 @@ const STUDENTS = [
 ];
 
 const FAQS = [
-  { q: "Is NEETFORGE updated for the NEET UG 2027 syllabus?", a: "Yes. All 93,000+ PCB questions, 344+ NTA-pattern tests, and NCERT-mapped flashcards are aligned with the latest NMC/NTA NEET UG 2027 syllabus." },
-  { q: "How can I practice PYQs on NEETFORGE?", a: "Open the Learn Hub, pick Physics, Chemistry, or Biology (with Botany/Zoology sub-filters), and tap the PYQs tab to practice NCERT line-mapped Previous Year Questions from 2013–2025." },
+  { q: "Is NEETFORGE updated for the NEET UG 2027 syllabus?", a: "Yes. All 38,000+ PCB questions, 344+ NTA-pattern tests, and NCERT-mapped flashcards are aligned with the latest NMC/NTA NEET UG 2027 syllabus." },
+  { q: "How can I practice PYQs on NEETFORGE?", a: "Open the Learn Hub, pick Physics, Chemistry, or Biology (with Botany/Zoology sub-filters), and tap the PYQs tab to practice NCERT line-mapped Previous Year Questions from 1988–2025." },
   { q: "How does Bilingual EN / HI mode work?", a: "You can switch between English and Hindi (Devanagari) with a single tap inside Formula Cards and Flashcards without losing your deck progress." },
   { q: "What is NeuronZ 7-level spaced repetition?", a: "NeuronZ automatically schedules questions and flashcards you miss or mark Hard across 7 memory levels so you revise them right before forgetting." },
-  { q: "What is included in the ₹99/month Pro plan?", a: "Pro unlocks the unlimited 93K+ PCB Q-Bank, all 344+ NTA tests + Custom Test Generator, NeuronZ 7-level spaced repetition, EN/HI formulas & flashcards, Toppers' Essentials, and AI weak-area analytics." },
+  { q: "What is included in the ₹99/month Pro plan?", a: "Pro unlocks the unlimited 38K+ PCB Q-Bank, all 344+ NTA tests + Custom Test Generator, NeuronZ 7-level spaced repetition, EN/HI formulas & flashcards, Toppers' Essentials, and AI weak-area analytics." },
   { q: "Can I use NEETFORGE on Android, iOS, and Web?", a: "Yes. Your streak, accuracy stats, and NeuronZ revision queue stay synced across Android, iOS, and mobile/desktop web browsers." }
 ];
 
@@ -197,7 +197,7 @@ export default function Home() {
     <>
       <Seo
         title="NEETFORGE — AI-Powered NEET UG 2027 Preparation App"
-        description="Convert Effort Into Marks. One unified app for 93K+ PCB Q-Bank, 344+ NTA Tests, Bilingual (EN/HI) Flashcards, Toppers' Essentials & NeuronZ Spaced Repetition."
+        description="Convert Effort Into Marks. One unified app for 38K+ PCB Q-Bank, 344+ NTA Tests, Bilingual (EN/HI) Flashcards, Toppers' Essentials & NeuronZ Spaced Repetition."
         canonicalPath="/"
         schema={homeSchema}
       />
@@ -353,7 +353,7 @@ export default function Home() {
             </h1>
 
             <p className="mt-4 text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-              One unified app for 93K+ PCB Q-Bank, 344+ NTA Tests, Bilingual EN/HI Flashcards, Toppers&rsquo; Essentials, and NeuronZ Spaced Repetition.
+              One unified app for 38K+ PCB Q-Bank, 344+ NTA Tests, Bilingual EN/HI Flashcards, Toppers&rsquo; Essentials, and NeuronZ Spaced Repetition.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -393,7 +393,7 @@ export default function Home() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0 lg:divide-x lg:divide-slate-800 text-center">
               <div className="px-2">
-                <div className="font-display font-extrabold text-2xl sm:text-3xl text-white">93,000+</div>
+                <div className="font-display font-extrabold text-2xl sm:text-3xl text-white">38,000+</div>
                 <div className="text-xs font-medium text-slate-400 mt-1">PCB Q-Bank</div>
               </div>
               <div className="px-2">
@@ -584,7 +584,7 @@ export default function Home() {
                                   <div className="px-1">
                                     <div className="flex items-center justify-center gap-1">
                                       <svg className="w-3.5 h-3.5 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.1"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /></svg>
-                                      <span className="text-xs font-extrabold text-[#0F172A]">0</span><span className="text-[9px] text-slate-400 font-semibold">/ 93K</span>
+                                      <span className="text-xs font-extrabold text-[#0F172A]">0</span><span className="text-[9px] text-slate-400 font-semibold">/ 38K</span>
                                     </div>
                                     <div className="text-[9px] text-slate-500 mt-0.5">Practiced</div>
                                     <div className="w-12 h-1 bg-slate-200 rounded-full mx-auto mt-1" />
@@ -628,7 +628,7 @@ export default function Home() {
                                   <div className="bg-white rounded-xl p-2.5 border border-slate-100 shadow-sm">
                                     <div className="flex items-center justify-between mb-1.5">
                                       <span className="w-6 h-6 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center text-xs font-bold">📚</span>
-                                      <span className="px-2 py-0.5 rounded-full bg-purple-50 text-purple-600 text-[8.5px] font-extrabold">93K Qs</span>
+                                      <span className="px-2 py-0.5 rounded-full bg-purple-50 text-purple-600 text-[8.5px] font-extrabold">38K Qs</span>
                                     </div>
                                     <div className="text-[11px] font-extrabold text-[#0F172A]">Q-Bank</div>
                                     <div className="text-[9px] text-slate-500">Chapterwise Practice</div>
@@ -1218,7 +1218,7 @@ export default function Home() {
 
               <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-6 relative">
                 {[
-                  { num: "01", title: "Practice", desc: "93K+ Q-Bank & Daily DPP in timed NTA solving flows.", bg: "bg-[#2563EB]" },
+                  { num: "01", title: "Practice", desc: "38K+ Q-Bank & Daily DPP in timed NTA solving flows.", bg: "bg-[#2563EB]" },
                   { num: "02", title: "Analyze", desc: "AI Weak-Area Heatmap pinpoints exact chapter & topic leaks.", bg: "bg-[#0F172A]" },
                   { num: "03", title: "Revise", desc: "NeuronZ SM-2 Queue schedules missed questions & EN/HI cards.", bg: "bg-[#D97706]" },
                   { num: "04", title: "Improve", desc: "NTA Mock Rank Jump tracked week over week toward 650+.", bg: "bg-[#059669]" }
@@ -1367,7 +1367,7 @@ export default function Home() {
                   </div>
                   <ul className="mt-6 space-y-3 text-sm text-slate-100">
                     {[
-                      "Unlimited 93K+ Q-Bank",
+                      "Unlimited 38K+ Q-Bank",
                       "All 344+ NTA Tests & Custom Test Generator",
                       "NeuronZ 7-Level Spaced Repetition",
                       "Bilingual EN/HI Formulas & Flashcards",
@@ -1473,7 +1473,7 @@ export default function Home() {
 
               <div className="space-y-2 text-sm">
                 <div className="font-bold text-white">NEET Prep</div>
-                <a href="#live-app" className="block text-slate-400 hover:text-white transition">93K+ PCB Q-Bank</a>
+                <a href="#live-app" className="block text-slate-400 hover:text-white transition">38K+ PCB Q-Bank</a>
                 <a href="#features" className="block text-slate-400 hover:text-white transition">344+ NTA Tests</a>
                 <a href="#features" className="block text-slate-400 hover:text-white transition">NeuronZ SM-2</a>
                 <a href="#features" className="block text-slate-400 hover:text-white transition">EN/HI Flashcards</a>
