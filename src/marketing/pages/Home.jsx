@@ -62,7 +62,7 @@ const DESK_SCREENS = [
   { label: "03 Formulas", tag: "Physics", desc: "167 vibrant Physics formula decks for rapid skim.", color: "text-sky-400", bar: "bg-sky-500" },
   { label: "04 Flashcards", tag: "Active Recall", desc: "5,500+ NCERT active recall cards across PCB.", color: "text-amber-400", bar: "bg-amber-500" },
   { label: "05 Roadmap", tag: "Sub-Topics", desc: "Staggered sub-topic mastery tests & resume flow.", color: "text-teal-400", bar: "bg-teal-500" },
-  { label: "06 Test Series", tag: "344+ Tests", desc: "Custom Test Generator, Brahmastra FLT & Dropper.", color: "text-indigo-400", bar: "bg-indigo-500" },
+  { label: "06 Test Series", tag: "344+ Tests", desc: "Custom Test Generator, Astra Full Tests & Dropper.", color: "text-indigo-400", bar: "bg-indigo-500" },
   { label: "07 NTA Player", tag: "Exam UI", desc: "Timed exam engine with zoomable NCERT diagrams.", color: "text-rose-400", bar: "bg-rose-500" },
   { label: "08 NeuronZ", tag: "SM-2 Ladder", desc: "7-Level spaced repetition memory retention queue.", color: "text-purple-400", bar: "bg-purple-500" }
 ];
@@ -95,7 +95,7 @@ const STUDENTS = [
     gain: "+230 pts",
     before: 340,
     after: 570,
-    quote: '"Having Q-Bank, Formulas, PYQs, and Toppers\' Essentials in one Learn Hub saved hours every week. Brahmastra FLT feels identical to the real NTA paper."'
+    quote: '"Having Q-Bank, Formulas, PYQs, and Toppers\' Essentials in one Learn Hub saved hours every week. Astra Full Tests feels identical to the real NTA paper."'
   },
   {
     id: "riya",
@@ -947,8 +947,8 @@ export default function Home() {
                             </div>
                             {[
                               { title: "Bootcamp Series", sub: "Quick Sprint", count: "2 tests", done: "0/2" },
-                              { title: "Brahmastra FLT", sub: "Full Syllabus • 180 Qs", count: "20 tests", done: "0/20" },
-                              { title: "Brahmastra Part Tests", sub: "NEET Mock Series", count: "30 tests", done: "0/30" }
+                              { title: "Astra Full Tests", sub: "Full Syllabus • 180 Qs", count: "20 tests", done: "0/20" },
+                              { title: "Astra Part Tests", sub: "NEET Mock Series", count: "30 tests", done: "0/30" }
                             ].map((s) => (
                               <div key={s.title} className="bg-white rounded-2xl p-2.5 border border-slate-100 shadow-sm space-y-2">
                                 <div className="flex items-center justify-between gap-2">
@@ -1166,11 +1166,11 @@ export default function Home() {
                   <span className="inline-block px-2.5 py-1 rounded-full bg-white/15 text-blue-100 text-[11px] font-bold uppercase tracking-wider">Exam-Ready Engine</span>
                   <h3 className="mt-3 font-display font-extrabold text-xl">344+ NTA-Style Mock Tests</h3>
                   <p className="mt-2 text-sm text-blue-100/90 leading-relaxed">
-                    Brahmastra FLT, Part Tests, Dropper Series &amp; Custom Multi-Subject Test Builder.
+                    Astra Full Tests, Part Tests, Dropper Series &amp; Custom Multi-Subject Test Builder.
                   </p>
                 </div>
                 <div className="mt-6 flex flex-wrap gap-1.5">
-                  <span className="px-2.5 py-1 rounded-lg bg-white/15 border border-white/20 text-white text-[11px] font-bold">Brahmastra FLT</span>
+                  <span className="px-2.5 py-1 rounded-lg bg-white/15 border border-white/20 text-white text-[11px] font-bold">Astra Full Tests</span>
                   <span className="px-2.5 py-1 rounded-lg bg-white/15 border border-white/20 text-white text-[11px] font-bold">Dropper Series</span>
                   <span className="px-2.5 py-1 rounded-lg bg-white text-[#1E3A8A] text-[11px] font-extrabold">Custom Builder</span>
                 </div>

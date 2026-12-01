@@ -122,8 +122,9 @@ const prettySeriesLabel = (series: string): string => {
   if (lowered.startsWith('yakeen')) return raw; // keep "yakeen 3.0 (hindi)" etc as-is
 
   const s = raw.toUpperCase();
-  if (s === 'BPT') return 'Brahmastra Part Tests';
-  if (s === 'BFLT') return 'Brahmastra FLT';
+  if (s === 'BPT') return 'Astra Part Tests';
+  if (s === 'BFLT') return 'Astra Full Tests';
+  if (s === 'BTS2026') return 'Astra Test Series NEET 2026';
   if (s === 'DROPPER') return 'Dropper Series';
   if (s === 'BOOTCAMP') return 'Bootcamp Series';
   if (s === 'TEST') return 'Generic Tests';

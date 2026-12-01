@@ -131,10 +131,6 @@ const Dashboard = () => {
         ? `${Math.round(totalBankQuestions / 1000)}K`
         : String(totalBankQuestions);
   const firstName = user?.name?.trim()?.split(/\s+/)[0] || '';
-  const focusTopics = topicSummary
-    .filter((t) => t.totalTracked >= 5)
-    .sort((a, b) => a.masteryPercent - b.masteryPercent)
-    .slice(0, 3);
 
   return (
     <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-28 relative overflow-hidden">
@@ -229,24 +225,6 @@ const Dashboard = () => {
                 </button>
               </div>
             </motion.div>
-
-            {focusTopics.length > 0 && (
-              <div className="bg-white dark:bg-card rounded-[16px] border border-[#E2E8F0] dark:border-border p-3.5 shadow-sm">
-                <div className="text-xs font-bold text-foreground mb-2">Focus today</div>
-                <div className="flex flex-wrap gap-2">
-                  {focusTopics.map((t) => (
-                    <button
-                      key={t.topicId}
-                      type="button"
-                      onClick={() => navigate(t.dueNow > 0 ? '/app/revision' : `/app/qbank/${t.subject}`)}
-                      className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/50"
-                    >
-                      {t.topic} · {Math.round(t.masteryPercent)}%
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
 
             {/* Daily DPP */}
             <div>

@@ -29,6 +29,10 @@ const normalizePreferredLanguage = (value: unknown): 'en' | 'hi' => (
   value === 'hi' ? 'hi' : 'en'
 );
 
+const TARGET_YEARS = ['2027', '2028', 'Dropper'];
+const STUDY_HOURS = ['2-3', '4-6', '6+'];
+const hoursLabel = (n: number): string => (n <= 3 ? '2-3' : n <= 5 ? '4-6' : '6+');
+
 const Profile = () => {
   const { t, language, setLanguage } = useLanguage();
   const { user, logout, updateUser } = useAuth();
@@ -62,13 +66,6 @@ const Profile = () => {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deleteError, setDeleteError] = useState('');
 
-  const achievements = [
-    { icon: '🔥', label: '7 Day Streak', unlocked: true },
-    { icon: '📚', label: 'First Quiz', unlocked: true },
-    { icon: '🎯', label: '100% Accuracy', unlocked: false },
-    { icon: '🏆', label: 'Top 10%', unlocked: false },
-  ];
-
   useEffect(() => { loadProfile(); }, []);
 
   const loadProfile = async () => {
@@ -88,8 +85,8 @@ const Profile = () => {
         }) : data);
         setFormData({
           name: data.name || '',
-          targetYear: data.profile?.targetYear || '2026',
-          studyHours: data.profile?.studyHoursPerDay ? `${data.profile.studyHoursPerDay}-${data.profile.studyHoursPerDay + 2}` : '4-6',
+          targetYear: data.profile?.targetYear || '2027',
+          studyHours: data.profile?.studyHoursPerDay ? hoursLabel(Number(data.profile.studyHoursPerDay)) : '4-6',
           boardPercentage: data.profile?.boardPercentage || '75-90',
           mockScore: data.profile?.mockScore || '',
           weakSubjects: data.profile?.weakSubjects || []
@@ -318,222 +315,205 @@ const Profile = () => {
     }
   };
 
+  const analytics = profileData?.analytics || {};
+  const gam = profileData?.gamification || {};
+  const displayName = profileData?.name || user?.name || 'NEET Aspirant';
+  const initial = displayName.trim().charAt(0).toUpperCase() || 'N';
+  const level = gam.level || 1;
+  const achievements = [
+    { icon: '🔥', label: '7 Day Streak', unlocked: (gam.currentStreak || 0) >= 7 || (gam.longestStreak || 0) >= 7 },
+    { icon: '📚', label: 'First Quiz', unlocked: (analytics.overallAccuracy || 0) > 0 },
+    { icon: '📝', label: 'First Mock', unlocked: (analytics.totalMocksAttempted || 0) > 0 },
+    { icon: '⚡', label: 'Level 2', unlocked: level >= 2 },
+  ];
+  const unlockedCount = achievements.filter((a) => a.unlocked).length;
+
+  const stats = [
+    { icon: Flame, label: t('dashboard.streak'), value: `${gam.currentStreak || 0}d`, tone: 'text-orange-500 bg-orange-500/10' },
+    { icon: BookOpen, label: 'Mocks', value: analytics.totalMocksAttempted || 0, tone: 'text-blue-600 bg-blue-600/10' },
+    { icon: Target, label: t('profile.accuracy'), value: `${analytics.overallAccuracy || 0}%`, tone: 'text-emerald-600 bg-emerald-600/10' },
+    { icon: Award, label: 'Coins', value: gam.coins || 0, tone: 'text-amber-500 bg-amber-500/10' },
+  ];
+
+  const cardCls = 'bg-white dark:bg-card rounded-[20px] border border-[#E2E8F0] dark:border-border shadow-sm';
+  const sectionLabel = 'text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-muted-foreground';
+  const chipCls = (active: boolean) =>
+    `py-2 rounded-xl border text-sm font-semibold transition-all ${
+      active ? 'bg-[#2563EB]/10 border-[#2563EB] text-[#2563EB]' : 'bg-muted/60 border-border text-foreground'
+    }`;
+
   return (
     <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
-      {/* Royal Blue Overlapping Hero Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white px-4 pt-3.5 pb-14 shadow-sm"
-      >
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white px-4 pt-3.5 pb-20 shadow-sm">
         <div className="flex items-center justify-between max-w-md mx-auto">
           <div className="flex items-center gap-3">
-            <button onClick={() => navigate(-1)} className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white hover:bg-white/25 transition-colors">
+            <button onClick={() => navigate(-1)} aria-label="Back" className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white hover:bg-white/25 transition-colors">
               <ChevronLeft className="w-5 h-5" />
             </button>
             <h1 className="text-base font-bold text-white">Profile</h1>
           </div>
-          <button
-            onClick={() => editing ? handleSave() : setEditing(true)}
-            disabled={loading}
-            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border ${
-              editing
-                ? 'bg-white text-[#1E3A8A] border-white shadow-sm'
-                : 'bg-white/15 backdrop-blur-sm border-white/25 text-white hover:bg-white/25'
-            }`}
-          >
-            {editing ? (
-              <>{loading ? 'Saving...' : <><Save className="w-3.5 h-3.5" /> Save</>}</>
-            ) : (
-              <><Edit2 className="w-3.5 h-3.5" /> Edit</>
+          <div className="flex items-center gap-2">
+            {editing && (
+              <button
+                onClick={() => { setEditing(false); void loadProfile(); }}
+                disabled={loading}
+                className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white/15 border border-white/25 text-white hover:bg-white/25"
+              >
+                Cancel
+              </button>
             )}
-          </button>
-        </div>
-      </motion.div>
-
-      <div className="px-4 max-w-md mx-auto space-y-4 -mt-10 relative z-10">
-        {/* Profile Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-[20px] p-5 text-center shadow-md"
-        >
-          <div className="relative inline-block mb-3">
-            <div className="w-20 h-20 rounded-2xl flex items-center justify-center border-2 border-primary/20" style={{ background: 'var(--gradient-primary)' }}>
-              <User className="w-10 h-10 text-primary-foreground" />
-            </div>
-            <div className="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-success flex items-center justify-center border-2 border-card">
-              <Shield className="w-3 h-3 text-success-foreground" />
-            </div>
+            <button
+              onClick={() => editing ? handleSave() : setEditing(true)}
+              disabled={loading}
+              className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all border ${
+                editing
+                  ? 'bg-white text-[#1E3A8A] border-white shadow-sm'
+                  : 'bg-white/15 backdrop-blur-sm border-white/25 text-white hover:bg-white/25'
+              }`}
+            >
+              {editing ? (
+                <>{loading ? 'Saving...' : <><Save className="w-3.5 h-3.5" /> Save</>}</>
+              ) : (
+                <><Edit2 className="w-3.5 h-3.5" /> Edit</>
+              )}
+            </button>
           </div>
+        </div>
+      </div>
 
-          {editing ? (
-            <input
-              type="text"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="text-xl font-bold text-center w-full px-3 py-2 rounded-xl bg-muted border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary mb-1"
-            />
-          ) : (
-            <h2 className="text-xl font-bold text-foreground mb-0.5">{profileData?.name || 'NEET Aspirant'}</h2>
-          )}
-          <p className="text-sm text-muted-foreground">{user?.email}</p>
-
-          {/* Plan badge */}
-          <div className="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
-            <span className="text-xs font-semibold text-primary capitalize">{profileData?.subscription?.plan || 'Free'} Plan</span>
+      <div className="px-4 max-w-md mx-auto space-y-4 -mt-14 relative z-10">
+        {/* Identity + level */}
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={`${cardCls} p-5 shadow-md`}>
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white flex items-center justify-center text-2xl font-extrabold shadow-sm">
+              {initial}
+            </div>
+            <div className="min-w-0 flex-1">
+              {editing ? (
+                <input
+                  type="text"
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                  placeholder="Your name"
+                  className="w-full px-3 py-1.5 rounded-xl bg-muted border border-border text-base font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+                />
+              ) : (
+                <h2 className="text-lg font-extrabold text-foreground truncate">{displayName}</h2>
+              )}
+              <p className="text-xs text-muted-foreground truncate mt-0.5">{user?.email}</p>
+              <div className="mt-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#2563EB]/10 text-[#2563EB] text-[11px] font-bold capitalize">
+                <Shield className="w-3 h-3" /> {profileData?.subscription?.plan || 'Free'} Plan
+              </div>
+            </div>
           </div>
           {profileData?.subscription?.currentPeriodEnd && (
             <p className="mt-2 text-xs text-muted-foreground">
               Valid till {new Date(profileData.subscription.currentPeriodEnd).toLocaleDateString()}
             </p>
           )}
-        </motion.div>
-
-        {/* XP Progress */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="bg-card border border-border rounded-2xl p-4"
-          style={{ boxShadow: 'var(--shadow-sm)' }}
-        >
-          <div className="flex items-center justify-between mb-2.5">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-warning/10 flex items-center justify-center">
-                <Zap className="w-4 h-4 text-warning" />
-              </div>
-              <span className="font-bold text-foreground">{profileData?.gamification?.totalXP || 0} XP</span>
+          <div className="mt-4 pt-4 border-t border-border/60">
+            <div className="flex items-center justify-between mb-2">
+              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-foreground">
+                <Zap className="w-4 h-4 text-amber-500" /> {gam.totalXP || 0} XP
+              </span>
+              <span className="text-[11px] font-semibold text-muted-foreground bg-muted px-2.5 py-0.5 rounded-full">Level {level}</span>
             </div>
-            <span className="text-xs font-semibold text-muted-foreground bg-muted px-2.5 py-1 rounded-full">Level {profileData?.gamification?.level || 1}</span>
+            <div className="h-2 rounded-full bg-slate-100 dark:bg-muted overflow-hidden">
+              <motion.div
+                className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-sky-400"
+                initial={{ width: 0 }}
+                animate={{ width: `${xpProgress}%` }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+              />
+            </div>
+            <p className="text-[11px] text-muted-foreground mt-1.5">{Math.round(xpProgress * 10)} / 1000 XP to Level {level + 1}</p>
           </div>
-          <div className="h-2.5 rounded-full bg-muted overflow-hidden">
-            <motion.div
-              className="h-full rounded-full"
-              style={{ background: 'var(--gradient-primary)' }}
-              initial={{ width: 0 }}
-              animate={{ width: `${xpProgress}%` }}
-              transition={{ duration: 1, delay: 0.3 }}
-            />
-          </div>
-          <p className="text-[11px] text-muted-foreground mt-1.5">{Math.round(xpProgress * 10)} / 1000 XP to next level</p>
         </motion.div>
 
-        {/* Stats Grid */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.15 }}
-          className="grid grid-cols-2 gap-3"
-        >
-          {[
-            { icon: Flame, label: t('dashboard.streak'), value: profileData?.gamification?.currentStreak || 0, unit: 'days', color: 'warning' },
-            { icon: BookOpen, label: 'Mocks', value: profileData?.analytics?.totalMocksAttempted || 0, unit: '', color: 'primary' },
-            { icon: Target, label: t('profile.accuracy'), value: `${profileData?.analytics?.overallAccuracy || 0}%`, unit: '', color: 'success' },
-            { icon: Award, label: 'Coins', value: profileData?.gamification?.coins || 0, unit: '', color: 'secondary' },
-          ].map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2 + i * 0.05 }}
-              className="bg-card border border-border rounded-xl p-3.5 flex items-center gap-3"
-              style={{ boxShadow: 'var(--shadow-sm)' }}
-            >
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center bg-${stat.color}/10`}>
-                <stat.icon className={`w-5 h-5 text-${stat.color}`} />
+        {/* Stats */}
+        <div className="grid grid-cols-4 gap-2">
+          {stats.map((stat) => (
+            <div key={stat.label} className={`${cardCls} rounded-2xl p-2.5 text-center`}>
+              <div className={`w-8 h-8 mx-auto rounded-lg flex items-center justify-center ${stat.tone}`}>
+                <stat.icon className="w-4 h-4" />
               </div>
-              <div>
-                <p className="text-lg font-black text-foreground leading-tight">{stat.value}{stat.unit && <span className="text-xs font-medium text-muted-foreground ml-0.5">{stat.unit}</span>}</p>
-                <p className="text-[11px] text-muted-foreground font-medium">{stat.label}</p>
-              </div>
-            </motion.div>
+              <p className="text-base font-extrabold text-foreground leading-tight mt-1.5">{stat.value}</p>
+              <p className="text-[10px] text-muted-foreground font-medium truncate">{stat.label}</p>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
-        {/* Academic Info / Edit Form */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="bg-card border border-border rounded-2xl p-4"
-          style={{ boxShadow: 'var(--shadow-sm)' }}
-        >
+        {/* Academic info */}
+        <div className={`${cardCls} p-4`}>
           <h3 className="font-bold text-foreground mb-3 text-sm">{editing ? 'Edit Academic Info' : 'Academic Info'}</h3>
 
           {editing ? (
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Target Year</label>
+                <label className={`block ${sectionLabel} mb-2`}>Target Year</label>
                 <div className="grid grid-cols-3 gap-2">
-                  {['2027', '2026', 'Dropper'].map((year) => (
-                    <button key={year} onClick={() => setFormData({ ...formData, targetYear: year })}
-                      className={`py-2 rounded-xl border text-sm font-semibold transition-all ${
-                        formData.targetYear === year ? 'bg-primary/10 border-primary text-primary' : 'bg-muted border-border text-foreground'
-                      }`}>{year}</button>
+                  {TARGET_YEARS.map((year) => (
+                    <button key={year} onClick={() => setFormData({ ...formData, targetYear: year })} className={chipCls(formData.targetYear === year)}>{year}</button>
                   ))}
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Study Hours/Day</label>
+                <label className={`block ${sectionLabel} mb-2`}>Study Hours / Day</label>
                 <div className="grid grid-cols-3 gap-2">
-                  {['2-3', '4-6', '6+'].map((hours) => (
-                    <button key={hours} onClick={() => setFormData({ ...formData, studyHours: hours })}
-                      className={`py-2 rounded-xl border text-sm font-semibold transition-all ${
-                        formData.studyHours === hours ? 'bg-primary/10 border-primary text-primary' : 'bg-muted border-border text-foreground'
-                      }`}>{hours}hr</button>
+                  {STUDY_HOURS.map((hours) => (
+                    <button key={hours} onClick={() => setFormData({ ...formData, studyHours: hours })} className={chipCls(formData.studyHours === hours)}>{hours} hr</button>
                   ))}
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Board %</label>
-                <div className="grid grid-cols-2 gap-2">
+                <label className={`block ${sectionLabel} mb-2`}>Board %</label>
+                <div className="grid grid-cols-4 gap-2">
                   {['<60%', '60-75%', '75-90%', '90+%'].map((range) => (
-                    <button key={range} onClick={() => setFormData({ ...formData, boardPercentage: range })}
-                      className={`py-2 rounded-xl border text-sm font-semibold transition-all ${
-                        formData.boardPercentage === range ? 'bg-secondary/10 border-secondary text-secondary' : 'bg-muted border-border text-foreground'
-                      }`}>{range}</button>
+                    <button key={range} onClick={() => setFormData({ ...formData, boardPercentage: range })} className={`${chipCls(formData.boardPercentage === range)} text-xs`}>{range}</button>
                   ))}
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Mock Score</label>
+                <label className={`block ${sectionLabel} mb-2`}>Mock Score</label>
                 <input type="text" value={formData.mockScore} onChange={(e) => setFormData({ ...formData, mockScore: e.target.value })}
                   placeholder="e.g. 450/720"
                   className="w-full px-3.5 py-2.5 rounded-xl bg-muted border border-border text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary" />
               </div>
               <div>
-                <label className="block text-xs font-semibold text-muted-foreground mb-2 uppercase tracking-wide">Weak Subjects</label>
-                <div className="flex gap-2">
-                  {['Physics', 'Chemistry', 'Biology'].map((subject) => (
-                    <button key={subject}
-                      onClick={() => setFormData({ ...formData, weakSubjects: toggleArrayItem(formData.weakSubjects, subject) })}
-                      className={`flex-1 py-2 rounded-xl border text-xs font-semibold transition-all ${
-                        formData.weakSubjects.includes(subject) ? 'bg-destructive/10 border-destructive text-destructive' : 'bg-muted border-border text-foreground'
-                      }`}>
-                      {formData.weakSubjects.includes(subject) && '✓ '}{subject}
-                    </button>
-                  ))}
+                <label className={`block ${sectionLabel} mb-2`}>Weak Subjects</label>
+                <div className="grid grid-cols-3 gap-2">
+                  {['Physics', 'Chemistry', 'Biology'].map((subject) => {
+                    const on = formData.weakSubjects.includes(subject);
+                    return (
+                      <button key={subject}
+                        onClick={() => setFormData({ ...formData, weakSubjects: toggleArrayItem(formData.weakSubjects, subject) })}
+                        className={`py-2 rounded-xl border text-xs font-semibold transition-all ${
+                          on ? 'bg-destructive/10 border-destructive text-destructive' : 'bg-muted/60 border-border text-foreground'
+                        }`}>
+                        {on && '✓ '}{subject}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
             </div>
           ) : (
-            <div className="space-y-2.5">
+            <div>
               {[
                 { label: 'Target Year', value: profileData?.profile?.targetYear || 'Not set' },
-                { label: 'Study Hours', value: `${profileData?.profile?.studyHoursPerDay || 6}hr/day` },
+                { label: 'Study Hours', value: profileData?.profile?.studyHoursPerDay ? `${hoursLabel(profileData.profile.studyHoursPerDay)} hr/day` : 'Not set' },
                 { label: 'Board %', value: profileData?.profile?.boardPercentage || 'Not set' },
-                { label: 'Mock Score', value: profileData?.profile?.mockScore || 'Not attempted' },
-              ].map(item => (
-                <div key={item.label} className="flex justify-between items-center py-1.5 border-b border-border/50 last:border-0">
+                { label: 'Mock Score', value: profileData?.profile?.mockScore || 'Not added' },
+              ].map((item) => (
+                <div key={item.label} className="flex justify-between items-center py-2.5 border-b border-border/50 last:border-0">
                   <span className="text-sm text-muted-foreground">{item.label}</span>
                   <span className="text-sm font-semibold text-foreground">{item.value}</span>
                 </div>
               ))}
               {profileData?.profile?.weakSubjects?.length > 0 && (
-                <div className="flex justify-between items-center pt-1">
+                <div className="flex justify-between items-center pt-2.5">
                   <span className="text-sm text-muted-foreground">Weak Subjects</span>
-                  <div className="flex gap-1">
+                  <div className="flex gap-1 flex-wrap justify-end">
                     {profileData.profile.weakSubjects.map((s: string) => (
                       <span key={s} className="text-xs px-2 py-0.5 rounded-full bg-destructive/10 text-destructive font-semibold">{s}</span>
                     ))}
@@ -542,32 +522,28 @@ const Profile = () => {
               )}
             </div>
           )}
-        </motion.div>
+        </div>
 
         {/* Achievements */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25 }}
-          className="bg-card border border-border rounded-2xl p-4"
-          style={{ boxShadow: 'var(--shadow-sm)' }}
-        >
-          <h3 className="font-bold text-foreground mb-3 text-sm">Achievements</h3>
+        <div className={`${cardCls} p-4`}>
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-bold text-foreground text-sm">Achievements</h3>
+            <span className="text-[11px] font-semibold text-muted-foreground">{unlockedCount}/{achievements.length} unlocked</span>
+          </div>
           <div className="grid grid-cols-4 gap-2">
-            {achievements.map((a, i) => (
-              <motion.div key={a.label} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.3 + i * 0.05 }}
-                className={`text-center py-3 rounded-xl border ${a.unlocked ? 'bg-warning/5 border-warning/20' : 'bg-muted/30 border-border opacity-50'}`}>
+            {achievements.map((a) => (
+              <div key={a.label}
+                className={`text-center py-3 rounded-xl border ${a.unlocked ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/50' : 'bg-muted/30 border-border opacity-50 grayscale'}`}>
                 <div className="text-2xl mb-1">{a.icon}</div>
-                <p className="text-[10px] text-foreground font-medium leading-tight">{a.label}</p>
-              </motion.div>
+                <p className="text-[10px] text-foreground font-medium leading-tight px-0.5">{a.label}</p>
+              </div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Upgrade CTA */}
         {BILLING_ENABLED && profileData?.subscription?.plan === 'free' && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
-            className="rounded-2xl p-4 border-2 border-primary/20" style={{ background: 'var(--gradient-glass)', boxShadow: 'var(--shadow-glow-primary)' }}>
+          <div className="rounded-2xl p-4 border-2 border-primary/20" style={{ background: 'var(--gradient-glass)', boxShadow: 'var(--shadow-glow-primary)' }}>
             <div className="flex items-center gap-3 mb-3">
               <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'var(--gradient-primary)' }}>
                 <Crown className="w-6 h-6 text-primary-foreground" />
@@ -588,51 +564,15 @@ const Profile = () => {
             >
               <Crown className="w-4 h-4 inline mr-1.5" /> Upgrade - Rs 149/mo
             </button>
-          </motion.div>
+          </div>
         )}
 
-        {/* Referral Code */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.33 }}
-          className="bg-card border border-border rounded-2xl p-4"
-          style={{ boxShadow: 'var(--shadow-sm)' }}
-        >
-          <div className="flex items-center justify-between mb-2">
-            <h3 className="font-bold text-foreground text-sm">Referral Code</h3>
-            {BILLING_ENABLED && (
-              <span className="text-[11px] text-muted-foreground">Invite friends, earn premium days</span>
-            )}
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="flex-1 px-3 py-2.5 rounded-xl bg-muted border border-border text-sm font-mono font-semibold text-foreground">
-              {profileData?.referralCode || 'Loading...'}
-            </div>
-            <button
-              onClick={copyReferralCode}
-              disabled={!profileData?.referralCode}
-              className="px-3 py-2.5 rounded-xl border border-primary/20 bg-primary/10 text-primary text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
-            >
-              {copiedReferral ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-              {copiedReferral ? 'Copied' : 'Copy'}
-            </button>
-          </div>
-          {BILLING_ENABLED && (
-            <div className="mt-3 rounded-xl bg-muted/40 border border-border px-3 py-2 text-[11px] text-muted-foreground leading-relaxed">
-              Share this code with friends. They can enter it while upgrading to Pro.
-              You get referral premium reward after their first successful paid activation.
-            </div>
-          )}
-        </motion.div>
-
-        {/* Language Toggle */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
-          className="bg-card border border-border rounded-2xl p-4" style={{ boxShadow: 'var(--shadow-sm)' }}>
-          <div className="flex items-center justify-between">
+        {/* Settings: language + referral */}
+        <div className={`${cardCls} divide-y divide-border/60`}>
+          <div className="p-4 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-secondary/10 flex items-center justify-center">
-                <Globe className="w-4 h-4 text-secondary" />
+              <div className="w-9 h-9 rounded-lg bg-sky-500/10 flex items-center justify-center">
+                <Globe className="w-4 h-4 text-sky-600" />
               </div>
               <span className="font-semibold text-foreground text-sm">{t('profile.language')}</span>
             </div>
@@ -640,39 +580,60 @@ const Profile = () => {
               {(['en', 'hi'] as const).map((buttonLang) => (
                 <button key={buttonLang} onClick={() => handleLanguageChange(buttonLang)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                    language === buttonLang ? 'bg-primary text-primary-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'
+                    language === buttonLang ? 'bg-[#2563EB] text-white shadow-sm' : 'text-muted-foreground hover:text-foreground'
                   }`}>
                   {buttonLang === 'en' ? 'EN' : 'हिं'}
                 </button>
               ))}
             </div>
           </div>
-        </motion.div>
+          <div className="p-4">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-semibold text-foreground text-sm">Referral Code</h3>
+              {BILLING_ENABLED && (
+                <span className="text-[11px] text-muted-foreground">Invite friends, earn premium days</span>
+              )}
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="flex-1 px-3 py-2.5 rounded-xl bg-muted border border-border text-sm font-mono font-semibold text-foreground">
+                {profileData?.referralCode || 'Loading...'}
+              </div>
+              <button
+                onClick={copyReferralCode}
+                disabled={!profileData?.referralCode}
+                className="px-3 py-2.5 rounded-xl border border-[#2563EB]/20 bg-[#2563EB]/10 text-[#2563EB] text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
+              >
+                {copiedReferral ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                {copiedReferral ? 'Copied' : 'Copy'}
+              </button>
+            </div>
+            {BILLING_ENABLED && (
+              <div className="mt-3 rounded-xl bg-muted/40 border border-border px-3 py-2 text-[11px] text-muted-foreground leading-relaxed">
+                Share this code with friends. They can enter it while upgrading to Pro.
+                You get referral premium reward after their first successful paid activation.
+              </div>
+            )}
+          </div>
+        </div>
 
-        {/* Logout */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+        {/* Account actions */}
+        <div className="space-y-2 pt-1">
           <button onClick={logout}
-            className="w-full bg-card border border-border rounded-2xl p-3.5 flex items-center justify-center gap-2 text-destructive font-semibold text-sm hover:border-destructive/40 transition-colors"
-            style={{ boxShadow: 'var(--shadow-sm)' }}>
+            className={`w-full ${cardCls} rounded-2xl p-3.5 flex items-center justify-center gap-2 text-foreground font-semibold text-sm hover:border-destructive/40 transition-colors`}>
             <LogOut className="w-4 h-4" /> Logout
           </button>
-        </motion.div>
-
-        {/* Delete Account */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.42 }}>
           <button
             onClick={() => {
               setDeleteError('');
               setDeleteDialogOpen(true);
             }}
             disabled={deletingAccount}
-            className="w-full bg-destructive/10 border border-destructive/30 rounded-2xl p-3.5 flex items-center justify-center gap-2 text-destructive font-semibold text-sm hover:bg-destructive/15 transition-colors disabled:opacity-60"
-            style={{ boxShadow: 'var(--shadow-sm)' }}
+            className="w-full py-2 flex items-center justify-center gap-1.5 text-xs font-semibold text-destructive/80 hover:text-destructive transition-colors disabled:opacity-60"
           >
-            {deletingAccount ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+            {deletingAccount ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
             {deletingAccount ? 'Deleting Account...' : 'Delete Account'}
           </button>
-        </motion.div>
+        </div>
       </div>
 
       <AlertDialog
