@@ -46,7 +46,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const checkAuth = async () => {
     try {
-      const response = await apiService.auth.getProfile();
+      const response = await apiService.auth.getProfile({ lite: true });
       if (response.data.success) {
         const profile = response.data.data;
         setUser(profile);

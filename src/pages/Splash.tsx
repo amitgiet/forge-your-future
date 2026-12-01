@@ -8,12 +8,13 @@ const Splash = () => {
   const navigate = useNavigate();
   const { loading, isAuthenticated } = useAuth();
 
+  // Don't make the user wait on the session check: show the brand for a moment, then go to login.
+  // If a valid session turns up later, Login redirects to the dashboard on its own.
   useEffect(() => {
-    if (loading) return;
-
+    const delay = loading ? 900 : 400;
     const timer = setTimeout(() => {
-      navigate(isAuthenticated ? '/app/dashboard' : '/app/login');
-    }, 2000);
+      navigate(isAuthenticated ? '/app/dashboard' : '/app/login', { replace: true });
+    }, delay);
     return () => clearTimeout(timer);
   }, [isAuthenticated, loading, navigate]);
 

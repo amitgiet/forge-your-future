@@ -1,146 +1,107 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Mail, Lock, Eye, EyeOff, LogIn, Zap, ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Mail, Lock, Eye, EyeOff, LogIn, Loader2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import AuthShell from '@/components/auth/AuthShell';
+import AuthField from '@/components/auth/AuthField';
 
 const Login = () => {
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login, isAuthenticated } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  // The page renders instantly; if the background session check finds a valid session, move on.
   useEffect(() => {
-    let meta = document.querySelector('meta[name="robots"]');
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.setAttribute("name", "robots");
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute("content", "noindex, nofollow");
-
-    return () => {
-      if (meta) {
-        meta.setAttribute("content", "index, follow");
-      }
-    };
-  }, []);
+    if (isAuthenticated) navigate('/app/dashboard', { replace: true });
+  }, [isAuthenticated, navigate]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setError('');
     setLoading(true);
     try {
-      await login(email, password);
+      await login(email.trim(), password);
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Login failed');
+      const data = err?.response?.data;
+      setError(data?.message || data?.error || (err?.response ? 'Login failed' : 'Could not reach the server. Check your connection and try again.'));
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-6 relative overflow-hidden">
-      {/* Background glows */}
-      <div className="glow-orb glow-orb-primary w-[500px] h-[500px] -top-64 -right-32 animate-glow-pulse" />
-      <div className="glow-orb glow-orb-secondary w-[400px] h-[400px] -bottom-48 -left-32 animate-glow-pulse" style={{ animationDelay: '1.5s' }} />
-
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
-        className="w-full max-w-md relative z-10"
-      >
-        {/* Logo */}
-        <div className="text-center mb-6">
-          <h1 className="text-3xl font-extrabold nf-gradient-text tracking-tighter mb-1">NEETFORGE</h1>
-          <p className="text-muted-foreground text-xs">Welcome back — let's continue learning</p>
+    <AuthShell title="Welcome back" subtitle="Sign in to continue your NEET preparation.">
+      {error && (
+        <div role="alert" className="mb-4 rounded-2xl border border-destructive/25 bg-destructive/10 p-3 text-sm text-destructive">
+          {error}
         </div>
+      )}
 
-        {/* Login Form */}
-        <div className="glass-card">
-          <h2 className="text-lg font-bold text-foreground mb-4">Sign in</h2>
-
-          {error && (
-            <div className="mb-4 p-3 rounded-2xl" style={{ background: 'rgba(239, 68, 68, 0.1)', border: '1px solid rgba(239, 68, 68, 0.2)' }}>
-              <p className="text-sm text-destructive">{error}</p>
-            </div>
-          )}
-
-          <form onSubmit={handleLogin} className="space-y-3">
-            <div>
-              <label className="block text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">Email</label>
-              <div className="relative">
-                <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
-                  required
-                  className="w-full pl-11 pr-4 py-3 rounded-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                  style={{
-                    background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                  }}
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wider">Password</label>
-              <div className="relative">
-                <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  required
-                  className="w-full pl-11 pr-12 py-3 rounded-2xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
-                  style={{
-                    background: 'rgba(255,255,255,0.04)',
-                    border: '1px solid rgba(255,255,255,0.08)',
-                  }}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                </button>
-              </div>
-            </div>
-
+      <form onSubmit={handleLogin} className="space-y-4">
+        <AuthField
+          id="login-email"
+          label="Email"
+          type="email"
+          name="email"
+          autoComplete="email"
+          inputMode="email"
+          autoFocus
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="your@email.com"
+          icon={<Mail className="h-4 w-4" />}
+        />
+        <AuthField
+          id="login-password"
+          label="Password"
+          type={showPassword ? 'text' : 'password'}
+          name="password"
+          autoComplete="current-password"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="Your password"
+          icon={<Lock className="h-4 w-4" />}
+          trailing={
             <button
-              type="submit"
-              disabled={loading}
-              className="nf-btn-primary w-full mt-2"
+              type="button"
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="text-muted-foreground transition-colors hover:text-foreground"
             >
-              {loading ? 'Signing in...' : (
-                <>
-                  <LogIn className="w-4 h-4" />
-                  Sign in
-                </>
-              )}
+              {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
-          </form>
+          }
+        />
 
-          <div className="mt-4 text-center">
-            <p className="text-sm text-muted-foreground">
-              Don't have an account?{' '}
-              <button onClick={() => navigate('/app/signup')} className="text-primary font-semibold hover:underline">
-                Sign up
-              </button>
-            </p>
-          </div>
-        </div>
-      </motion.div>
-    </div>
+        <button type="submit" disabled={loading} className="nf-btn-primary w-full">
+          {loading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Signing in…
+            </>
+          ) : (
+            <>
+              <LogIn className="h-4 w-4" />
+              Sign in
+            </>
+          )}
+        </button>
+      </form>
+
+      <p className="mt-5 text-center text-sm text-muted-foreground">
+        New to NEETFORGE?{' '}
+        <Link to="/app/signup" className="font-semibold text-primary hover:underline">
+          Create a free account
+        </Link>
+      </p>
+    </AuthShell>
   );
 };
 

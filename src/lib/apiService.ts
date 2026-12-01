@@ -11,7 +11,9 @@ export const apiService = {
 
     logout: () => api.get('/auth/logout'),
 
-    getProfile: () => api.get('/auth/me'),
+    // lite: fast identity-only check used at app start (skips stats aggregation on the server)
+    getProfile: (opts?: { lite?: boolean }) =>
+      api.get('/auth/me', opts?.lite ? { params: { lite: 1 } } : undefined),
 
     getTodayProgress: () => api.get('/auth/today-progress'),
 

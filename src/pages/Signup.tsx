@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { User, Mail, Lock, Eye, EyeOff, UserPlus, Phone } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { User, Mail, Lock, Eye, EyeOff, UserPlus, Phone, Loader2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import AuthShell from '@/components/auth/AuthShell';
+import AuthField from '@/components/auth/AuthField';
 
 const Signup = () => {
   const navigate = useNavigate();
-  const { signup } = useAuth();
+  const { signup, isAuthenticated } = useAuth();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -17,198 +18,145 @@ const Signup = () => {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    let meta = document.querySelector('meta[name="robots"]');
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.setAttribute("name", "robots");
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute("content", "noindex, nofollow");
-
-    return () => {
-      if (meta) {
-        meta.setAttribute("content", "index, follow");
-      }
-    };
-  }, []);
+    if (isAuthenticated) navigate('/app/dashboard', { replace: true });
+  }, [isAuthenticated, navigate]);
 
   const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
     setError('');
-
-    if (password !== confirmPassword) {
-      setError('Passwords do not match');
-      return;
-    }
 
     if (password.length < 6) {
       setError('Password must be at least 6 characters');
       return;
     }
+    if (password !== confirmPassword) {
+      setError('Passwords do not match');
+      return;
+    }
 
     setLoading(true);
-
     try {
-      await signup(name, email, password, phone.trim() || undefined);
+      await signup(name.trim(), email.trim(), password, phone.trim() || undefined);
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Signup failed');
+      const data = err?.response?.data;
+      setError(data?.message || data?.error || (err?.response ? 'Signup failed' : 'Could not reach the server. Check your connection and try again.'));
     } finally {
       setLoading(false);
     }
   };
 
+  const toggle = (
+    <button
+      type="button"
+      onClick={() => setShowPassword((v) => !v)}
+      aria-label={showPassword ? 'Hide password' : 'Show password'}
+      className="text-muted-foreground transition-colors hover:text-foreground"
+    >
+      {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+    </button>
+  );
+
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md"
-      >
-        {/* Logo */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl font-black nf-gradient-text mb-2">NEETFORGE</h1>
-          <p className="text-muted-foreground">Start your NEET preparation journey</p>
+    <AuthShell title="Create your free account" subtitle="Start practising in under a minute — no card needed.">
+      {error && (
+        <div role="alert" className="mb-4 rounded-2xl border border-destructive/25 bg-destructive/10 p-3 text-sm text-destructive">
+          {error}
         </div>
+      )}
 
-        {/* Signup Form */}
-        <div className="nf-card">
-          <h2 className="text-2xl font-bold text-foreground mb-6">Create Account</h2>
+      <form onSubmit={handleSignup} className="space-y-3.5">
+        <AuthField
+          id="signup-name"
+          label="Full name"
+          name="name"
+          autoComplete="name"
+          autoFocus
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Your name"
+          icon={<User className="h-4 w-4" />}
+        />
+        <AuthField
+          id="signup-email"
+          label="Email"
+          type="email"
+          name="email"
+          autoComplete="email"
+          inputMode="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="your@email.com"
+          icon={<Mail className="h-4 w-4" />}
+        />
+        <AuthField
+          id="signup-phone"
+          label="Phone (optional)"
+          type="tel"
+          name="phone"
+          autoComplete="tel"
+          inputMode="tel"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          placeholder="10-digit mobile number"
+          icon={<Phone className="h-4 w-4" />}
+        />
+        <AuthField
+          id="signup-password"
+          label="Password"
+          type={showPassword ? 'text' : 'password'}
+          name="new-password"
+          autoComplete="new-password"
+          required
+          minLength={6}
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          placeholder="At least 6 characters"
+          icon={<Lock className="h-4 w-4" />}
+          trailing={toggle}
+        />
+        <AuthField
+          id="signup-confirm"
+          label="Confirm password"
+          type={showPassword ? 'text' : 'password'}
+          name="confirm-password"
+          autoComplete="new-password"
+          required
+          value={confirmPassword}
+          onChange={(e) => setConfirmPassword(e.target.value)}
+          placeholder="Re-enter password"
+          icon={<Lock className="h-4 w-4" />}
+        />
 
-          {error && (
-            <div className="mb-4 p-3 rounded-xl bg-destructive/20 border border-destructive/30">
-              <p className="text-sm text-destructive">{error}</p>
-            </div>
+        <button type="submit" disabled={loading} className="nf-btn-primary w-full">
+          {loading ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" />
+              Creating account…
+            </>
+          ) : (
+            <>
+              <UserPlus className="h-4 w-4" />
+              Create account
+            </>
           )}
+        </button>
+      </form>
 
-          <form onSubmit={handleSignup} className="space-y-4">
-            {/* Name */}
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
-                Full Name
-              </label>
-              <div className="relative">
-                <User className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="John Doe"
-                  required
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-background border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-              </div>
-            </div>
-
-            {/* Email */}
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
-                Email
-              </label>
-              <div className="relative">
-                <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
-                  required
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-background border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-              </div>
-            </div>
-
-            {/* Phone (Optional) */}
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
-                Phone (Optional)
-              </label>
-              <div className="relative">
-                <Phone className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <input
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-                  placeholder="10-digit phone number"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-background border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-              </div>
-            </div>
-
-            {/* Password */}
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
-                Password
-              </label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="••••••••"
-                  required
-                  className="w-full pl-10 pr-12 py-3 rounded-xl bg-background border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                >
-                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
-                </button>
-              </div>
-            </div>
-
-            {/* Confirm Password */}
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
-                Confirm Password
-              </label>
-              <div className="relative">
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                <input
-                  type={showPassword ? 'text' : 'password'}
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="••••••••"
-                  required
-                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-background border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
-                />
-              </div>
-            </div>
-
-            {/* Submit */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="nf-btn-primary w-full flex items-center justify-center gap-2"
-            >
-              {loading ? (
-                <>Creating account...</>
-              ) : (
-                <>
-                  <UserPlus className="w-5 h-5" />
-                  Sign Up
-                </>
-              )}
-            </button>
-          </form>
-
-          {/* Login Link */}
-          <div className="mt-6 text-center">
-            <p className="text-sm text-muted-foreground">
-              Already have an account?{' '}
-              <button
-                onClick={() => navigate('/app/login')}
-                className="text-primary font-semibold hover:underline"
-              >
-                Login
-              </button>
-            </p>
-          </div>
-        </div>
-      </motion.div>
-    </div>
+      <p className="mt-4 text-center text-[11px] text-muted-foreground">
+        By signing up you agree to our{' '}
+        <a href="/terms" className="underline hover:text-foreground">Terms</a> and{' '}
+        <a href="/privacy-policy" className="underline hover:text-foreground">Privacy Policy</a>.
+      </p>
+      <p className="mt-3 text-center text-sm text-muted-foreground">
+        Already have an account?{' '}
+        <Link to="/app/login" className="font-semibold text-primary hover:underline">
+          Sign in
+        </Link>
+      </p>
+    </AuthShell>
   );
 };
 
