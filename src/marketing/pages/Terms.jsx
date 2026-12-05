@@ -33,7 +33,7 @@ export default function Terms() {
                     },
                     {
                         title: "5. Subscription & Payments",
-                        body: "Pro plan subscriptions are billed monthly at ₹299/month. You may cancel at any time. Refunds are not provided for partial billing periods. Payment is processed securely by our payment partner.",
+                        body: "Pro plan subscriptions start at ₹99/month. You may cancel at any time. Refunds are not provided for partial billing periods. Payment is processed securely by our payment partner.",
                     },
                     {
                         title: "6. Limitation of Liability",

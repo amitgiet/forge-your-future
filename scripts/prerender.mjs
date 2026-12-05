@@ -150,11 +150,11 @@ const routes = [
   },
   {
     path: "/neet-mock-tests",
-    title: "NEET Mock Tests 2027: 344+ NTA Pattern 720-Mark Full Syllabus Series | NEETFORGE",
-    description: "Attempt 344+ authentic NTA pattern NEET 2027 mock tests with 180 compulsory questions, 180-minute timer, 720-mark scoring, and AI analysis.",
+    title: "NEET Mock Tests 2027: 344+ NTA Pattern Tests (29+ Full-Length + Part Tests) | NEETFORGE",
+    description: "Attempt 344+ NTA pattern NEET 2027 tests (29+ full-length 720-mark Astra mocks plus 315+ chapter and part tests) with 180 compulsory Qs and 180-minute timer.",
     canonical: "https://neetforge.in/neet-mock-tests",
-    h1: "NEET Mock Tests 2027: 344+ NTA Pattern 720-Mark Full Syllabus Series",
-    content: "Experience real NEET 2027 exam pressure before exam day. Our 344+ full-length 720-mark mock tests simulate the compulsory 180-question, 180-minute NTA pattern.",
+    h1: "NEET Mock Tests 2027: 344+ NTA Pattern Full-Length & Part Tests",
+    content: "Experience real NEET 2027 exam pressure before exam day. Practice across 344+ NTA-pattern tests — 29+ full-length 720-mark mocks plus 315+ chapter and part tests — simulating the compulsory 180-question, 180-minute exam.",
   },
   {
     path: "/neet-ai-analysis",
@@ -505,18 +505,19 @@ for (const route of routes) {
   if (route.bodyHtml) semanticDom += `    ${route.bodyHtml}\n`;
   semanticDom += `  </main>`;
 
+  html = html.replace(/<noscript>[\s\S]*?<\/noscript>/i, "");
   html = html.replace('<div id="root"></div>', `<div id="root">${semanticDom}</div>`);
 
-  let targetFile;
   if (route.path === "/") {
-    targetFile = path.join(distDir, "index.html");
+    fs.writeFileSync(path.join(distDir, "index.html"), html, "utf-8");
   } else {
-    const routeDir = path.join(distDir, route.path.replace(/^\//, ""));
+    const cleanRel = route.path.replace(/^\//, "");
+    const routeDir = path.join(distDir, cleanRel);
     fs.mkdirSync(routeDir, { recursive: true });
-    targetFile = path.join(routeDir, "index.html");
+    fs.writeFileSync(path.join(routeDir, "index.html"), html, "utf-8");
+    fs.mkdirSync(path.dirname(path.join(distDir, `${cleanRel}.html`)), { recursive: true });
+    fs.writeFileSync(path.join(distDir, `${cleanRel}.html`), html, "utf-8");
   }
-
-  fs.writeFileSync(targetFile, html, "utf-8");
 }
 
 console.log(`Pre-rendered ${routes.length} canonical marketing, guide, hub, chapter, and clarity routes.`);

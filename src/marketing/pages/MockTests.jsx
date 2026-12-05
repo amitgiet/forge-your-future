@@ -6,7 +6,7 @@ import Seo from "../components/Seo";
 
 const faqs = [
     { q: "Are the mock tests NTA-pattern?", a: "Yes. Every NEETFORGE mock test follows the official NTA pattern — 180 compulsory MCQs, Physics/Chemistry/Biology split, -1 negative marking, and a 180-minute timer." },
-    { q: "How many mock tests are available?", a: "There are 344+ NTA-pattern tests including full-length mock tests and chapter-wise part tests across Physics, Chemistry, and Biology." },
+    { q: "How many mock tests are available?", a: "There are 344+ NTA-pattern tests in total: 29+ full-length 720-mark mocks (including the Astra Full Test Series) plus 315+ chapter-wise and unit part tests across Physics, Chemistry, and Biology." },
     { q: "Can I review solutions after the test?", a: "Absolutely. After every test you get a full solution breakdown with subject-wise analysis and weak-chapter detection." },
     { q: "Are mock tests free?", a: "The first few tests are free. Full access to all tests is available on the Pro plan (₹99/month)." },
 ];
@@ -76,7 +76,7 @@ export default function MockTests() {
                             "AI weak-area detection post-analysis",
                             "Compare performance with other aspirants",
                             "Full solution review with explanations",
-                            "344+ NTA-pattern tests + chapter part-tests",
+                            "344+ NTA tests (29+ full-length mocks + 315+ part tests)",
                             "Free access to initial tests — no signup barrier",
                         ].map((f, i) => (
                             <div key={i} className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 border border-gray-100">

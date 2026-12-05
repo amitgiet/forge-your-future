@@ -744,7 +744,7 @@ export default function Home() {
                             <div className="bg-white rounded-full px-3 py-1.5 shadow-sm border border-blue-200/80 flex items-center justify-between gap-2">
                               <div className="flex items-center gap-1.5">
                                 <span className="text-[10.5px] font-bold text-[#0F172A]">All Chapters</span>
-                                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[8.5px] font-bold">41 chapters</span>
+                                <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[8.5px] font-bold">27 chapters</span>
                               </div>
                               <span className="text-slate-400 text-[10px] font-bold shrink-0">&#8597;</span>
                             </div>

@@ -51,6 +51,17 @@ const SUBJECT_TIPS = {
   ],
 };
 
+export const formatTopicBadge = (tier) => {
+  if (!tier) return "";
+  const t = String(tier);
+  if (t.includes("Tier 1")) return "NMC Syllabus Addition";
+  if (t.includes("Tier 2 Top Yield")) return "High-Yield Topic";
+  if (t.includes("Tier 2")) return "Core Topic";
+  if (t.includes("Tier 3")) return "Quick Revision Sheet";
+  if (t.includes("Tier 4")) return "Hindi + English";
+  return t;
+};
+
 export const chapterPath = (ch) => `${SUBJECTS[ch.subject].path}/${ch.slug}`;
 const fmt = (n) => Number(n).toLocaleString("en-IN");
 const pct = (a, b) => (b > 0 ? Math.round((a / b) * 100) : 0);
@@ -106,6 +117,7 @@ export const buildLeafPage = (leaf, chapterMap, enToHiMap) => {
     description: leaf.description,
     h1: leaf.h1,
     category: leaf.category,
+    topicBadge: formatTopicBadge(leaf.tier),
     readMins: leaf.readMins,
     leaf,
     author: AUTHOR_PROFILES[leaf.authorKey] || DESK_BY_SUBJECT[leaf.subject]?.author || AUTHOR_PROFILES.biologyDesk,
@@ -145,9 +157,9 @@ export const buildChapterPage = (ch, all, allEnLeaves = []) => {
   );
 
   if (childLeaves.length) {
-    lines.push("## High-yield subtopic clarity & trap guides");
-    lines.push("Dive directly into structured 9-block clarity notes, worked multi-format questions, flashcards, and NCERT traps for this chapter:");
-    childLeaves.forEach((leaf) => lines.push(`- [${leaf.h1}](${leaf.path}) (${leaf.tier})`));
+    lines.push("## High-yield concept & NCERT trap guides");
+    lines.push("Revise step-by-step mechanisms, formulas, NCERT traps, worked multi-format MCQs, and active-recall flashcards for this chapter:");
+    childLeaves.forEach((leaf) => lines.push(`- [${leaf.h1}](${leaf.path}) — ${formatTopicBadge(leaf.tier)}`));
   }
 
   if (ch.concepts.length) {
@@ -217,11 +229,11 @@ export const buildChapterPage = (ch, all, allEnLeaves = []) => {
     kind: "chapter",
     lang: "en",
     title: `NEET ${subj.label} ${ch.name}: NMC Scope, PYQs & MCQs | NEETFORGE`,
-    description: `${ch.name} (${nmcMeta.nmcUnit}): NMC 2027 inclusions & exclusions, ${fmt(ch.questions)} MCQs, PYQ trend, and linked subtopic clarity guides.`,
+    description: `${ch.name} (${nmcMeta.nmcUnit}): NMC 2027 inclusions & exclusions, ${fmt(ch.questions)} MCQs, PYQ trend, and linked topic revision guides.`,
     h1: `NEET ${subj.label}: ${ch.name}`,
     category: nmcMeta.nmcUnit,
     chapterMeta: nmcMeta,
-    childLeaves: childLeaves.map((l) => ({ path: l.path, h1: l.h1, tier: l.tier })),
+    childLeaves: childLeaves.map((l) => ({ path: l.path, h1: l.h1, tier: formatTopicBadge(l.tier) })),
     author: desk.author,
     reviewer: desk.reviewer,
     blocks: parseBody(lines),
@@ -249,7 +261,7 @@ export const buildHubPage = (subject, all, allEnLeaves = []) => {
   const lines = [];
 
   lines.push(
-    `NEET ${subj.label} covers ${subj.blurb}. Browse all **${list.length} canonical chapter pillars (${fmt(total)} MCQs)** alongside **${subjectLeaves.length} structured subtopic clarity guides** aligned to the NMC NEET UG 2027 syllabus.`
+    `NEET ${subj.label} covers ${subj.blurb}. Browse all **${list.length} chapter guides (${fmt(total)} MCQs)** alongside **${subjectLeaves.length} focused topic revision guides** aligned to the NMC NEET UG 2027 syllabus.`
   );
   lines.push(
     "> Check [NEET 2027 Deleted & Added Syllabus Checker](/guide/neet-deleted-and-added-syllabus) and [NMC Topics Not in New NCERT](/guide/neet-nmc-syllabus-topics-not-in-ncert) so you cover every NMC addition cleanly."
@@ -261,14 +273,14 @@ export const buildHubPage = (subject, all, allEnLeaves = []) => {
   }
 
   if (subjectLeaves.length) {
-    lines.push(`## High-yield NEET ${subj.label} subtopic clarity leaves (${subjectLeaves.length} guides)`);
-    subjectLeaves.forEach((leaf) => lines.push(`- [${leaf.h1}](${leaf.path}) (${leaf.tier})`));
+    lines.push(`## High-yield NEET ${subj.label} topic revision guides (${subjectLeaves.length} guides)`);
+    subjectLeaves.forEach((leaf) => lines.push(`- [${leaf.h1}](${leaf.path}) — ${formatTopicBadge(leaf.tier)}`));
   }
 
   for (const cls of [11, 12]) {
     const group = list.filter((c) => c.classLevel === cls);
     if (!group.length) continue;
-    lines.push(`## Class ${cls} ${subj.label} chapter pillars`);
+    lines.push(`## Class ${cls} ${subj.label} chapters`);
     group.forEach((c) => lines.push(`- [${c.name}](${chapterPath(c)}): ${fmt(c.questions)} MCQs`));
   }
 
@@ -282,19 +294,19 @@ export const buildHubPage = (subject, all, allEnLeaves = []) => {
     kind: "hub",
     lang: "en",
     title: `NEET ${subj.label} Chapters & Subtopic Notes (2027 NMC Syllabus) | NEETFORGE`,
-    description: `Complete NEET 2027 ${subj.label} study hub: ${list.length} NCERT chapter pillars (${fmt(total)} MCQs), ${subjectLeaves.length} subtopic clarity leaves, NCERT traps, and Unit 20 guides.`,
-    h1: `NEET ${subj.label} Syllabus, Chapters & High-Yield Clarity Guides`,
+    description: `Complete NEET 2027 ${subj.label} study hub: ${list.length} NCERT chapter guides (${fmt(total)} MCQs), ${subjectLeaves.length} topic revision guides, NCERT traps, and Unit 20 guides.`,
+    h1: `NEET ${subj.label} Syllabus, Chapters & High-Yield Revision Guides`,
     author: desk.author,
     reviewer: desk.reviewer,
     blocks: parseBody(lines),
     faqs: [
       {
         q: `Are NMC Unit 20 and NCERT-cut topics included in the NEET ${subj.label} hub?`,
-        a: `Yes. Every ${subj.label} chapter pillar flags excluded NCERT topics while linking directly to our dedicated NMC-gap guides and ${subjectLeaves.length} subtopic clarity leaves.`,
+        a: `Yes. Every ${subj.label} chapter guide flags excluded NCERT topics while linking directly to our dedicated NMC syllabus additions and ${subjectLeaves.length} topic revision guides.`,
       },
       {
         q: `How many practice MCQs are available across NEET ${subj.label}?`,
-        a: `NEETFORGE provides ${fmt(total)} chapter-tagged ${subj.label} practice MCQs inside the Q-Bank alongside full 180-question timed mocks.`,
+        a: `NEETFORGE provides ${fmt(total)} chapter-tagged ${subj.label} practice MCQs inside the Q-Bank alongside 344+ NTA-pattern full-length and part tests.`,
       },
     ],
     breadcrumbs: [
@@ -315,19 +327,19 @@ export const buildBlogIndexPage = (allEnLeaves = [], allHiLeaves = []) => {
   const phyLeaves = allEnLeaves.filter((l) => l.subject === "physics");
 
   const lines = [
-    `Explore **${hubPages.length} cross-subject hubs**, **${allEnLeaves.length} subject clarity guides**, **${allHiLeaves.length} bilingual Hindi + English pages**, and **${articles.length} strategy guides & articles** verified by the NEETFORGE Editorial & SME Review Desk.`,
-    "## Tier-1 & cross-subject NEET 2027 hubs",
+    `Explore **${hubPages.length} essential NEET 2027 hubs**, **${allEnLeaves.length} topic revision guides**, **${allHiLeaves.length} bilingual Hindi + English pages**, and **${articles.length} strategy guides & articles** verified by the NEETFORGE Editorial & SME Review Desk.`,
+    "## NEET 2027 Syllabus & Exam Strategy Hubs",
   ];
   hubPages.forEach((h) => lines.push(`- [${h.h1}](${h.path})`));
 
-  lines.push(`## Biology clarity notes & NCERT traps (${bioLeaves.length} pages)`);
-  bioLeaves.forEach((l) => lines.push(`- [${l.h1}](${l.path}) — ${l.tier}`));
+  lines.push(`## Biology revision guides & NCERT traps (${bioLeaves.length} pages)`);
+  bioLeaves.forEach((l) => lines.push(`- [${l.h1}](${l.path}) — ${formatTopicBadge(l.tier)}`));
 
-  lines.push(`## Chemistry clarity notes & Practical Unit 20 (${chemLeaves.length} pages)`);
-  chemLeaves.forEach((l) => lines.push(`- [${l.h1}](${l.path}) — ${l.tier}`));
+  lines.push(`## Chemistry revision guides & Practical Unit 20 (${chemLeaves.length} pages)`);
+  chemLeaves.forEach((l) => lines.push(`- [${l.h1}](${l.path}) — ${formatTopicBadge(l.tier)}`));
 
-  lines.push(`## Physics clarity notes & Unit 20 Experiments (${phyLeaves.length} pages)`);
-  phyLeaves.forEach((l) => lines.push(`- [${l.h1}](${l.path}) — ${l.tier}`));
+  lines.push(`## Physics revision guides & Unit 20 Experiments (${phyLeaves.length} pages)`);
+  phyLeaves.forEach((l) => lines.push(`- [${l.h1}](${l.path}) — ${formatTopicBadge(l.tier)}`));
 
   lines.push(`## हिंदी + English द्विभाषी नोट्स (${allHiLeaves.length} pages)`);
   allHiLeaves.forEach((l) => lines.push(`- [${l.h1}](${l.path})`));

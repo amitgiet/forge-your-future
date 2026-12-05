@@ -140,9 +140,9 @@ export default function ContentPage() {
                 {page.category}
               </span>
             )}
-            {page.leaf?.tier && (
+            {(page.topicBadge || page.leaf?.tier) && (
               <span className="inline-block bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold px-3 py-1 rounded-full">
-                {page.leaf.tier}
+                {page.topicBadge || page.leaf.tier}
               </span>
             )}
           </div>
