@@ -14,7 +14,7 @@ const SUBJECTS = [
 export const calculatorFaqs = [
     { q: "How is the NEET UG score calculated?", a: "Each correct answer gives +4 marks, each incorrect answer deducts 1 mark, and unattempted questions carry no marks. The maximum score is 720 for 180 attempted questions." },
     { q: "What is the negative marking in NEET?", a: "NEET UG has negative marking of -1 for every wrong answer, so a wrong answer costs you 5 marks compared with a correct one." },
-    { q: "How many questions can I attempt in NEET?", a: "You can attempt 180 questions: 45 in Physics, 45 in Chemistry and 90 in Biology (Botany + Zoology). Each subject also has optional questions in Section B." },
+    { q: "How many questions can I attempt in NEET?", a: "You can attempt 180 questions: 45 in Physics, 45 in Chemistry and 90 in Biology (Botany + Zoology). All 180 questions are compulsory (no optional Section B choices from NEET 2025 onward)." },
     { q: "Does this calculator predict my rank?", a: "No. It only calculates your marks and accuracy. Rank depends on the difficulty of the paper and the number of candidates, so check the official NTA result and MCC/state counselling data for ranks and cutoffs." },
 ];
 

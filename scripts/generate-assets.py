@@ -82,7 +82,7 @@ def generate_og_image():
     footer_font = ImageFont.truetype(font_bold_path, 20)
 
     # Top Category Badge (Pill)
-    badge_text = "AI-POWERED NEET 2025 PREPARATION PLATFORM"
+    badge_text = "AI-POWERED NEET 2027 PREPARATION PLATFORM"
     badge_bbox = draw.textbbox((0, 0), badge_text, font=badge_font)
     bw = badge_bbox[2] - badge_bbox[0] + 36
     bh = badge_bbox[3] - badge_bbox[1] + 18

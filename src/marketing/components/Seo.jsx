@@ -19,10 +19,12 @@ export default function Seo({
   keywords,
   image = "https://neetforge.in/og-image.png",
   schema,
+  lang = "en",
 }) {
   useEffect(() => {
     const fullCanonical = `${BASE_URL}${canonicalPath === "/" ? "" : canonicalPath}`;
-    
+
+    document.documentElement.lang = lang;
     document.title = title;
 
     updateTag('meta[name="description"]', "name", "description", description);
@@ -55,10 +57,11 @@ export default function Seo({
     }
 
     return () => {
+      document.documentElement.lang = "en";
       const script = document.getElementById("route-schema-jsonld");
       if (script) script.remove();
     };
-  }, [title, description, canonicalPath, keywords, image, schema]);
+  }, [title, description, canonicalPath, keywords, image, schema, lang]);
 
   return null;
 }

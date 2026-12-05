@@ -254,9 +254,9 @@ function AIAssistantScreen() {
 // ── Screen 5: Part Test Series ────────────────────────────────────────────────
 function TestSeriesScreen() {
     const tests = [
-        { name: "All in One Toppers Test series Part-Test 1 (Neet 2026)", meta: "200 min · 90 Qs · Other", free: true },
-        { name: "All in One Toppers Test series Full-Test 2 (Neet 2026)", meta: "200 min · 180 Qs · Other", free: true },
-        { name: "All in One Toppers Test series Full-Test 3 (Neet 2026)", meta: "200 min · 180 Qs · Other", free: false },
+        { name: "All in One Toppers Test series Part-Test 1 (Neet 2027)", meta: "180 min · 90 Qs · Other", free: true },
+        { name: "All in One Toppers Test series Full-Test 2 (Neet 2027)", meta: "180 min · 180 Qs · Other", free: true },
+        { name: "All in One Toppers Test series Full-Test 3 (Neet 2027)", meta: "180 min · 180 Qs · Other", free: false },
     ];
     return (
         <div className="h-full bg-[#F4F6FB] flex flex-col text-[#0f172a]">

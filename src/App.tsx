@@ -158,11 +158,14 @@ const App = () => (
                       <Route path="/blog" element={<MarketingContentPage />} />
                       <Route path="/blog/:slug" element={<MarketingContentPage />} />
                       <Route path="/guide/:slug" element={<MarketingContentPage />} />
+                      <Route path="/hi" element={<MarketingContentPage />} />
+                      <Route path="/hi/:slug" element={<MarketingContentPage />} />
                       <Route path="/neet-physics" element={<MarketingContentPage />} />
                       <Route path="/neet-physics/:chapter" element={<MarketingContentPage />} />
                       <Route path="/neet-chemistry" element={<MarketingContentPage />} />
                       <Route path="/neet-chemistry/:chapter" element={<MarketingContentPage />} />
                       <Route path="/neet-biology" element={<MarketingContentPage />} />
+                      <Route path="/neet-biology/human-health-and-diseases" element={<Navigate to="/neet-biology/human-health-and-disease" replace />} />
                       <Route path="/neet-biology/:chapter" element={<MarketingContentPage />} />
                       <Route path="/neet-marks-calculator" element={<MarketingMarksCalculator />} />
                       <Route path="/faq" element={<MarketingFAQ />} />

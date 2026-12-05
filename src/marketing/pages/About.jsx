@@ -1,12 +1,26 @@
 import React from "react";
 import LandingLayout from "../components/neetforge/LandingLayout";
-import { Target, Zap, Brain, ArrowRight } from "lucide-react";
+import { Target, Zap, Brain, ArrowRight, ShieldCheck, Atom, FlaskConical, Dna, Languages } from "lucide-react";
 import Seo from "../components/Seo";
 
 const values = [
     { icon: Target, title: "Performance-First", desc: "Every feature is built around one question: does this improve your NEET score? We don't add features for the sake of it." },
     { icon: Brain, title: "Data-Driven Learning", desc: "Gut feel is not a study strategy. We give you the data to know exactly what to work on next, every single day." },
     { icon: Zap, title: "Built for Mobile", desc: "NEET prep happens in buses, hostels, between coaching classes. We design every screen for fast, frictionless mobile use." },
+];
+
+const reviewStages = [
+    { step: "01", title: "NMC Scope Check", desc: "Every topic, chapter tag, and PYQ note is checked against the latest 50-unit NMC NEET UG syllabus so deleted subtopics and NCERT gaps are flagged clearly." },
+    { step: "02", title: "NCERT Verification", desc: "Concepts, diagrams, exceptions, and terminology are verified line-by-line against Class 11 & 12 NCERT textbooks and official Lab Manuals (Unit 20)." },
+    { step: "03", title: "Numerical & Trap QA", desc: "Sign conventions, units, dimensional edge cases, Assertion-Reason logic, and common distractor traps are audited against historical NTA/AIPMT keys." },
+    { step: "04", title: "Subject Desk Sign-off", desc: "Final factuality sign-off is completed by the dedicated Subject-Matter Expert (SME) Review Desk for Physics, Chemistry, Biology, or Bilingual EN/HI." },
+];
+
+const editorialDesks = [
+    { icon: Atom, color: "bg-blue-50 text-[#2563EB]", title: "Physics Editorial & SME Desk", scope: "Units 1–20 • Mechanics, Electrodynamics, Optics, Modern Physics & 18 Experimental Skills", desc: "Audits derivations, SI unit consistency, physics-vs-chemistry sign conventions, and Unit 20 Lab Manual apparatus readings." },
+    { icon: FlaskConical, color: "bg-emerald-50 text-emerald-600", title: "Chemistry Editorial & SME Desk", scope: "Units 1–20 • Physical, Organic, Inorganic & Practical Chemistry (Salt Analysis)", desc: "Verifies IUPAC naming, p-Block general trends vs pruned compounds, thermodynamic signs, and 10-cation / 8-anion confirmatory tests." },
+    { icon: Dna, color: "bg-violet-50 text-violet-600", title: "Biology Editorial & SME Desk", scope: "Units 1–10 • Botany, Zoology, 5 NMC Plant Families, Frog, Cockroach & Ecology", desc: "Cross-checks NCERT line-by-line accuracy, old-vs-new NCERT taxonomy/family additions, enzyme classes, and Assertion-Reason traps." },
+    { icon: Languages, color: "bg-amber-50 text-amber-600", title: "Bilingual EN / HI Editorial Desk", scope: "Dual-Language Glossaries • NTA Bilingual Paper Rules & Hindi NCERT Alignment", desc: "Maps exact Devanagari NCERT scientific terms to official English terminology so Hindi-medium aspirants avoid translation traps." },
 ];
 
 export default function About() {
@@ -52,6 +66,49 @@ export default function About() {
                                 <p className="text-gray-500 text-sm leading-relaxed">{v.desc}</p>
                             </div>
                         ))}
+                    </div>
+                </section>
+
+                <section id="editorial-board" className="bg-[#F8FAFF] py-16 mb-20 border-y border-gray-100">
+                    <div className="max-w-5xl mx-auto px-5">
+                        <div className="text-center max-w-2xl mx-auto mb-12">
+                            <span className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-[#2563EB] text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider">
+                                <ShieldCheck className="w-3.5 h-3.5" /> SME Editorial &amp; Factuality Review
+                            </span>
+                            <h2 className="text-3xl font-black text-[#0f172a] mb-3">4-Stage Subject-Matter Expert Review Process</h2>
+                            <p className="text-gray-500 text-sm leading-relaxed">
+                                Every NEETFORGE syllabus guide, formula card, PYQ tag, and bilingual note passes through a structured 4-stage Subject-Matter Expert (SME) editorial workflow before publication.
+                            </p>
+                        </div>
+
+                        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+                            {reviewStages.map((stage) => (
+                                <div key={stage.step} className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
+                                    <span className="inline-block text-xs font-black text-[#2563EB] bg-blue-50 px-2.5 py-1 rounded-lg mb-3">
+                                        Stage {stage.step}
+                                    </span>
+                                    <h3 className="font-black text-[#0f172a] text-base mb-1.5">{stage.title}</h3>
+                                    <p className="text-gray-500 text-xs leading-relaxed">{stage.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+
+                        <div className="grid md:grid-cols-2 gap-6">
+                            {editorialDesks.map((desk) => (
+                                <div key={desk.title} className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+                                    <div className="flex items-start gap-4">
+                                        <div className={`w-11 h-11 rounded-xl ${desk.color} flex items-center justify-center shrink-0`}>
+                                            <desk.icon className="w-5 h-5" />
+                                        </div>
+                                        <div>
+                                            <h3 className="font-black text-[#0f172a] text-lg">{desk.title}</h3>
+                                            <p className="text-xs font-semibold text-[#2563EB] mt-0.5 mb-2">{desk.scope}</p>
+                                            <p className="text-gray-500 text-sm leading-relaxed">{desk.desc}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </section>
 

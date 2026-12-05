@@ -2,29 +2,22 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 
+import { DIAGRAMS } from "../src/marketing/content/diagrams.js";
 import { getAllContentPages, buildPageSchema } from "../src/marketing/content/site.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const distDir = path.resolve(__dirname, "../dist");
+const publicSitemapPath = path.resolve(__dirname, "../public/sitemap.xml");
 
 const homeFaqs = [
-  { question: "Is NEETFORGE updated for the NEET UG 2027 syllabus?", answer: "Yes. All 38,000+ PCB questions, 344+ NTA-pattern tests, and NCERT-mapped flashcards are aligned with the latest NMC/NTA NEET UG 2027 syllabus." },
+  { question: "Is NEETFORGE updated for the NEET UG 2027 syllabus?", answer: "Yes. All 38,000+ PCB questions, 344+ NTA-pattern tests, and NCERT-mapped flashcards are aligned with the latest 50-unit NMC/NTA NEET UG syllabus baseline." },
   { question: "How can I practice PYQs on NEETFORGE?", answer: "Open the Learn Hub, pick Physics, Chemistry, or Biology (with Botany/Zoology sub-filters), and tap the PYQs tab to practice NCERT line-mapped Previous Year Questions from 1988–2025." },
   { question: "How does Bilingual EN / HI mode work?", answer: "You can switch between English and Hindi (Devanagari) with a single tap inside Formula Cards and Flashcards without losing your deck progress." },
   { question: "What is NeuronZ 7-level spaced repetition?", answer: "NeuronZ automatically schedules questions and flashcards you miss or mark Hard across 7 memory levels so you revise them right before forgetting." },
   { question: "What is included in the ₹99/month Pro plan?", answer: "Pro unlocks the unlimited 38K+ PCB Q-Bank, all 344+ NTA tests + Custom Test Generator, NeuronZ 7-level spaced repetition, EN/HI formulas & flashcards, Toppers' Essentials, and AI weak-area analytics." },
-  { question: "Can I use NEETFORGE on Android, iOS, and Web?", answer: "Yes. Your streak, accuracy stats, and NeuronZ revision queue stay synced across Android, iOS, and mobile/desktop web browsers." }
+  { question: "Can I use NEETFORGE on Android, iOS, and Web?", answer: "Yes. Your streak, accuracy stats, and NeuronZ revision queue stay synced across Android, iOS, and mobile/desktop web browsers." },
 ];
-
-const buildFaqSchema = (items) => ({
-  "@type": "FAQPage",
-  "mainEntity": items.map((f) => ({
-    "@type": "Question",
-    "name": f.question,
-    "acceptedAnswer": { "@type": "Answer", "text": f.answer }
-  }))
-});
 
 const homeSchema = {
   "@context": "https://schema.org",
@@ -38,18 +31,18 @@ const homeSchema = {
         "@type": "ImageObject",
         "url": "https://neetforge.in/apple-touch-icon.png",
         "width": 180,
-        "height": 180
+        "height": 180,
       },
       "contactPoint": {
         "@type": "ContactPoint",
         "email": "support@neetforge.in",
-        "contactType": "customer support"
+        "contactType": "customer support",
       },
       "sameAs": [
         "https://twitter.com/neetforge",
         "https://youtube.com/@neetforge",
-        "https://t.me/neetforge"
-      ]
+        "https://t.me/neetforge",
+      ],
     },
     {
       "@type": "WebSite",
@@ -57,9 +50,7 @@ const homeSchema = {
       "name": "NEETFORGE",
       "url": "https://neetforge.in/",
       "inLanguage": ["en", "hi"],
-      "publisher": {
-        "@id": "https://neetforge.in/#organization"
-      }
+      "publisher": { "@id": "https://neetforge.in/#organization" },
     },
     {
       "@type": "SoftwareApplication",
@@ -74,82 +65,68 @@ const homeSchema = {
       "offers": {
         "@type": "Offer",
         "price": "0",
-        "priceCurrency": "INR"
-      }
+        "priceCurrency": "INR",
+      },
     },
-    buildFaqSchema(homeFaqs)
-  ]
+  ],
 };
 
 const faqs = [
   {
     question: "What is NEETFORGE?",
-    answer: "NEETFORGE is an AI-powered NEET preparation platform that combines daily practice, mock test analysis, revision tracking, and targeted weak-area improvement in one place."
+    answer: "NEETFORGE is an AI-powered NEET preparation platform that combines daily practice, mock test analysis, revision tracking, and targeted weak-area improvement in one place.",
   },
   {
     question: "How does NEETFORGE help improve NEET scores?",
-    answer: "It closes the loop between practice, analysis, revision, and reattempts. Instead of only solving questions, students can identify weak chapters, revise at the right time, and train with structured NEET-style practice."
+    answer: "It closes the loop between practice, analysis, revision, and reattempts. Instead of only solving questions, students can identify weak chapters, revise at the right time, and train with structured NEET-style practice.",
   },
   {
     question: "Does NEETFORGE support NEET mock tests and daily practice?",
-    answer: "Yes. The platform is designed around NEET-style practice, daily DPP sessions, mock tests, analytics, revision tools, and AI-guided follow-up based on performance."
+    answer: "Yes. The platform is designed around NEET-style practice, daily DPP sessions, mock tests, analytics, revision tools, and AI-guided follow-up based on performance.",
   },
   {
     question: "Is NEETFORGE useful for weak chapters and revision?",
-    answer: "Yes. NEETFORGE is built to surface weak areas, organize revision, and help students repeatedly revisit topics until they become retention-friendly and exam ready."
+    answer: "Yes. NEETFORGE is built to surface weak areas, organize revision, and help students repeatedly revisit topics until they become retention-friendly and exam ready.",
   },
   {
     question: "Who should use NEETFORGE?",
-    answer: "It is useful for NEET aspirants who want a more structured preparation system, including droppers, class 11 students, class 12 students, and learners who want better feedback after practice."
+    answer: "It is useful for NEET aspirants who want a more structured preparation system, including droppers, class 11 students, class 12 students, and learners who want better feedback after practice.",
   },
   {
     question: "Is NEETFORGE free to use?",
-    answer: "Yes. NEETFORGE has a free tier that gives you access to daily practice questions, formula cards, and basic analytics. Premium features like full mock test analysis, personalized revision plans, and AI insights are available with a Pro plan."
+    answer: "Yes. NEETFORGE has a free tier that gives you access to daily practice questions, formula cards, and basic analytics. Premium features like full mock test analysis, personalized revision plans, and AI insights are available with a Pro plan.",
   },
   {
     question: "Does NEETFORGE cover NEET Biology, Chemistry, and Physics?",
-    answer: "Yes. NEETFORGE covers all three NEET subjects — Biology (Botany + Zoology), Chemistry (Physical, Organic, Inorganic), and Physics — with chapter-wise questions, PYQs, formula cards, and revision tools for each subject."
+    answer: "Yes. NEETFORGE covers all three NEET subjects — Biology (Botany + Zoology), Chemistry (Physical, Organic, Inorganic), and Physics — with chapter-wise questions, PYQs, formula cards, and revision tools for each subject.",
   },
   {
     question: "How can I practice PYQ (Previous Year Questions) on NEETFORGE?",
-    answer: "NEETFORGE includes a dedicated PYQ practice mode that lets you filter questions by subject, chapter, year, and exam type (NEET/AIPMT). You can attempt them in timed or untimed mode and see AI-generated explanations after each question."
+    answer: "NEETFORGE includes a dedicated PYQ practice mode that lets you filter questions by subject, chapter, year, and exam type (NEET/AIPMT). You can attempt them in timed or untimed mode and see AI-generated explanations after each question.",
   },
   {
     question: "What is the AI analysis feature on NEETFORGE?",
-    answer: "NEETFORGE's AI analysis reviews your mock test performance and pinpoints which chapters and question types are hurting your score. It generates a prioritized list of weak areas and recommends specific revision tasks — saving you hours of manual review."
+    answer: "NEETFORGE's AI analysis reviews your mock test performance and pinpoints which chapters and question types are hurting your score. It generates a prioritized list of weak areas and recommends specific revision tasks — saving you hours of manual review.",
   },
   {
     question: "How does the revision system work?",
-    answer: "NEETFORGE uses a spaced-repetition system. After you attempt questions, it tracks which concepts you struggled with and schedules them for automatic revision at the optimal time — so you never forget a topic close to the exam."
+    answer: "NEETFORGE uses a spaced-repetition system. After you attempt questions, it tracks which concepts you struggled with and schedules them for automatic revision at the optimal time — so you never forget a topic close to the exam.",
   },
   {
     question: "Can I use NEETFORGE on Android?",
-    answer: "Yes. NEETFORGE is available as an Android app. You can also access the full platform on any browser via the web app at neetforge.in/app, with no installation needed."
+    answer: "Yes. NEETFORGE is available as an Android app. You can also access the full platform on any browser via the web app at neetforge.in/app, with no installation needed.",
   },
   {
     question: "How is NEETFORGE different from other NEET apps?",
-    answer: "Most NEET apps focus only on content delivery. NEETFORGE focuses on performance improvement — it tells you what to fix, when to revise it, and tracks your accuracy over time so that every study session is targeted and efficient."
-  }
+    answer: "Most NEET apps focus only on content delivery. NEETFORGE focuses on performance improvement — it tells you what to fix, when to revise it, and tracks your accuracy over time so that every study session is targeted and efficient.",
+  },
 ];
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": faqs.map((faq) => ({
-    "@type": "Question",
-    "name": faq.question,
-    "acceptedAnswer": {
-      "@type": "Answer",
-      "text": faq.answer
-    }
-  }))
-};
-
 const calculatorFaqs = [
-  { question: "How is the NEET UG score calculated?", answer: "Each correct answer gives +4 marks, each incorrect answer deducts 1 mark, and unattempted questions carry no marks. The maximum score is 720 for 180 attempted questions." },
+  { question: "How is the NEET UG score calculated?", answer: "Each correct answer gives +4 marks, each incorrect answer deducts 1 mark, and unattempted questions carry no marks. The maximum score is 720 for 180 compulsory questions." },
   { question: "What is the negative marking in NEET?", answer: "NEET UG has negative marking of -1 for every wrong answer, so a wrong answer costs you 5 marks compared with a correct one." },
-  { question: "How many questions can I attempt in NEET?", answer: "You can attempt 180 questions: 45 in Physics, 45 in Chemistry and 90 in Biology (Botany + Zoology). Each subject also has optional questions in Section B." },
-  { question: "Does this calculator predict my rank?", answer: "No. It only calculates your marks and accuracy. Rank depends on the difficulty of the paper and the number of candidates, so check the official NTA result and MCC/state counselling data for ranks and cutoffs." }
+  { question: "How many questions are there in NEET?", answer: "You answer 180 compulsory questions in 180 minutes (3 hours): 45 in Physics, 45 in Chemistry, and 90 in Biology (Botany + Zoology). There is no Section B optional choice from NEET 2025 onward." },
+  { question: "Does this calculator predict my rank?", answer: "No. It only calculates your marks and accuracy. Rank depends on the difficulty of the paper and the number of candidates, so check the official NTA result and MCC/state counselling data for ranks and cutoffs." },
 ];
 
 const routes = [
@@ -160,7 +137,8 @@ const routes = [
     canonical: "https://neetforge.in/",
     h1: "NEETFORGE — Convert Effort Into Marks for NEET 2027",
     content: "Prepare for NEET UG 2027 with 38,000+ NCERT Q-Bank, 344+ NTA-pattern mock tests, bilingual EN/HI flashcards, Toppers' Essentials, and NeuronZ 7-level spaced repetition.",
-    schema: homeSchema
+    schema: homeSchema,
+    faqs: homeFaqs,
   },
   {
     path: "/neet-daily-practice",
@@ -168,15 +146,15 @@ const routes = [
     description: "Master NEET 2027 with daily practice problems (DPP). Solve 38,000+ NCERT questions across Physics, Chemistry & Biology with bilingual EN/HI explanations.",
     canonical: "https://neetforge.in/neet-daily-practice",
     h1: "NEET Daily Practice Problems (DPP) 2027 — 38K+ Question Consistency Engine",
-    content: "Daily consistency is the #1 predictor of NEET 2027 success. Practice chapter-wise NCERT-aligned questions daily with bilingual EN/HI step-by-step explanations and accuracy tracking."
+    content: "Daily consistency is the #1 predictor of NEET 2027 success. Practice chapter-wise NCERT-aligned questions daily with bilingual EN/HI step-by-step explanations and accuracy tracking.",
   },
   {
     path: "/neet-mock-tests",
     title: "NEET Mock Tests 2027: 344+ NTA Pattern 720-Mark Full Syllabus Series | NEETFORGE",
-    description: "Attempt 344+ authentic NTA pattern NEET 2027 mock tests with 720-mark scoring, negative marking calculation, bilingual EN/HI questions, and All-India benchmarking.",
+    description: "Attempt 344+ authentic NTA pattern NEET 2027 mock tests with 180 compulsory questions, 180-minute timer, 720-mark scoring, and AI analysis.",
     canonical: "https://neetforge.in/neet-mock-tests",
     h1: "NEET Mock Tests 2027: 344+ NTA Pattern 720-Mark Full Syllabus Series",
-    content: "Experience real NEET 2027 exam pressure before the big day. Our 344+ full-length 720-mark mock tests simulate NTA exam timing, section gating, and sectional cutoff requirements."
+    content: "Experience real NEET 2027 exam pressure before exam day. Our 344+ full-length 720-mark mock tests simulate the compulsory 180-question, 180-minute NTA pattern.",
   },
   {
     path: "/neet-ai-analysis",
@@ -184,7 +162,7 @@ const routes = [
     description: "AI-driven test analysis for NEET 2027. Analyze test attempts across 38K+ Q-Bank to uncover hidden syllabus blindspots, guess-pattern penalties, and time traps.",
     canonical: "https://neetforge.in/neet-ai-analysis",
     h1: "NEET AI Analysis: Pinpoint Weak Chapters & Negative Marking Trends",
-    content: "Transform raw test attempts into clear score improvement plans for NEET 2027. Pinpoint exactly which sub-topics leak marks and get personalized recovery quizzes."
+    content: "Transform raw test attempts into clear score improvement plans for NEET 2027. Pinpoint exactly which sub-topics leak marks and get personalized recovery quizzes.",
   },
   {
     path: "/neet-formula-cards",
@@ -192,7 +170,7 @@ const routes = [
     description: "Review all essential NEET 2027 formulas, constants, and reactions with bilingual EN/HI digital flashcards designed for rapid recall and spaced repetition.",
     canonical: "https://neetforge.in/neet-formula-cards",
     h1: "NEET Formula Cards: Physics, Chemistry & Biology Rapid Revision",
-    content: "High-yield digital formula flashcards covering Mechanics, Electrodynamics, Organic Named Reactions, Physical Chemistry formulas, and Biology diagrams for NEET 2027."
+    content: "High-yield digital formula flashcards covering Mechanics, Electrodynamics, Organic Named Reactions, Physical Chemistry formulas, and Biology diagrams for NEET 2027.",
   },
   {
     path: "/neet-marks-calculator",
@@ -203,19 +181,14 @@ const routes = [
     content: "Enter how many questions you got right and wrong in each subject. We apply the NEET UG scheme (+4 for correct, -1 for wrong, 0 for unattempted) and show your score out of 720.",
     schema: {
       "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebApplication",
-          "name": "NEET Marks Calculator",
-          "url": "https://neetforge.in/neet-marks-calculator",
-          "applicationCategory": "EducationalApplication",
-          "operatingSystem": "Web",
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
-        },
-        buildFaqSchema(calculatorFaqs)
-      ]
+      "@type": "WebApplication",
+      "name": "NEET Marks Calculator",
+      "url": "https://neetforge.in/neet-marks-calculator",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
     },
-    faqs: calculatorFaqs
+    faqs: calculatorFaqs,
   },
   {
     path: "/neet-revision",
@@ -223,15 +196,15 @@ const routes = [
     description: "Beat the Ebbinghaus forgetting curve for NEET 2027. NeuronZ 7-level spaced repetition algorithm automatically schedules reviews at optimal intervals for permanent retention.",
     canonical: "https://neetforge.in/neet-revision",
     h1: "NEET Revision System (NeuronZ): Spaced Repetition for 650+ Score in NEET 2027",
-    content: "Spaced repetition engineered specifically for medical aspirants. Never forget complex organic pathways or genetics formulas again."
+    content: "Spaced repetition engineered specifically for medical aspirants. Never forget complex organic pathways or genetics formulas again.",
   },
   {
     path: "/about",
-    title: "About NEETFORGE — Our Mission, Story & Pedagogy | NEETFORGE",
-    description: "Learn about the mission behind NEETFORGE: empowering every medical aspirant in India with personalized, accessible, and high-impact digital preparation tools.",
+    title: "About NEETFORGE — Our Mission, Pedagogy & SME Review Process | NEETFORGE",
+    description: "Learn about NEETFORGE's mission and 4-stage Subject-Matter Expert (SME) editorial review desk verifying Physics, Chemistry, Biology, and bilingual content.",
     canonical: "https://neetforge.in/about",
-    h1: "About NEETFORGE — Transforming How India Prepares for NEET",
-    content: "Built by educators and engineers to democratize access to elite exam preparation frameworks across tier-1, tier-2, and rural India."
+    h1: "About NEETFORGE — Built by People Who Understand What NEET Prep Actually Needs",
+    content: "Every NEETFORGE guide, formula card, and Q-Bank item passes through a 4-stage Subject-Matter Expert verification process (NMC scope, NCERT check, numerical audit, SME sign-off).",
   },
   {
     path: "/contact",
@@ -239,7 +212,7 @@ const routes = [
     description: "Get in touch with NEETFORGE academic counseling, technical support, and campus coordinators. We are here to support your medical entrance journey.",
     canonical: "https://neetforge.in/contact",
     h1: "Contact NEETFORGE Academic Support & Counseling",
-    content: "Have questions about subscriptions, test series, or campus programs? Connect with our dedicated academic support team."
+    content: "Have questions about subscriptions, test series, or campus programs? Connect with our dedicated academic support team.",
   },
   {
     path: "/careers",
@@ -247,7 +220,7 @@ const routes = [
     description: "Join the team modernizing medical entrance coaching in India. View open faculty, engineering, content development, and community lead roles.",
     canonical: "https://neetforge.in/careers",
     h1: "Careers at NEETFORGE: Help Millions of NEET Aspirants Succeed",
-    content: "We are hiring passionate educators, curriculum designers, and software engineers to build India's premier NEET learning platform."
+    content: "We are hiring passionate educators, curriculum designers, and software engineers to build India's premier NEET learning platform.",
   },
   {
     path: "/campus",
@@ -255,7 +228,7 @@ const routes = [
     description: "Discover NEETFORGE physical classroom centers and intensive residential coaching campuses across Kerala featuring top faculty and dedicated mentorship.",
     canonical: "https://neetforge.in/campus",
     h1: "NEETFORGE Physical Campus Locations & Intensive Coaching Centers",
-    content: "Experience offline classroom coaching and residential batches at our modern campuses in Malappuram, Kozhikode, and Thrissur."
+    content: "Experience offline classroom coaching and residential batches at our modern campuses in Malappuram, Kozhikode, and Thrissur.",
   },
   {
     path: "/faq",
@@ -264,8 +237,7 @@ const routes = [
     canonical: "https://neetforge.in/faq",
     h1: "Frequently Asked Questions on NEETFORGE & NEET 2027 Preparation",
     content: "Find quick answers to common questions about test series patterns, free tier access, subscription cancellation, and mobile app availability.",
-    schema: faqSchema,
-    faqs: faqs
+    faqs,
   },
   {
     path: "/privacy-policy",
@@ -273,7 +245,7 @@ const routes = [
     description: "NEETFORGE privacy policy detailing student data protection, encrypted telemetry, cookie usage, and adherence to Indian digital personal data privacy regulations.",
     canonical: "https://neetforge.in/privacy-policy",
     h1: "Privacy Policy",
-    content: "Your privacy and data security are our top priority. Learn how NEETFORGE collects, uses, and protects student performance telemetry."
+    content: "Your privacy and data security are our top priority. Learn how NEETFORGE collects, uses, and protects student performance telemetry.",
   },
   {
     path: "/terms",
@@ -281,37 +253,175 @@ const routes = [
     description: "Terms and conditions governing the use of NEETFORGE web and mobile applications, subscription billing, fair practice policies, and intellectual property rights.",
     canonical: "https://neetforge.in/terms",
     h1: "Terms of Service",
-    content: "Terms of service and student honor code governing participation in NEETFORGE mock tests and digital learning tools."
-  }
+    content: "Terms of service and student honor code governing participation in NEETFORGE mock tests and digital learning tools.",
+  },
 ];
 
+const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const escAttr = (t) => esc(t).replace(/"/g, "&quot;");
 
-// ---- content pages (blog, guides, subject hubs, chapter pages) ----
-const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const inlineHtml = (t) =>
   esc(t)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*\n]+)\*/g, "<em>$1</em>")
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+
+const renderTableHtml = (rows) => {
+  if (!rows || rows.length < 2) return "";
+  return `<table><thead><tr>${rows[0].map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows
+    .slice(1)
+    .map((r) => `<tr>${r.map((c) => `<td>${inlineHtml(c)}</td>`).join("")}</tr>`)
+    .join("")}</tbody></table>`;
+};
+
 const blocksHtml = (blocks) =>
-  blocks
+  (blocks || [])
     .map((b) => {
       if (b.type === "h2") return `<h2>${esc(b.text)}</h2>`;
       if (b.type === "h3") return `<h3>${esc(b.text)}</h3>`;
       if (b.type === "ul") return `<ul>${b.items.map((i) => `<li>${inlineHtml(i)}</li>`).join("")}</ul>`;
       if (b.type === "tip") return `<blockquote>${inlineHtml(b.text)}</blockquote>`;
-      if (b.type === "table")
-        return `<table><thead><tr>${b.rows[0].map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${b.rows
-          .slice(1)
-          .map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`)
-          .join("")}</tbody></table>`;
+      if (b.type === "table") return renderTableHtml(b.rows);
       return `<p>${inlineHtml(b.text)}</p>`;
     })
     .join("\n");
 
+const renderLeafHtml = (page) => {
+  const leaf = page.leaf;
+  if (!leaf) return "";
+  const parts = [];
+
+  if (page.author || page.reviewer) {
+    parts.push(
+      `<p>By ${esc(page.author?.name || "NEETFORGE Editorial Desk")}${page.reviewer ? ` | Reviewed by ${esc(page.reviewer.name)}` : ""}</p>`
+    );
+  }
+  parts.push(`<section><h2>Direct Answer</h2><p>${esc(leaf.directAnswer)}</p></section>`);
+
+  if (leaf.locator) {
+    parts.push(
+      `<section><h2>NMC 2027 Syllabus Locator</h2><ul>` +
+        `<li><strong>Unit:</strong> ${esc(leaf.locator.nmcUnit)}</li>` +
+        `<li><strong>NCERT:</strong> ${esc(leaf.locator.ncertRef)}</li>` +
+        `<li><strong>PYQ Trend:</strong> ${esc(leaf.locator.pyqFrequency)}</li>` +
+        `<li><strong>Excluded (Do Not Study):</strong> ${esc(leaf.locator.excludedSubtopics)}</li>` +
+        `</ul></section>`
+    );
+  }
+
+  if (leaf.diagramId && DIAGRAMS[leaf.diagramId]) {
+    const diag = DIAGRAMS[leaf.diagramId];
+    parts.push(`<figure><figcaption>${esc(diag.title)} — ${esc(diag.caption)}</figcaption>${diag.svg}</figure>`);
+  }
+
+  if (leaf.formulaTable?.length > 1) {
+    parts.push(`<section><h2>Formulas &amp; Validity Conditions</h2>${renderTableHtml(leaf.formulaTable)}</section>`);
+  }
+
+  if (leaf.steps?.length) {
+    parts.push(
+      `<section><h2>${esc(leaf.mechanismTitle || "Mechanism & Steps")}</h2><ol>${leaf.steps
+        .map((s) => {
+          const obj = typeof s === "string" ? { title: s, detail: "" } : s;
+          return `<li><strong>${esc(obj.title)}</strong>${obj.detail ? ` — ${esc(obj.detail)}` : ""}</li>`;
+        })
+        .join("")}</ol></section>`
+    );
+  }
+
+  if (leaf.extraSections?.length) {
+    leaf.extraSections.forEach((sec) => {
+      const heading = sec.heading || sec.title;
+      const paragraphs = sec.paragraphs || (sec.text ? [sec.text] : []);
+      const bullets = sec.bullets || sec.items || [];
+      let secHtml = `<section>${heading ? `<h2>${esc(heading)}</h2>` : ""}`;
+      secHtml += paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
+      if (bullets.length) secHtml += `<ul>${bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`;
+      if (sec.table?.length > 1) secHtml += renderTableHtml(sec.table);
+      secHtml += "</section>";
+      parts.push(secHtml);
+    });
+  }
+
+  if (leaf.comparisonMatrix?.length > 1) {
+    parts.push(
+      `<section><h2>${esc(leaf.comparisonTitle || "Comparison Matrix")}</h2>${renderTableHtml(leaf.comparisonMatrix)}</section>`
+    );
+  }
+
+  if (leaf.ncertTraps?.length) {
+    parts.push(
+      `<section><h2>NCERT Traps &amp; Negative-Mark Killers</h2><ul>${leaf.ncertTraps
+        .map((t) => {
+          const obj = typeof t === "string" ? { trap: t, fix: "" } : t;
+          return `<li><strong>${esc(obj.trap)}</strong>${obj.fix ? ` -> ${esc(obj.fix)}` : ""}</li>`;
+        })
+        .join("")}</ul></section>`
+    );
+  }
+
+  if (leaf.workedQuestions?.length) {
+    parts.push(
+      `<section><h2>Worked NEET Practice Questions</h2>${leaf.workedQuestions
+        .map((q, idx) => {
+          const stem = q.stem || q.question || q.q || "";
+          const correct = q.options?.[q.correctIndex] || "";
+          return (
+            `<article><h3>Q${idx + 1} (${esc(q.format)})</h3>` +
+            `<p>${esc(stem)}</p>` +
+            `<ul>${(q.options || []).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>` +
+            `<p><strong>Answer:</strong> ${esc(correct)} — ${esc(q.rationale)}</p></article>`
+          );
+        })
+        .join("")}</section>`
+    );
+  }
+
+  if (leaf.flashcards?.length) {
+    parts.push(
+      `<section><h2>Active-Recall Flashcards</h2><dl>${leaf.flashcards
+        .map((fc) => `<dt>${esc(fc.q)}</dt><dd>${esc(fc.a)}</dd>`)
+        .join("")}</dl></section>`
+    );
+  }
+
+  if (leaf.bilingualTerms?.length) {
+    const rows = String(leaf.bilingualTerms[0]?.[0] || "").toLowerCase().includes("english")
+      ? leaf.bilingualTerms
+      : [["English Term", "Hindi Meaning", "Exam Cue"], ...leaf.bilingualTerms];
+    parts.push(`<section><h2>Bilingual EN / HI Key Terms</h2>${renderTableHtml(rows)}</section>`);
+  }
+
+  if (page.parentChapters?.length) {
+    parts.push(
+      `<nav><h2>Related Chapter Pillars</h2><ul>${page.parentChapters
+        .map((c) => `<li><a href="${c.path}">${esc(c.name)}</a></li>`)
+        .join("")}</ul></nav>`
+    );
+  }
+
+  return parts.join("\n");
+};
+
 const chaptersPath = path.resolve(__dirname, "../src/marketing/content/chapters.json");
 const chapterData = fs.existsSync(chaptersPath) ? JSON.parse(fs.readFileSync(chaptersPath, "utf-8")) : [];
 const contentPages = getAllContentPages(chapterData);
+
 for (const page of contentPages) {
+  let bodyHtml = page.kind === "leaf" ? renderLeafHtml(page) : blocksHtml(page.blocks);
+  if (page.hasTopicChecker && page.checkerItems?.length) {
+    const checkerRows = [["Topic", "Subject", "Unit", "NEET 2027 Status"], ...page.checkerItems.map((i) => [i.topic, i.subject, i.unit, i.status])];
+    bodyHtml += `\n<section><h2>NEET 2027 Complete Topic Status Reference</h2>${renderTableHtml(checkerRows)}</section>`;
+  }
+  if (page.diagramIds?.length) {
+    bodyHtml += page.diagramIds
+      .map((id) => (DIAGRAMS[id] ? `<figure><figcaption>${esc(DIAGRAMS[id].title)}</figcaption>${DIAGRAMS[id].svg}</figure>` : ""))
+      .join("\n");
+  }
+  if (page.faqs?.length) {
+    bodyHtml += `\n<section><h2>Frequently asked questions</h2><dl>${page.faqs.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("")}</dl></section>`;
+  }
+
   routes.push({
     path: page.path,
     title: page.title,
@@ -320,22 +430,23 @@ for (const page of contentPages) {
     h1: page.h1,
     content: "",
     schema: buildPageSchema(page),
-    bodyHtml:
-      blocksHtml(page.blocks) +
-      (page.faqs.length
-        ? `<section><h2>Frequently asked questions</h2><dl>${page.faqs.map((f) => `<dt>${esc(f.q)}</dt><dd>${esc(f.a)}</dd>`).join("")}</dl></section>`
-        : ""),
-    lang: page.lang,
+    bodyHtml,
+    lang: page.lang || "en",
     kind: page.kind,
+    alternates: page.alternates || [],
   });
 }
 
-// Crawlable links from the home page to the new sections.
 const homeRoute = routes.find((r) => r.path === "/");
-homeRoute.bodyHtml = `<nav aria-label="Explore NEET preparation resources"><h2>NEET preparation resources</h2><ul>
-<li><a href="/neet-physics">NEET Physics chapters</a></li><li><a href="/neet-chemistry">NEET Chemistry chapters</a></li><li><a href="/neet-biology">NEET Biology chapters</a></li>
-<li><a href="/blog">NEET preparation blog and guides</a></li><li><a href="/guide/neet-exam-pattern-marking-scheme">NEET exam pattern and marking scheme</a></li>
-<li><a href="/neet-marks-calculator">NEET marks calculator</a></li></ul></nav>`;
+homeRoute.bodyHtml = `<nav aria-label="Explore NEET preparation resources"><h2>NEET 2027 Preparation Resources</h2><ul>
+<li><a href="/guide/neet-deleted-and-added-syllabus">NEET 2027 Deleted &amp; Added Syllabus Checker</a></li>
+<li><a href="/guide/neet-nmc-syllabus-topics-not-in-ncert">NMC Syllabus Topics Not in New NCERT</a></li>
+<li><a href="/neet-physics">NEET Physics Chapters &amp; Clarity Notes</a></li>
+<li><a href="/neet-chemistry">NEET Chemistry Chapters &amp; Clarity Notes</a></li>
+<li><a href="/neet-biology">NEET Biology Chapters &amp; Clarity Notes</a></li>
+<li><a href="/hi">Hindi Medium NEET 2027 Preparation Hub (/hi)</a></li>
+<li><a href="/blog">NEET Preparation Blog &amp; Guides</a></li>
+<li><a href="/neet-marks-calculator">NEET Marks Calculator (Out of 720)</a></li></ul></nav>`;
 
 const templatePath = path.join(distDir, "index.html");
 if (!fs.existsSync(templatePath)) {
@@ -348,16 +459,25 @@ const template = fs.readFileSync(templatePath, "utf-8");
 for (const route of routes) {
   let html = template;
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${route.title}</title>`);
-  html = html.replace(/<link\s+rel="canonical"[\s\S]*?\/?>/i, `<link rel="canonical" href="${route.canonical}" />`);
-  html = html.replace(/<meta\s+name="description"[\s\S]*?\/?>/i, `<meta name="description" content="${route.description}" />`);
-  html = html.replace(/<meta\s+property="og:description"[\s\S]*?\/?>/i, `<meta property="og:description" content="${route.description}" />`);
-  html = html.replace(/<meta\s+name="twitter:description"[\s\S]*?\/?>/i, `<meta name="twitter:description" content="${route.description}" />`);
-  html = html.replace(/<meta\s+property="og:title"[\s\S]*?\/?>/i, `<meta property="og:title" content="${route.title}" />`);
-  html = html.replace(/<meta\s+name="twitter:title"[\s\S]*?\/?>/i, `<meta name="twitter:title" content="${route.title}" />`);
-  html = html.replace(/<meta\s+property="og:url"[\s\S]*?\/?>/i, `<meta property="og:url" content="${route.canonical}" />`);
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(route.title)}</title>`);
+  html = html.replace(/<link\s+rel="canonical"[\s\S]*?\/?>/i, `<link rel="canonical" href="${escAttr(route.canonical)}" />`);
+  html = html.replace(/<meta\s+name="description"[\s\S]*?\/?>/i, `<meta name="description" content="${escAttr(route.description)}" />`);
+  html = html.replace(/<meta\s+property="og:description"[\s\S]*?\/?>/i, `<meta property="og:description" content="${escAttr(route.description)}" />`);
+  html = html.replace(/<meta\s+name="twitter:description"[\s\S]*?\/?>/i, `<meta name="twitter:description" content="${escAttr(route.description)}" />`);
+  html = html.replace(/<meta\s+property="og:title"[\s\S]*?\/?>/i, `<meta property="og:title" content="${escAttr(route.title)}" />`);
+  html = html.replace(/<meta\s+name="twitter:title"[\s\S]*?\/?>/i, `<meta name="twitter:title" content="${escAttr(route.title)}" />`);
+  html = html.replace(/<meta\s+property="og:url"[\s\S]*?\/?>/i, `<meta property="og:url" content="${escAttr(route.canonical)}" />`);
 
-  if (route.lang === "hi") html = html.replace(/<html[^>]*lang="[^"]*"/i, '<html lang="hi"');
+  if (route.lang === "hi") {
+    html = html.replace(/<html[^>]*lang="[^"]*"/i, '<html lang="hi"');
+  }
+
+  if (route.alternates?.length) {
+    const hreflangs = route.alternates
+      .map((a) => `  <link rel="alternate" hreflang="${escAttr(a.hrefLang)}" href="${escAttr(a.href)}" />`)
+      .join("\n");
+    html = html.replace("</head>", `${hreflangs}\n</head>`);
+  }
 
   if (route.schema) {
     const schemaBlock = `<script type="application/ld+json" id="route-schema-jsonld">${JSON.stringify(route.schema)}</script>`;
@@ -369,15 +489,15 @@ for (const route of routes) {
   }
 
   let semanticDom = `
-    <header class="sr-only"><h1>${route.h1}</h1></header>
+    <header class="sr-only"><h1>${esc(route.h1)}</h1></header>
     <main class="sr-only">
-      <p>${route.content}</p>
+      ${route.content ? `<p>${esc(route.content)}</p>` : ""}
   `;
-  if (route.faqs && route.faqs.length) {
+  if (route.faqs && route.faqs.length && !route.bodyHtml?.includes("Frequently asked questions")) {
     semanticDom += `    <section>
       <h2>Frequently Asked Questions</h2>
       <dl>
-        ${route.faqs.map((f) => `<dt>${f.question}</dt><dd>${f.answer}</dd>`).join("\n        ")}
+        ${route.faqs.map((f) => `<dt>${esc(f.question || f.q)}</dt><dd>${esc(f.answer || f.a)}</dd>`).join("\n        ")}
       </dl>
     </section>
   `;
@@ -397,18 +517,27 @@ for (const route of routes) {
   }
 
   fs.writeFileSync(targetFile, html, "utf-8");
-  console.log(`Pre-rendered: ${route.path} -> ${path.relative(distDir, targetFile)}`);
 }
 
-console.log("Pre-rendering complete for all canonical marketing routes.");
+console.log(`Pre-rendered ${routes.length} canonical marketing, guide, hub, chapter, and clarity routes.`);
 
-// Sitemap covering every prerendered route (overrides the static public/sitemap.xml in dist).
 const today = new Date().toISOString().slice(0, 10);
-const priorityFor = (r) => (r.path === "/" ? "1.0" : r.kind === "chapter" ? "0.6" : r.kind === "hub" || r.kind === "index" ? "0.8" : r.kind === "article" ? "0.7" : "0.8");
+const priorityFor = (r) => {
+  if (r.path === "/") return "1.0";
+  if (r.kind === "leaf" || r.kind === "hub" || r.kind === "index") return "0.8";
+  if (r.kind === "chapter" || r.kind === "article") return "0.7";
+  return "0.8";
+};
 const skip = new Set(["/careers", "/campus"]);
-const urls = routes
-  .filter((r) => !skip.has(r.path))
-  .map((r) => `  <url>\n    <loc>https://neetforge.in${r.path === "/" ? "/" : r.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.kind === "chapter" ? "monthly" : "weekly"}</changefreq>\n    <priority>${priorityFor(r)}</priority>\n  </url>`)
+const sitemapRoutes = routes.filter((r) => !skip.has(r.path));
+const urls = sitemapRoutes
+  .map(
+    (r) =>
+      `  <url>\n    <loc>https://neetforge.in${r.path === "/" ? "/" : r.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.kind === "chapter" ? "monthly" : "weekly"}</changefreq>\n    <priority>${priorityFor(r)}</priority>\n  </url>`
+  )
   .join("\n");
-fs.writeFileSync(path.join(distDir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`, "utf-8");
-console.log(`Sitemap written with ${routes.length} URLs.`);
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+
+fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml, "utf-8");
+fs.writeFileSync(publicSitemapPath, sitemapXml, "utf-8");
+console.log(`Sitemap written to dist/sitemap.xml and public/sitemap.xml with ${sitemapRoutes.length} URLs.`);

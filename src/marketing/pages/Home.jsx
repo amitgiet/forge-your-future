@@ -269,13 +269,13 @@ export default function Home() {
               <span className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[#0F172A] whitespace-nowrap">NEETFORGE</span>
             </a>
 
-            <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-sm font-semibold text-slate-600" aria-label="Primary Navigation">
-              <a href="#live-app" className="hover:text-[#2563EB] transition whitespace-nowrap">App Preview</a>
+            <nav className="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-semibold text-slate-600" aria-label="Primary Navigation">
               <a href="#features" className="hover:text-[#2563EB] transition whitespace-nowrap">Features</a>
               <a href="#how-it-works" className="hover:text-[#2563EB] transition whitespace-nowrap">How It Works</a>
-              <a href="#results" className="hover:text-[#2563EB] transition whitespace-nowrap">Results</a>
               <a href="#pricing" className="hover:text-[#2563EB] transition whitespace-nowrap">Pricing</a>
-              <a href="#faq" className="hover:text-[#2563EB] transition whitespace-nowrap">FAQ</a>
+              <Link to="/guide/neet-deleted-and-added-syllabus" className="hover:text-[#2563EB] transition whitespace-nowrap">Syllabus 2027</Link>
+              <Link to="/blog" className="hover:text-[#2563EB] transition whitespace-nowrap">Blogs &amp; Notes</Link>
+              <Link to="/hi" className="hover:text-[#2563EB] transition whitespace-nowrap">हिंदी Notes</Link>
             </nav>
 
             <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
@@ -322,12 +322,12 @@ export default function Home() {
           {mobileMenuOpen && (
             <div className="md:hidden bg-white border-b border-slate-200 shadow-xl px-4 pt-2 pb-5">
               <div className="flex flex-col space-y-1">
-                <a href="#live-app" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">App Preview</a>
                 <a href="#features" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Features</a>
                 <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">How It Works</a>
-                <a href="#results" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Results</a>
                 <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Pricing</a>
-                <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">FAQ</a>
+                <Link to="/guide/neet-deleted-and-added-syllabus" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Syllabus 2027 Checker</Link>
+                <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Blogs &amp; Notes</Link>
+                <Link to="/hi" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">हिंदी Notes (/hi)</Link>
               </div>
               <div className="mt-3 pt-3 border-t border-slate-100 flex gap-2">
                 <Link to="/app/login" onClick={() => setMobileMenuOpen(false)} className="w-1/2 py-2.5 rounded-full border border-slate-300 text-[#0F172A] font-bold text-sm text-center">Log In</Link>
@@ -1472,15 +1472,20 @@ export default function Home() {
               </div>
 
               <div className="space-y-2 text-sm">
-                <div className="font-bold text-white">NEET Prep</div>
-                <a href="#live-app" className="block text-slate-400 hover:text-white transition">38K+ PCB Q-Bank</a>
-                <a href="#features" className="block text-slate-400 hover:text-white transition">344+ NTA Tests</a>
-                <a href="#features" className="block text-slate-400 hover:text-white transition">NeuronZ SM-2</a>
-                <a href="#features" className="block text-slate-400 hover:text-white transition">EN/HI Flashcards</a>
+                <div className="font-bold text-white">NEET 2027 Resources</div>
+                <Link to="/guide/neet-deleted-and-added-syllabus" className="block text-slate-400 hover:text-white transition">Deleted Syllabus Checker</Link>
+                <Link to="/guide/neet-nmc-syllabus-topics-not-in-ncert" className="block text-slate-400 hover:text-white transition">NMC Topics Not in NCERT</Link>
+                <Link to="/neet-physics" className="block text-slate-400 hover:text-white transition">NEET Physics Study Hub</Link>
+                <Link to="/neet-chemistry" className="block text-slate-400 hover:text-white transition">NEET Chemistry Study Hub</Link>
+                <Link to="/neet-biology" className="block text-slate-400 hover:text-white transition">NEET Biology Study Hub</Link>
+                <Link to="/hi" className="block text-slate-400 hover:text-white transition">Hindi Medium Notes (/hi)</Link>
+                <Link to="/blog" className="block text-slate-400 hover:text-white transition">All Guides &amp; Blog</Link>
+                <Link to="/neet-marks-calculator" className="block text-slate-400 hover:text-white transition">NEET Marks Calculator</Link>
               </div>
 
               <div className="space-y-2 text-sm">
                 <div className="font-bold text-white">Company</div>
+                <Link to="/about" className="block text-slate-400 hover:text-white transition">About &amp; Editorial Review</Link>
                 <a href="#faq" className="block text-slate-400 hover:text-white transition">FAQ</a>
                 <Link to="/privacy-policy" className="block text-slate-400 hover:text-white transition">Privacy Policy</Link>
                 <Link to="/terms" className="block text-slate-400 hover:text-white transition">Terms of Service</Link>

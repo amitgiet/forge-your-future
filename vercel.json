@@ -37,6 +37,11 @@
   ],
   "redirects": [
     {
+      "source": "/neet-biology/human-health-and-diseases",
+      "destination": "/neet-biology/human-health-and-disease",
+      "permanent": true
+    },
+    {
       "source": "/(dashboard|login|signup|onboarding|tests|social|profile|ai-assistant|revision|curriculum-browser|pyq-marked-ncert|mock-analyzer|ncert-search|my-learning-paths|doubts|formula-cards|quiz-generator|study-plan|leaderboard|daily-challenge|chat|add-friend|test|quiz|analytics|practice-session|learning-path|curriculum-quiz-instructions)(.*)",
       "destination": "/app/$1$2",
       "permanent": true

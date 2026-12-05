@@ -7681,24 +7681,5 @@
    "Assertion Reason and Multiple Statement Questions",
    "Indepth questions (Syllabus reduction)"
   ]
- },
- {
-  "subject": "biology",
-  "slug": "human-health-and-diseases",
-  "name": "Human Health and Diseases",
-  "classLevel": 12,
-  "questions": 60,
-  "difficulty": {
-   "easy": 0,
-   "medium": 6,
-   "hard": 54
-  },
-  "pyq": {
-   "total": 0,
-   "years": []
-  },
-  "concepts": [
-   "Assertion Reason and Multiple Statement Questions"
-  ]
  }
 ]

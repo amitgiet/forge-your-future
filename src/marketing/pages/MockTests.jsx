@@ -5,10 +5,10 @@ import { ArrowRight, Clock, FileText, BarChart2, Target, CheckCircle, Zap } from
 import Seo from "../components/Seo";
 
 const faqs = [
-    { q: "Are the mock tests NTA-pattern?", a: "Yes. Every NEETFORGE mock test follows the official NTA pattern — 180 MCQs, Physics/Chemistry/Biology split, -1 negative marking, and a 200-minute timer." },
-    { q: "How many mock tests are available?", a: "There are 29+ full-length mock tests plus chapter-wise part tests across Physics, Chemistry, and Biology." },
+    { q: "Are the mock tests NTA-pattern?", a: "Yes. Every NEETFORGE mock test follows the official NTA pattern — 180 compulsory MCQs, Physics/Chemistry/Biology split, -1 negative marking, and a 180-minute timer." },
+    { q: "How many mock tests are available?", a: "There are 344+ NTA-pattern tests including full-length mock tests and chapter-wise part tests across Physics, Chemistry, and Biology." },
     { q: "Can I review solutions after the test?", a: "Absolutely. After every test you get a full solution breakdown with subject-wise analysis and weak-chapter detection." },
-    { q: "Are mock tests free?", a: "The first few tests are free. Full access to all tests is available on the Pro plan (₹299/month)." },
+    { q: "Are mock tests free?", a: "The first few tests are free. Full access to all tests is available on the Pro plan (₹99/month)." },
 ];
 
 export default function MockTests() {
@@ -46,7 +46,7 @@ export default function MockTests() {
                     <h2 className="text-3xl font-black text-[#0f172a] text-center mb-10">Why Regular Mock Tests Improve Your NEET Score</h2>
                     <div className="grid md:grid-cols-3 gap-6">
                         {[
-                            { icon: Clock, title: "Time Management", desc: "Regular timed practice trains you to pace 180 questions in 200 minutes — a skill that can't be built from theory alone.", color: "bg-blue-50 text-blue-600" },
+                            { icon: Clock, title: "Time Management", desc: "Regular timed practice trains you to pace 180 compulsory questions in 180 minutes — a skill that can't be built from theory alone.", color: "bg-blue-50 text-blue-600" },
                             { icon: BarChart2, title: "Identify Weak Chapters", desc: "Post-test AI analysis pinpoints which Biology chapters, Physics topics, or Chemistry units are dragging your score down.", color: "bg-indigo-50 text-indigo-600" },
                             { icon: Target, title: "Exam Day Confidence", desc: "Repeated NTA-interface exposure reduces exam-day anxiety and decision fatigue during the actual NEET exam.", color: "bg-green-50 text-green-600" },
                         ].map((item, i) => (
@@ -68,15 +68,15 @@ export default function MockTests() {
                     <h2 className="text-3xl font-black text-[#0f172a] text-center mb-10">What's Inside NEETFORGE Mock Tests</h2>
                     <div className="grid md:grid-cols-2 gap-4">
                         {[
-                            "180 MCQs — Physics, Chemistry, Biology",
-                            "200-minute countdown timer",
+                            "180 compulsory MCQs — Physics, Chemistry, Biology",
+                            "180-minute countdown timer",
                             "NTA-style interface (familiar = less anxiety)",
                             "Negative marking (-1 for wrong answers)",
                             "Chapter-wise accuracy breakdown after test",
                             "AI weak-area detection post-analysis",
                             "Compare performance with other aspirants",
                             "Full solution review with explanations",
-                            "29+ full-length tests + chapter part-tests",
+                            "344+ NTA-pattern tests + chapter part-tests",
                             "Free access to initial tests — no signup barrier",
                         ].map((f, i) => (
                             <div key={i} className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 border border-gray-100">

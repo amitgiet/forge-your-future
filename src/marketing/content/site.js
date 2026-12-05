@@ -1,28 +1,53 @@
-// Builds every content page (blog, guides, subject hubs, chapter pages) as plain data.
-// Used by the React pages and by scripts/prerender.mjs, so the HTML that crawlers fetch matches what users see.
+// Builds every content page (hubs, guides, blog posts, subject hubs, chapter pillars, clarity leaves, and Hindi pages).
+// Plain ESM so both React pages and scripts/prerender.mjs produce identical content and Schema.org JSON-LD.
 import { articles, parseBody, articlePath, SITE, PUBLISHED } from "./articles.js";
+import { hubPages } from "./hubsAndGuides.js";
+import { biologyLeaves } from "./biologyLeaves.js";
+import { chemistryLeaves } from "./chemistryLeaves.js";
+import { physicsLeaves } from "./physicsLeaves.js";
+import { hindiLeaves } from "./hindiLeaves.js";
+import {
+  AUTHOR_PROFILES,
+  getChapterNmcMetadata,
+  SUBJECT_PRACTICAL_ADDITIONS,
+} from "./syllabusData.js";
 
 export const SUBJECTS = {
-  physics: { label: "Physics", path: "/neet-physics", blurb: "mechanics, heat, waves, electricity, magnetism, optics and modern physics" },
-  chemistry: { label: "Chemistry", path: "/neet-chemistry", blurb: "physical, organic and inorganic chemistry" },
-  biology: { label: "Biology", path: "/neet-biology", blurb: "Botany and Zoology: diversity, cell biology, physiology, genetics, evolution, ecology and biotechnology" },
+  physics: {
+    label: "Physics",
+    path: "/neet-physics",
+    blurb: "mechanics, heat, waves, electrodynamics, optics, modern physics, and Unit 20 experimental skills",
+  },
+  chemistry: {
+    label: "Chemistry",
+    path: "/neet-chemistry",
+    blurb: "physical, organic, inorganic chemistry, p-Block general trends, and Unit 20 practical chemistry",
+  },
+  biology: {
+    label: "Biology",
+    path: "/neet-biology",
+    blurb: "Botany and Zoology including the 5 NMC plant families, frog/cockroach scope, genetics, physiology, biotech, and ecology",
+  },
+};
+
+const DESK_BY_SUBJECT = {
+  physics: { author: AUTHOR_PROFILES.physicsDesk, reviewer: AUTHOR_PROFILES.physicsReviewer },
+  chemistry: { author: AUTHOR_PROFILES.chemistryDesk, reviewer: AUTHOR_PROFILES.chemistryReviewer },
+  biology: { author: AUTHOR_PROFILES.biologyDesk, reviewer: AUTHOR_PROFILES.biologyReviewer },
 };
 
 const SUBJECT_TIPS = {
   physics: [
-    "Read the NCERT chapter for the idea, then derive the key formulas yourself so you can rebuild them under pressure.",
-    "Solve numericals in three levels: direct formula, multi-step and tricky. Write units at every step and estimate the answer's size first.",
-    "Keep a one-page formula and unit sheet per chapter and review it with spaced repetition.",
+    "Bind every Physics formula to its exact validity condition and convert units (cm to m, μF to F, eV to J) before plugging numbers.",
+    "Practise 3 levels daily: direct formula checks, multi-concept numericals, and Unit 20 apparatus/graph error questions.",
   ],
   chemistry: [
-    "Split the chapter into what must be memorised (facts, reactions, exceptions) and what must be practised (calculations, mechanisms).",
-    "Revise reactions and periodic trends as short flashcards; practise numericals with a timer.",
-    "After every test, note which sub-topic cost you marks and revisit it within three days.",
+    "Separate reaction/colour memorisation (CFT, Salt Analysis, Named Reactions) from sign-sensitive Physical Chemistry numericals.",
+    "Never spend time on the 9 deleted Chemistry chapters or individual p-Block manufacturing processes.",
   ],
   biology: [
-    "Read the NCERT chapter twice: once for flow, once to mark facts, exceptions, numbers and diagrams.",
-    "Redraw diagrams from memory and turn tables into short comparison lists.",
-    "Solve questions the same day and map each wrong answer to a specific NCERT line.",
+    "Audit every NCERT line, table, diagram label, and summary box for single-word Statement and Assertion-Reason swaps.",
+    "Pair New NCERT chapters with NMC additions missing from rationalised textbooks (5 plant families, cockroach, enzyme classes, dengue).",
   ],
 };
 
@@ -30,195 +55,455 @@ export const chapterPath = (ch) => `${SUBJECTS[ch.subject].path}/${ch.slug}`;
 const fmt = (n) => Number(n).toLocaleString("en-IN");
 const pct = (a, b) => (b > 0 ? Math.round((a / b) * 100) : 0);
 
-export const buildChapterPage = (ch, all) => {
+const articleAttribution = (article) => {
+  if (article.lang === "hi") {
+    return { author: AUTHOR_PROFILES.bilingualDesk, reviewer: AUTHOR_PROFILES.biologyReviewer };
+  }
+  const cat = String(article.category || "").toLowerCase();
+  if (cat.includes("physics")) return DESK_BY_SUBJECT.physics;
+  if (cat.includes("chemistry")) return DESK_BY_SUBJECT.chemistry;
+  return DESK_BY_SUBJECT.biology;
+};
+
+export const buildLeafPage = (leaf, chapterMap, enToHiMap) => {
+  const isHi = leaf.lang === "hi";
+  const subj = SUBJECTS[leaf.subject] || SUBJECTS.physics;
+  const parentChapters = (leaf.parentChapterSlugs || [])
+    .map((slug) => chapterMap.get(`${leaf.subject}/${slug}`) || chapterMap.get(slug))
+    .filter(Boolean);
+
+  const primaryParent = parentChapters[0];
+  const breadcrumbs = isHi
+    ? [
+        { name: "Home", path: "/" },
+        { name: "NEET Hindi Medium", path: "/hi" },
+        { name: leaf.h1, path: leaf.path },
+      ]
+    : [
+        { name: "Home", path: "/" },
+        { name: `NEET ${subj.label}`, path: subj.path },
+        ...(primaryParent ? [{ name: primaryParent.name, path: chapterPath(primaryParent) }] : []),
+        { name: leaf.h1, path: leaf.path },
+      ];
+
+  const companionPath = isHi ? leaf.englishCompanionPath || null : enToHiMap.get(leaf.path) || null;
+  const enPath = isHi ? companionPath : leaf.path;
+  const hiPath = isHi ? leaf.path : companionPath;
+  const alternates =
+    enPath && hiPath
+      ? [
+          { hrefLang: "en", href: `${SITE}${enPath}` },
+          { hrefLang: "hi", href: `${SITE}${hiPath}` },
+          { hrefLang: "x-default", href: `${SITE}${enPath}` },
+        ]
+      : [];
+
+  return {
+    path: leaf.path,
+    kind: "leaf",
+    lang: leaf.lang || "en",
+    title: leaf.title,
+    description: leaf.description,
+    h1: leaf.h1,
+    category: leaf.category,
+    readMins: leaf.readMins,
+    leaf,
+    author: AUTHOR_PROFILES[leaf.authorKey] || DESK_BY_SUBJECT[leaf.subject]?.author || AUTHOR_PROFILES.biologyDesk,
+    reviewer: AUTHOR_PROFILES[leaf.reviewerKey] || DESK_BY_SUBJECT[leaf.subject]?.reviewer || AUTHOR_PROFILES.biologyReviewer,
+    parentChapters: parentChapters.map((c) => ({ name: c.name, path: chapterPath(c) })),
+    companionPath,
+    alternates,
+    cta: leaf.cta,
+    faqs: leaf.faqs || [],
+    breadcrumbs,
+    blocks: [],
+    published: PUBLISHED,
+    modified: leaf.modified || PUBLISHED,
+  };
+};
+
+export const buildChapterPage = (ch, all, allEnLeaves = []) => {
   const subj = SUBJECTS[ch.subject];
   const d = ch.difficulty || { easy: 0, medium: 0, hard: 0 };
   const classText = ch.classLevel ? `Class ${ch.classLevel}` : "NCERT";
+  const nmcMeta = getChapterNmcMetadata(ch.subject, ch.slug);
+  const childLeaves = allEnLeaves.filter(
+    (l) => l.subject === ch.subject && (l.parentChapterSlugs || []).includes(ch.slug)
+  );
+  const desk = DESK_BY_SUBJECT[ch.subject] || AUTHOR_PROFILES.biologyDesk;
   const lines = [];
 
+  const weightTag =
+    ch.pyq && ch.pyq.total >= 35
+      ? "very high-weightage"
+      : ch.pyq && ch.pyq.total >= 18
+        ? "high-yield"
+        : "core";
+
   lines.push(
-    `${ch.name} is a ${classText} NEET ${subj.label} chapter. NEETFORGE has ${fmt(ch.questions)} practice MCQs for it, from easy concept checks to harder application questions, so you can move from learning the chapter to testing it without switching resources.`
+    `**${ch.name}** is a ${weightTag} ${classText} NEET ${subj.label} chapter mapped to **${nmcMeta.nmcUnit}**. NEETFORGE organizes **${fmt(ch.questions)} NCERT-aligned MCQs** across concept drills, PYQs, and hard application traps.`
   );
 
+  if (childLeaves.length) {
+    lines.push("## High-yield subtopic clarity & trap guides");
+    lines.push("Dive directly into structured 9-block clarity notes, worked multi-format questions, flashcards, and NCERT traps for this chapter:");
+    childLeaves.forEach((leaf) => lines.push(`- [${leaf.h1}](${leaf.path}) (${leaf.tier})`));
+  }
+
   if (ch.concepts.length) {
-    lines.push("## What to cover in this chapter");
-    lines.push(`These are the concept areas the NEETFORGE question bank groups for ${ch.name}. Use them as a checklist while you read NCERT:`);
+    lines.push("## NCERT & Q-Bank concept checklist");
+    lines.push(`Verify every sub-topic below against your NCERT notes and [NEET 2027 Syllabus Checker](/guide/neet-deleted-and-added-syllabus):`);
     ch.concepts.forEach((c) => lines.push(`- ${c}`));
   }
 
-  lines.push("## Practice size and difficulty");
+  lines.push("## Practice volume and difficulty balance");
   lines.push(
-    `The ${fmt(ch.questions)} MCQs for this chapter split into ${fmt(d.easy)} easy (${pct(d.easy, ch.questions)}%), ${fmt(d.medium)} medium (${pct(d.medium, ch.questions)}%) and ${fmt(d.hard)} hard (${pct(d.hard, ch.questions)}%).` +
-      (pct(d.easy, ch.questions) >= 60
-        ? " Most of the bank is easy, which is ideal for building fluency first; once your accuracy is steady, move on to previous-year and mock questions for the harder end."
-        : " The bank has a healthy share of harder questions, so expect to revisit this chapter more than once.")
+    `The ${fmt(ch.questions)} practice MCQs split into **${fmt(d.easy)} easy (${pct(d.easy, ch.questions)}%)**, **${fmt(d.medium)} medium (${pct(d.medium, ch.questions)}%)**, and **${fmt(d.hard)} hard (${pct(d.hard, ch.questions)}%)**.` +
+      (pct(d.easy, ch.questions) >= 55
+        ? " Build speed on the direct conceptual core first, then move immediately to Statement, Assertion-Reason, and multi-concept PYQs."
+        : " Expect multi-step and trap-heavy variations; pair practice sets with active spaced recall in NeuronZ.")
   );
 
-  if (ch.pyq && ch.pyq.total >= 3) {
-    const yrs = ch.pyq.years;
-    const recent = yrs.slice(0, 8).map((y) => `${y.year} (${y.count})`).join(", ");
-    lines.push("## Previous-year question trend");
+  if (ch.pyq && ch.pyq.total >= 3 && ch.pyq.years?.length) {
+    lines.push("## Tagged previous-year question trend");
     lines.push(
-      `NEETFORGE has ${ch.pyq.total} previous-year questions from this chapter that are tagged with their exam year, spanning ${yrs[yrs.length - 1].year} to ${yrs[0].year}. Most recent years (question count in brackets): ${recent}.`
+      `NEETFORGE carries **${ch.pyq.total} year-tagged PYQs** for ${ch.name} (${ch.pyq.years[ch.pyq.years.length - 1].year}–${ch.pyq.years[0].year}). Recent distribution:`
     );
-    lines.push("> These counts are the questions tagged with a year in our bank, not a complete paper-by-paper record. Use them as a guide to how often the chapter is asked.");
+    lines.push("| Exam Year | Tagged PYQs in Q-Bank |");
+    ch.pyq.years.slice(0, 8).forEach((y) => lines.push(`| NEET ${y.year} | ${y.count} questions |`));
   }
 
-  lines.push(`## How to prepare ${ch.name}`);
+  lines.push(`## Focused preparation routine for ${ch.name}`);
   SUBJECT_TIPS[ch.subject].forEach((t) => lines.push(`- ${t}`));
-  lines.push(`See the guides on [spaced repetition](/blog/spaced-repetition-for-neet-revision) and [how to use PYQs](/blog/how-to-use-neet-pyqs-chapterwise) for a revision routine.`);
+  lines.push("Check your mock execution rules in [Assertion-Reason & Statement Workflow](/guide/neet-assertion-reason-and-statement-questions) and [how to use PYQs chapter-wise](/blog/how-to-use-neet-pyqs-chapterwise).");
 
-  const siblings = all.filter((c) => c.subject === ch.subject && c.slug !== ch.slug);
-  const sameClass = siblings.filter((c) => c.classLevel === ch.classLevel);
-  const idx = all.filter((c) => c.subject === ch.subject).findIndex((c) => c.slug === ch.slug);
-  const related = [...sameClass.slice(Math.max(0, idx - 2), idx + 3), ...sameClass].filter((c, i, a) => a.findIndex((x) => x.slug === c.slug) === i).slice(0, 5);
+  const sameClass = all.filter((c) => c.subject === ch.subject && c.slug !== ch.slug && c.classLevel === ch.classLevel);
+  const related = sameClass.slice(0, 5);
   if (related.length) {
-    lines.push(`## Related ${subj.label} chapters`);
+    lines.push(`## Related Class ${classText.replace("Class ", "")} ${subj.label} chapters`);
     related.forEach((c) => lines.push(`- [${c.name}](${chapterPath(c)}) (${fmt(c.questions)} MCQs)`));
   }
-  lines.push(`Back to all [NEET ${subj.label} chapters](${subj.path}). Estimate your mock score with the [NEET marks calculator](/neet-marks-calculator).`);
+  lines.push(`Browse all [NEET ${subj.label} chapters](${subj.path}) or estimate your mock total with the [NEET marks calculator](/neet-marks-calculator).`);
+
+  const hasExcluded = nmcMeta.excludedSubtopics && nmcMeta.excludedSubtopics !== "None";
+  const faqs = [
+    {
+      q: `Is any part of ${ch.name} deleted or changed in NEET 2027?`,
+      a: hasExcluded
+        ? `${nmcMeta.scopeNote} Excluded (do not study): ${nmcMeta.excludedSubtopics}.`
+        : `${nmcMeta.scopeNote} All core subtopics listed under ${nmcMeta.nmcUnit} remain active for NEET 2027.`,
+    },
+    {
+      q: `How many PYQs and practice questions does NEETFORGE have for ${ch.name}?`,
+      a: `NEETFORGE provides ${fmt(ch.questions)} MCQs (${fmt(d.easy)} easy, ${fmt(d.medium)} medium, ${fmt(d.hard)} hard)${ch.pyq?.total ? ` including ${ch.pyq.total} year-tagged previous-year questions` : ""}.`,
+    },
+    ...(childLeaves.length
+      ? [
+          {
+            q: `Which high-yield subtopics should I revise first inside ${ch.name}?`,
+            a: `Focus on our structured clarity guides for this chapter: ${childLeaves.map((l) => l.h1).join("; ")}.`,
+          },
+        ]
+      : [
+          {
+            q: `What is the best revision method for ${ch.name}?`,
+            a: `${SUBJECT_TIPS[ch.subject][0]} Use NeuronZ spaced repetition to revisit missed MCQs before exam day.`,
+          },
+        ]),
+  ];
 
   return {
     path: chapterPath(ch),
     kind: "chapter",
-    title: `NEET ${subj.label} ${ch.name}: Concepts, Practice Questions & PYQ Trend | NEETFORGE`,
-    description: `NEET ${subj.label} ${ch.name} (${classText}): concept checklist, ${fmt(ch.questions)} practice MCQs with difficulty split and previous-year trend, plus how to prepare.`,
+    lang: "en",
+    title: `NEET ${subj.label} ${ch.name}: NMC Scope, PYQs & MCQs | NEETFORGE`,
+    description: `${ch.name} (${nmcMeta.nmcUnit}): NMC 2027 inclusions & exclusions, ${fmt(ch.questions)} MCQs, PYQ trend, and linked subtopic clarity guides.`,
     h1: `NEET ${subj.label}: ${ch.name}`,
+    category: nmcMeta.nmcUnit,
+    chapterMeta: nmcMeta,
+    childLeaves: childLeaves.map((l) => ({ path: l.path, h1: l.h1, tier: l.tier })),
+    author: desk.author,
+    reviewer: desk.reviewer,
     blocks: parseBody(lines),
-    faqs: [
-      { q: `How many practice questions are there for ${ch.name} on NEETFORGE?`, a: `NEETFORGE has ${fmt(ch.questions)} practice MCQs for ${ch.name}: ${fmt(d.easy)} easy, ${fmt(d.medium)} medium and ${fmt(d.hard)} hard.` },
-      { q: `Is ${ch.name} important for NEET?`, a: `${ch.name} is part of the NCERT-based NEET ${subj.label} syllabus. ${ch.pyq && ch.pyq.total >= 3 ? `NEETFORGE has ${ch.pyq.total} year-tagged previous-year questions from it, so it has been asked repeatedly.` : "Practise it with chapter-wise questions and check the latest syllabus from the official NTA source."}` },
-      { q: `How should I study ${ch.name} for NEET?`, a: SUBJECT_TIPS[ch.subject][0] + " " + SUBJECT_TIPS[ch.subject][2] },
-    ],
+    faqs,
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: `NEET ${subj.label}`, path: subj.path },
       { name: ch.name, path: chapterPath(ch) },
     ],
+    cta: {
+      label: `Practise ${ch.name} MCQs`,
+      appPath: `/app/qbank/${ch.subject}/${ch.slug}`,
+    },
     modified: PUBLISHED,
   };
 };
 
-export const buildHubPage = (subject, all) => {
+export const buildHubPage = (subject, all, allEnLeaves = []) => {
   const subj = SUBJECTS[subject];
   const list = all.filter((c) => c.subject === subject);
+  const subjectLeaves = allEnLeaves.filter((l) => l.subject === subject);
+  const practicalAdditions = SUBJECT_PRACTICAL_ADDITIONS[subject] || [];
   const total = list.reduce((s, c) => s + c.questions, 0);
+  const desk = DESK_BY_SUBJECT[subject];
   const lines = [];
+
   lines.push(
-    `NEET ${subj.label} covers ${subj.blurb}. Below are ${list.length} chapter study pages with their concept checklist, difficulty split and previous-year trend. NEETFORGE has ${fmt(total)} practice MCQs across these chapters.`
+    `NEET ${subj.label} covers ${subj.blurb}. Browse all **${list.length} canonical chapter pillars (${fmt(total)} MCQs)** alongside **${subjectLeaves.length} structured subtopic clarity guides** aligned to the NMC NEET UG 2027 syllabus.`
   );
+  lines.push(
+    "> Check [NEET 2027 Deleted & Added Syllabus Checker](/guide/neet-deleted-and-added-syllabus) and [NMC Topics Not in New NCERT](/guide/neet-nmc-syllabus-topics-not-in-ncert) so you cover every NMC addition cleanly."
+  );
+
+  if (practicalAdditions.length) {
+    lines.push("## NMC Unit 20 practical skills (Missing in New NCERT textbooks)");
+    practicalAdditions.forEach((p) => lines.push(`- [${p.title}](${p.path}) — ${p.summary}`));
+  }
+
+  if (subjectLeaves.length) {
+    lines.push(`## High-yield NEET ${subj.label} subtopic clarity leaves (${subjectLeaves.length} guides)`);
+    subjectLeaves.forEach((leaf) => lines.push(`- [${leaf.h1}](${leaf.path}) (${leaf.tier})`));
+  }
+
   for (const cls of [11, 12]) {
     const group = list.filter((c) => c.classLevel === cls);
     if (!group.length) continue;
-    lines.push(`## Class ${cls} ${subj.label} chapters`);
+    lines.push(`## Class ${cls} ${subj.label} chapter pillars`);
     group.forEach((c) => lines.push(`- [${c.name}](${chapterPath(c)}): ${fmt(c.questions)} MCQs`));
   }
-  lines.push("## How to use these pages");
-  SUBJECT_TIPS[subject].forEach((t) => lines.push(`- ${t}`));
-  lines.push("Read the [NEET exam pattern guide](/guide/neet-exam-pattern-marking-scheme) to see how this subject maps to the 720 marks, or build a timetable with the [90-day plan](/guide/neet-90-day-study-plan).");
+
+  lines.push("## Cross-subject NEET 2027 hubs");
+  lines.push("- [NEET 2027 Hindi Medium Bilingual Notes (/hi)](/hi)");
+  lines.push("- [Thermodynamics Sign Convention: Physics vs Chemistry](/guide/thermodynamics-sign-convention-physics-vs-chemistry)");
+  lines.push("- [Assertion-Reason & Statement Questions Workflow](/guide/neet-assertion-reason-and-statement-questions)");
 
   return {
     path: subj.path,
     kind: "hub",
-    title: `NEET ${subj.label} Chapters: Chapter-wise Concepts & Practice Questions | NEETFORGE`,
-    description: `Chapter-wise NEET ${subj.label} study pages: concept checklists, ${fmt(total)} practice MCQs, difficulty split and previous-year trends for ${list.length} chapters.`,
-    h1: `NEET ${subj.label} Chapter-wise Study Guide`,
+    lang: "en",
+    title: `NEET ${subj.label} Chapters & Subtopic Notes (2027 NMC Syllabus) | NEETFORGE`,
+    description: `Complete NEET 2027 ${subj.label} study hub: ${list.length} NCERT chapter pillars (${fmt(total)} MCQs), ${subjectLeaves.length} subtopic clarity leaves, NCERT traps, and Unit 20 guides.`,
+    h1: `NEET ${subj.label} Syllabus, Chapters & High-Yield Clarity Guides`,
+    author: desk.author,
+    reviewer: desk.reviewer,
     blocks: parseBody(lines),
     faqs: [
-      { q: `How many chapters are there in NEET ${subj.label}?`, a: `NEETFORGE organises NEET ${subj.label} into ${list.length} chapter study pages based on the NCERT Class 11 and 12 syllabus.` },
-      { q: `Where can I practise chapter-wise NEET ${subj.label} questions?`, a: `Open any chapter page here for its concept list and practice size, then practise the chapter in the NEETFORGE Q-Bank.` },
+      {
+        q: `Are NMC Unit 20 and NCERT-cut topics included in the NEET ${subj.label} hub?`,
+        a: `Yes. Every ${subj.label} chapter pillar flags excluded NCERT topics while linking directly to our dedicated NMC-gap guides and ${subjectLeaves.length} subtopic clarity leaves.`,
+      },
+      {
+        q: `How many practice MCQs are available across NEET ${subj.label}?`,
+        a: `NEETFORGE provides ${fmt(total)} chapter-tagged ${subj.label} practice MCQs inside the Q-Bank alongside full 180-question timed mocks.`,
+      },
     ],
     breadcrumbs: [
       { name: "Home", path: "/" },
       { name: `NEET ${subj.label}`, path: subj.path },
     ],
+    cta: {
+      label: `Open ${subj.label} Q-Bank`,
+      appPath: `/app/qbank/${subject}`,
+    },
     modified: PUBLISHED,
   };
 };
 
-export const buildBlogIndexPage = () => {
+export const buildBlogIndexPage = (allEnLeaves = [], allHiLeaves = []) => {
+  const bioLeaves = allEnLeaves.filter((l) => l.subject === "biology");
+  const chemLeaves = allEnLeaves.filter((l) => l.subject === "chemistry");
+  const phyLeaves = allEnLeaves.filter((l) => l.subject === "physics");
+
   const lines = [
-    "Practical, evergreen guidance for NEET UG preparation: exam pattern, study plans, revision, mock-test analysis and subject strategy. Pick a topic below.",
-    "## Guides",
+    `Explore **${hubPages.length} cross-subject hubs**, **${allEnLeaves.length} subject clarity guides**, **${allHiLeaves.length} bilingual Hindi + English pages**, and **${articles.length} strategy guides & articles** verified by the NEETFORGE Editorial & SME Review Desk.`,
+    "## Tier-1 & cross-subject NEET 2027 hubs",
   ];
+  hubPages.forEach((h) => lines.push(`- [${h.h1}](${h.path})`));
+
+  lines.push(`## Biology clarity notes & NCERT traps (${bioLeaves.length} pages)`);
+  bioLeaves.forEach((l) => lines.push(`- [${l.h1}](${l.path}) — ${l.tier}`));
+
+  lines.push(`## Chemistry clarity notes & Practical Unit 20 (${chemLeaves.length} pages)`);
+  chemLeaves.forEach((l) => lines.push(`- [${l.h1}](${l.path}) — ${l.tier}`));
+
+  lines.push(`## Physics clarity notes & Unit 20 Experiments (${phyLeaves.length} pages)`);
+  phyLeaves.forEach((l) => lines.push(`- [${l.h1}](${l.path}) — ${l.tier}`));
+
+  lines.push(`## हिंदी + English द्विभाषी नोट्स (${allHiLeaves.length} pages)`);
+  allHiLeaves.forEach((l) => lines.push(`- [${l.h1}](${l.path})`));
+
+  lines.push("## Exam pattern & study plan guides");
   articles.filter((a) => a.type === "guide").forEach((a) => lines.push(`- [${a.title}](${articlePath(a)})`));
-  lines.push("## Blog");
+  lines.push("## Strategy & subject blog");
   articles.filter((a) => a.type === "blog" && a.lang !== "hi").forEach((a) => lines.push(`- [${a.title}](${articlePath(a)})`));
-  lines.push("## हिंदी में");
+  lines.push("## हिंदी में रणनीति लेख (Hindi articles)");
   articles.filter((a) => a.lang === "hi").forEach((a) => lines.push(`- [${a.title}](${articlePath(a)})`));
-  lines.push("## Subject chapter pages");
-  Object.values(SUBJECTS).forEach((s) => lines.push(`- [NEET ${s.label} chapters](${s.path})`));
-  lines.push("- [Free NEET marks calculator](/neet-marks-calculator)");
+  lines.push("## Subject chapter pillars & tools");
+  lines.push("- [NEET Biology 32 Chapter Pillars](/neet-biology)");
+  lines.push("- [NEET Chemistry 21 Chapter Pillars](/neet-chemistry)");
+  lines.push("- [NEET Physics 27 Chapter Pillars](/neet-physics)");
+  lines.push("- [Free NEET marks calculator (+4 / -1 out of 720)](/neet-marks-calculator)");
+
   return {
     path: "/blog",
     kind: "index",
-    title: "NEET Preparation Blog & Guides: Strategy, Study Plans, Revision | NEETFORGE",
-    description: "NEET UG preparation guides and articles: exam pattern, negative marking strategy, study plans, mock analysis, spaced repetition and subject-wise tips.",
-    h1: "NEET Preparation Blog & Guides",
+    lang: "en",
+    title: "NEET 2027 Guides, Syllabus Checker & Subtopic Notes | NEETFORGE",
+    description: "NEET UG 2027 preparation library: NMC deleted vs added syllabus checker, Unit 20 practicals, 5 plant families, VSEPR, pBR322, bilingual EN/HI notes, and mock strategy.",
+    h1: "NEET 2027 Preparation Library, Guides & Clarity Notes",
     blocks: parseBody(lines),
     faqs: [],
-    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }],
+    breadcrumbs: [{ name: "Home", path: "/" }, { name: "Blog & Guides", path: "/blog" }],
     modified: PUBLISHED,
   };
 };
 
-export const buildArticlePage = (a) => ({
-  path: articlePath(a),
-  kind: "article",
-  lang: a.lang || "en",
-  title: `${a.title} | NEETFORGE`,
-  description: a.description,
-  h1: a.title,
-  category: a.category,
-  readMins: a.readMins,
-  blocks: parseBody(a.body),
-  faqs: a.faqs || [],
-  breadcrumbs: [
-    { name: "Home", path: "/" },
-    { name: a.type === "guide" ? "Guides" : "Blog", path: "/blog" },
-    { name: a.title, path: articlePath(a) },
-  ],
+export const buildArticlePage = (a) => {
+  const attr = articleAttribution(a);
+  return {
+    path: articlePath(a),
+    kind: "article",
+    lang: a.lang || "en",
+    title: `${a.title} | NEETFORGE`,
+    description: a.description,
+    h1: a.title,
+    category: a.category,
+    readMins: a.readMins,
+    author: attr.author,
+    reviewer: attr.reviewer,
+    blocks: parseBody(a.body),
+    faqs: a.faqs || [],
+    breadcrumbs: [
+      { name: "Home", path: "/" },
+      { name: a.type === "guide" ? "Guides" : "Blog", path: "/blog" },
+      { name: a.title, path: articlePath(a) },
+    ],
+    published: PUBLISHED,
+    modified: PUBLISHED,
+  };
+};
+
+export const buildHubEntry = (hub) => ({
+  ...hub,
+  author: hub.authorProfile || AUTHOR_PROFILES.biologyDesk,
+  reviewer: hub.reviewerProfile || AUTHOR_PROFILES.biologyReviewer,
+  faqs: hub.faqs || [],
   published: PUBLISHED,
   modified: PUBLISHED,
 });
 
 export const getAllContentPages = (chapters) => {
-  const pages = [buildBlogIndexPage(), ...articles.map(buildArticlePage)];
-  Object.keys(SUBJECTS).forEach((s) => pages.push(buildHubPage(s, chapters)));
-  chapters.forEach((c) => pages.push(buildChapterPage(c, chapters)));
+  const chapterMap = new Map();
+  chapters.forEach((c) => {
+    chapterMap.set(`${c.subject}/${c.slug}`, c);
+    if (!chapterMap.has(c.slug)) chapterMap.set(c.slug, c);
+  });
+
+  const enLeaves = [...biologyLeaves, ...chemistryLeaves, ...physicsLeaves];
+  const enToHiMap = new Map();
+  hindiLeaves.forEach((h) => {
+    if (h.englishCompanionPath) enToHiMap.set(h.englishCompanionPath, h.path);
+  });
+
+  const pages = [
+    buildBlogIndexPage(enLeaves, hindiLeaves),
+    ...hubPages.map(buildHubEntry),
+    ...articles.map(buildArticlePage),
+  ];
+
+  Object.keys(SUBJECTS).forEach((s) => pages.push(buildHubPage(s, chapters, enLeaves)));
+  chapters.forEach((c) => pages.push(buildChapterPage(c, chapters, enLeaves)));
+  enLeaves.forEach((l) => pages.push(buildLeafPage(l, chapterMap, enToHiMap)));
+  hindiLeaves.forEach((l) => pages.push(buildLeafPage(l, chapterMap, enToHiMap)));
+
   return pages;
 };
 
-// Schema.org JSON-LD for a content page.
+// Dec 2026 Schema.org JSON-LD: BreadcrumbList + Article (with Author/Reviewer) + Education Q&A Flashcards on leaves ONLY.
+// Deprecated FAQPage, PracticeProblem, Course, and LearningVideo schemas are omitted intentionally.
 export const buildPageSchema = (page) => {
   const url = `${SITE}${page.path}`;
+  const authorNode = page.author
+    ? { "@type": "Organization", name: page.author.name, url: page.author.url }
+    : { "@type": "Organization", name: "NEETFORGE Editorial Desk", url: `${SITE}/about#editorial-board` };
+
   const graph = [
     {
       "@type": "BreadcrumbList",
-      itemListElement: page.breadcrumbs.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: b.name, item: `${SITE}${b.path === "/" ? "" : b.path}` })),
+      itemListElement: page.breadcrumbs.map((b, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: b.name,
+        item: `${SITE}${b.path === "/" ? "" : b.path}`,
+      })),
     },
   ];
-  if (page.kind === "article") {
+
+  if (page.kind === "article" || page.kind === "leaf") {
     graph.push({
       "@type": "Article",
       headline: page.h1,
       description: page.description,
-      inLanguage: page.lang,
-      datePublished: page.published,
-      dateModified: page.modified,
+      inLanguage: page.lang || "en",
+      datePublished: page.published || PUBLISHED,
+      dateModified: page.modified || PUBLISHED,
       mainEntityOfPage: url,
-      author: { "@type": "Organization", name: "NEETFORGE", url: SITE },
-      publisher: { "@type": "Organization", name: "NEETFORGE", url: SITE, logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png` } },
+      author: authorNode,
+      ...(page.reviewer
+        ? {
+            reviewedBy: {
+              "@type": "Organization",
+              name: page.reviewer.name,
+              url: page.reviewer.url,
+            },
+          }
+        : {}),
+      publisher: {
+        "@type": "Organization",
+        name: "NEETFORGE",
+        url: SITE,
+        logo: { "@type": "ImageObject", url: `${SITE}/apple-touch-icon.png` },
+      },
       image: `${SITE}/og-image.png`,
     });
   } else {
-    graph.push({ "@type": "WebPage", name: page.h1, description: page.description, url, dateModified: page.modified });
-  }
-  if (page.faqs && page.faqs.length) {
     graph.push({
-      "@type": "FAQPage",
-      mainEntity: page.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      "@type": "WebPage",
+      name: page.h1,
+      description: page.description,
+      inLanguage: page.lang || "en",
+      url,
+      dateModified: page.modified || PUBLISHED,
     });
   }
+
+  if (page.kind === "leaf" && page.leaf?.flashcards?.length) {
+    graph.push({
+      "@type": "Quiz",
+      about: { "@type": "Thing", name: page.h1 },
+      educationalAlignment: [
+        {
+          "@type": "AlignmentObject",
+          alignmentType: "educationalSubject",
+          targetName: page.leaf.educationalSubject,
+        },
+        {
+          "@type": "AlignmentObject",
+          alignmentType: "educationalLevel",
+          targetName: page.leaf.educationalLevel || "NEET UG",
+        },
+      ],
+      hasPart: page.leaf.flashcards.map((fc) => ({
+        "@type": "Question",
+        eduQuestionType: "Flashcard",
+        text: fc.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: fc.a,
+        },
+      })),
+    });
+  }
+
   return { "@context": "https://schema.org", "@graph": graph };
 };

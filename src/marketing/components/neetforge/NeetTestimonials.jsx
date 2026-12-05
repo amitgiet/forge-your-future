@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 const testimonials = [
   {
     name: "Arjun P.",
-    tag: "NEET 2025 Aspirant",
+    tag: "NEET 2027 Aspirant",
     initials: "AP",
     stars: 5,
     text: "The AI analysis feature is insane. After every test it shows exactly which topics I'm weak in — I stopped wasting time on things I already know. My accuracy in Biology went from 62% to 81% in 6 weeks.",
@@ -18,7 +18,7 @@ const testimonials = [
   },
   {
     name: "Rahul K.",
-    tag: "NEET 2025 — PCB Focus",
+    tag: "NEET 2027 — PCB Focus",
     initials: "RK",
     stars: 5,
     text: "The NTA-style test engine made me way less anxious during actual mocks. Formula cards before tests save so much time. Everything I need in one app — no switching between 5 different tools.",

@@ -1,6 +1,6 @@
 import React from "react";
 import LandingLayout from "../components/neetforge/LandingLayout";
-import { faqSchema, faqs } from "../components/neetforge/NeetFAQ";
+import { faqs } from "../components/neetforge/NeetFAQ";
 import Seo from "../components/Seo";
 import { ChevronDown } from "lucide-react";
 import {
@@ -17,7 +17,6 @@ export default function FAQ() {
         title="NEETFORGE FAQ — All Your NEET Prep & Subscription Questions Answered | NEETFORGE"
         description="Frequently asked questions regarding NEETFORGE daily practice problems, NTA mock tests, AI score analysis, pro subscriptions, and platform access."
         canonicalPath="/faq"
-        schema={faqSchema}
       />
       <div className="pt-28 pb-20 max-w-4xl mx-auto px-5">
         <div className="text-center mb-14">

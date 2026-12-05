@@ -3,9 +3,9 @@ import { Menu, X } from "lucide-react";
 
 const navLinks = [
   { label: "Features", href: "/#features" },
-  { label: "Modules", href: "/#modules" },
-  { label: "How It Works", href: "/#how-it-works" },
-  { label: "Pricing", href: "/#pricing" },
+  { label: "Syllabus Checker", href: "/guide/neet-deleted-and-added-syllabus" },
+  { label: "Chapters", href: "/neet-biology" },
+  { label: "Hindi Notes", href: "/hi" },
   { label: "Blog", href: "/blog" },
 ];
 
