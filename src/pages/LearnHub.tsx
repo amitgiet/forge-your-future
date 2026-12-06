@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -138,7 +138,47 @@ interface MergedChapter {
   availableResourceTypes?: ResourceTypeKey[];
   questionCount?: number;
   topicCount?: number;
+  chapterId?: string | null;
+  classLevel?: number | null;
+  unit?: string | null;
+  oldSyllabus?: boolean;
+  types?: string[];
+  sourceCount?: number;
 }
+
+interface ChapterIndexRow {
+  id: string;
+  name: string;
+  class: number | null;
+  unit: string | null;
+  order: number;
+  oldSyllabus: boolean;
+  isOther: boolean;
+  question_count: number;
+  source_count: number;
+  types: string[];
+  resource: { slug: string; chapterName: string; availableResourceTypes: ResourceTypeKey[] } | null;
+}
+
+// Section header for the chapter list: Biology by NCERT unit, other subjects by class.
+const chapterGroupLabel = (ch: MergedChapter, subject: string): string | null => {
+  if (!ch.chapterId) return ch.classLevel ? null : 'More';
+  if (subject === 'biology' && ch.unit) return ch.unit;
+  return ch.classLevel ? `Class ${ch.classLevel}` : null;
+};
+
+const sameChapterName = (a?: string | null, b?: string | null) =>
+  String(a || '').toLowerCase().replace(/[^a-z0-9]+/g, '') === String(b || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+
+// Inside a merged chapter, a source block is named by its question type; the raw topic is added only when it adds
+// information (e.g. "NCERT Back Exercise · Motion in a Plane" inside Kinematics).
+const sourceBlockTitle = (
+  item: { topic: string; displayTitle?: string; typeLabel?: string },
+  chapterTitle?: string | null
+): string => {
+  if (!item.typeLabel) return formatChapterDisplayTitle(item.displayTitle || item.topic);
+  return sameChapterName(item.topic, chapterTitle) ? item.typeLabel : `${item.typeLabel} · ${item.topic.trim()}`;
+};
 
 interface ReactionEntry {
   likes: number;
@@ -338,6 +378,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
       sub_topics: Array<{ subTopic: string }>;
       curriculumChapterId?: string;
       displayTitle?: string;
+      typeLabel?: string;
       question_count?: number;
       sub_topic_count?: number;
       set_count?: number;
@@ -462,6 +503,40 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
       setDifficultyByTopic({});
       setDifficultyErrorByTopic({});
       setDifficultyExhaustedByTopic({});
+
+      // Chapter-first index: one row per real NEET chapter, merged across Q-Bank sources and Toppers rows.
+      try {
+        const indexRes = await apiService.curriculum.getChapterIndex(activeSubject);
+        const rows: ChapterIndexRow[] = Array.isArray(indexRes.data?.data) ? indexRes.data.data : [];
+        if (!cancelled && rows.length > 0) {
+          setChapters(
+            rows.map((row, index) => ({
+              key: row.id,
+              title: row.isOther ? formatChapterDisplayTitle(row.name) : row.name,
+              curriculumChapterId: null,
+              resourceSlug: row.resource?.slug || null,
+              order: index,
+              bioSub: activeSubject === 'biology' ? inferBioSub(row.name) : 'all',
+              hasToppers: Boolean(row.resource),
+              hasCurriculum: row.question_count > 0,
+              availableResourceTypes: row.resource?.availableResourceTypes || [],
+              questionCount: row.question_count,
+              topicCount: row.source_count,
+              chapterId: row.isOther ? null : row.id,
+              classLevel: row.class,
+              unit: row.unit,
+              oldSyllabus: row.oldSyllabus,
+              types: row.types,
+              sourceCount: row.source_count,
+            }))
+          );
+          setLoadingChapters(false);
+          return;
+        }
+      } catch {
+        // Older backend without the chapter index: fall back to the source-bucket list below.
+      }
+      if (cancelled) return;
 
       const [currRes, toppersRes] = await Promise.allSettled([
         apiService.curriculum.getChapters(activeSubject),
@@ -931,7 +1006,8 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
             )
           : await apiService.curriculum.getChapterQbank(
               activeSubject,
-              selectedChapter.title
+              selectedChapter.title,
+              selectedChapter.chapterId
             );
         const list = res.data?.data || [];
         if (cancelled) return;
@@ -1901,7 +1977,6 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
 
                                 <div className="flex items-center justify-between gap-2">
                                   <div className="inline-flex items-center gap-1 text-[11px] text-white/95 font-medium px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-sm shadow-sm">
-                                    <span>🧮</span>
                                     <span>{ch.cardsCount || 0} cards</span>
                                   </div>
                                   <ChevronRight className="w-4 h-4 text-white/80 shrink-0" />
@@ -2575,9 +2650,15 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                         </div>
                       </div>
                       <div className="space-y-2">
-                        {curriculumChapters.map((ch, index) => (
+                        {curriculumChapters.map((ch, index) => {
+                          const groupLabel = chapterGroupLabel(ch, activeSubject);
+                          const prevGroup = index > 0 ? chapterGroupLabel(curriculumChapters[index - 1], activeSubject) : null;
+                          return (
+                          <Fragment key={ch.key}>
+                          {groupLabel && groupLabel !== prevGroup && (
+                            <p className="pt-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{groupLabel}</p>
+                          )}
                           <motion.button
-                            key={ch.key}
                             type="button"
                             whileHover={{ scale: 1.01 }}
                             whileTap={{ scale: 0.99 }}
@@ -2597,14 +2678,23 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                                 )}
                               </div>
                               <p className="text-[11px] text-muted-foreground mt-0.5">
-                                {typeof ch.questionCount === 'number' && typeof ch.topicCount === 'number'
-                                  ? `${ch.topicCount} topics · ${ch.questionCount.toLocaleString()} questions`
+                                {typeof ch.questionCount === 'number'
+                                  ? ch.sourceCount !== undefined
+                                    ? `${ch.questionCount.toLocaleString()} ${ch.questionCount === 1 ? 'question' : 'questions'}${ch.sourceCount ? ` · ${ch.sourceCount} question ${ch.sourceCount === 1 ? 'set' : 'sets'}` : ''}`
+                                    : `${ch.topicCount ?? 0} topics · ${ch.questionCount.toLocaleString()} questions`
                                   : 'Topic roadmap & sub-topic tests'}
                               </p>
+                              {ch.oldSyllabus && (
+                                <span className="mt-1.5 inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300">
+                                  Old syllabus
+                                </span>
+                              )}
                             </div>
                             <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0" />
                           </motion.button>
-                        ))}
+                          </Fragment>
+                          );
+                        })}
                       </div>
                     </div>
                   ) : (
@@ -2749,7 +2839,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                             className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-muted/30 transition-colors"
                           >
                             <div className="min-w-0 flex-1">
-                              <p className="text-sm font-bold text-foreground truncate">{formatChapterDisplayTitle(topicItem.displayTitle || topicItem.topic)}</p>
+                              <p className="text-sm font-bold text-foreground truncate">{sourceBlockTitle(topicItem, selectedChapter?.title)}</p>
                               <p className="text-xs text-muted-foreground mt-0.5">
                                 {validSubs.length > 0
                                   ? `${completedSubs}/${validSubs.length} completed`
@@ -2865,7 +2955,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                                       >
                                         <div className="space-y-1.5">
                                           <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                                            <span>{formatChapterDisplayTitle(topicItem.displayTitle || topicItem.topic)}</span>
+                                            <span>{sourceBlockTitle(topicItem, selectedChapter?.title)}</span>
                                             <span className="font-semibold text-foreground">{tierDone}/{tierTotal} done</span>
                                           </div>
                                           <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">

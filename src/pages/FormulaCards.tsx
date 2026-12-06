@@ -351,7 +351,7 @@ export default function FormulaCards() {
                             ? openFormulaChapter(subject.title, chapter)
                             : openFlashcardChapter(subject.title, chapter)
                         }
-                        className="w-[170px] sm:w-[190px] h-[185px] sm:h-[195px] shrink-0 rounded-2xl p-4 flex flex-col justify-between text-left relative overflow-hidden transition-shadow hover:shadow-lg focus:outline-none"
+                        className="w-[170px] sm:w-[190px] h-[150px] sm:h-[160px] shrink-0 rounded-2xl p-4 flex flex-col justify-between text-left relative overflow-hidden transition-shadow hover:shadow-lg focus:outline-none"
                         style={{
                           backgroundColor:
                             chapter.color ||
@@ -373,25 +373,17 @@ export default function FormulaCards() {
 
                         {/* Bottom: Mastery Progress & Card Count */}
                         <div className="relative z-10 space-y-2">
-                          {hasMastery && (
-                            <div>
-                              <div className="w-full h-1.5 bg-black/25 rounded-full overflow-hidden">
-                                <div
-                                  className="h-full bg-white rounded-full transition-all"
-                                  style={{
-                                    width: `${Math.min(100, chapter.masteryPercentage)}%`,
-                                  }}
-                                />
-                              </div>
-                              <span className="text-[10px] text-white/90 font-medium">
-                                {chapter.masteryPercentage}% Mastered
-                              </span>
+                          <div>
+                            <div className="w-full h-1.5 bg-black/25 rounded-full overflow-hidden">
+                              <div
+                                className="h-full bg-white rounded-full transition-all"
+                                style={{ width: `${hasMastery ? Math.min(100, chapter.masteryPercentage) : 0}%` }}
+                              />
                             </div>
-                          )}
-
-                          <div className="inline-flex items-center gap-1 text-[11px] text-white/95 font-medium px-2.5 py-0.5 rounded-full bg-black/25 backdrop-blur-sm shadow-sm">
-                            <span>{activeTab === 'formulas' ? '🧮' : '🗂️'}</span>
-                            <span>{chapter.cardsCount || 0} cards</span>
+                            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] text-white/90 font-medium">
+                              <span>{hasMastery ? `${chapter.masteryPercentage}% mastered` : 'Not started'}</span>
+                              <span>{chapter.cardsCount || 0} cards</span>
+                            </div>
                           </div>
                         </div>
 

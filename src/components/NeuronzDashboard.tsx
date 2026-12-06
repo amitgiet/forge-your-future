@@ -88,7 +88,7 @@ const NeuronzDashboard: React.FC = () => {
             {totalCompleted}<span className="text-xs text-muted-foreground font-medium">/{totalTarget}</span>
           </span>
         </div>
-        <div className="h-2.5 w-full bg-secondary rounded-full overflow-hidden">
+        <div className="h-2.5 w-full bg-muted rounded-full overflow-hidden">
           <motion.div
             initial={{ width: 0 }}
             animate={{ width: `${progressPercent}%` }}
@@ -130,7 +130,7 @@ const NeuronzDashboard: React.FC = () => {
               {/* Info */}
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-semibold text-foreground truncate">
+                  <h3 className="text-sm font-semibold text-foreground leading-snug line-clamp-2">
                     L{conf.level} · {conf.name}
                   </h3>
                   {conf.locked && <Lock className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />}

@@ -30,6 +30,10 @@ const normalizePreferredLanguage = (value: unknown): 'en' | 'hi' => (
 );
 
 const TARGET_YEARS = ['2027', '2028', 'Dropper'];
+
+// NEET is held in May, so after May the next exam is next year's.
+const nextNeetYear = (now = new Date()) => (now.getMonth() >= 5 ? now.getFullYear() + 1 : now.getFullYear());
+const isPastTargetYear = (value?: string) => /^\d{4}$/.test(String(value || '')) && Number(value) < nextNeetYear();
 const STUDY_HOURS = ['2-3', '4-6', '6+'];
 const hoursLabel = (n: number): string => (n <= 3 ? '2-3' : n <= 5 ? '4-6' : '6+');
 
@@ -507,7 +511,17 @@ const Profile = () => {
               ].map((item) => (
                 <div key={item.label} className="flex justify-between items-center py-2.5 border-b border-border/50 last:border-0">
                   <span className="text-sm text-muted-foreground">{item.label}</span>
-                  <span className="text-sm font-semibold text-foreground">{item.value}</span>
+                  {item.label === 'Target Year' && isPastTargetYear(String(item.value)) ? (
+                    <button
+                      type="button"
+                      onClick={() => setEditing(true)}
+                      className="text-sm font-semibold text-amber-600 dark:text-amber-400"
+                    >
+                      {item.value} · exam over, update
+                    </button>
+                  ) : (
+                    <span className="text-sm font-semibold text-foreground">{item.value}</span>
+                  )}
                 </div>
               ))}
               {profileData?.profile?.weakSubjects?.length > 0 && (

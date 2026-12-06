@@ -17,10 +17,21 @@ import { useToast } from '@/hooks/use-toast';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
+interface ChapterSource {
+  curriculumChapterId: string;
+  topic: string;
+  typeLabel: string;
+  question_count: number;
+}
+
 interface Chapter {
   _id: string;
   subject: string;
   order: number;
+  title?: string;
+  classLevel?: number | null;
+  questionCount?: number;
+  sources?: ChapterSource[];
 }
 
 interface SubTopic {
@@ -32,6 +43,9 @@ interface SubTopic {
 interface TopicGroup {
   topic: string;
   sub_topics: SubTopic[];
+  groupKey?: string;
+  label?: string;
+  sourceId?: string;
 }
 
 type Subject = 'biology' | 'chemistry' | 'physics';
@@ -65,6 +79,11 @@ const STEP_LABELS: Record<Step, string> = {
 };
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
+
+function sameName(a?: string, b?: string): boolean {
+  const norm = (v?: string) => String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  return norm(a) === norm(b);
+}
 
 function formatChapterId(id: string): string {
   return id
@@ -108,6 +127,33 @@ export default function CustomTestCreate() {
     setLoadingChapters(true);
     setError(null);
     try {
+      // Real NEET chapters merged across Q-Bank sources; older backends fall back to the source-bucket list.
+      try {
+        const indexResponses = await Promise.all(subs.map((s) => api.get(`/curriculum/${s}/chapter-index`)));
+        const indexed: Chapter[] = [];
+        indexResponses.forEach((res, i) => {
+          const rows = Array.isArray(res.data?.data) ? res.data.data : [];
+          rows
+            .filter((row: any) => Number(row.question_count) > 0)
+            .forEach((row: any) => {
+              indexed.push({
+                _id: `${subs[i]}::${row.id}`,
+                subject: subs[i],
+                order: Number(row.order ?? 0),
+                title: row.isOther ? formatChapterId(String(row.name)) : String(row.name),
+                classLevel: row.class ?? null,
+                questionCount: Number(row.question_count || 0),
+                sources: Array.isArray(row.sources) ? row.sources : [],
+              });
+            });
+        });
+        if (indexed.length > 0) {
+          setChapters(indexed);
+          return;
+        }
+      } catch {
+        // fall through to the legacy list
+      }
       const responses = await Promise.all(
         subs.map((s) => api.get(`/curriculum/${s}/chapters`))
       );
@@ -125,18 +171,31 @@ export default function CustomTestCreate() {
   }, []);
 
   // ── Load subtopics ─────────────────────────────────────────────────────────
-  const loadSubTopicsBatch = useCallback(async (selections: { subject: Subject, chapterId: string }[]) => {
+  const loadSubTopicsBatch = useCallback(async (
+    selections: { subject: Subject; chapterId: string; topic?: string; label?: string }[]
+  ) => {
     setLoadingSubTopics(true);
     setError(null);
     try {
       const responses = await Promise.all(
-        selections.map((sel) => api.get(`/curriculum/${sel.subject}/chapters/${encodeURIComponent(sel.chapterId)}/subtopics`))
+        selections.map((sel) =>
+          api.get(`/curriculum/${sel.subject}/chapters/${encodeURIComponent(sel.chapterId)}/subtopics`, {
+            params: sel.topic ? { topic: sel.topic } : undefined,
+          })
+        )
       );
-      
+
       const combinedGroups: TopicGroup[] = [];
-      responses.forEach(res => {
-        const data = Array.isArray(res.data?.data) ? res.data.data : [];
-        combinedGroups.push(...data);
+      responses.forEach((res, i) => {
+        const data: TopicGroup[] = Array.isArray(res.data?.data) ? res.data.data : [];
+        const sel = selections[i];
+        data.forEach((tg) => {
+          combinedGroups.push(
+            sel.topic
+              ? { ...tg, sourceId: sel.chapterId, groupKey: `${sel.chapterId}::${tg.topic}`, label: sel.label || tg.topic }
+              : tg
+          );
+        });
       });
       
       setTopicGroups(combinedGroups);
@@ -152,7 +211,7 @@ export default function CustomTestCreate() {
     let total = 0;
     topicGroups.forEach((tg) => {
       tg.sub_topics.forEach((st) => {
-        const key = `${tg.topic}|||${st.subTopic}`;
+        const key = `${tg.groupKey || tg.topic}|||${st.subTopic}`;
         if (selectedSubTopics.size === 0 || selectedSubTopics.has(key)) {
           total += st.uid_count;
         }
@@ -164,7 +223,7 @@ export default function CustomTestCreate() {
   const filteredChapters = useMemo(() => {
     if (!chapterSearch.trim()) return chapters;
     const q = chapterSearch.toLowerCase();
-    return chapters.filter((ch) => ch._id.toLowerCase().includes(q));
+    return chapters.filter((ch) => (ch.title || ch._id).toLowerCase().includes(q));
   }, [chapters, chapterSearch]);
 
   // ── Step handlers ──────────────────────────────────────────────────────────
@@ -207,7 +266,16 @@ export default function CustomTestCreate() {
     // Filter selected chapters and get their subjects
     const selections = chapters
       .filter(ch => selectedChapters.has(ch._id))
-      .map(ch => ({ subject: ch.subject as Subject, chapterId: ch._id }));
+      .flatMap(ch =>
+        ch.sources && ch.sources.length > 0
+          ? ch.sources.map((src) => ({
+              subject: ch.subject as Subject,
+              chapterId: src.curriculumChapterId,
+              topic: src.topic,
+              label: sameName(src.topic, ch.title) ? src.typeLabel : `${src.typeLabel} · ${src.topic.trim()}`,
+            }))
+          : [{ subject: ch.subject as Subject, chapterId: ch._id }]
+      );
 
     loadSubTopicsBatch(selections);
     setStep('subtopics');
@@ -257,8 +325,23 @@ export default function CustomTestCreate() {
       };
 
       payload.subjects = Array.from(selectedSubjects).map(s => s.charAt(0).toUpperCase() + s.slice(1));
-      if (selectedChapters.size > 0) payload.chapters = Array.from(selectedChapters);
-      if (selectedSubTopics.size > 0) payload.subTopics = Array.from(selectedSubTopics).map((entry) => entry.split('|||')[1]);
+      const chapterFirst = topicGroups.some((tg) => tg.sourceId);
+      if (chapterFirst) {
+        // Send exact (source, chapter topic, sub-topics) picks so only these chapters' questions are used.
+        payload.sources = topicGroups
+          .filter((tg) => tg.sourceId)
+          .map((tg) => {
+            const picked = tg.sub_topics
+              .filter((st) => selectedSubTopics.has(`${tg.groupKey}|||${st.subTopic}`))
+              .map((st) => st.subTopic);
+            return { chapterId: tg.sourceId, topic: tg.topic, subTopics: picked };
+          })
+          .filter((src) => selectedSubTopics.size === 0 || src.subTopics.length > 0);
+        payload.chapterNames = chapters.filter((ch) => selectedChapters.has(ch._id)).map((ch) => ch.title || ch._id);
+      } else {
+        if (selectedChapters.size > 0) payload.chapters = Array.from(selectedChapters);
+        if (selectedSubTopics.size > 0) payload.subTopics = Array.from(selectedSubTopics).map((entry) => entry.split('|||')[1]);
+      }
 
       // 1. Create the Custom Test
       const createRes = await apiService.tests.createCustomTest(payload);
@@ -488,8 +571,12 @@ export default function CustomTestCreate() {
                         {idx + 1}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <div className="font-semibold text-sm text-foreground truncate">{formatChapterId(ch._id)}</div>
-                        <div className="text-[10px] text-muted-foreground capitalize">{ch.subject}</div>
+                        <div className="font-semibold text-sm text-foreground truncate">{ch.title || formatChapterId(ch._id)}</div>
+                        <div className="text-[10px] text-muted-foreground capitalize">
+                          {ch.subject}
+                          {ch.classLevel ? ` · Class ${ch.classLevel}` : ''}
+                          {typeof ch.questionCount === 'number' ? ` · ${ch.questionCount.toLocaleString()} Qs` : ''}
+                        </div>
                       </div>
                       <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all ${
                         selectedChapters.has(ch._id) ? 'border-primary bg-primary' : 'border-muted-foreground/30'
@@ -523,7 +610,10 @@ export default function CustomTestCreate() {
                 <p className="text-sm text-muted-foreground mt-1">
                   {selectedChapters.size > 1 
                     ? `${selectedChapters.size} Chapters Selected`
-                    : formatChapterId([...selectedChapters][0] || '')}
+                    : (() => {
+                        const only = chapters.find((ch) => selectedChapters.has(ch._id));
+                        return only?.title || formatChapterId([...selectedChapters][0] || '');
+                      })()}
                 </p>
               </div>
 
@@ -553,24 +643,25 @@ export default function CustomTestCreate() {
 
                   <div className="space-y-3 mb-6">
                     {topicGroups.map((tg) => {
+                      const gKey = tg.groupKey || tg.topic;
                       const allInTopic = tg.sub_topics.every((st) =>
-                        selectedSubTopics.has(`${tg.topic}|||${st.subTopic}`)
+                        selectedSubTopics.has(`${gKey}|||${st.subTopic}`)
                       );
-                      const isExpanded = expandedTopic === tg.topic;
+                      const isExpanded = expandedTopic === gKey;
                       const selectedCount = tg.sub_topics.filter((st) =>
-                        selectedSubTopics.has(`${tg.topic}|||${st.subTopic}`)
+                        selectedSubTopics.has(`${gKey}|||${st.subTopic}`)
                       ).length;
                       const totalQs = tg.sub_topics.reduce((sum, st) => sum + st.uid_count, 0);
 
                       return (
-                        <div key={`${tg.topic}-${tg.sub_topics.length}`} className="bg-card border border-border rounded-2xl overflow-hidden">
+                        <div key={`${gKey}-${tg.sub_topics.length}`} className="bg-card border border-border rounded-2xl overflow-hidden">
                           {/* Topic header — tap to expand/collapse */}
                           <button
-                            onClick={() => setExpandedTopic(isExpanded ? null : tg.topic)}
+                            onClick={() => setExpandedTopic(isExpanded ? null : gKey)}
                             className="w-full flex items-center justify-between p-3 bg-muted/30 text-left"
                           >
                             <div className="flex-1 min-w-0">
-                              <div className="font-semibold text-sm text-foreground truncate">{tg.topic}</div>
+                              <div className="font-semibold text-sm text-foreground truncate">{tg.label || tg.topic}</div>
                               <div className="text-xs text-muted-foreground mt-0.5">
                                 {tg.sub_topics.length} subtopics · {totalQs}Q
                                 {selectedCount > 0 && (
@@ -602,7 +693,7 @@ export default function CustomTestCreate() {
                                   {/* Select All button */}
                                   <div className="px-3 pt-2 pb-1 flex justify-end">
                                     <button
-                                      onClick={() => selectAllSubTopicsInTopic(tg.topic, tg)}
+                                      onClick={() => selectAllSubTopicsInTopic(gKey, tg)}
                                       className={`text-xs px-3 py-1 rounded-full font-medium transition-all ${
                                         allInTopic
                                           ? 'bg-primary text-primary-foreground'
@@ -615,12 +706,12 @@ export default function CustomTestCreate() {
 
                                   <div className="p-2 space-y-1">
                                     {tg.sub_topics.map((st) => {
-                                      const key = `${tg.topic}|||${st.subTopic}`;
+                                      const key = `${gKey}|||${st.subTopic}`;
                                       const selected = selectedSubTopics.has(key);
                                       return (
                                         <button
                                           key={st.subTopic}
-                                          onClick={() => toggleSubTopic(tg.topic, st.subTopic)}
+                                          onClick={() => toggleSubTopic(gKey, st.subTopic)}
                                           className={`flex items-center justify-between w-full px-3 py-2.5 rounded-xl text-sm transition-all ${
                                             selected
                                               ? 'bg-primary/10 text-foreground'

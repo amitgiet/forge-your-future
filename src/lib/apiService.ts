@@ -480,10 +480,13 @@ export const apiService = {
     getChapters: (subject: string) =>
       api.get(`/curriculum/${subject}/chapters`),
 
-    getChapterQbank: (subject: string, chapterName: string) =>
+    getChapterQbank: (subject: string, chapterName: string, chapterId?: string | null) =>
       api.get(`/curriculum/${subject}/chapter-qbank`, {
-        params: { chapterName },
+        params: chapterId ? { chapterName, chapterId } : { chapterName },
       }),
+
+    getChapterIndex: (subject: string) =>
+      api.get(`/curriculum/${subject}/chapter-index`),
 
     getTopics: (subject: string, chapterId: string) =>
       api.get(`/curriculum/${subject}/chapters/${encodeURIComponent(chapterId)}/topics`),

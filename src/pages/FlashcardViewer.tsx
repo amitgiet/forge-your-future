@@ -107,7 +107,8 @@ export default function FlashcardViewer() {
   }, []);
 
   const handleRate = useCallback((quality: 1 | 3 | 5) => {
-    if (!currentCard) return;
+    // Rating before seeing the answer would teach the scheduler wrong data.
+    if (!currentCard || !isFlipped) return;
 
     const elapsedSeconds = Math.max(
       1,
@@ -140,7 +141,7 @@ export default function FlashcardViewer() {
     } else {
       setIsCompleted(true);
     }
-  }, [currentCard, currentIndex, cards.length, recordReview]);
+  }, [currentCard, currentIndex, cards.length, recordReview, isFlipped]);
 
   const toggleBookmark = useCallback(() => {
     if (!currentCard) return;
@@ -415,6 +416,17 @@ export default function FlashcardViewer() {
       {/* ── Ergonomic 3-Tier SM-2 Rating Bar ── */}
       {currentCard && !loading && !isCompleted && (
         <footer className="sticky bottom-0 z-40 bg-card/95 backdrop-blur-md border-t border-border p-4 shadow-2xl">
+          {!isFlipped ? (
+            <div className="max-w-2xl mx-auto">
+              <button
+                onClick={handleFlip}
+                className="w-full py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold text-sm sm:text-base active:scale-[0.99] transition-all shadow-sm"
+                title="Reveal the answer (Hotkey: Space)"
+              >
+                Show answer
+              </button>
+            </div>
+          ) : (
           <div className="max-w-2xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
             {/* Button 1: Again (Quality 1) */}
             <button
@@ -470,6 +482,7 @@ export default function FlashcardViewer() {
               </span>
             </button>
           </div>
+          )}
         </footer>
       )}
 

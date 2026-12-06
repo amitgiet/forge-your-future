@@ -138,6 +138,15 @@ const Leaderboard = () => {
           </div>
 
           {/* Top 3 Podium */}
+          {leaderboard.length === 0 ? (
+            <div className="py-8 text-center">
+              <Trophy className="w-10 h-10 mx-auto text-amber-500 mb-2" />
+              <p className="text-sm font-bold text-foreground">No one on the board yet</p>
+              <p className="text-xs text-muted-foreground mt-1">
+                {tab === 'daily' ? "Take today's DPP and be the first name here." : 'Solve a DPP to get ranked.'}
+              </p>
+            </div>
+          ) : (
           <div className="flex items-end justify-center gap-2">
             {/* 2nd Place */}
             <motion.div
@@ -192,6 +201,7 @@ const Leaderboard = () => {
               </div>
             </motion.div>
           </div>
+          )}
         </div>
 
         {/* Your Position Card */}
@@ -211,10 +221,6 @@ const Leaderboard = () => {
               </div>
               <div className="text-right">
                 <p className="text-2xl font-black nf-gradient-text">#{currentUserRank || '—'}</p>
-                <div className="flex items-center gap-1 text-xs text-success">
-                  <TrendingUp className="w-3 h-3" />
-                  <span>+3 today</span>
-                </div>
               </div>
             </div>
           </motion.div>
