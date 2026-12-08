@@ -20,6 +20,7 @@ const MarketingMockTests = lazy(() => import("./marketing/pages/MockTests"));
 const MarketingDailyPractice = lazy(() => import("./marketing/pages/DailyPractice"));
 const MarketingAIAnalysis = lazy(() => import("./marketing/pages/AIAnalysis"));
 const MarketingPrivacyPolicy = lazy(() => import("./marketing/pages/PrivacyPolicy"));
+const MarketingDeleteAccount = lazy(() => import("./marketing/pages/DeleteAccount"));
 const MarketingTerms = lazy(() => import("./marketing/pages/Terms"));
 const MarketingNeetRevision = lazy(() => import("./marketing/pages/NeetRevision"));
 const MarketingFormulaCards = lazy(() => import("./marketing/pages/FormulaCards"));
@@ -152,6 +153,7 @@ const App = () => (
                       <Route path="/neet-daily-practice" element={<MarketingDailyPractice />} />
                       <Route path="/neet-ai-analysis" element={<MarketingAIAnalysis />} />
                       <Route path="/privacy-policy" element={<MarketingPrivacyPolicy />} />
+                      <Route path="/delete-account" element={<MarketingDeleteAccount />} />
                       <Route path="/terms" element={<MarketingTerms />} />
                       <Route path="/neet-revision" element={<MarketingNeetRevision />} />
                       <Route path="/neet-formula-cards" element={<MarketingFormulaCards />} />

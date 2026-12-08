@@ -248,6 +248,14 @@ const routes = [
     content: "Your privacy and data security are our top priority. Learn how NEETFORGE collects, uses, and protects student performance telemetry.",
   },
   {
+    path: "/delete-account",
+    title: "Delete Account & Data | NEETFORGE",
+    description: "Instructions to permanently delete your NEETFORGE account and associated personal data via the app or support request.",
+    canonical: "https://neetforge.in/delete-account",
+    h1: "Delete Your NEETFORGE Account",
+    content: "Delete your NEETFORGE account instantly from Profile > Delete Account in the app or by emailing support@neetforge.in from your registered email address.",
+  },
+  {
     path: "/terms",
     title: "Terms of Service | NEETFORGE",
     description: "Terms and conditions governing the use of NEETFORGE web and mobile applications, subscription billing, fair practice policies, and intellectual property rights.",

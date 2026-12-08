@@ -1,4 +1,5 @@
 ﻿import React, { useEffect, useMemo, useState } from 'react';
+import { displayTestTitle } from '@/lib/testTitle';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowLeft, BookOpen, CheckCircle2, ChevronRight, Clock, ExternalLink,
@@ -875,7 +876,7 @@ const TestSeries = () => {
             )}
 
             {finalTests.map((item, idx) => {
-              const title = item.title?.en || item.title?.hi || item.testId;
+              const title = displayTestTitle(item.title?.en || item.title?.hi || item.testId);
               const desc = item.description?.en || item.description?.hi || '';
               const completed = Boolean(item.progress?.completed);
               const hasPdfs = item.resources?.questionPdf || item.resources?.answerPdf;

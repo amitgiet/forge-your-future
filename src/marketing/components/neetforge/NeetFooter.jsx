@@ -26,6 +26,7 @@ const links = {
     { label: "About", href: "/about" },
     { label: "FAQ", href: "/faq" },
     { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Delete Account", href: "/delete-account" },
     { label: "Terms of Service", href: "/terms" },
     { label: "Contact", href: "/contact" },
   ],
@@ -69,6 +70,7 @@ export default function NeetFooter() {
           <div>© {new Date().getFullYear()} NEETFORGE. All Rights Reserved.</div>
           <div className="flex gap-6">
             <a href="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="/delete-account" className="hover:text-white transition-colors">Delete Account</a>
             <a href="/terms" className="hover:text-white transition-colors">Terms of Service</a>
             <a href="/contact" className="hover:text-white transition-colors">Support</a>
           </div>
