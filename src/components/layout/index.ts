@@ -33,3 +33,11 @@ export {
   StickyActionBar,
   type StickyActionBarProps,
 } from "./StickyActionBar";
+export { SideNav } from "./SideNav";
+export { TopBar, type TopBarProps } from "./TopBar";
+export {
+  CommandPalette,
+  type CommandPaletteProps,
+} from "./CommandPalette";
+export { default as ShellLayout } from "./ShellLayout";
+export { default as FocusLayout } from "./FocusLayout";

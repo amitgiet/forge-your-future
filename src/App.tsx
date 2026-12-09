@@ -11,7 +11,8 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import { StudyProvider } from "@/contexts/StudyContext";
 import { RevisionProvider } from "@/contexts/RevisionContext";
 import { AuthProvider } from "@/contexts/AuthContext";
-import ProtectedRoute from "@/components/ProtectedRoute";
+import ShellLayout from "@/components/layout/ShellLayout";
+import FocusLayout from "@/components/layout/FocusLayout";
 
 import MarketingHome from "./marketing/pages/Home";
 
@@ -178,61 +179,65 @@ const App = () => (
                       <Route path="/app/" element={<Splash />} />
                       <Route path="/app/login" element={<Login />} />
                       <Route path="/app/signup" element={<Signup />} />
-                      <Route path="/app/onboarding" element={<ProtectedRoute><Onboarding /></ProtectedRoute>} />
-                      <Route path="/app/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-                      <Route path="/app/quiz" element={<ProtectedRoute><Quiz /></ProtectedRoute>} />
-                      <Route path="/app/mock-analyzer" element={<ProtectedRoute><MockAnalyzer /></ProtectedRoute>} />
-                      <Route path="/app/ncert-search" element={<ProtectedRoute><NCERTSearch /></ProtectedRoute>} />
-                      <Route path="/app/ncert-reader" element={<ProtectedRoute><NCERTReader /></ProtectedRoute>} />
-                      <Route path="/app/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-                      <Route path="/app/revision" element={<ProtectedRoute><Revision /></ProtectedRoute>} />
-                      <Route path="/app/create-learning-path" element={<ProtectedRoute><CreateLearningPath /></ProtectedRoute>} />
-                      <Route path="/app/learning-path/:pathId" element={<ProtectedRoute><LearningPathFlow /></ProtectedRoute>} />
-                      <Route path="/app/my-learning-paths" element={<ProtectedRoute><MyLearningPaths /></ProtectedRoute>} />
-                      <Route path="/app/start-practice" element={<ProtectedRoute><StartPractice /></ProtectedRoute>} />
-                      <Route path="/app/practice-session/:challengeId" element={<ProtectedRoute><PracticeSession /></ProtectedRoute>} />
-                      <Route path="/app/my-challenges" element={<ProtectedRoute><MyChallenges /></ProtectedRoute>} />
-                      <Route path="/app/social" element={<ProtectedRoute><Social /></ProtectedRoute>} />
-                      <Route path="/app/add-friend" element={<ProtectedRoute><AddFriend /></ProtectedRoute>} />
-                      <Route path="/app/chat/:chatId" element={<ProtectedRoute><ChatPage /></ProtectedRoute>} />
-                      <Route path="/app/quiz-start" element={<ProtectedRoute><QuizStart /></ProtectedRoute>} />
-                      <Route path="/app/quiz/start" element={<ProtectedRoute><QuizStart /></ProtectedRoute>} />
-                      <Route path="/app/quiz-session" element={<ProtectedRoute><QuizSession /></ProtectedRoute>} />
-                      <Route path="/app/quiz-results" element={<ProtectedRoute><QuizResults /></ProtectedRoute>} />
-                      <Route path="/app/revision-dashboard" element={<ProtectedRoute><RevisionDashboard /></ProtectedRoute>} />
-                      <Route path="/app/revision/track" element={<ProtectedRoute><StartPractice /></ProtectedRoute>} />
-                      <Route path="/app/quiz-generator" element={<ProtectedRoute><QuizGenerator /></ProtectedRoute>} />
-                      <Route path="/app/tests" element={<ProtectedRoute><TestSeries /></ProtectedRoute>} />
-                      <Route path="/app/tests/:seriesKey" element={<ProtectedRoute><TestSeries /></ProtectedRoute>} />
-                      <Route path="/app/tests/:seriesKey/:typeKey" element={<ProtectedRoute><TestSeries /></ProtectedRoute>} />
-                      <Route path="/app/tests/pdf-viewer" element={<ProtectedRoute><MockPdfViewer /></ProtectedRoute>} />
-                      <Route path="/app/test/start/:testId" element={<ProtectedRoute><TestStart /></ProtectedRoute>} />
-                      <Route path="/app/test/custom/create" element={<ProtectedRoute><CustomTestCreate /></ProtectedRoute>} />
-                      <Route path="/app/test/custom-session" element={<ProtectedRoute><CustomTestSession /></ProtectedRoute>} />
-                      <Route path="/app/test/session/:attemptId" element={<ProtectedRoute><TestSession /></ProtectedRoute>} />
-                      <Route path="/app/test/report/:attemptId" element={<ProtectedRoute><TestReport /></ProtectedRoute>} />
-                      <Route path="/app/daily-challenge" element={<ProtectedRoute><DailyChallenge /></ProtectedRoute>} />
-                      <Route path="/app/leaderboard" element={<ProtectedRoute><Leaderboard /></ProtectedRoute>} />
-                      <Route path="/app/ai-assistant" element={<ProtectedRoute><AIAssistant /></ProtectedRoute>} />
-                      <Route path="/app/ai-quiz-session" element={<ProtectedRoute><AIQuizSession /></ProtectedRoute>} />
-                      <Route path="/app/pyq-marked-ncert" element={<ProtectedRoute><PYQMarkedNCERT /></ProtectedRoute>} />
-                      <Route path="/app/pyq-marked-ncert/:topicId" element={<ProtectedRoute><PYQTopicViewer /></ProtectedRoute>} />
+                      <Route element={<ShellLayout />}>
+                        <Route path="/app/dashboard" element={<Dashboard />} />
+                        <Route path="/app/quiz" element={<Quiz />} />
+                        <Route path="/app/mock-analyzer" element={<MockAnalyzer />} />
+                        <Route path="/app/ncert-search" element={<NCERTSearch />} />
+                        <Route path="/app/profile" element={<Profile />} />
+                        <Route path="/app/revision" element={<Revision />} />
+                        <Route path="/app/create-learning-path" element={<CreateLearningPath />} />
+                        <Route path="/app/learning-path/:pathId" element={<LearningPathFlow />} />
+                        <Route path="/app/my-learning-paths" element={<MyLearningPaths />} />
+                        <Route path="/app/start-practice" element={<StartPractice />} />
+                        <Route path="/app/practice-session/:challengeId" element={<PracticeSession />} />
+                        <Route path="/app/my-challenges" element={<MyChallenges />} />
+                        <Route path="/app/social" element={<Social />} />
+                        <Route path="/app/add-friend" element={<AddFriend />} />
+                        <Route path="/app/chat/:chatId" element={<ChatPage />} />
+                        <Route path="/app/quiz-start" element={<QuizStart />} />
+                        <Route path="/app/quiz/start" element={<QuizStart />} />
+                        <Route path="/app/quiz-results" element={<QuizResults />} />
+                        <Route path="/app/revision-dashboard" element={<RevisionDashboard />} />
+                        <Route path="/app/revision/track" element={<StartPractice />} />
+                        <Route path="/app/quiz-generator" element={<QuizGenerator />} />
+                        <Route path="/app/tests" element={<TestSeries />} />
+                        <Route path="/app/tests/:seriesKey" element={<TestSeries />} />
+                        <Route path="/app/tests/:seriesKey/:typeKey" element={<TestSeries />} />
+                        <Route path="/app/test/start/:testId" element={<TestStart />} />
+                        <Route path="/app/test/custom/create" element={<CustomTestCreate />} />
+                        <Route path="/app/test/report/:attemptId" element={<TestReport />} />
+                        <Route path="/app/daily-challenge" element={<DailyChallenge />} />
+                        <Route path="/app/leaderboard" element={<Leaderboard />} />
+                        <Route path="/app/ai-assistant" element={<AIAssistant />} />
+                        <Route path="/app/pyq-marked-ncert" element={<PYQMarkedNCERT />} />
+                        <Route path="/app/qbank" element={<LearnHub qbankOnly />} />
+                        <Route path="/app/qbank/:subject?/:chapterSlug?" element={<LearnHub qbankOnly />} />
+                        <Route path="/app/curriculum-quiz-instructions" element={<CurriculumQuizInstructions />} />
+                        <Route path="/app/analytics" element={<Analytics />} />
+                        <Route path="/app/study-plan" element={<StudyPlanner />} />
+                        <Route path="/app/doubts" element={<DoubtForum />} />
+                        <Route path="/app/doubts/:id" element={<DoubtDetail />} />
+                        <Route path="/app/formula-cards" element={<FormulaCards />} />
+                        <Route path="/app/formula-cards/:chapterId" element={<FormulaChapterDetail />} />
+                        <Route path="/app/toppers-essentials/*" element={<ToppersEssentials />} />
+                        <Route path="/app/learn" element={<LearnHub />} />
+                        <Route path="/app/learn/:subject?/:chapterSlug?/:tab?" element={<LearnHub />} />
+                      </Route>
+                      <Route element={<FocusLayout />}>
+                        <Route path="/app/onboarding" element={<Onboarding />} />
+                        <Route path="/app/ncert-reader" element={<NCERTReader />} />
+                        <Route path="/app/quiz-session" element={<QuizSession />} />
+                        <Route path="/app/tests/pdf-viewer" element={<MockPdfViewer />} />
+                        <Route path="/app/test/custom-session" element={<CustomTestSession />} />
+                        <Route path="/app/test/session/:attemptId" element={<TestSession />} />
+                        <Route path="/app/ai-quiz-session" element={<AIQuizSession />} />
+                        <Route path="/app/pyq-marked-ncert/:topicId" element={<PYQTopicViewer />} />
+                        <Route path="/app/formula-cards/flashcard-viewer" element={<FlashcardViewer />} />
+                        <Route path="/app/flashcards/viewer" element={<FlashcardViewer />} />
+                        <Route path="/app/formula-cards/viewer" element={<FormulaCardViewer />} />
+                      </Route>
                       <Route path="/app/curriculum-browser" element={<Navigate to="/app/qbank" replace />} />
-                      <Route path="/app/qbank" element={<ProtectedRoute><LearnHub qbankOnly /></ProtectedRoute>} />
-                      <Route path="/app/qbank/:subject?/:chapterSlug?" element={<ProtectedRoute><LearnHub qbankOnly /></ProtectedRoute>} />
-                      <Route path="/app/curriculum-quiz-instructions" element={<ProtectedRoute><CurriculumQuizInstructions /></ProtectedRoute>} />
-                      <Route path="/app/analytics" element={<ProtectedRoute><Analytics /></ProtectedRoute>} />
-                      <Route path="/app/study-plan" element={<ProtectedRoute><StudyPlanner /></ProtectedRoute>} />
-                      <Route path="/app/doubts" element={<ProtectedRoute><DoubtForum /></ProtectedRoute>} />
-                      <Route path="/app/doubts/:id" element={<ProtectedRoute><DoubtDetail /></ProtectedRoute>} />
-                      <Route path="/app/formula-cards" element={<ProtectedRoute><FormulaCards /></ProtectedRoute>} />
-                      <Route path="/app/formula-cards/flashcard-viewer" element={<ProtectedRoute><FlashcardViewer /></ProtectedRoute>} />
-                      <Route path="/app/flashcards/viewer" element={<ProtectedRoute><FlashcardViewer /></ProtectedRoute>} />
-                      <Route path="/app/formula-cards/viewer" element={<ProtectedRoute><FormulaCardViewer /></ProtectedRoute>} />
-                      <Route path="/app/formula-cards/:chapterId" element={<ProtectedRoute><FormulaChapterDetail /></ProtectedRoute>} />
-                      <Route path="/app/toppers-essentials/*" element={<ProtectedRoute><ToppersEssentials /></ProtectedRoute>} />
-                      <Route path="/app/learn" element={<ProtectedRoute><LearnHub /></ProtectedRoute>} />
-                      <Route path="/app/learn/:subject?/:chapterSlug?/:tab?" element={<ProtectedRoute><LearnHub /></ProtectedRoute>} />
                       <Route path="*" element={<LegacyAppRedirect />} />
                     </Routes>
                   </Suspense>
