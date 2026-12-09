@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Seo from "../components/Seo";
+import HeroPhoneFan from "../components/neetforge/HeroPhoneFan";
 
 const homeSchema = {
   "@context": "https://schema.org",
@@ -254,6 +255,33 @@ export default function Home() {
         .swap-progress-paused {
           animation-play-state: paused !important;
         }
+        .hero-fan-stage {
+          position: relative;
+          height: 440px;
+          margin-top: 32px;
+          overflow: hidden;
+          background: linear-gradient(to bottom, transparent 0 56%, #0F172A 56% 100%);
+        }
+        .hero-fan-phone {
+          position: absolute;
+          left: 50%;
+          top: 0;
+          width: 296px;
+          height: 620px;
+        }
+        .hero-fan-center { transform-origin: 50% 0; transform: translateX(-50%) scale(.64); z-index: 3; }
+        .hero-fan-left { transform-origin: 50% 100%; transform: translateX(calc(-50% - 150px)) translateY(-196px) rotate(-9deg) scale(.56); z-index: 1; }
+        .hero-fan-right { transform-origin: 50% 100%; transform: translateX(calc(-50% + 150px)) translateY(-196px) rotate(9deg) scale(.56); z-index: 1; }
+        @media (min-width: 640px) {
+          .hero-fan-stage {
+            height: 700px;
+            margin-top: 56px;
+            background: linear-gradient(to bottom, transparent 0 54%, #0F172A 54% 100%);
+          }
+          .hero-fan-center { transform: translateX(-50%) translateY(24px); }
+          .hero-fan-left { transform: translateX(calc(-50% - 262px)) translateY(68px) rotate(-9deg) scale(.86); }
+          .hero-fan-right { transform: translateX(calc(-50% + 262px)) translateY(68px) rotate(9deg) scale(.86); }
+        }
       `}</style>
 
       <div className="bg-white text-slate-900 font-sans antialiased selection:bg-[#2563EB] selection:text-white overflow-x-clip">
@@ -338,7 +366,7 @@ export default function Home() {
         </header>
 
         {/* 2. HERO SECTION */}
-        <section className="hero-surface pt-12 sm:pt-20 pb-14 sm:pb-20">
+        <section className="hero-surface pt-12 sm:pt-20">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-bold text-[#1E3A8A]">
               <span className="relative flex h-2 w-2">
@@ -356,40 +384,43 @@ export default function Home() {
               One unified app for 38K+ PCB Q-Bank, 344+ NTA Tests, Bilingual EN/HI Flashcards, Toppers&rsquo; Essentials, and NeuronZ Spaced Repetition.
             </p>
 
-            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <div className="mt-6 sm:mt-8 flex items-center justify-center gap-2 sm:gap-3">
               <Link
                 to="/app/signup"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-[#2563EB] hover:bg-[#1E3A8A] text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/25 transition text-center"
+                className="flex-1 sm:flex-none px-4 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#2563EB] hover:bg-[#1E3A8A] text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/25 transition text-center"
               >
-                Start Practicing Free &rarr;
+                <span className="sm:hidden">Start free</span>
+                <span className="hidden sm:inline">Start Practicing Free</span> &rarr;
               </Link>
               <a
                 href="#live-app"
-                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#0F172A] font-bold text-sm sm:text-base shadow-sm transition text-center"
+                className="flex-1 sm:flex-none px-4 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#0F172A] font-bold text-sm sm:text-base shadow-sm transition text-center"
               >
-                Preview 8 Real Screens &darr;
+                <span className="sm:hidden">See the app</span>
+                <span className="hidden sm:inline">Preview 8 Real Screens</span> &darr;
               </a>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900">
+            <div className="mt-5 sm:mt-8 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5">
+              <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] sm:text-xs font-semibold text-emerald-900">
                 <svg className="w-3.5 h-3.5 text-[#059669]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.2"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
                 PCB + Botany/Zoology
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-900">
+              <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] sm:text-xs font-semibold text-amber-900">
                 <svg className="w-3.5 h-3.5 text-[#D97706]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.2"><path strokeLinecap="round" strokeLinejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" /></svg>
                 EN &amp; Hindi Bilingual
               </span>
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100/90 border border-slate-200 text-xs font-semibold text-slate-700">
+              <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-slate-100/90 border border-slate-200 text-[11px] sm:text-xs font-semibold text-slate-700">
                 <svg className="w-3.5 h-3.5 text-[#2563EB]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.2"><rect x="5" y="2" width="14" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg>
                 Android, iOS &amp; Web
               </span>
             </div>
           </div>
+          <HeroPhoneFan />
         </section>
 
         {/* 3. FULL-BLEED DARK NAVY TRUST STRIP */}
-        <section className="bg-[#0F172A] border-y border-slate-800 py-7">
+        <section className="bg-[#0F172A] border-b border-slate-800 py-7">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-6 lg:gap-y-0 lg:divide-x lg:divide-slate-800 text-center">
               <div className="px-2">
