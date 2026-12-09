@@ -198,7 +198,7 @@ export const DiagramLightboxViewer: React.FC<DiagramLightboxViewerProps> = ({
 
             {/* Interactive Canvas */}
             <div
-              className={`flex-1 overflow-hidden flex items-center justify-center p-4 relative ${
+              className={`flex-1 overflow-hidden flex items-center justify-center p-4 md:min-h-0 md:p-3 relative ${
                 scale > 1.0 ? (isDragging ? 'cursor-grabbing' : 'cursor-grab') : 'cursor-zoom-in'
               }`}
               onWheel={handleWheel}
@@ -211,13 +211,13 @@ export const DiagramLightboxViewer: React.FC<DiagramLightboxViewerProps> = ({
                   transform: `translate(${position.x}px, ${position.y}px) scale(${scale})`,
                   transition: isDragging ? 'none' : 'transform 0.12s ease-out',
                 }}
-                className="max-w-full max-h-full flex items-center justify-center"
+                className="max-w-full max-h-full md:max-w-[90vw] md:max-h-[90vh] flex items-center justify-center"
               >
                 <img
                   src={imageUrl}
                   alt={title}
                   draggable={false}
-                  className="max-w-[90vw] max-h-[75vh] object-contain pointer-events-none"
+                  className="max-w-[90vw] max-h-[75vh] md:max-w-[90vw] md:max-h-[calc(100dvh-7.5rem)] object-contain pointer-events-none"
                 />
               </div>
             </div>

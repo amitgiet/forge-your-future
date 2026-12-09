@@ -4,6 +4,7 @@ import { Brain, ArrowRight, Lock, Zap, Trophy } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAppSelector, useAppDispatch } from '@/store/hooks';
 import { loadDueQuestions, getMasteryProgress } from '@/store/slices/neuronzSlice';
+import { cn } from '@/lib/utils';
 
 const LEVEL_CONFIG = [
   { level: 1, name: 'Temporary Memory', description: 'After 24 hrs', emoji: '🧠', accent: 'bg-blue-500' },
@@ -15,7 +16,15 @@ const LEVEL_CONFIG = [
   { level: 7, name: 'Mastered', description: 'After 30 days', emoji: '👑', accent: 'bg-amber-500', locked: true },
 ];
 
-const NeuronzDashboard: React.FC = () => {
+interface NeuronzDashboardProps {
+  splitLayout?: boolean;
+  hasDueCard?: boolean;
+}
+
+const NeuronzDashboard: React.FC<NeuronzDashboardProps> = ({
+  splitLayout = false,
+  hasDueCard = false,
+}) => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { dueQuestions, isLoading } = useAppSelector((state) => state.neuronz);
@@ -27,7 +36,7 @@ const NeuronzDashboard: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center p-12">
+      <div className={cn('flex items-center justify-center p-12', splitLayout && 'lg:col-span-12 lg:col-start-1 lg:row-start-1')}>
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
       </div>
     );
@@ -43,12 +52,19 @@ const NeuronzDashboard: React.FC = () => {
   const progressPercent = totalTarget > 0 ? Math.min(100, (totalCompleted / totalTarget) * 100) : 0;
 
   return (
-    <div className="space-y-5">
+    <div className={cn('space-y-5', splitLayout ? 'lg:contents' : 'lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0')}>
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="flex items-center gap-3"
+        className={cn(
+          'flex items-center gap-3',
+          splitLayout
+            ? hasDueCard
+              ? 'lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-center'
+              : 'lg:col-span-12 lg:col-start-1 lg:row-start-1'
+            : 'lg:col-span-2'
+        )}
       >
         <div className="w-11 h-11 rounded-2xl bg-primary flex items-center justify-center shadow-md">
           <Brain className="w-6 h-6 text-primary-foreground" />
@@ -64,7 +80,14 @@ const NeuronzDashboard: React.FC = () => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="bg-primary/5 border border-primary/15 rounded-xl px-4 py-3"
+        className={cn(
+          'bg-primary/5 border border-primary/15 rounded-xl px-4 py-3',
+          splitLayout
+            ? hasDueCard
+              ? 'lg:col-span-7 lg:col-start-6 lg:row-start-2 lg:self-center'
+              : 'lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-stretch lg:flex lg:items-center'
+            : 'lg:self-stretch lg:flex lg:items-center'
+        )}
       >
         <p className="text-xs text-foreground/70 leading-relaxed">
           <Zap className="w-3.5 h-3.5 inline-block mr-1 text-primary" />
@@ -77,7 +100,14 @@ const NeuronzDashboard: React.FC = () => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.15 }}
-        className="bg-card rounded-2xl border border-border p-4 shadow-sm"
+        className={cn(
+          'bg-card rounded-2xl border border-border p-4 shadow-sm',
+          splitLayout
+            ? hasDueCard
+              ? 'lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:self-stretch'
+              : 'lg:col-span-6 lg:col-start-7 lg:row-start-2 lg:self-stretch'
+            : 'lg:self-stretch'
+        )}
       >
         <div className="flex justify-between items-center mb-3">
           <div className="flex items-center gap-2">
@@ -102,7 +132,14 @@ const NeuronzDashboard: React.FC = () => {
       </motion.div>
 
       {/* Level Cards */}
-      <div className="space-y-3">
+      <div
+        className={cn(
+          'space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-3',
+          splitLayout
+            ? 'lg:col-span-12 lg:col-start-1 lg:row-start-3 lg:grid-cols-3'
+            : 'lg:col-span-2 lg:grid-cols-3'
+        )}
+      >
         {LEVEL_CONFIG.map((conf, idx) => {
           const levelKey = `L${conf.level}`;
           const dueAtLevel = dueQuestions?.byLevel?.[levelKey as keyof NonNullable<typeof dueQuestions>['byLevel']]?.length || 0;
@@ -116,7 +153,7 @@ const NeuronzDashboard: React.FC = () => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: idx * 0.06 }}
               onClick={() => handleLevelClick(conf.level, dueAtLevel)}
-              className={`bg-card rounded-xl border border-border p-4 flex items-center gap-3.5 transition-all shadow-sm ${
+              className={`bg-card rounded-xl border border-border p-4 flex items-center gap-3.5 transition-all shadow-sm md:h-full ${
                 isClickable
                   ? 'cursor-pointer hover:border-primary/40 hover:shadow-md active:scale-[0.98]'
                   : 'opacity-60 cursor-default'
@@ -129,8 +166,8 @@ const NeuronzDashboard: React.FC = () => {
 
               {/* Info */}
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <h3 className="text-sm font-semibold text-foreground leading-snug line-clamp-2">
+                <div className="flex items-center gap-2 md:min-w-0">
+                  <h3 className="text-sm font-semibold text-foreground leading-snug line-clamp-2 md:min-w-0">
                     L{conf.level} · {conf.name}
                   </h3>
                   {conf.locked && <Lock className="w-3.5 h-3.5 text-muted-foreground flex-shrink-0" />}

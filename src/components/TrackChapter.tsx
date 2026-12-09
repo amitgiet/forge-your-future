@@ -89,7 +89,7 @@ const TrackChapter: React.FC<TrackChapterProps> = ({ isOpen, onClose }) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center"
+        className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center md:p-6"
         onClick={onClose}
       >
         <motion.div
@@ -97,7 +97,7 @@ const TrackChapter: React.FC<TrackChapterProps> = ({ isOpen, onClose }) => {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           onClick={(e) => e.stopPropagation()}
-          className="bg-background rounded-t-2xl sm:rounded-2xl w-full sm:max-w-lg max-h-[85vh] overflow-hidden shadow-xl"
+          className="bg-background rounded-t-2xl sm:rounded-2xl w-full sm:max-w-lg md:max-w-3xl max-h-[85vh] overflow-hidden shadow-xl"
         >
           {/* Header */}
           <div className="sticky top-0 bg-card border-b border-border px-4 py-3.5 flex items-center justify-between z-10">
@@ -124,7 +124,7 @@ const TrackChapter: React.FC<TrackChapterProps> = ({ isOpen, onClose }) => {
             )}
 
             {/* Subject Pills */}
-            <div className="flex gap-2 overflow-x-auto pb-1">
+            <div className="flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:overflow-visible">
               {SUBJECTS.map((subject) => (
                 <button
                   key={subject}
@@ -163,7 +163,7 @@ const TrackChapter: React.FC<TrackChapterProps> = ({ isOpen, onClose }) => {
                 <p className="text-sm">No chapters found</p>
               </div>
             ) : (
-              <div className="space-y-2">
+              <div className="space-y-2 md:space-y-0 md:grid md:grid-cols-2 md:gap-2.5">
                 {filteredChapters.map((chapter) => (
                   <motion.div
                     key={chapter._id}

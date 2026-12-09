@@ -158,16 +158,16 @@ export default function FormulaCards() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background text-foreground pb-24 overflow-x-hidden">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background text-foreground pb-24 overflow-x-hidden md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
       {/* ── Royal Blue Hero Header ── */}
       <header className="sticky top-0 z-30 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm">
-        <div className="max-w-5xl mx-auto px-4 pt-3.5 pb-3.5">
+        <div className="max-w-5xl mx-auto px-4 pt-3.5 pb-3.5 md:max-w-[var(--content-wide)] md:px-6 lg:px-8">
           {/* Top Title Row */}
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
               <button
                 onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/app/dashboard'))}
-                className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 hover:bg-white/25 text-white flex items-center justify-center transition-colors shrink-0"
+                className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 hover:bg-white/25 text-white flex items-center justify-center transition-colors shrink-0 md:hidden"
                 title="Back"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -194,7 +194,7 @@ export default function FormulaCards() {
           </div>
 
           {/* ── 2-Tab Segmented Switcher ── */}
-          <div className="grid grid-cols-2 p-1 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 mb-3">
+          <div className="grid grid-cols-2 p-1 rounded-xl bg-white/15 backdrop-blur-sm border border-white/20 mb-3 md:max-w-md">
             <button
               type="button"
               onClick={() => switchTab('formulas')}
@@ -233,7 +233,7 @@ export default function FormulaCards() {
       </header>
 
       {/* ── Main Content Area ── */}
-      <main className="max-w-5xl mx-auto px-4 pt-4 space-y-6">
+      <main className="max-w-5xl mx-auto px-4 pt-4 space-y-6 md:max-w-[var(--content-wide)] md:px-6 lg:px-8">
         {/* ── Spaced Repetition Due Today Hero Card ── */}
         {(() => {
           const activeDueCount =
@@ -244,7 +244,7 @@ export default function FormulaCards() {
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="p-4 sm:p-5 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/15 via-emerald-500/10 to-transparent flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm"
+              className="p-4 sm:p-5 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/15 via-emerald-500/10 to-transparent flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm md:flex md:flex-row md:items-center md:justify-between"
             >
               <div>
                 <div className="flex items-center gap-2 mb-1">
@@ -269,7 +269,7 @@ export default function FormulaCards() {
                     : '/app/formula-cards/flashcard-viewer?mode=due'
                 )
               }
-              className={`py-2.5 px-5 rounded-xl font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-2 shadow-md transition-all shrink-0 ${
+              className={`py-2.5 px-5 rounded-xl font-bold text-xs sm:text-sm text-white flex items-center justify-center gap-2 shadow-md transition-all shrink-0 md:w-auto ${
                 activeTab === 'formulas'
                   ? 'bg-blue-600 hover:bg-blue-700 shadow-blue-900/30'
                   : 'bg-emerald-600 hover:bg-emerald-700 shadow-emerald-900/30'
@@ -325,7 +325,7 @@ export default function FormulaCards() {
                 </div>
 
                 {/* Chapters Carousel / Row */}
-                <div className="flex gap-3 overflow-x-auto pb-3 -mx-4 px-4 scrollbar-hide">
+                <div className="flex gap-3 overflow-x-auto pb-3 -mx-4 px-4 scrollbar-hide md:grid md:grid-cols-3 md:gap-4 md:overflow-visible md:mx-0 md:px-0 md:pb-0 lg:grid-cols-4 xl:grid-cols-5">
                   {subject.chapters?.map((chapter: any) => {
                     const localResume = getStoredResumeIndex(
                       activeTab === 'formulas' ? 'formula' : 'flashcard',
@@ -351,7 +351,7 @@ export default function FormulaCards() {
                             ? openFormulaChapter(subject.title, chapter)
                             : openFlashcardChapter(subject.title, chapter)
                         }
-                        className="w-[170px] sm:w-[190px] h-[150px] sm:h-[160px] shrink-0 rounded-2xl p-4 flex flex-col justify-between text-left relative overflow-hidden transition-shadow hover:shadow-lg focus:outline-none"
+                        className="w-[170px] sm:w-[190px] h-[150px] sm:h-[160px] shrink-0 rounded-2xl p-4 flex flex-col justify-between text-left relative overflow-hidden transition-shadow hover:shadow-lg focus:outline-none md:w-auto md:shrink md:focus-visible:ring-2 md:focus-visible:ring-ring"
                         style={{
                           backgroundColor:
                             chapter.color ||

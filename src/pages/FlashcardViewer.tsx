@@ -18,12 +18,14 @@ import { toast } from 'sonner';
 import { WebFlipCard3D, type FlashcardItem } from '@/components/flashcards/WebFlipCard3D';
 import { DiagramLightboxModal } from '@/components/flashcards/DiagramLightboxModal';
 import { useDeckResume } from '@/hooks/useDeckResume';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 import apiService from '@/lib/apiService';
 
 export default function FlashcardViewer() {
   const navigate = useNavigate();
   const location = useLocation();
   const [searchParams] = useSearchParams();
+  const breakpoint = useBreakpoint();
 
   const chapterTitle =
     searchParams.get('chapterTitle') ||
@@ -174,9 +176,14 @@ export default function FlashcardViewer() {
 
   // Keyboard navigation shortcuts
   useEffect(() => {
+    if (breakpoint === 'mobile' || isCompleted || lightboxImage) return;
+
     const handleKeyDown = (e: KeyboardEvent) => {
       // Ignore if user is typing in an input
-      if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return;
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
@@ -205,7 +212,7 @@ export default function FlashcardViewer() {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleFlip, handleRate, currentIndex, cards.length]);
+  }, [breakpoint, isCompleted, lightboxImage, handleFlip, handleRate, currentIndex, cards.length]);
 
   const handleRestartDeck = () => {
     setCurrentIndex(0);
@@ -219,14 +226,14 @@ export default function FlashcardViewer() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col justify-between selection:bg-emerald-500/30">
+    <div className="min-h-screen bg-background text-foreground flex flex-col justify-between selection:bg-emerald-500/30 md:min-h-dvh md:justify-start">
       {/* ── Top Header ── */}
-      <header className="sticky top-0 z-40 bg-card/90 backdrop-blur-md border-b border-border px-4 py-3">
-        <div className="max-w-4xl mx-auto flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-card/90 backdrop-blur-md border-b border-border px-4 py-3 md:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto flex items-center justify-between gap-4 md:max-w-3xl lg:max-w-4xl">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => (window.history.length > 1 ? navigate(-1) : handleBackToHub())}
-              className="p-2 rounded-xl bg-muted/70 hover:bg-muted text-foreground transition-colors shrink-0"
+              className="p-2 rounded-xl bg-muted/70 hover:bg-muted text-foreground transition-colors shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
               title="Go back"
             >
               <ChevronLeft className="w-5 h-5" />
@@ -292,7 +299,8 @@ export default function FlashcardViewer() {
       </header>
 
       {/* ── Main Stage ── */}
-      <main className="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 max-w-4xl w-full mx-auto">
+      <div className="contents md:flex-1 md:flex md:flex-col md:items-center md:justify-center md:w-full">
+      <main className="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 max-w-4xl w-full mx-auto md:flex-none md:max-w-3xl lg:max-w-4xl">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
             <Loader2 className="w-10 h-10 text-emerald-500 animate-spin mb-4" />
@@ -378,7 +386,7 @@ export default function FlashcardViewer() {
           </div>
         ) : (
           /* ── Active Card Stage ── */
-          <div className="w-full flex flex-col items-center">
+          <div className="w-full flex flex-col items-center md:max-w-3xl md:min-h-[420px] md:justify-center">
             <WebFlipCard3D
               card={currentCard}
               isFlipped={isFlipped}
@@ -415,19 +423,19 @@ export default function FlashcardViewer() {
 
       {/* ── Ergonomic 3-Tier SM-2 Rating Bar ── */}
       {currentCard && !loading && !isCompleted && (
-        <footer className="sticky bottom-0 z-40 bg-card/95 backdrop-blur-md border-t border-border p-4 shadow-2xl">
+        <footer className="sticky bottom-0 z-40 bg-card/95 backdrop-blur-md border-t border-border p-4 shadow-2xl md:static md:z-auto md:bg-transparent md:backdrop-blur-none md:border-t-0 md:shadow-none md:pt-0 md:pb-4 md:px-6 md:w-full md:max-w-2xl md:mx-auto">
           {!isFlipped ? (
             <div className="max-w-2xl mx-auto">
               <button
                 onClick={handleFlip}
-                className="w-full py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold text-sm sm:text-base active:scale-[0.99] transition-all shadow-sm"
+                className="w-full py-3.5 rounded-2xl bg-primary text-primary-foreground font-bold text-sm sm:text-base active:scale-[0.99] transition-all shadow-sm md:w-auto md:min-w-[240px] md:mx-auto md:block md:px-8"
                 title="Reveal the answer (Hotkey: Space)"
               >
                 Show answer
               </button>
             </div>
           ) : (
-          <div className="max-w-2xl mx-auto flex items-center justify-between gap-3 sm:gap-4">
+          <div className="max-w-2xl mx-auto flex items-center justify-between gap-3 sm:gap-4 md:max-w-md md:mx-auto">
             {/* Button 1: Again (Quality 1) */}
             <button
               onClick={() => handleRate(1)}
@@ -485,6 +493,17 @@ export default function FlashcardViewer() {
           )}
         </footer>
       )}
+
+      {currentCard && !loading && !isCompleted && (
+        <div className="hidden lg:[@media(hover:hover)]:flex items-center justify-center gap-4 pb-4 text-xs text-muted-foreground">
+          <span><kbd className="px-1.5 py-0.5 rounded bg-muted font-mono border border-border">Space</kbd> Flip</span>
+          <span><kbd className="px-1.5 py-0.5 rounded bg-muted font-mono border border-border">1</kbd> Again</span>
+          <span><kbd className="px-1.5 py-0.5 rounded bg-muted font-mono border border-border">2</kbd> Hard</span>
+          <span><kbd className="px-1.5 py-0.5 rounded bg-muted font-mono border border-border">3</kbd> Got It</span>
+          <span><kbd className="px-1.5 py-0.5 rounded bg-muted font-mono border border-border">←</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-muted font-mono border border-border">→</kbd> Navigate</span>
+        </div>
+      )}
+      </div>
 
       {/* ── Interactive Lightbox Modal ── */}
       {lightboxImage && (

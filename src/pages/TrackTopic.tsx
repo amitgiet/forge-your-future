@@ -63,7 +63,7 @@ const TrackTopic = () => {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4 md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="text-center">
           <div className="w-20 h-20 rounded-full bg-green-500/10 flex items-center justify-center mx-auto mb-4">
             <CheckCircle className="w-10 h-10 text-green-500" />
@@ -76,12 +76,12 @@ const TrackTopic = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-28">
+    <div className="min-h-screen bg-background pb-28 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
       <div className="nf-safe-area">
         {/* Header */}
-        <div className="sticky top-0 z-20 bg-card/95 backdrop-blur-sm border-b border-border px-4 py-3">
-          <div className="flex items-center gap-3 max-w-lg mx-auto">
-            <button onClick={() => navigate(-1)} className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center">
+        <div className="sticky top-0 z-20 bg-card/95 backdrop-blur-sm border-b border-border px-4 py-3 md:px-6 lg:px-8">
+          <div className="flex items-center gap-3 max-w-lg mx-auto md:max-w-[var(--content-default)]">
+            <button onClick={() => navigate(-1)} className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
               <ArrowLeft className="w-4 h-4 text-foreground" />
             </button>
             <div>
@@ -91,7 +91,7 @@ const TrackTopic = () => {
           </div>
         </div>
 
-        <div className="p-4 max-w-lg mx-auto space-y-4">
+        <div className="p-4 max-w-lg mx-auto space-y-4 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
           {loadingChapters ? (
             <div className="flex items-center justify-center py-16">
               <Loader2 className="w-7 h-7 text-primary animate-spin" />
@@ -101,13 +101,13 @@ const TrackTopic = () => {
               {/* Subject Pills */}
               <div className="bg-card rounded-2xl border border-border p-4 shadow-sm">
                 <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3 block">Select Subject</label>
-                <div className="flex gap-2">
+                <div className="flex gap-2 md:max-w-md">
                   {SUBJECTS.map((s) => (
                     <button
                       key={s.id}
                       type="button"
                       onClick={() => { setSelectedSubject(s.id); setSelectedChapter(null); }}
-                      className={`flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                      className={`flex-1 py-2.5 rounded-xl text-sm font-semibold transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                         selectedSubject === s.id
                           ? 'bg-primary text-primary-foreground shadow-sm'
                           : 'bg-muted text-muted-foreground'
@@ -126,17 +126,17 @@ const TrackTopic = () => {
                     <div className="p-4 border-b border-border">
                       <label className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Choose Chapter</label>
                     </div>
-                    <div className="max-h-64 overflow-y-auto divide-y divide-border">
+                    <div className="max-h-64 md:max-h-96 overflow-y-auto divide-y divide-border md:divide-y-0 md:grid md:grid-cols-2 md:gap-2.5 md:p-3">
                       {filteredChapters.length > 0 ? (
                         filteredChapters.map((chapter: any) => (
                           <button
                             key={chapter._id}
                             type="button"
                             onClick={() => setSelectedChapter(chapter)}
-                            className={`w-full text-left px-4 py-3 transition-all ${
+                            className={`w-full text-left px-4 py-3 transition-all md:rounded-xl md:border md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                               selectedChapter?._id === chapter._id
-                                ? 'bg-primary/5 border-l-2 border-l-primary'
-                                : 'hover:bg-muted/50'
+                                ? 'bg-primary/5 border-l-2 border-l-primary md:border-primary'
+                                : 'hover:bg-muted/50 md:border-border'
                             }`}
                           >
                             <p className="text-sm font-medium text-foreground">{chapter.name?.en}</p>
@@ -146,7 +146,7 @@ const TrackTopic = () => {
                           </button>
                         ))
                       ) : (
-                        <div className="py-10 text-center text-muted-foreground text-sm">
+                        <div className="py-10 text-center text-muted-foreground text-sm md:col-span-2">
                           No chapters found
                         </div>
                       )}
@@ -177,7 +177,7 @@ const TrackTopic = () => {
                 type="submit"
                 disabled={loading || !selectedChapter}
                 whileTap={{ scale: 0.98 }}
-                className="w-full py-3.5 bg-primary text-primary-foreground rounded-xl text-sm font-semibold shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-primary text-primary-foreground rounded-xl text-sm font-semibold shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 md:max-w-md md:mx-auto"
               >
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />}
                 {loading ? 'Tracking...' : 'Track Chapter'}

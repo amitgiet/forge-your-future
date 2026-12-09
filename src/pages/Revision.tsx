@@ -219,15 +219,17 @@ const Revision = () => {
   };
 
   if (!isLevelMode) {
+    const hasDueCard = Boolean(subjectFilter !== 'all' && dueQuestions);
+
     return (
-      <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-28">
+      <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-28 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <div className="sticky top-0 z-20 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm">
-          <div className="max-w-lg mx-auto px-4 pt-3.5 pb-3.5 space-y-3">
+          <div className="max-w-lg mx-auto px-4 pt-3.5 pb-3.5 space-y-3 md:max-w-[var(--content-wide)] md:px-6 lg:px-8">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/app/dashboard'))}
-                className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
+                className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0 md:hidden"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
@@ -250,9 +252,9 @@ const Revision = () => {
           </div>
         </div>
 
-        <div className="p-4 max-w-lg mx-auto space-y-4">
-          {subjectFilter !== 'all' && dueQuestions && (
-            <div className="bg-white dark:bg-card rounded-[16px] border border-[#E2E8F0] dark:border-border p-3.5 shadow-sm">
+        <div className="p-4 max-w-lg mx-auto space-y-4 md:max-w-[var(--content-wide)] md:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-5 lg:space-y-0 lg:items-start">
+          {hasDueCard && (
+            <div className="bg-white dark:bg-card rounded-[16px] border border-[#E2E8F0] dark:border-border p-3.5 shadow-sm lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-stretch lg:p-4">
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-xs font-semibold text-foreground">
                   {SUBJECT_META[subjectFilter].label} Due Now
@@ -268,7 +270,7 @@ const Revision = () => {
                       key={entry.level}
                       type="button"
                       onClick={() => navigate(`/app/revision?level=${entry.level}&subject=${subjectFilter}`)}
-                      className="px-3 py-1 rounded-full border border-border bg-muted/50 hover:border-primary/40 text-xs font-semibold text-foreground transition-colors"
+                      className="px-3 py-1 rounded-full border border-border bg-muted/50 hover:border-primary/40 text-xs font-semibold text-foreground transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                     >
                       L{entry.level} · {entry.count}
                     </button>
@@ -281,7 +283,7 @@ const Revision = () => {
               )}
             </div>
           )}
-          <NeuronzDashboard />
+          <NeuronzDashboard splitLayout hasDueCard={hasDueCard} />
         </div>
         <BottomNav />
       </div>
@@ -290,7 +292,7 @@ const Revision = () => {
 
   if (isLoading || sessionMode === null || (isLevelLoading && dueCount > 0 && normalizedQuestions.length === 0)) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
       </div>
     );
@@ -298,8 +300,8 @@ const Revision = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-background">
-        <div className="nf-safe-area p-4 max-w-lg mx-auto">
+      <div className="min-h-screen bg-background md:min-h-[calc(100dvh-var(--shell-topbar))]">
+        <div className="nf-safe-area p-4 max-w-lg mx-auto md:max-w-[var(--content-default)] md:px-6 lg:px-8">
           <button onClick={() => navigate('/app/revision')} className="inline-flex items-center gap-2 text-sm text-muted-foreground mb-4">
             <ArrowLeft className="w-4 h-4" /> Back
           </button>
@@ -311,8 +313,8 @@ const Revision = () => {
 
   if (quizQuestions.length === 0) {
     return (
-      <div className="min-h-screen bg-background">
-        <div className="nf-safe-area p-4 max-w-lg mx-auto">
+      <div className="min-h-screen bg-background md:min-h-[calc(100dvh-var(--shell-topbar))]">
+        <div className="nf-safe-area p-4 max-w-lg mx-auto md:max-w-[var(--content-default)] md:px-6 lg:px-8">
           <button onClick={() => navigate('/app/revision')} className="inline-flex items-center gap-2 text-sm text-muted-foreground mb-4">
             <ArrowLeft className="w-4 h-4" /> Back
           </button>
@@ -330,8 +332,8 @@ const Revision = () => {
 
   if (!quizStarted) {
     return (
-      <div className="min-h-screen bg-background pb-24">
-        <div className="nf-safe-area p-4 max-w-2xl mx-auto">
+      <div className="min-h-screen bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+        <div className="nf-safe-area p-4 max-w-2xl mx-auto md:max-w-[var(--content-default)] md:px-6 lg:px-8">
           <button onClick={() => navigate('/app/revision')} className="inline-flex items-center gap-2 text-sm text-muted-foreground mb-4">
             <ArrowLeft className="w-4 h-4" /> Back
           </button>
@@ -397,7 +399,7 @@ const Revision = () => {
 
             <button
               onClick={() => setQuizStarted(true)}
-              className="w-full py-4 bg-gradient-to-r from-primary to-accent rounded-xl text-white font-bold text-lg shadow-sm"
+              className="w-full py-4 bg-gradient-to-r from-primary to-accent rounded-xl text-white font-bold text-lg shadow-sm md:max-w-md md:mx-auto md:block"
             >
               {batchLimit ? `Start First ${Math.min(batchLimit, sessionQuestionCount || dueCount)}` : `Start All ${sessionQuestionCount || dueCount}`}
             </button>

@@ -44,6 +44,14 @@ export const DiagramLightboxModal: React.FC<DiagramLightboxModalProps> = ({
   const zoomOut = () => setScale((s) => Math.max(s - 0.5, 0.75));
   const resetZoom = () => setScale(1);
 
+  const handleWheel = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
+    if (e.deltaY < 0) {
+      setScale((s) => Math.min(Number((s + 0.25).toFixed(2)), 4));
+    } else if (e.deltaY > 0) {
+      setScale((s) => Math.max(Number((s - 0.25).toFixed(2)), 0.75));
+    }
+  }, []);
+
   const toggleLayer = useCallback(() => {
     if (!overlayUrl) return;
     setShowOverlay((prev) => {
@@ -57,14 +65,14 @@ export const DiagramLightboxModal: React.FC<DiagramLightboxModalProps> = ({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 select-none">
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 select-none md:p-6">
         {/* Top bar */}
         <div className="absolute top-0 inset-x-0 h-16 px-6 flex items-center justify-between z-20 bg-gradient-to-b from-black/80 to-transparent">
           <div className="flex items-center gap-3">
             <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               NCERT Diagram
             </span>
-            <h3 className="text-white font-medium text-sm sm:text-base max-w-md truncate">
+            <h3 className="text-white font-medium text-sm sm:text-base max-w-md truncate md:max-w-2xl">
               {title}
             </h3>
           </div>
@@ -96,7 +104,10 @@ export const DiagramLightboxModal: React.FC<DiagramLightboxModalProps> = ({
         </div>
 
         {/* Center Image Container */}
-        <div className="relative w-full h-[78vh] flex items-center justify-center overflow-hidden">
+        <div
+          onWheel={handleWheel}
+          className="relative w-full h-[78vh] md:h-[90vh] md:max-w-[90vw] md:max-h-[90vh] flex items-center justify-center overflow-hidden"
+        >
           <motion.img
             key={activeUrl}
             src={activeUrl}

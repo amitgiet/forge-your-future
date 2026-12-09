@@ -102,48 +102,50 @@ const FormulaChapterDetail: React.FC = () => {
   });
 
   return (
-    <div className="min-h-screen bg-background pb-6">
+    <div className="min-h-screen bg-background pb-6 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
       {/* Header */}
-      <div className="sticky top-0 z-30 bg-background/95 backdrop-blur border-b border-border px-4 py-3 flex items-center gap-3">
-        <button onClick={() => navigate(-1)} className="p-1 rounded-lg hover:bg-muted">
-          <ChevronLeft className="w-5 h-5 text-foreground" />
-        </button>
-        <div className="flex-1 min-w-0">
-          <h1 className="text-base font-bold text-foreground truncate">{chapterTitle}</h1>
-          <p className="text-xs text-muted-foreground">{totalCards} Formula Cards</p>
+      <div className="sticky top-0 z-30 bg-background/95 backdrop-blur border-b border-border">
+        <div className="px-4 py-3 flex items-center gap-3 md:max-w-[var(--content-wide)] md:mx-auto md:px-6 lg:px-8">
+          <button onClick={() => navigate(-1)} className="p-1 rounded-lg hover:bg-muted md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
+            <ChevronLeft className="w-5 h-5 text-foreground" />
+          </button>
+          <div className="flex-1 min-w-0">
+            <h1 className="text-base font-bold text-foreground truncate">{chapterTitle}</h1>
+            <p className="text-xs text-muted-foreground">{totalCards} Formula Cards</p>
+          </div>
         </div>
       </div>
 
       {/* Filter tabs */}
-      <div className="flex gap-2 overflow-x-auto px-4 py-3 scrollbar-hide">
+      <div className="flex gap-2 overflow-x-auto px-4 py-3 scrollbar-hide md:flex-wrap md:overflow-visible md:max-w-[var(--content-wide)] md:mx-auto md:px-6 lg:px-8">
         {FILTER_TABS.map((tab) => (
           <button
             key={tab.key}
             onClick={() => setActiveFilter(tab.key)}
-            className={`flex flex-col items-center gap-1 min-w-[64px] p-2 rounded-xl transition-colors ${activeFilter === tab.key ? 'bg-primary/10 ring-1 ring-primary' : 'bg-muted'
+            className={`flex flex-col items-center gap-1 min-w-[64px] p-2 rounded-xl transition-colors md:flex-row md:min-w-0 md:px-3.5 md:py-2 md:gap-2 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${activeFilter === tab.key ? 'bg-primary/10 ring-1 ring-primary' : 'bg-muted'
               }`}
           >
             <tab.icon className={`w-5 h-5 ${tab.color}`} />
-            <span className="text-[10px] text-muted-foreground leading-tight text-center">{tab.label}</span>
+            <span className="text-[10px] md:text-xs text-muted-foreground leading-tight text-center md:font-medium">{tab.label}</span>
           </button>
         ))}
       </div>
 
       {/* Topics heading */}
-      <div className="flex items-center justify-between px-4 py-2">
+      <div className="flex items-center justify-between px-4 py-2 md:max-w-[var(--content-wide)] md:mx-auto md:px-6 lg:px-8">
         <h2 className="font-semibold text-foreground">Topics</h2>
         <span className="text-xs text-muted-foreground">{filteredTopics.length} Topics</span>
       </div>
 
       {/* Topic cards grid */}
-      <div className="px-4 grid grid-cols-2 gap-3">
+      <div className="px-4 grid grid-cols-2 gap-3 md:grid-cols-2 lg:grid-cols-3 md:gap-4 lg:gap-5 md:max-w-[var(--content-wide)] md:mx-auto md:px-6 lg:px-8">
         {loading ? (
-          <div className="col-span-2 flex flex-col items-center justify-center py-20 text-muted-foreground">
+          <div className="col-span-2 lg:col-span-3 flex flex-col items-center justify-center py-20 text-muted-foreground">
             <Loader2 className="w-8 h-8 mb-4 animate-spin text-primary" />
             <p className="text-sm">Fetching topics...</p>
           </div>
         ) : filteredTopics.length === 0 ? (
-          <div className="col-span-2 py-20 text-center text-muted-foreground">
+          <div className="col-span-2 lg:col-span-3 py-20 text-center text-muted-foreground">
             No topics match the selected filter.
           </div>
         ) : (

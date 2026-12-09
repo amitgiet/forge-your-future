@@ -1,8 +1,9 @@
 import React, { memo } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ZoomIn, RotateCcw, AlertTriangle, CheckCircle2, Bookmark, BookOpen, Sparkles } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 
 export interface FlashcardItem {
   _id: string;
@@ -69,6 +70,20 @@ export const WebFlipCard3D: React.FC<WebFlipCard3DProps> = memo(({
   language = 'en',
   onExpandDiagram,
 }) => {
+  const breakpoint = useBreakpoint();
+  const prefersReducedMotion = useReducedMotion();
+  const reduceMotion = breakpoint !== 'mobile' && Boolean(prefersReducedMotion);
+  const flipTransition = reduceMotion
+    ? { duration: 0 }
+    : { type: 'spring' as const, damping: 16, stiffness: 100, mass: 0.8 };
+
+  const handleCardClick = () => {
+    if (breakpoint !== 'mobile' && window.getSelection()?.toString()) {
+      return;
+    }
+    onFlip();
+  };
+
   const isFlashcard = Boolean(card.front && card.back);
 
   if (isFlashcard && card.front && card.back) {
@@ -85,15 +100,15 @@ export const WebFlipCard3D: React.FC<WebFlipCard3DProps> = memo(({
 
     return (
       <div
-        className="w-full max-w-xl mx-auto cursor-pointer"
+        className="w-full max-w-xl mx-auto cursor-pointer md:max-w-2xl"
         style={{ perspective: 1200 }}
-        onClick={onFlip}
+        onClick={handleCardClick}
       >
         <motion.div
           className="relative w-full min-h-[480px] sm:min-h-[520px] rounded-2xl"
           style={{ transformStyle: 'preserve-3d' }}
           animate={{ rotateY: isFlipped ? 180 : 0 }}
-          transition={{ type: 'spring', damping: 16, stiffness: 100, mass: 0.8 }}
+          transition={flipTransition}
         >
           {/* ── FRONT FACE: Active Recall Prompt ── */}
           <div
@@ -163,7 +178,7 @@ export const WebFlipCard3D: React.FC<WebFlipCard3DProps> = memo(({
 
             {/* Bottom Flip Indicator */}
             <div className="mt-6 pt-3 border-t border-border/60 flex items-center justify-center gap-2 text-xs font-medium text-muted-foreground">
-              <RotateCcw className="w-3.5 h-3.5 text-emerald-500 animate-pulse" />
+              <RotateCcw className="w-3.5 h-3.5 text-emerald-500 animate-pulse md:motion-reduce:animate-none" />
               <span>Click card or press <kbd className="px-1.5 py-0.5 rounded bg-muted text-[11px] font-mono border border-border">Space</kbd> to reveal answer</span>
             </div>
           </div>
@@ -279,15 +294,15 @@ export const WebFlipCard3D: React.FC<WebFlipCard3DProps> = memo(({
   const imageUrl = normalizeUrl(card.diagramUrl || card.imgUrl);
   return (
     <div
-      className="w-full max-w-xl mx-auto cursor-pointer"
+      className="w-full max-w-xl mx-auto cursor-pointer md:max-w-2xl"
       style={{ perspective: 1200 }}
-      onClick={onFlip}
+      onClick={handleCardClick}
     >
       <motion.div
         className="relative w-full min-h-[460px] rounded-2xl"
         style={{ transformStyle: 'preserve-3d' }}
         animate={{ rotateY: isFlipped ? 180 : 0 }}
-        transition={{ type: 'spring', damping: 16, stiffness: 100, mass: 0.8 }}
+        transition={flipTransition}
       >
         {/* Front */}
         <div
