@@ -17,7 +17,7 @@ const homeFaqs = [
   { question: "How can I practice PYQs on NEETFORGE?", answer: "Open the Learn Hub, pick Physics, Chemistry, or Biology (with Botany/Zoology sub-filters), and tap the PYQs tab to practice NCERT line-mapped Previous Year Questions from 1988–2025." },
   { question: "How does Bilingual EN / HI mode work?", answer: "You can switch between English and Hindi (Devanagari) with a single tap inside Formula Cards and Flashcards without losing your deck progress." },
   { question: "What is NeuronZ 7-level spaced repetition?", answer: "NeuronZ automatically schedules questions and flashcards you miss or mark Hard across 7 memory levels so you revise them right before forgetting." },
-  { question: "What is included in the ₹99/month Pro plan?", answer: "Pro unlocks the unlimited 38K+ PCB Q-Bank, all 344+ NTA tests + Custom Test Generator, NeuronZ 7-level spaced repetition, EN/HI formulas & flashcards, Toppers' Essentials, and AI weak-area analytics." },
+  { question: "Is NEETFORGE free?", answer: "Yes, during early access. Every Pro feature (the full 38K+ Q-Bank, all 344+ NTA tests, NeuronZ revision, EN/HI formulas and flashcards, Toppers' Essentials and AI analysis) is free until 31 March 2027. After that, Pro is ₹199/month." },
   { question: "Can I use NEETFORGE on Android, iOS, and Web?", answer: "Yes. Your streak, accuracy stats, and NeuronZ revision queue stay synced across Android, iOS, and mobile/desktop web browsers." },
 ];
 
@@ -653,7 +653,7 @@ const guideLinks = routes.filter((r) => r.path.startsWith("/guide/")).slice(0, 1
 
 const llmsTxt = `# NEETFORGE
 
-> NEETFORGE is an AI-powered NEET UG 2027 preparation platform: 38,000+ NCERT-aligned Q-Bank questions, 344+ NTA-pattern mock tests, bilingual English/Hindi formula cards and flashcards, NeuronZ 7-level spaced repetition, and AI weak-area analysis. Free to start; Pro plan is Rs 99/month.
+> NEETFORGE is an AI-powered NEET UG 2027 preparation platform: 38,000+ NCERT-aligned Q-Bank questions, 344+ NTA-pattern mock tests, bilingual English/Hindi formula cards and flashcards, NeuronZ 7-level spaced repetition, and AI weak-area analysis. All Pro features are free during early access until 31 March 2027; after that Pro is Rs 199/month.
 
 Content is reviewed by subject desks (Physics, Chemistry, Biology) against the NMC/NTA NEET UG 2027 syllabus and NCERT. Chapter pages list syllabus inclusions/exclusions, PYQ trends, worked questions and flashcards. The student app at ${SITE_URL}/app/ is private and not for indexing.
 

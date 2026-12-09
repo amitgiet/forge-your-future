@@ -12,7 +12,7 @@ export default function Terms() {
             />
             <div className="max-w-3xl mx-auto px-5 py-28">
                 <h1 className="text-4xl font-black text-[#0f172a] mb-3">Terms of Service</h1>
-                <p className="text-gray-500 text-sm mb-10">Last updated: March 2025</p>
+                <p className="text-gray-500 text-sm mb-10">Last updated: December 2026</p>
 
                 {[
                     {
@@ -33,7 +33,7 @@ export default function Terms() {
                     },
                     {
                         title: "5. Subscription & Payments",
-                        body: "Pro plan subscriptions start at ₹99/month. You may cancel at any time. Refunds are not provided for partial billing periods. Payment is processed securely by our payment partner.",
+                        body: "During early access, all Pro features are free until 31 March 2027. After that, the Pro plan is ₹199/month. You may cancel at any time. Refunds are not provided for partial billing periods. Payment is processed securely by our payment partner.",
                     },
                     {
                         title: "6. Limitation of Liability",

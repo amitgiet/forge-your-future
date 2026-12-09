@@ -40,6 +40,10 @@ const homeSchema = {
   ]
 };
 
+// Early access: every Pro feature is free until this date, then Pro is charged at PRO_PRICE_AFTER per month.
+const EARLY_ACCESS_END = "31 March 2027";
+const PRO_PRICE_AFTER = 199;
+
 const FEATURES = [
   { icon: BookOpen, title: "38K+ chapter-wise questions", desc: "NCERT-mapped Q-Bank with PYQs from 1988–2025." },
   { icon: ClipboardCheck, title: "344+ NTA-style tests", desc: "180 questions, 180 minutes, in a real exam player." },
@@ -72,7 +76,7 @@ const FAQS = [
   { q: "How can I practice PYQs on NEETFORGE?", a: "Open the Learn Hub, pick Physics, Chemistry, or Biology (with Botany/Zoology sub-filters), and tap the PYQs tab to practice NCERT line-mapped Previous Year Questions from 1988–2025." },
   { q: "How does Bilingual EN / HI mode work?", a: "You can switch between English and Hindi (Devanagari) with a single tap inside Formula Cards and Flashcards without losing your deck progress." },
   { q: "What is NeuronZ 7-level spaced repetition?", a: "NeuronZ automatically schedules questions and flashcards you miss or mark Hard across 7 memory levels so you revise them right before forgetting." },
-  { q: "What is included in the ₹99/month Pro plan?", a: "Pro unlocks the unlimited 38K+ PCB Q-Bank, all 344+ NTA tests + Custom Test Generator, NeuronZ 7-level spaced repetition, EN/HI formulas & flashcards, Toppers' Essentials, and AI weak-area analytics." },
+  { q: "Is NEETFORGE free?", a: `Yes, during early access. Every Pro feature (the full 38K+ Q-Bank, all 344+ NTA tests, NeuronZ revision, EN/HI formulas and flashcards, Toppers' Essentials and AI analysis) is free until ${EARLY_ACCESS_END}. After that, Pro is ₹${PRO_PRICE_AFTER}/month.` },
   { q: "Can I use NEETFORGE on Android, iOS, and Web?", a: "Yes. Your streak, accuracy stats, and NeuronZ revision queue stay synced across Android, iOS, and mobile/desktop web browsers." }
 ];
 
@@ -281,7 +285,7 @@ export default function Home() {
             </div>
 
             <div className="mt-5 sm:mt-8 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5">
-              {["Physics, Chemistry, Botany, Zoology", "Free to start", "Phone and laptop"].map((t) => (
+              {["Physics, Chemistry, Botany, Zoology", `Pro free till ${EARLY_ACCESS_END.replace(" 2027", "")}`, "Phone and laptop"].map((t) => (
                 <span key={t} className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-semibold text-slate-700">
                   <Check className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
                   {t}
@@ -409,74 +413,60 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 8. PRICING */}
+        {/* 8. PRICING: early access */}
         <section id="pricing" className="scroll-mt-16 bg-white py-14 sm:py-24">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
               <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">Pricing</p>
               <h2 className="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-[#0F172A] tracking-tight text-balance">
-                Start free. Go Pro for &#8377;99 a month.
+                Pro is free during early access
               </h2>
-              <p className="mt-3 text-sm sm:text-base text-slate-600">That&rsquo;s about &#8377;3.3 a day for the full app.</p>
+              <p className="mt-3 text-sm sm:text-base text-slate-600">
+                Every Pro feature is free until {EARLY_ACCESS_END}. After that, Pro is &#8377;{PRO_PRICE_AFTER}/month.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 items-stretch">
-              <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
+            <div className="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-10 ring-2 ring-[#2563EB]">
+              <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <h3 className="font-display font-bold text-xl text-[#0F172A]">Free</h3>
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="font-display font-extrabold text-4xl text-[#0F172A]">&#8377;0</span>
-                    <span className="text-sm font-medium text-slate-500">/ forever</span>
-                  </div>
-                  <ul className="mt-6 space-y-3 text-sm text-slate-700">
-                    {["Daily DPP", "Basic Q-Bank", "Formula previews", "NCERT search", "Progress tracking"].map((f) => (
-                      <li key={f} className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 mt-0.5 text-[#059669] shrink-0" aria-hidden="true" /> {f}
-                      </li>
-                    ))}
-                  </ul>
+                  <span className="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-[#2563EB] text-white uppercase tracking-wider">Early access</span>
+                  <h3 className="mt-3 font-display font-bold text-xl sm:text-2xl">NEETFORGE Pro</h3>
                 </div>
-                <button
-                  onClick={() => navigate("/app/signup")}
-                  className="mt-8 w-full py-3.5 rounded-full border-2 border-[#0F172A] text-[#0F172A] font-bold text-sm hover:bg-[#0F172A] hover:text-white transition"
-                >
-                  Start free &rarr;
-                </button>
+                <div className="text-left sm:text-right">
+                  <div className="flex items-baseline gap-1.5 sm:justify-end">
+                    <span className="font-display font-extrabold text-4xl sm:text-5xl">&#8377;0</span>
+                    <span className="text-sm font-medium text-slate-400">today</span>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-400">Free until {EARLY_ACCESS_END}</p>
+                </div>
               </div>
 
-              <div className="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between ring-2 ring-[#2563EB]">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-display font-bold text-xl">Pro</h3>
-                    <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#2563EB] text-white uppercase tracking-wider">Full access</span>
-                  </div>
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="font-display font-extrabold text-4xl">&#8377;99</span>
-                    <span className="text-sm font-medium text-slate-400">/ month</span>
-                  </div>
-                  <ul className="mt-6 space-y-3 text-sm text-slate-200">
-                    {[
-                      "Everything in Free",
-                      "Unlimited 38K+ Q-Bank",
-                      "All 344+ NTA tests and custom test builder",
-                      "NeuronZ 7-level spaced repetition",
-                      "English + Hindi formulas and flashcards",
-                      "Toppers' Essentials: notes, podcasts, crosswords",
-                      "AI weak-chapter analysis",
-                    ].map((f) => (
-                      <li key={f} className="flex items-start gap-2.5">
-                        <Check className="w-4 h-4 mt-0.5 text-emerald-400 shrink-0" aria-hidden="true" /> {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <button
-                  onClick={() => navigate("/app/signup")}
-                  className="mt-8 w-full py-3.5 rounded-full bg-[#2563EB] hover:bg-blue-500 text-white font-bold text-sm transition"
-                >
-                  Get Pro &rarr;
-                </button>
-              </div>
+              <ul className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm text-slate-200">
+                {[
+                  "Unlimited 38K+ Q-Bank with PYQs",
+                  "All 344+ NTA tests and custom test builder",
+                  "Daily DPP",
+                  "NeuronZ 7-level spaced repetition",
+                  "English + Hindi formulas and flashcards",
+                  "Toppers' Essentials: notes, podcasts, crosswords",
+                  "AI weak-chapter analysis",
+                  "Progress tracking and NCERT search",
+                ].map((f) => (
+                  <li key={f} className="flex items-start gap-2.5">
+                    <Check className="w-4 h-4 mt-0.5 text-emerald-400 shrink-0" aria-hidden="true" /> {f}
+                  </li>
+                ))}
+              </ul>
+
+              <button
+                onClick={() => navigate("/app/signup")}
+                className="mt-8 w-full py-3.5 rounded-full bg-[#2563EB] hover:bg-blue-500 text-white font-bold text-sm sm:text-base transition"
+              >
+                Get free access &rarr;
+              </button>
+              <p className="mt-3 text-center text-xs text-slate-400">
+                After {EARLY_ACCESS_END}: &#8377;{PRO_PRICE_AFTER}/month for Pro.
+              </p>
             </div>
           </div>
         </section>

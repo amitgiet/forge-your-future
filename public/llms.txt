@@ -1,6 +1,6 @@
 # NEETFORGE
 
-> NEETFORGE is an AI-powered NEET UG 2027 preparation platform: 38,000+ NCERT-aligned Q-Bank questions, 344+ NTA-pattern mock tests, bilingual English/Hindi formula cards and flashcards, NeuronZ 7-level spaced repetition, and AI weak-area analysis. Free to start; Pro plan is Rs 99/month.
+> NEETFORGE is an AI-powered NEET UG 2027 preparation platform: 38,000+ NCERT-aligned Q-Bank questions, 344+ NTA-pattern mock tests, bilingual English/Hindi formula cards and flashcards, NeuronZ 7-level spaced repetition, and AI weak-area analysis. All Pro features are free during early access until 31 March 2027; after that Pro is Rs 199/month.
 
 Content is reviewed by subject desks (Physics, Chemistry, Biology) against the NMC/NTA NEET UG 2027 syllabus and NCERT. Chapter pages list syllabus inclusions/exclusions, PYQ trends, worked questions and flashcards. The student app at https://neetforge.in/app/ is private and not for indexing.
 

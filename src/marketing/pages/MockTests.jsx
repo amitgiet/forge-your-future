@@ -8,7 +8,7 @@ const faqs = [
     { q: "Are the mock tests NTA-pattern?", a: "Yes. Every NEETFORGE mock test follows the official NTA pattern — 180 compulsory MCQs, Physics/Chemistry/Biology split, -1 negative marking, and a 180-minute timer." },
     { q: "How many mock tests are available?", a: "There are 344+ NTA-pattern tests in total: 29+ full-length 720-mark mocks (including the Astra Full Test Series) plus 315+ chapter-wise and unit part tests across Physics, Chemistry, and Biology." },
     { q: "Can I review solutions after the test?", a: "Absolutely. After every test you get a full solution breakdown with subject-wise analysis and weak-chapter detection." },
-    { q: "Are mock tests free?", a: "The first few tests are free. Full access to all tests is available on the Pro plan (₹99/month)." },
+    { q: "Are mock tests free?", a: "Yes, during early access. All 344+ tests are free until 31 March 2027. After that, full access is part of Pro (₹199/month)." },
 ];
 
 export default function MockTests() {
