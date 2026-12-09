@@ -1,5 +1,9 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import {
+  ArrowRight, Atom, BarChart3, BookOpen, Brain, Calculator, CalendarDays, Check, ChevronDown,
+  ClipboardCheck, FileText, FlaskConical, GraduationCap, Languages, Leaf, ListChecks,
+} from "lucide-react";
 import Seo from "../components/Seo";
 import HeroPhoneFan from "../components/neetforge/HeroPhoneFan";
 import AppScreensStrip from "../components/neetforge/AppScreensStrip";
@@ -35,6 +39,33 @@ const homeSchema = {
     }
   ]
 };
+
+const FEATURES = [
+  { icon: BookOpen, title: "38K+ chapter-wise questions", desc: "NCERT-mapped Q-Bank with PYQs from 1988–2025." },
+  { icon: ClipboardCheck, title: "344+ NTA-style tests", desc: "180 questions, 180 minutes, in a real exam player." },
+  { icon: Brain, title: "NeuronZ revision", desc: "Questions you miss come back right before you forget them." },
+  { icon: Languages, title: "English + हिंदी", desc: "Switch formulas and flashcards between languages in one tap." },
+  { icon: BarChart3, title: "Weak-chapter analysis", desc: "See which chapters cost you marks after every mock." },
+  { icon: GraduationCap, title: "Toppers' Essentials", desc: "Notes, podcasts, crosswords and memes for each chapter." },
+];
+
+const STEPS = [
+  { title: "Practice", desc: "Solve chapter-wise questions and the Daily DPP in a timed NTA-style player." },
+  { title: "Analyze", desc: "After each test, see the chapters and topics where you lost marks." },
+  { title: "Revise", desc: "NeuronZ brings back the questions and cards you got wrong, on schedule." },
+  { title: "Improve", desc: "Retake mocks and track your score week by week." },
+];
+
+const FREE_TOOLS = [
+  { icon: ListChecks, title: "NEET 2027 syllabus checker", desc: "Every deleted and added PCB topic", to: "/guide/neet-deleted-and-added-syllabus" },
+  { icon: Calculator, title: "NEET marks calculator", desc: "Your score out of 720 with +4 / −1", to: "/neet-marks-calculator" },
+  { icon: FileText, title: "Exam pattern and marking scheme", desc: "180 questions, 720 marks, explained", to: "/guide/neet-exam-pattern-marking-scheme" },
+  { icon: CalendarDays, title: "90-day study plan", desc: "A revision-first timetable for the last 3 months", to: "/guide/neet-90-day-study-plan" },
+  { icon: Atom, title: "Physics chapter notes", desc: "NMC scope, formulas and NCERT traps", to: "/neet-physics" },
+  { icon: FlaskConical, title: "Chemistry chapter notes", desc: "Reactions, trends and exceptions", to: "/neet-chemistry" },
+  { icon: Leaf, title: "Biology chapter notes", desc: "Botany and Zoology, line by line", to: "/neet-biology" },
+  { icon: Languages, title: "हिंदी माध्यम notes", desc: "Hindi + English notes for key topics", to: "/hi" },
+];
 
 const FAQS = [
   { q: "Is NEETFORGE updated for the NEET UG 2027 syllabus?", a: "Yes. All 38,000+ PCB questions, 344+ NTA-pattern tests, and NCERT-mapped flashcards are aligned with the latest NMC/NTA NEET UG 2027 syllabus." },
@@ -79,6 +110,30 @@ export default function Home() {
           background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 60%, #3B82F6 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
+        }
+        .bg-dots-blue {
+          background-color: #EFF6FF;
+          background-image: radial-gradient(rgba(37, 99, 235, 0.16) 1px, transparent 1px);
+          background-size: 22px 22px;
+        }
+        .bg-grid-blue {
+          background-color: #F5F8FF;
+          background-image:
+            linear-gradient(to right, rgba(37, 99, 235, 0.07) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(37, 99, 235, 0.07) 1px, transparent 1px);
+          background-size: 40px 40px;
+        }
+        .bg-dots-slate {
+          background-color: #F1F5F9;
+          background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+          background-size: 20px 20px;
+        }
+        .bg-navy-grid {
+          background-color: #0F172A;
+          background-image:
+            linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+          background-size: 44px 44px;
         }
         .hero-fan-stage {
           position: relative;
@@ -126,6 +181,7 @@ export default function Home() {
               <a href="#features" className="hover:text-[#2563EB] transition whitespace-nowrap">Features</a>
               <a href="#how-it-works" className="hover:text-[#2563EB] transition whitespace-nowrap">How It Works</a>
               <a href="#pricing" className="hover:text-[#2563EB] transition whitespace-nowrap">Pricing</a>
+              <a href="#free-tools" className="hover:text-[#2563EB] transition whitespace-nowrap">Free Tools</a>
               <Link to="/guide/neet-deleted-and-added-syllabus" className="hover:text-[#2563EB] transition whitespace-nowrap">Syllabus 2027</Link>
               <Link to="/blog" className="hover:text-[#2563EB] transition whitespace-nowrap">Blogs &amp; Notes</Link>
               <Link to="/hi" className="hover:text-[#2563EB] transition whitespace-nowrap">हिंदी Notes</Link>
@@ -178,6 +234,7 @@ export default function Home() {
                 <a href="#features" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Features</a>
                 <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">How It Works</a>
                 <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Pricing</a>
+                <a href="#free-tools" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Free Tools</a>
                 <Link to="/guide/neet-deleted-and-added-syllabus" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Syllabus 2027 Checker</Link>
                 <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Blogs &amp; Notes</Link>
                 <Link to="/hi" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">हिंदी Notes (/hi)</Link>
@@ -194,11 +251,8 @@ export default function Home() {
         <section className="hero-surface pt-12 sm:pt-20">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-bold text-[#1E3A8A]">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#2563EB] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#2563EB]"></span>
-              </span>
-              AI-Powered NEET 2027 Prep OS
+              <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
+              NEET 2027 &middot; English + हिंदी
             </div>
 
             <h1 className="mt-5 font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] text-[#0F172A]">
@@ -206,7 +260,7 @@ export default function Home() {
             </h1>
 
             <p className="mt-4 text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-              One unified app for 38K+ PCB Q-Bank, 344+ NTA Tests, Bilingual EN/HI Flashcards, Toppers&rsquo; Essentials, and NeuronZ Spaced Repetition.
+              Practice 38K+ questions, take 344+ NTA-style mock tests and revise what you get wrong, in English or Hindi.
             </p>
 
             <div className="mt-6 sm:mt-8 flex items-center justify-center gap-2 sm:gap-3">
@@ -227,18 +281,12 @@ export default function Home() {
             </div>
 
             <div className="mt-5 sm:mt-8 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5">
-              <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] sm:text-xs font-semibold text-emerald-900">
-                <svg className="w-3.5 h-3.5 text-[#059669]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.2"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
-                PCB + Botany/Zoology
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] sm:text-xs font-semibold text-amber-900">
-                <svg className="w-3.5 h-3.5 text-[#D97706]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.2"><path strokeLinecap="round" strokeLinejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" /></svg>
-                EN &amp; Hindi Bilingual
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-slate-100/90 border border-slate-200 text-[11px] sm:text-xs font-semibold text-slate-700">
-                <svg className="w-3.5 h-3.5 text-[#2563EB]" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.2"><rect x="5" y="2" width="14" height="20" rx="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg>
-                Android, iOS &amp; Web
-              </span>
+              {["Physics, Chemistry, Botany, Zoology", "Free to start", "Phone and laptop"].map((t) => (
+                <span key={t} className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-semibold text-slate-700">
+                  <Check className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
+                  {t}
+                </span>
+              ))}
             </div>
           </div>
           <HeroPhoneFan />
@@ -257,7 +305,7 @@ export default function Home() {
                 <div className="text-xs font-medium text-slate-400 mt-1">NTA-Style Tests</div>
               </div>
               <div className="px-2">
-                <div className="font-display font-extrabold text-2xl sm:text-3xl text-emerald-400">7-Level</div>
+                <div className="font-display font-extrabold text-2xl sm:text-3xl text-white">7-Level</div>
                 <div className="text-xs font-medium text-slate-400 mt-1">NeuronZ Retention</div>
               </div>
               <div className="px-2">
@@ -271,172 +319,120 @@ export default function Home() {
         {/* 4. APP SCREENS STRIP */}
         <AppScreensStrip />
 
-        {/* 5. COOL SLATE BENTO GRID */}
-        <section id="features" className="scroll-mt-16 bg-[#EEF2F7] py-16 sm:py-24 border-y border-slate-200/80">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-slate-200 text-[#1E3A8A] text-xs font-bold uppercase tracking-wider shadow-sm">
-                02 &bull; Built for NEET 2027
-              </span>
-              <h2 className="mt-3.5 font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A] tracking-tight">
-                Everything You Need. Nothing You Don&rsquo;t.
+        {/* 5. FEATURES */}
+        <section id="features" className="scroll-mt-16 bg-white py-14 sm:py-24">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">What you get</p>
+              <h2 className="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-[#0F172A] tracking-tight text-balance">
+                Everything for NEET 2027, in one app
               </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600">
+                Practice, test, revise and track Physics, Chemistry, Botany and Zoology.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-              <div className="lg:col-span-2 bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-lg flex flex-col justify-between">
-                <div>
-                  <span className="inline-block px-2.5 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-bold uppercase tracking-wider">SM-2 Retention Engine</span>
-                  <h3 className="mt-3 font-display font-extrabold text-2xl">NeuronZ 7-Level Spaced Repetition</h3>
-                  <p className="mt-2 text-sm text-slate-300 leading-relaxed max-w-xl">
-                    Every missed MCQ, tricky formula, and NCERT flashcard automatically moves through 7 memory levels and resurfaces right before you forget it.
-                  </p>
-                </div>
-                <div className="mt-7 pt-5 border-t border-slate-800">
-                  <div className="flex items-end justify-between gap-2 sm:gap-3 h-28">
-                    <div className="flex-1 flex flex-col items-center gap-1.5"><div className="w-full bg-rose-500/85 rounded-t-lg h-7" /><span className="text-[10px] font-bold text-slate-400">L1</span></div>
-                    <div className="flex-1 flex flex-col items-center gap-1.5"><div className="w-full bg-amber-500/85 rounded-t-lg h-10" /><span className="text-[10px] font-bold text-slate-400">L2</span></div>
-                    <div className="flex-1 flex flex-col items-center gap-1.5"><div className="w-full bg-amber-400/90 rounded-t-lg h-14" /><span className="text-[10px] font-bold text-slate-400">L3</span></div>
-                    <div className="flex-1 flex flex-col items-center gap-1.5"><div className="w-full bg-blue-500/90 rounded-t-lg h-16" /><span className="text-[10px] font-bold text-slate-400">L4</span></div>
-                    <div className="flex-1 flex flex-col items-center gap-1.5"><div className="w-full bg-blue-400 rounded-t-lg h-20" /><span className="text-[10px] font-bold text-slate-400">L5</span></div>
-                    <div className="flex-1 flex flex-col items-center gap-1.5"><div className="w-full bg-emerald-500/90 rounded-t-lg h-24" /><span className="text-[10px] font-bold text-slate-400">L6</span></div>
-                    <div className="flex-1 flex flex-col items-center gap-1.5"><div className="w-full bg-emerald-400 rounded-t-lg h-28 shadow-[0_0_18px_rgba(52,211,153,0.45)]" /><span className="text-[10px] font-extrabold text-emerald-400">L7</span></div>
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
+              {FEATURES.map(({ icon: Icon, title, desc }) => (
+                <div key={title} className="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-4 sm:p-6 hover:border-[#2563EB]/40 hover:bg-white transition">
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
+                    <Icon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
                   </div>
+                  <h3 className="mt-3 sm:mt-4 font-display font-bold text-sm sm:text-lg text-[#0F172A] leading-snug">{title}</h3>
+                  <p className="mt-1 sm:mt-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">{desc}</p>
                 </div>
-              </div>
-
-              <div className="bg-gradient-to-br from-[#ECFDF5] to-[#D1FAE5]/80 rounded-3xl p-6 sm:p-7 border border-emerald-200 shadow-sm flex flex-col justify-between">
-                <div>
-                  <span className="inline-block px-2.5 py-1 rounded-full bg-emerald-600/15 text-[#065F46] text-[11px] font-bold uppercase tracking-wider">360 / 720 Marks</span>
-                  <h3 className="mt-3 font-display font-extrabold text-xl text-[#0F172A]">Botany &amp; Zoology Exam Split</h3>
-                  <p className="mt-2 text-sm text-emerald-950/80 leading-relaxed">
-                    Seamlessly switches between unified Biology study and the 180Q NTA 4-section exam view.
-                  </p>
-                </div>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  <span className="px-3 py-1.5 rounded-full bg-[#059669] text-white text-xs font-bold shadow-sm">All Biology</span>
-                  <span className="px-3 py-1.5 rounded-full bg-white text-[#065F46] border border-emerald-300 text-xs font-bold">Botany</span>
-                  <span className="px-3 py-1.5 rounded-full bg-white text-[#065F46] border border-emerald-300 text-xs font-bold">Zoology</span>
-                </div>
-              </div>
-
-              <div className="bg-gradient-to-br from-[#FFFBEB] to-[#FEF3C7]/80 rounded-3xl p-6 sm:p-7 border border-amber-200 shadow-sm flex flex-col justify-between">
-                <div>
-                  <span className="inline-block px-2.5 py-1 rounded-full bg-amber-600/15 text-[#92400E] text-[11px] font-bold uppercase tracking-wider">1-Tap Toggle</span>
-                  <h3 className="mt-3 font-display font-extrabold text-xl text-[#0F172A]">Bilingual EN / HI Cards &amp; Formulas</h3>
-                  <p className="mt-2 text-sm text-amber-950/80 leading-relaxed">
-                    Revise NCERT concepts and high-yield formulas in English or Hindi without losing your deck progress.
-                  </p>
-                </div>
-                <div className="mt-6 bg-white rounded-2xl p-3.5 border border-amber-200 flex items-center justify-between">
-                  <span className="text-xs font-extrabold text-[#0F172A]">English &harr; हिन्दी</span>
-                  <span className="px-2.5 py-1 rounded-full bg-[#D97706] text-white text-[11px] font-extrabold">EN / HI</span>
-                </div>
-              </div>
-
-              <div className="bg-royal-grad text-white rounded-3xl p-6 sm:p-7 shadow-md flex flex-col justify-between">
-                <div>
-                  <span className="inline-block px-2.5 py-1 rounded-full bg-white/15 text-blue-100 text-[11px] font-bold uppercase tracking-wider">Exam-Ready Engine</span>
-                  <h3 className="mt-3 font-display font-extrabold text-xl">344+ NTA-Style Mock Tests</h3>
-                  <p className="mt-2 text-sm text-blue-100/90 leading-relaxed">
-                    Astra Full Tests, Part Tests, Dropper Series &amp; Custom Multi-Subject Test Builder.
-                  </p>
-                </div>
-                <div className="mt-6 flex flex-wrap gap-1.5">
-                  <span className="px-2.5 py-1 rounded-lg bg-white/15 border border-white/20 text-white text-[11px] font-bold">Astra Full Tests</span>
-                  <span className="px-2.5 py-1 rounded-lg bg-white/15 border border-white/20 text-white text-[11px] font-bold">Dropper Series</span>
-                  <span className="px-2.5 py-1 rounded-lg bg-white text-[#1E3A8A] text-[11px] font-extrabold">Custom Builder</span>
-                </div>
-              </div>
-
-              <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm flex flex-col justify-between">
-                <div>
-                  <span className="inline-block px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold uppercase tracking-wider">AI Diagnostics</span>
-                  <h3 className="mt-3 font-display font-extrabold text-xl text-[#0F172A]">AI Weak-Chapter Heatmap</h3>
-                </div>
-                <div className="mt-5 space-y-3 text-xs">
-                  <div>
-                    <div className="flex justify-between font-bold mb-1"><span className="text-slate-800">Optics</span><span className="text-rose-600">42%</span></div>
-                    <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-rose-500 rounded-full w-[42%]" /></div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between font-bold mb-1"><span className="text-slate-800">Ionic Equilibrium</span><span className="text-amber-600">51%</span></div>
-                    <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-amber-500 rounded-full w-[51%]" /></div>
-                  </div>
-                  <div>
-                    <div className="flex justify-between font-bold mb-1"><span className="text-slate-800">Genetics</span><span className="text-emerald-600">86%</span></div>
-                    <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-emerald-500 rounded-full w-[86%]" /></div>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 6. 4-STEP LOOP */}
-        <section id="how-it-works" className="scroll-mt-16 bg-white py-16 sm:py-24">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider">
-                03 &bull; The NEETFORGE Loop
-              </span>
-              <h2 className="mt-3.5 font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A] tracking-tight">
-                A Closed Loop That Turns Effort Into Rank.
+        {/* 6. HOW IT WORKS */}
+        <section id="how-it-works" className="scroll-mt-16 bg-navy-grid py-14 sm:py-24">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+              <p className="text-xs font-bold uppercase tracking-wider text-blue-400">How it works</p>
+              <h2 className="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight text-balance">
+                Practice, find the gaps, fix them
               </h2>
             </div>
 
-            <div className="relative">
-              <div className="hidden lg:block absolute top-7 left-[10%] right-[10%] h-0.5 bg-gradient-to-r from-[#2563EB] via-amber-500 to-[#059669]" />
-              <div className="lg:hidden absolute top-6 bottom-6 left-6 w-0.5 bg-gradient-to-b from-[#2563EB] to-[#059669]" />
-
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-6 relative">
-                {[
-                  { num: "01", title: "Practice", desc: "38K+ Q-Bank & Daily DPP in timed NTA solving flows.", bg: "bg-[#2563EB]" },
-                  { num: "02", title: "Analyze", desc: "AI Weak-Area Heatmap pinpoints exact chapter & topic leaks.", bg: "bg-[#0F172A]" },
-                  { num: "03", title: "Revise", desc: "NeuronZ SM-2 Queue schedules missed questions & EN/HI cards.", bg: "bg-[#D97706]" },
-                  { num: "04", title: "Improve", desc: "NTA Mock Rank Jump tracked week over week toward 650+.", bg: "bg-[#059669]" }
-                ].map((step) => (
-                  <div key={step.num} className="flex lg:flex-col items-start lg:items-center lg:text-center gap-4 lg:gap-0">
-                    <div className={`relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-2xl ${step.bg} text-white font-display font-extrabold text-base flex items-center justify-center shadow-lg shrink-0`}>
-                      {step.num}
-                    </div>
-                    <div className="lg:mt-5">
-                      <h3 className="font-display font-bold text-lg text-[#0F172A]">{step.title}</h3>
-                      <p className="text-sm text-slate-600 mt-1 leading-relaxed">{step.desc}</p>
-                    </div>
+            <ol className="relative grid grid-cols-1 lg:grid-cols-4 gap-7 lg:gap-6">
+              <div className="hidden lg:block absolute top-6 left-[12.5%] right-[12.5%] h-px bg-slate-700" aria-hidden="true" />
+              <div className="lg:hidden absolute top-6 bottom-6 left-6 w-px bg-slate-700" aria-hidden="true" />
+              {STEPS.map((step, i) => (
+                <li key={step.title} className="relative flex lg:flex-col items-start lg:items-center lg:text-center gap-4 lg:gap-0">
+                  <span className="relative z-10 w-12 h-12 rounded-full bg-[#2563EB] text-white font-display font-extrabold text-base flex items-center justify-center shrink-0 ring-8 ring-[#0F172A]">
+                    {i + 1}
+                  </span>
+                  <div className="lg:mt-5">
+                    <h3 className="font-display font-bold text-lg text-white">{step.title}</h3>
+                    <p className="text-sm text-slate-300 mt-1 leading-relaxed max-w-xs">{step.desc}</p>
                   </div>
-                ))}
-              </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        {/* 7. FREE TOOLS */}
+        <section id="free-tools" className="scroll-mt-16 bg-grid-blue py-14 sm:py-24 border-b border-blue-100">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">Free, no sign-up</p>
+              <h2 className="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-[#0F172A] tracking-tight text-balance">
+                Free NEET 2027 tools and notes
+              </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600">
+                Check the syllabus, calculate your score and revise chapter by chapter.
+              </p>
             </div>
+
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {FREE_TOOLS.map(({ icon: Icon, title, desc, to }) => (
+                <li key={to}>
+                  <Link
+                    to={to}
+                    className="group flex items-center gap-3.5 bg-white rounded-2xl border border-slate-200 px-4 py-3.5 hover:border-[#2563EB]/40 hover:shadow-sm transition"
+                  >
+                    <span className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-bold text-sm sm:text-[15px] text-[#0F172A]">{title}</span>
+                      <span className="block text-xs sm:text-sm text-slate-500 truncate">{desc}</span>
+                    </span>
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#2563EB] shrink-0 transition" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
         {/* 8. PRICING */}
-        <section id="pricing" className="scroll-mt-16 bg-white py-16 sm:py-24">
+        <section id="pricing" className="scroll-mt-16 bg-white py-14 sm:py-24">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E3A8A] text-xs font-bold uppercase tracking-wider">
-                04 &bull; Simple Pricing
-              </span>
-              <h2 className="mt-3.5 font-display font-extrabold text-3xl sm:text-4xl text-[#0F172A] tracking-tight">
-                Simple. Transparent. Worth It.
+            <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">Pricing</p>
+              <h2 className="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-[#0F172A] tracking-tight text-balance">
+                Start free. Go Pro for &#8377;99 a month.
               </h2>
+              <p className="mt-3 text-sm sm:text-base text-slate-600">That&rsquo;s about &#8377;3.3 a day for the full app.</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-7 items-stretch">
-              <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-7 sm:p-8 flex flex-col justify-between">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 items-stretch">
+              <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-display font-bold text-xl text-[#0F172A]">Free</h3>
-                    <span className="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-600">Core Starter</span>
-                  </div>
-                  <div className="mt-4 flex items-baseline gap-1">
+                  <h3 className="font-display font-bold text-xl text-[#0F172A]">Free</h3>
+                  <div className="mt-3 flex items-baseline gap-1">
                     <span className="font-display font-extrabold text-4xl text-[#0F172A]">&#8377;0</span>
                     <span className="text-sm font-medium text-slate-500">/ forever</span>
                   </div>
                   <ul className="mt-6 space-y-3 text-sm text-slate-700">
-                    {["Daily DPP", "Basic Q-Bank", "Formula Previews", "NCERT Search", "Progress Tracking"].map((f) => (
-                      <li key={f} className="flex items-start gap-2.5"><span className="text-[#059669] font-bold">&#10003;</span> {f}</li>
+                    {["Daily DPP", "Basic Q-Bank", "Formula previews", "NCERT search", "Progress tracking"].map((f) => (
+                      <li key={f} className="flex items-start gap-2.5">
+                        <Check className="w-4 h-4 mt-0.5 text-[#059669] shrink-0" aria-hidden="true" /> {f}
+                      </li>
                     ))}
                   </ul>
                 </div>
@@ -444,39 +440,41 @@ export default function Home() {
                   onClick={() => navigate("/app/signup")}
                   className="mt-8 w-full py-3.5 rounded-full border-2 border-[#0F172A] text-[#0F172A] font-bold text-sm hover:bg-[#0F172A] hover:text-white transition"
                 >
-                  Start Free &rarr;
+                  Start free &rarr;
                 </button>
               </div>
 
-              <div className="bg-pro-grad text-white rounded-3xl border border-blue-500/30 shadow-2xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute -top-20 -right-20 w-56 h-56 bg-blue-500/30 rounded-full blur-3xl pointer-events-none" />
-                <div className="relative">
+              <div className="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-8 flex flex-col justify-between ring-2 ring-[#2563EB]">
+                <div>
                   <div className="flex items-center justify-between">
-                    <h3 className="font-display font-bold text-xl text-white">Pro</h3>
-                    <span className="text-[11px] font-extrabold px-3 py-1 rounded-full bg-amber-400 text-slate-950 uppercase tracking-wider shadow-sm">Most Popular</span>
+                    <h3 className="font-display font-bold text-xl">Pro</h3>
+                    <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#2563EB] text-white uppercase tracking-wider">Full access</span>
                   </div>
-                  <div className="mt-4 flex items-baseline gap-1">
-                    <span className="font-display font-extrabold text-4xl text-white">&#8377;99</span>
-                    <span className="text-sm font-medium text-blue-200">/ month</span>
+                  <div className="mt-3 flex items-baseline gap-1">
+                    <span className="font-display font-extrabold text-4xl">&#8377;99</span>
+                    <span className="text-sm font-medium text-slate-400">/ month</span>
                   </div>
-                  <ul className="mt-6 space-y-3 text-sm text-slate-100">
+                  <ul className="mt-6 space-y-3 text-sm text-slate-200">
                     {[
+                      "Everything in Free",
                       "Unlimited 38K+ Q-Bank",
-                      "All 344+ NTA Tests & Custom Test Generator",
-                      "NeuronZ 7-Level Spaced Repetition",
-                      "Bilingual EN/HI Formulas & Flashcards",
-                      "Toppers' Essentials (Notes, Podcasts, Crosswords, Memes)",
-                      "AI Weak-Area Analytics"
+                      "All 344+ NTA tests and custom test builder",
+                      "NeuronZ 7-level spaced repetition",
+                      "English + Hindi formulas and flashcards",
+                      "Toppers' Essentials: notes, podcasts, crosswords",
+                      "AI weak-chapter analysis",
                     ].map((f) => (
-                      <li key={f} className="flex items-start gap-2.5"><span className="text-emerald-400 font-bold">&#10003;</span> {f}</li>
+                      <li key={f} className="flex items-start gap-2.5">
+                        <Check className="w-4 h-4 mt-0.5 text-emerald-400 shrink-0" aria-hidden="true" /> {f}
+                      </li>
                     ))}
                   </ul>
                 </div>
                 <button
                   onClick={() => navigate("/app/signup")}
-                  className="relative mt-8 w-full py-3.5 rounded-full bg-white text-[#0F172A] font-extrabold text-sm hover:bg-blue-50 shadow-lg transition"
+                  className="mt-8 w-full py-3.5 rounded-full bg-[#2563EB] hover:bg-blue-500 text-white font-bold text-sm transition"
                 >
-                  Get Pro Access &rarr;
+                  Get Pro &rarr;
                 </button>
               </div>
             </div>
@@ -484,29 +482,26 @@ export default function Home() {
         </section>
 
         {/* 9. FAQ */}
-        <section id="faq" className="scroll-mt-16 bg-[#F8FAFC] py-16 sm:py-24 border-t border-slate-200/80">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-10">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700 text-xs font-bold uppercase tracking-wider">FAQ</span>
-              <h2 className="mt-3.5 font-display font-extrabold text-3xl text-[#0F172A] tracking-tight">Questions Students Ask</h2>
+        <section id="faq" className="scroll-mt-16 bg-dots-slate py-14 sm:py-24">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-8 sm:mb-10">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">FAQ</p>
+              <h2 className="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-[#0F172A] tracking-tight text-balance">Questions students ask</h2>
             </div>
-            <div className="space-y-3">
+            <div className="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-200">
               {FAQS.map((item, i) => {
                 const isOpen = openFaqIndex === i;
                 return (
-                  <div key={item.q} className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+                  <div key={item.q}>
                     <button
                       onClick={() => setOpenFaqIndex(isOpen ? null : i)}
+                      aria-expanded={isOpen}
                       className="w-full px-5 sm:px-6 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50 transition"
                     >
-                      <span className="font-bold text-sm sm:text-base text-[#0F172A]">{item.q}</span>
-                      <span className="text-xl font-bold text-[#2563EB] shrink-0">{isOpen ? "−" : "+"}</span>
+                      <span className="font-semibold text-sm sm:text-base text-[#0F172A]">{item.q}</span>
+                      <ChevronDown className={`w-5 h-5 text-slate-400 shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
                     </button>
-                    {isOpen && (
-                      <div className="px-5 sm:px-6 pb-5 pt-3 text-sm text-slate-600 leading-relaxed border-t border-slate-100">
-                        {item.a}
-                      </div>
-                    )}
+                    {isOpen && <div className="px-5 sm:px-6 pb-5 -mt-1 text-sm text-slate-600 leading-relaxed">{item.a}</div>}
                   </div>
                 );
               })}
@@ -517,11 +512,10 @@ export default function Home() {
         {/* 10. FINAL CTA & FOOTER */}
         <footer className="bg-[#090E1A] text-white pt-16 pb-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-[#0F172A] rounded-3xl p-8 sm:p-14 text-center border border-slate-800 relative overflow-hidden shadow-2xl mb-14">
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[460px] h-48 bg-[#2563EB]/25 rounded-full blur-3xl pointer-events-none" />
-              <div className="relative max-w-2xl mx-auto space-y-5">
-                <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight leading-tight">
-                  Stop Studying Randomly.<br />Start Improving Systematically.
+            <div className="bg-[#0F172A] rounded-3xl p-8 sm:p-14 text-center border border-slate-800 mb-14">
+              <div className="max-w-2xl mx-auto space-y-5">
+                <h2 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-balance leading-tight">
+                  Stop studying randomly.<br />Start improving systematically.
                 </h2>
                 <p className="text-slate-300 text-sm sm:text-base">
                   Replace guesswork with data-driven daily NEET 2027 preparation.
@@ -534,11 +528,9 @@ export default function Home() {
                     Start Free Today &rarr;
                   </Link>
                 </div>
-                <div className="pt-3 flex flex-wrap items-center justify-center gap-2.5">
-                  <Link to="/app/login" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition">App Store</Link>
-                  <Link to="/app/login" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition">Google Play</Link>
-                  <Link to="/app/login" className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white transition">Web App</Link>
-                </div>
+                <p className="text-xs text-slate-400">
+                  Already have an account? <Link to="/app/login" className="font-semibold text-white hover:underline">Log in</Link>
+                </p>
               </div>
             </div>
 
@@ -553,7 +545,7 @@ export default function Home() {
                   <span className="font-display font-extrabold text-lg text-white">NEETFORGE</span>
                 </div>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  AI-Powered NEET UG 2027 Preparation OS for Physics, Chemistry, Botany &amp; Zoology.
+                  NEET UG 2027 practice, mock tests and revision for Physics, Chemistry, Botany &amp; Zoology.
                 </p>
               </div>
 
@@ -561,6 +553,7 @@ export default function Home() {
                 <div className="font-bold text-white">Product</div>
                 <a href="#live-app" className="block text-slate-400 hover:text-white transition">App Preview</a>
                 <a href="#features" className="block text-slate-400 hover:text-white transition">Features</a>
+                <a href="#free-tools" className="block text-slate-400 hover:text-white transition">Free Tools</a>
                 <a href="#how-it-works" className="block text-slate-400 hover:text-white transition">How It Works</a>
                 <a href="#pricing" className="block text-slate-400 hover:text-white transition">Pricing</a>
               </div>

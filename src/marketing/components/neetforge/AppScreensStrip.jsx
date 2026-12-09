@@ -12,13 +12,11 @@ const SCREENS = [
 
 export default function AppScreensStrip() {
   return (
-    <section id="live-app" className="scroll-mt-16 bg-white py-14 sm:py-20">
+    <section id="live-app" className="scroll-mt-16 bg-dots-blue py-14 sm:py-20 border-b border-blue-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span className="inline-block px-3.5 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1E3A8A] text-xs font-bold uppercase tracking-wider">
-          01 &bull; Inside the App
-        </span>
-        <h2 className="mt-3.5 font-display font-extrabold text-2xl sm:text-4xl text-[#0F172A] tracking-tight">
-          More Inside NEETFORGE.
+        <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">Inside the app</p>
+        <h2 className="mt-2 font-display font-extrabold text-2xl sm:text-4xl text-[#0F172A] tracking-tight text-balance">
+          More inside NEETFORGE
         </h2>
         <p className="mt-2 text-sm text-slate-500 sm:hidden">Swipe to see more &rarr;</p>
       </div>
