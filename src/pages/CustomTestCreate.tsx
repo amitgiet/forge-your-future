@@ -14,6 +14,7 @@ import api from '../lib/api';
 import { apiService } from '@/lib/apiService';
 import BottomNav from '@/components/BottomNav';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -386,16 +387,18 @@ export default function CustomTestCreate() {
   };
 
   const currentStepIndex = STEPS.indexOf(step);
+  const selectedDifficultyOption = DIFFICULTY_OPTIONS.find((d) => d.value === difficulty);
+  const canStartFromSummary = selectedSubjects.size > 0 && (step === 'subtopics' || step === 'config');
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
       {/* Sticky Royal Blue Hero Header */}
-      <div className="sticky top-0 z-30 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm">
-        <div className="max-w-lg mx-auto px-4 py-3.5">
+      <div className="sticky top-0 z-30 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm lg:static">
+        <div className="max-w-lg mx-auto px-4 py-3.5 md:max-w-2xl md:px-6 lg:max-w-[var(--content-wide)] lg:px-8">
           <div className="flex items-center gap-3">
             <button
               onClick={handleBack}
-              className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
+              className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -403,7 +406,7 @@ export default function CustomTestCreate() {
               <h1 className="text-lg font-extrabold text-white tracking-tight">Custom Test</h1>
               <p className="text-xs text-white/80">Build your perfect practice</p>
             </div>
-            <div className="flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/25 px-3 py-1 rounded-full">
+            <div className="flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/25 px-3 py-1 rounded-full md:hidden">
               <Target className="w-3.5 h-3.5 text-white" />
               <span className="text-xs font-bold text-white">
                 {currentStepIndex + 1}/{STEPS.length}
@@ -421,12 +424,12 @@ export default function CustomTestCreate() {
                       ? 'bg-emerald-400 text-slate-950'
                       : i === currentStepIndex
                       ? 'bg-white text-[#1E3A8A] shadow-sm'
-                      : 'bg-white/15 text-white/70'
+                      : 'bg-white/15 text-white/70 md:bg-white/25 md:text-white/90'
                   }`}>
                     {i < currentStepIndex ? '✓' : i + 1}
                   </div>
                   <span className={`text-xs hidden sm:inline ${
-                    i === currentStepIndex ? 'text-white font-semibold' : 'text-white/70'
+                    i === currentStepIndex ? 'text-white font-semibold' : 'text-white/70 md:text-white/80'
                   }`}>
                     {STEP_LABELS[s]}
                   </span>
@@ -442,13 +445,13 @@ export default function CustomTestCreate() {
         </div>
       </div>
 
-      <div className="max-w-lg mx-auto px-4 pt-4">
+      <div className="max-w-lg mx-auto px-4 pt-4 md:max-w-2xl md:px-6 lg:max-w-[var(--content-wide)] lg:px-8 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
         {/* Error banner */}
         <AnimatePresence>
           {error && (
             <motion.div
               initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              className="flex items-center gap-2 p-3 mb-4 bg-destructive/10 border border-destructive/30 rounded-xl text-destructive text-sm"
+              className="flex items-center gap-2 p-3 mb-4 bg-destructive/10 border border-destructive/30 rounded-xl text-destructive text-sm lg:col-span-full"
             >
               <AlertCircle className="w-4 h-4 shrink-0" />
               {error}
@@ -456,6 +459,7 @@ export default function CustomTestCreate() {
           )}
         </AnimatePresence>
 
+        <div className="contents lg:block lg:col-span-7">
         <AnimatePresence mode="wait">
           {/* ── STEP 1: Subject ─────────────────────────────────────────── */}
           {step === 'subject' && (
@@ -467,7 +471,7 @@ export default function CustomTestCreate() {
                 </p>
               </div>
 
-              <div className="space-y-3 mb-5">
+              <div className="space-y-3 mb-5 md:w-full md:grid md:grid-cols-3 md:gap-3 md:space-y-0 lg:mb-3">
                 {(Object.entries(SUBJECT_CONFIG) as [Subject, typeof SUBJECT_CONFIG[Subject]][]).map(([sub, cfg]) => {
                   const selected = selectedSubjects.has(sub);
                   return (
@@ -475,18 +479,18 @@ export default function CustomTestCreate() {
                       key={sub}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => toggleSubject(sub)}
-                      className={`w-full flex items-center gap-4 p-4 rounded-2xl border-2 transition-all ${
+                      className={`w-full flex items-center gap-4 p-4 rounded-2xl border-2 transition-all md:flex-col md:items-start md:gap-2.5 md:relative md:h-full lg:p-3.5 xl:p-4 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                         selected
                           ? 'border-primary bg-primary/5 shadow-sm'
                           : 'border-border bg-card hover:border-primary/30'
                       }`}
                     >
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl ${
+                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-2xl md:w-10 md:h-10 md:text-xl xl:w-12 xl:h-12 xl:text-2xl ${
                         selected ? 'bg-primary/10' : 'bg-muted'
                       }`}>
                         {cfg.emoji}
                       </div>
-                      <div className="text-left flex-1">
+                      <div className="text-left flex-1 md:w-full md:min-w-0">
                         <div className="font-bold text-foreground">{cfg.label}</div>
                         <div className="text-xs text-muted-foreground">
                           {selected
@@ -494,7 +498,7 @@ export default function CustomTestCreate() {
                             : 'Tap to select'}
                         </div>
                       </div>
-                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all ${
+                      <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all md:absolute md:top-3.5 md:right-3.5 ${
                         selected ? 'border-primary bg-primary' : 'border-muted-foreground/30'
                       }`}>
                         {selected && <CheckCircle2 className="w-4 h-4 text-primary-foreground" />}
@@ -504,12 +508,16 @@ export default function CustomTestCreate() {
                 })}
               </div>
 
+              <p className="hidden lg:block text-xs text-muted-foreground mb-5">
+                Select one subject for chapter-level control, or several for a combined test.
+              </p>
+
               {selectedSubjects.size > 0 && (
                 <motion.button
                   initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={handleProceedFromSubject}
-                  className="w-full py-4 bg-primary rounded-2xl text-primary-foreground font-bold text-base flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full py-4 bg-primary rounded-2xl text-primary-foreground font-bold text-base flex items-center justify-center gap-2 shadow-sm md:max-w-md md:mx-auto md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                 >
                   {isMultiSubject
                     ? `⚡ Combined Quiz (${selectedSubjects.size} subjects)`
@@ -550,7 +558,7 @@ export default function CustomTestCreate() {
                   <span className="text-sm">Loading chapters…</span>
                 </div>
               ) : (
-                <div className="space-y-2">
+                <div className={cn('space-y-2', filteredChapters.length > 1 && 'lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0')}>
                   {filteredChapters.map((ch, idx) => (
                     <motion.button
                       key={ch._id}
@@ -559,11 +567,14 @@ export default function CustomTestCreate() {
                       transition={{ delay: idx * 0.03 }}
                       whileTap={{ scale: 0.98 }}
                       onClick={() => toggleChapter(ch._id)}
-                      className={`w-full flex items-center gap-3 p-4 rounded-2xl border-2 transition-all text-left ${
-                        selectedChapters.has(ch._id)
-                          ? 'border-primary bg-primary/5 shadow-sm'
-                          : 'border-border bg-card hover:border-primary/30'
-                      }`}
+                      className={cn(
+                        `w-full flex items-center gap-3 p-4 rounded-2xl border-2 transition-all text-left lg:h-full md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
+                          selectedChapters.has(ch._id)
+                            ? 'border-primary bg-primary/5 shadow-sm'
+                            : 'border-border bg-card hover:border-primary/30'
+                        }`,
+                        filteredChapters.length > 2 && filteredChapters.length % 2 === 1 && idx === filteredChapters.length - 1 && 'lg:col-span-2',
+                      )}
                     >
                       <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold ${
                         selectedChapters.has(ch._id) ? 'bg-primary text-primary-foreground' : 'bg-primary/10 text-primary'
@@ -593,7 +604,7 @@ export default function CustomTestCreate() {
                   initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
                   whileTap={{ scale: 0.98 }}
                   onClick={handleProceedFromChapters}
-                  className="w-full mt-6 py-4 bg-primary rounded-2xl text-primary-foreground font-bold text-base flex items-center justify-center gap-2 shadow-sm"
+                  className="w-full mt-6 py-4 bg-primary rounded-2xl text-primary-foreground font-bold text-base flex items-center justify-center gap-2 shadow-sm md:max-w-md md:mx-auto md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                 >
                   Continue with {selectedChapters.size} Chapter(s)
                   <ChevronRight className="w-5 h-5" />
@@ -641,8 +652,8 @@ export default function CustomTestCreate() {
                     )}
                   </div>
 
-                  <div className="space-y-3 mb-6">
-                    {topicGroups.map((tg) => {
+                  <div className={cn('space-y-3 mb-6', topicGroups.length > 1 && 'lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0 lg:items-start')}>
+                    {topicGroups.map((tg, tgIdx) => {
                       const gKey = tg.groupKey || tg.topic;
                       const allInTopic = tg.sub_topics.every((st) =>
                         selectedSubTopics.has(`${gKey}|||${st.subTopic}`)
@@ -652,9 +663,10 @@ export default function CustomTestCreate() {
                         selectedSubTopics.has(`${gKey}|||${st.subTopic}`)
                       ).length;
                       const totalQs = tg.sub_topics.reduce((sum, st) => sum + st.uid_count, 0);
+                      const isOddLastTopic = topicGroups.length > 2 && topicGroups.length % 2 === 1 && tgIdx === topicGroups.length - 1;
 
                       return (
-                        <div key={`${gKey}-${tg.sub_topics.length}`} className="bg-card border border-border rounded-2xl overflow-hidden">
+                        <div key={`${gKey}-${tg.sub_topics.length}`} className={cn('bg-card border border-border rounded-2xl overflow-hidden', isOddLastTopic && 'lg:col-span-2')}>
                           {/* Topic header — tap to expand/collapse */}
                           <button
                             onClick={() => setExpandedTopic(isExpanded ? null : gKey)}
@@ -739,7 +751,7 @@ export default function CustomTestCreate() {
                   <motion.button
                     whileTap={{ scale: 0.98 }}
                     onClick={() => setStep('config')}
-                    className="w-full py-4 bg-primary rounded-2xl text-primary-foreground font-bold text-base flex items-center justify-center gap-2 shadow-sm"
+                    className="w-full py-4 bg-primary rounded-2xl text-primary-foreground font-bold text-base flex items-center justify-center gap-2 shadow-sm md:max-w-md md:mx-auto md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                   >
                     <Target className="w-5 h-5" />
                     Configure Test
@@ -916,7 +928,7 @@ export default function CustomTestCreate() {
                 whileTap={{ scale: 0.98 }}
                 onClick={handleGenerateTest}
                 disabled={loadingTest}
-                className="w-full py-4 bg-primary rounded-2xl text-primary-foreground font-bold text-lg flex items-center justify-center gap-2 shadow-sm disabled:opacity-60"
+                className="w-full py-4 bg-primary rounded-2xl text-primary-foreground font-bold text-lg flex items-center justify-center gap-2 shadow-sm disabled:opacity-60 md:max-w-md md:mx-auto md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
               >
                 {loadingTest ? (
                   <>
@@ -934,6 +946,120 @@ export default function CustomTestCreate() {
             </motion.div>
           )}
         </AnimatePresence>
+        </div>
+
+        <aside className="hidden md:block md:mt-6 lg:mt-0 lg:col-span-5 lg:sticky lg:top-4 self-start">
+          <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-4">
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-border">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <BarChart3 className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-sm font-bold text-foreground truncate">Your Test Summary</h3>
+                  <p className="text-xs text-muted-foreground md:hidden">Step {currentStepIndex + 1} of {STEPS.length}</p>
+                </div>
+              </div>
+              {title.trim() && (
+                <span className="text-xs font-semibold text-primary bg-primary/10 px-2.5 py-1 rounded-full truncate max-w-[160px]">
+                  {title.trim()}
+                </span>
+              )}
+            </div>
+
+            <div className="space-y-3 text-sm">
+              <div className="flex items-start justify-between gap-3">
+                <span className="text-xs font-medium text-muted-foreground shrink-0">Subject(s)</span>
+                <span className={cn('text-xs font-semibold text-right', selectedSubjects.size === 0 ? 'text-muted-foreground' : 'text-foreground')}>
+                  {selectedSubjects.size > 0
+                    ? Array.from(selectedSubjects).map((s) => `${SUBJECT_CONFIG[s].emoji} ${SUBJECT_CONFIG[s].label}`).join(', ')
+                    : 'Not selected yet'}
+                </span>
+              </div>
+
+              <div className="flex items-start justify-between gap-3">
+                <span className="text-xs font-medium text-muted-foreground shrink-0">Chapters</span>
+                <span className={cn('text-xs font-semibold text-right', selectedChapters.size === 0 ? 'text-muted-foreground' : 'text-foreground')}>
+                  {selectedChapters.size > 0
+                    ? `${selectedChapters.size} chapter${selectedChapters.size === 1 ? '' : 's'} selected`
+                    : selectedSubjects.size > 0
+                      ? 'Select chapters in Step 2'
+                      : 'Pending subject'}
+                </span>
+              </div>
+
+              <div className="flex items-start justify-between gap-3">
+                <span className="text-xs font-medium text-muted-foreground shrink-0">Topics / Pool</span>
+                <span className={cn('text-xs font-semibold text-right', topicGroups.length === 0 ? 'text-muted-foreground' : 'text-foreground')}>
+                  {topicGroups.length > 0
+                    ? selectedSubTopics.size > 0
+                      ? `${selectedSubTopics.size} topic(s) · ~${availableQuestionCount} Qs`
+                      : `All topics · ~${availableQuestionCount} Qs`
+                    : 'Available after chapters'}
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-border">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground mb-2.5">Configuration</p>
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="rounded-xl border border-border bg-muted/30 p-2.5">
+                  <p className="text-[11px] text-muted-foreground">Mode</p>
+                  <p className="text-xs font-bold text-foreground mt-0.5">
+                    {mode === 'practice' ? '📚 Practice' : '⏱️ Timed Test'}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-border bg-muted/30 p-2.5">
+                  <p className="text-[11px] text-muted-foreground">Difficulty</p>
+                  <p className="text-xs font-bold text-foreground mt-0.5">
+                    {selectedDifficultyOption ? `${selectedDifficultyOption.emoji} ${selectedDifficultyOption.label}` : difficulty}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-border bg-muted/30 p-2.5">
+                  <p className="text-[11px] text-muted-foreground">NCERT Only</p>
+                  <p className="text-xs font-bold text-foreground mt-0.5">
+                    {isPYQ ? 'Yes (NCERT)' : 'No (All Qs)'}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-border bg-muted/30 p-2.5">
+                  <p className="text-[11px] text-muted-foreground">Questions</p>
+                  <p className="text-xs font-bold text-foreground mt-0.5">
+                    {effectiveQuestionCount} Qs · {duration}m
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2 space-y-2">
+              <button
+                type="button"
+                onClick={handleGenerateTest}
+                disabled={loadingTest || !canStartFromSummary}
+                className="w-full md:max-w-md md:mx-auto py-3.5 bg-primary hover:bg-primary/90 rounded-2xl text-primary-foreground font-bold text-base flex items-center justify-center gap-2 shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed md:disabled:bg-muted md:disabled:text-muted-foreground md:disabled:opacity-100 md:disabled:hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {loadingTest ? (
+                  <>
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                    Generating…
+                  </>
+                ) : (
+                  <>
+                    <Shuffle className="w-4 h-4" />
+                    Start {mode === 'test' ? 'Test' : 'Practice'}
+                    <Zap className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+              <p className="text-[11px] text-center text-muted-foreground">
+                {!canStartFromSummary
+                  ? 'Select subjects and confirm chapters to enable Start.'
+                  : step === 'subtopics'
+                    ? 'Ready with defaults, or click Configure Test to customize.'
+                    : 'All settings ready to launch.'}
+              </p>
+            </div>
+          </div>
+        </aside>
       </div>
 
       <BottomNav />

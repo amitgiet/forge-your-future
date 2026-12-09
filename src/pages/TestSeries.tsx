@@ -11,6 +11,7 @@ import apiService from '../lib/apiService';
 import { SubjectContextBar } from '@/components/study/SubjectContextBar';
 import { TaxonomyPopoverOrSheet, type TaxonomyItem } from '@/components/study/TaxonomyPopoverOrSheet';
 import { useStudy } from '@/contexts/StudyContext';
+import { cn } from '@/lib/utils';
 import { normalizeSubject, type BioSubFilter, type CanonicalSubject } from '@/utils/subjectNormalizer';
 
 type ClassCategory = 'all' | '11' | '12' | 'dropper' | 'mixed' | 'other';
@@ -487,100 +488,112 @@ const TestSeries = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
-      {/* Royal Blue Gradient Hero Header + Search */}
-      <div className="sticky top-0 z-20 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm">
-        <div className="max-w-md mx-auto px-4 pt-3 pb-3.5 space-y-3">
-          <div className="flex items-center gap-3">
-            {pageLevel !== 'series' && (
-              <button
-                onClick={() => pageLevel === 'tests' ? navigate(`/app/tests/${activeSeries}`) : navigate('/app/tests')}
-                className="h-9 w-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
-              >
-                <ArrowLeft className="w-4 h-4" />
-              </button>
-            )}
-            <div className="flex-1 min-w-0">
-              <h1 className="text-lg font-bold text-white nf-heading truncate">
-                {pageLevel === 'series'
-                  ? 'Test Series'
-                  : pageLevel === 'types'
-                    ? prettySeriesLabel(activeSeries)
-                    : typeLabel[activeType] || activeType}
-              </h1>
-              <p className="text-xs text-blue-100">
-                {pageLevel === 'series'
-                  ? `${activeMainTab === 'all' && seriesCatalog.length ? catalogTotalTests : tests.length} tests available`
-                  : pageLevel === 'types'
-                    ? `${inSeries.length} tests · Choose type`
-                    : `${finalTests.length} tests`}
-              </p>
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="contents md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,calc(var(--content-wide)/2))_minmax(0,calc(var(--content-wide)/2))_minmax(0,1fr)]">
+        {/* Royal Blue Gradient Hero Header + Search */}
+        <div className="sticky top-0 z-20 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm md:contents">
+          <div className="max-w-md mx-auto px-4 pt-3 pb-3.5 space-y-3 md:contents">
+            <div className="flex items-center gap-3 md:col-span-full md:row-start-1 md:block md:sticky md:top-0 md:z-20 md:bg-gradient-to-br md:from-[#1E3A8A] md:to-[#2563EB] md:text-white md:shadow-sm md:py-3.5">
+              <div className="contents md:flex md:items-center md:gap-3 md:max-w-[var(--content-wide)] md:mx-auto md:px-6 lg:px-8">
+                {pageLevel !== 'series' && (
+                  <button
+                    onClick={() => pageLevel === 'tests' ? navigate(`/app/tests/${activeSeries}`) : navigate('/app/tests')}
+                    className="h-9 w-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                  </button>
+                )}
+                <div className="flex-1 min-w-0">
+                  <h1 className="text-lg font-bold text-white nf-heading truncate md:text-xl">
+                    {pageLevel === 'series'
+                      ? 'Test Series'
+                      : pageLevel === 'types'
+                        ? prettySeriesLabel(activeSeries)
+                        : typeLabel[activeType] || activeType}
+                  </h1>
+                  <p className="text-xs text-blue-100">
+                    {pageLevel === 'series'
+                      ? `${activeMainTab === 'all' && seriesCatalog.length ? catalogTotalTests : tests.length} tests available`
+                      : pageLevel === 'types'
+                        ? `${inSeries.length} tests · Choose type`
+                        : `${finalTests.length} tests`}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowFilters(!showFilters)}
+                  className={`h-9 w-9 rounded-full flex items-center justify-center transition-colors relative border md:w-auto md:px-3.5 md:gap-1.5 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white ${showFilters ? 'bg-white text-[#1E3A8A] border-white' : 'bg-white/15 backdrop-blur-sm border-white/20 text-white hover:bg-white/25'}`}
+                >
+                  <SlidersHorizontal className="w-4 h-4" />
+                  <span className="hidden md:inline text-xs font-semibold">Filters</span>
+                  {activeFilterCount > 0 && (
+                    <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
+                      {activeFilterCount}
+                    </span>
+                  )}
+                </button>
+              </div>
             </div>
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className={`h-9 w-9 rounded-full flex items-center justify-center transition-colors relative border ${showFilters ? 'bg-white text-[#1E3A8A] border-white' : 'bg-white/15 backdrop-blur-sm border-white/20 text-white hover:bg-white/25'}`}
-            >
-              <SlidersHorizontal className="w-4 h-4" />
-              {activeFilterCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
-          </div>
 
-          <div className="relative">
-            <Search className="w-4 h-4 text-blue-100 absolute left-3.5 top-1/2 -translate-y-1/2" />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search tests..."
-              className="h-10 w-full rounded-full border border-white/25 bg-white/15 backdrop-blur-sm pl-9 pr-9 text-sm text-white placeholder:text-blue-100/80 focus:bg-white/20 focus:border-white/40 outline-none transition-all"
-            />
-            {search && (
-              <button onClick={() => setSearch('')} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-blue-100 hover:text-white">
-                <X className="w-4 h-4" />
-              </button>
-            )}
+            <div className={cn('relative', pageLevel === 'series' ? 'md:col-start-3 md:row-start-2 md:pr-6 lg:pr-8 md:pl-2 md:pt-4 md:self-center' : 'md:col-start-2 md:col-span-2 md:row-start-2 md:px-6 lg:px-8 md:pt-4')}>
+              <div className={cn('contents md:block md:relative md:max-w-md', pageLevel === 'series' && 'md:ml-auto')}>
+                <Search className="w-4 h-4 text-blue-100 absolute left-3.5 top-1/2 -translate-y-1/2 md:text-muted-foreground" />
+                <input
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search tests..."
+                  className="h-10 w-full rounded-full border border-white/25 bg-white/15 backdrop-blur-sm pl-9 pr-9 text-sm text-white placeholder:text-blue-100/80 focus:bg-white/20 focus:border-white/40 outline-none transition-all md:rounded-xl md:border-border md:bg-card md:text-foreground md:placeholder:text-muted-foreground md:focus:bg-card md:focus:border-primary md:focus-visible:ring-2 md:focus-visible:ring-ring md:shadow-sm"
+                />
+                {search && (
+                  <button onClick={() => setSearch('')} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-blue-100 hover:text-white md:text-muted-foreground md:hover:text-foreground">
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div className="max-w-md mx-auto px-4 pt-3.5">
-        {/* Main Tab Switcher */}
-        {pageLevel === 'series' && (
-          <div className="flex p-1 bg-[#E2E8F0] dark:bg-muted rounded-xl mb-4">
-            <button
-              onClick={() => setActiveMainTab('all')}
-              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${activeMainTab === 'all' ? 'bg-[#0F172A] text-white shadow-sm' : 'text-slate-600 dark:text-muted-foreground hover:text-foreground'}`}
-            >
-              All Series
-            </button>
-            <button
-              onClick={() => setActiveMainTab('curriculum')}
-              className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all ${activeMainTab === 'curriculum' ? 'bg-[#0F172A] text-white shadow-sm' : 'text-slate-600 dark:text-muted-foreground hover:text-foreground'}`}
-            >
-              Chapter Series
-            </button>
-          </div>
-        )}
+        <div className="max-w-md mx-auto px-4 pt-3.5 md:contents">
+          {/* Main Tab Switcher */}
+          {pageLevel === 'series' && (
+            <div className="contents md:block md:col-start-2 md:row-start-2 md:pl-6 lg:pl-8 md:pr-2 md:pt-4 md:self-center">
+              <div className="flex p-1 bg-[#E2E8F0] dark:bg-muted rounded-xl mb-4 md:mb-0 md:max-w-sm">
+                <button
+                  onClick={() => setActiveMainTab('all')}
+                  className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${activeMainTab === 'all' ? 'bg-[#0F172A] text-white shadow-sm' : 'text-slate-600 dark:text-muted-foreground hover:text-foreground'}`}
+                >
+                  All Series
+                </button>
+                <button
+                  onClick={() => setActiveMainTab('curriculum')}
+                  className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${activeMainTab === 'curriculum' ? 'bg-[#0F172A] text-white shadow-sm' : 'text-slate-600 dark:text-muted-foreground hover:text-foreground'}`}
+                >
+                  Chapter Series
+                </button>
+              </div>
+            </div>
+          )}
+          <div className="contents md:block md:col-span-full md:row-start-3 md:max-w-[var(--content-wide)] md:w-full md:mx-auto md:px-6 lg:px-8 md:pt-4">
 
         {/* Hierarchical Controls (only for curriculum tab) */}
         {activeMainTab === 'curriculum' && pageLevel === 'series' && (
           <div className="space-y-3 mb-5">
-            <SubjectContextBar showBioSub />
+            <div className="contents md:flex md:flex-wrap md:items-start md:justify-between md:gap-3">
+              <SubjectContextBar showBioSub />
 
-            {selectedSubjectId && chapters.length > 0 && (
-              <TaxonomyPopoverOrSheet
-                items={chapterFilterItems}
-                value={selectedChapterId || ''}
-                onSelect={(val) => setSelectedChapterId(val || null)}
-                placeholder="Jump to chapter..."
-                searchPlaceholder="Search chapter..."
-                emptyText="No chapters found."
-                title="Select Chapter"
-              />
-            )}
+              {selectedSubjectId && chapters.length > 0 && (
+                <TaxonomyPopoverOrSheet
+                  items={chapterFilterItems}
+                  value={selectedChapterId || ''}
+                  onSelect={(val) => setSelectedChapterId(val || null)}
+                  placeholder="Jump to chapter..."
+                  searchPlaceholder="Search chapter..."
+                  emptyText="No chapters found."
+                  title="Select Chapter"
+                  className="md:w-72 lg:w-80 md:shrink-0"
+                />
+              )}
+            </div>
 
             {/* Chapter drawer style list for selected subject */}
             {selectedSubjectId && (
@@ -588,9 +601,9 @@ const TestSeries = () => {
                 <div className="px-3 py-2 text-[10px] font-semibold text-muted-foreground uppercase tracking-wider border-b border-border bg-muted/30">
                   Chapters
                 </div>
-                <div className="p-2 space-y-2">
+                <div className="p-2 space-y-2 md:grid md:grid-cols-2 md:gap-2.5 md:space-y-0 md:items-start lg:grid-cols-3 md:p-3">
                   {loadingHierarchy ? (
-                    <div className="py-2 px-1 text-xs text-muted-foreground">Loading chapters...</div>
+                    <div className="py-2 px-1 text-xs text-muted-foreground md:col-span-full">Loading chapters...</div>
                   ) : chapters.length > 0 ? (
                     chapters.map((ch) => {
                       const chapterSelected = selectedChapterId === ch._id;
@@ -598,7 +611,7 @@ const TestSeries = () => {
                         <div key={ch._id} className="rounded-lg border border-border overflow-hidden">
                           <button
                             onClick={() => handleChapterToggle(ch._id)}
-                            className={`w-full px-3 py-2 text-left text-xs font-semibold flex items-center justify-between transition-colors ${chapterSelected ? 'bg-secondary text-secondary-foreground' : 'bg-card text-foreground hover:bg-muted'}`}
+                            className={`w-full px-3 py-2 text-left text-xs font-semibold flex items-center justify-between transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${chapterSelected ? 'bg-secondary text-secondary-foreground' : 'bg-card text-foreground hover:bg-muted'}`}
                           >
                             <span className="pr-2">{ch.name}</span>
                             <ChevronRight className={`w-4 h-4 transition-transform ${chapterSelected ? 'rotate-90' : ''}`} />
@@ -628,7 +641,7 @@ const TestSeries = () => {
                                             {seriesIcons[series] || <FileText className="w-4 h-4" />}
                                           </div>
                                           <div className="flex-1 min-w-0">
-                                            <p className="text-xs font-bold text-foreground truncate">{prettySeriesLabel(series)}</p>
+                                            <p className="text-xs font-bold text-foreground truncate md:whitespace-normal md:line-clamp-2">{prettySeriesLabel(series)}</p>
                                             <p className="text-[10px] text-muted-foreground truncate">{seriesMeta[series]?.classes}</p>
                                             <p className="text-[10px] text-success font-medium truncate">
                                               Completed {seriesMeta[series]?.completed || 0}/{seriesMeta[series]?.total || count}
@@ -647,7 +660,7 @@ const TestSeries = () => {
                       );
                     })
                   ) : (
-                    <div className="py-2 px-1 text-[10px] text-muted-foreground italic">No chapters found</div>
+                    <div className="py-2 px-1 text-[10px] text-muted-foreground italic md:col-span-full">No chapters found</div>
                   )}
                 </div>
               </div>
@@ -676,46 +689,48 @@ const TestSeries = () => {
               exit={{ height: 0, opacity: 0 }}
               className="overflow-hidden mb-3"
             >
-              <div className="rounded-xl border border-border bg-card p-3 space-y-3">
+              <div className="rounded-xl border border-border bg-card p-3 space-y-3 md:p-4">
                 <div className="flex items-center gap-2">
                   <Filter className="w-3.5 h-3.5 text-primary" />
                   <span className="text-xs font-semibold text-foreground">Filters</span>
                 </div>
-                <div className="grid grid-cols-2 gap-2">
-                  <TaxonomyPopoverOrSheet
-                    items={classFilterItems}
-                    value={selectedClass}
-                    onSelect={(val) => {
-                      const next = val as ClassCategory;
-                      setSelectedClass(next);
-                      if (next === '11' || next === '12' || next === 'all') {
-                        setActiveClass(next === '11' ? 11 : next === '12' ? 12 : 'all');
-                      }
-                    }}
-                    placeholder="All Classes"
-                    searchPlaceholder="Search class..."
-                    title="Filter by Class"
-                    className="h-9 rounded-lg px-2.5 py-1.5 text-xs"
-                  />
-                  <TaxonomyPopoverOrSheet
-                    items={coachingFilterItems}
-                    value={selectedCoaching}
-                    onSelect={(val) => setSelectedCoaching(val as CoachingFilter)}
-                    placeholder="All Modes"
-                    searchPlaceholder="Search mode..."
-                    title="Filter by Mode"
-                    className="h-9 rounded-lg px-2.5 py-1.5 text-xs"
-                  />
-                </div>
-                <div className="flex items-center gap-4 text-xs">
-                  <label className="flex items-center gap-1.5 cursor-pointer">
-                    <input type="checkbox" checked={showFreeOnly} onChange={(e) => setShowFreeOnly(e.target.checked)} className="rounded border-border text-primary" />
-                    <span className="text-muted-foreground">Free only</span>
-                  </label>
-                  <label className="flex items-center gap-1.5 cursor-pointer">
-                    <input type="checkbox" checked={showCompletedOnly} onChange={(e) => setShowCompletedOnly(e.target.checked)} className="rounded border-border text-primary" />
-                    <span className="text-muted-foreground">Completed</span>
-                  </label>
+                <div className="contents md:flex md:flex-wrap md:items-center md:justify-between md:gap-4">
+                  <div className="grid grid-cols-2 gap-2 md:flex md:items-center md:gap-3">
+                    <TaxonomyPopoverOrSheet
+                      items={classFilterItems}
+                      value={selectedClass}
+                      onSelect={(val) => {
+                        const next = val as ClassCategory;
+                        setSelectedClass(next);
+                        if (next === '11' || next === '12' || next === 'all') {
+                          setActiveClass(next === '11' ? 11 : next === '12' ? 12 : 'all');
+                        }
+                      }}
+                      placeholder="All Classes"
+                      searchPlaceholder="Search class..."
+                      title="Filter by Class"
+                      className="h-9 rounded-lg px-2.5 py-1.5 text-xs md:w-44"
+                    />
+                    <TaxonomyPopoverOrSheet
+                      items={coachingFilterItems}
+                      value={selectedCoaching}
+                      onSelect={(val) => setSelectedCoaching(val as CoachingFilter)}
+                      placeholder="All Modes"
+                      searchPlaceholder="Search mode..."
+                      title="Filter by Mode"
+                      className="h-9 rounded-lg px-2.5 py-1.5 text-xs md:w-48"
+                    />
+                  </div>
+                  <div className="flex items-center gap-4 text-xs">
+                    <label className="flex items-center gap-1.5 cursor-pointer">
+                      <input type="checkbox" checked={showFreeOnly} onChange={(e) => setShowFreeOnly(e.target.checked)} className="rounded border-border text-primary" />
+                      <span className="text-muted-foreground">Free only</span>
+                    </label>
+                    <label className="flex items-center gap-1.5 cursor-pointer">
+                      <input type="checkbox" checked={showCompletedOnly} onChange={(e) => setShowCompletedOnly(e.target.checked)} className="rounded border-border text-primary" />
+                      <span className="text-muted-foreground">Completed</span>
+                    </label>
+                  </div>
                 </div>
               </div>
             </motion.div>
@@ -742,24 +757,24 @@ const TestSeries = () => {
 
         {/* ========= SERIES LIST ========= */}
         {!loading && !error && pageLevel === 'series' && activeMainTab === 'all' && (
-          <div className="space-y-2.5">
+          <div className={cn('space-y-2.5 md:grid md:grid-cols-2 md:gap-4 md:space-y-0', seriesOptions.length === 2 ? 'xl:grid-cols-2' : 'xl:grid-cols-3')}>
 
             {activeMainTab === 'all' && (
               <motion.button
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 onClick={() => navigate('/app/test/custom/create')}
-                className="w-full rounded-[20px] bg-gradient-to-br from-[#0F172A] to-[#1E293B] border border-slate-800 p-4 text-left text-white shadow-md hover:opacity-95 transition-all"
+                className="w-full rounded-[20px] bg-gradient-to-br from-[#0F172A] to-[#1E293B] border border-slate-800 p-4 text-left text-white shadow-md hover:opacity-95 transition-all md:col-span-full md:p-5 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
               >
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 text-blue-300 flex items-center justify-center flex-shrink-0">
+                <div className="flex items-center gap-3 md:gap-4">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/30 text-blue-300 flex items-center justify-center flex-shrink-0 md:w-12 md:h-12">
                     <Zap className="w-5 h-5" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-bold text-white">Custom Test Generator</p>
-                    <p className="text-xs text-slate-300 mt-0.5 truncate">Pick chapters &amp; subtopics from 34K+ Qs</p>
+                    <p className="text-sm font-bold text-white md:text-base">Custom Test Generator</p>
+                    <p className="text-xs text-slate-300 mt-0.5 truncate md:text-sm md:whitespace-normal">Pick chapters &amp; subtopics from 34K+ Qs</p>
                   </div>
-                  <span className="shrink-0 rounded-full bg-white text-[#0F172A] px-3 py-1.5 text-xs font-bold">
+                  <span className="shrink-0 rounded-full bg-white text-[#0F172A] px-3 py-1.5 text-xs font-bold md:px-4 md:py-2 md:text-sm">
                     Create →
                   </span>
                 </div>
@@ -767,7 +782,7 @@ const TestSeries = () => {
             )}
 
             {activeMainTab === 'curriculum' && !selectedChapterId && (
-              <div className="rounded-xl bg-card border border-border p-8 text-center">
+              <div className="rounded-xl bg-card border border-border p-8 text-center md:col-span-full md:max-w-lg md:mx-auto md:w-full">
                 <BookOpen className="w-10 h-10 text-muted-foreground/40 mx-auto mb-2" />
                 <p className="text-sm text-muted-foreground">Select a chapter to see series</p>
               </div>
@@ -776,7 +791,7 @@ const TestSeries = () => {
             {(seriesOptions.length === 0 && (
               activeMainTab === 'all' || (activeMainTab === 'curriculum' && selectedChapterId)
             )) && (
-                <div className="rounded-xl bg-card border border-border p-8 text-center">
+                <div className="rounded-xl bg-card border border-border p-8 text-center md:col-span-full md:max-w-lg md:mx-auto md:w-full">
                   <BookOpen className="w-10 h-10 text-muted-foreground/40 mx-auto mb-2" />
                   <p className="text-sm text-muted-foreground">
                     {activeMainTab === 'curriculum' ? 'No series found for this chapter' : 'No series found'}
@@ -798,14 +813,14 @@ const TestSeries = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.04 }}
                   onClick={() => navigate(`/app/tests/${encodeURIComponent(series)}`)}
-                  className="w-full rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card p-4 text-left shadow-sm hover:border-[#2563EB]/50 transition-all group"
+                  className="w-full rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card p-4 text-left shadow-sm hover:border-[#2563EB]/50 transition-all group md:h-full md:flex md:flex-col md:justify-between md:items-stretch md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${visual.iconBox}`}>
                       {seriesIcons[series] || <FileText className="w-5 h-5" />}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-foreground truncate">{prettySeriesLabel(series)}</p>
+                      <p className="text-sm font-bold text-foreground truncate md:whitespace-normal md:line-clamp-2">{prettySeriesLabel(series)}</p>
                       <p className="text-xs text-slate-500 dark:text-muted-foreground mt-0.5 truncate">{visual.tag}</p>
                       <div className="flex items-center gap-3 mt-1.5">
                         <span className="inline-flex items-center gap-1 text-[11px] text-[#2563EB] dark:text-blue-400 font-semibold">
@@ -833,24 +848,38 @@ const TestSeries = () => {
 
         {/* ========= TYPE LIST ========= */}
         {!loading && !error && pageLevel === 'types' && (
-          <div className="space-y-2.5">
+          <div className={cn('space-y-2.5 md:grid md:gap-4 md:space-y-0', typeOptions.length === 1 ? 'md:grid-cols-1 md:max-w-2xl' : typeOptions.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3')}>
             {typeOptions.length === 0 && (
-              <div className="rounded-xl bg-card border border-border p-8 text-center">
+              <div className="rounded-xl bg-card border border-border p-8 text-center md:col-span-full md:max-w-lg md:mx-auto md:w-full">
                 <Layers className="w-10 h-10 text-muted-foreground/40 mx-auto mb-2" />
                 <p className="text-sm text-muted-foreground">No test types found</p>
               </div>
             )}
-            {typeOptions.map(([tp, count], idx) => (
+            {typeOptions.map(([tp, count], idx) => {
+              const isLastType = idx === typeOptions.length - 1;
+              const mdTypeSpan = isLastType && typeOptions.length > 2 && typeOptions.length % 2 === 1 ? 'md:col-span-2' : '';
+              const lgTypeSpan =
+                isLastType && typeOptions.length > 2 && typeOptions.length % 3 === 1
+                  ? 'lg:col-span-3'
+                  : isLastType && typeOptions.length > 2 && typeOptions.length % 3 === 2
+                    ? 'lg:col-span-2'
+                    : 'lg:col-span-1';
+
+              return (
               <motion.button
                 key={tp}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.04 }}
                 onClick={() => navigate(`/app/tests/${encodeURIComponent(activeSeries)}/${encodeURIComponent(tp)}`)}
-                className="w-full rounded-xl border border-border bg-card p-4 text-left hover:border-primary/40 transition-all group"
+                className={cn(
+                  'w-full rounded-xl border border-border bg-card p-4 text-left hover:border-primary/40 transition-all group md:h-full md:flex md:items-center md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring',
+                  mdTypeSpan,
+                  lgTypeSpan,
+                )}
                 style={{ boxShadow: 'var(--shadow-card)' }}
               >
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 md:w-full">
                   <div className="w-11 h-11 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center flex-shrink-0 group-hover:bg-secondary group-hover:text-secondary-foreground transition-colors">
                     {typeIcons[tp] || <FileText className="w-5 h-5" />}
                   </div>
@@ -861,15 +890,16 @@ const TestSeries = () => {
                   <ChevronRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
                 </div>
               </motion.button>
-            ))}
+              );
+            })}
           </div>
         )}
 
         {/* ========= TEST CARDS ========= */}
         {!loading && !error && pageLevel === 'tests' && (
-          <div className="space-y-3">
+          <div className="space-y-3 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
             {finalTests.length === 0 && (
-              <div className="rounded-xl bg-card border border-border p-8 text-center">
+              <div className="rounded-xl bg-card border border-border p-8 text-center lg:col-span-full md:max-w-lg md:mx-auto md:w-full">
                 <FileText className="w-10 h-10 text-muted-foreground/40 mx-auto mb-2" />
                 <p className="text-sm text-muted-foreground">No tests found</p>
               </div>
@@ -880,6 +910,7 @@ const TestSeries = () => {
               const desc = item.description?.en || item.description?.hi || '';
               const completed = Boolean(item.progress?.completed);
               const hasPdfs = item.resources?.questionPdf || item.resources?.answerPdf;
+              const isOddLastTest = idx === finalTests.length - 1 && finalTests.length % 2 === 1;
 
               return (
                 <motion.div
@@ -887,7 +918,10 @@ const TestSeries = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: idx * 0.025 }}
-                  className={`rounded-xl border bg-card overflow-hidden transition-all ${completed ? 'border-success/30' : 'border-border'}`}
+                  className={cn(
+                    `rounded-xl border bg-card overflow-hidden transition-all lg:flex lg:flex-col lg:justify-between ${completed ? 'border-success/30' : 'border-border'}`,
+                    isOddLastTest && 'lg:col-span-2',
+                  )}
                   style={{ boxShadow: 'var(--shadow-card)' }}
                 >
                   {/* Card Header */}
@@ -989,6 +1023,8 @@ const TestSeries = () => {
             })}
           </div>
         )}
+          </div>
+        </div>
       </div>
       <BottomNav />
     </div>

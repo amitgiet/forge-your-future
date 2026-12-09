@@ -48,7 +48,7 @@ const TestStart = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-background">
+      <div className="flex items-center justify-center min-h-screen bg-background md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
       </div>
     );
@@ -59,8 +59,8 @@ const TestStart = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="nf-safe-area p-4 max-w-lg mx-auto">
+    <div className="min-h-screen bg-background md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="nf-safe-area p-4 max-w-lg mx-auto md:max-w-[var(--content-wide)] md:px-6 md:py-8 lg:px-8">
         
         {/* Header */}
         <motion.div
@@ -70,22 +70,28 @@ const TestStart = () => {
         >
           <button
             onClick={() => navigate('/app/tests')}
-            className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center"
+            className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center shrink-0 md:hover:bg-muted/80 md:transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             <ArrowLeft className="w-5 h-5 text-foreground" />
           </button>
-          <div>
-            <h1 className="text-xl font-bold text-foreground">Test Instructions</h1>
-            <p className="text-sm text-muted-foreground">{test.title}</p>
+          <div className="min-w-0">
+            <h1 className="text-xl font-bold text-foreground md:text-2xl">Test Instructions</h1>
+            <p className="text-sm text-muted-foreground truncate">{test.title}</p>
           </div>
         </motion.div>
         
+        <div className="contents lg:grid lg:grid-cols-12 lg:gap-x-6 lg:gap-y-0 lg:items-start lg:grid-rows-[auto_auto_1fr]">
+        <div
+          aria-hidden="true"
+          className="hidden lg:block lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:h-full lg:bg-card lg:rounded-[20px] lg:border lg:shadow-sm lg:pointer-events-none"
+        />
+
         {/* Details Card */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="nf-card p-6 mb-6"
+          className="nf-card p-6 mb-6 lg:mb-0 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:z-10 lg:bg-transparent lg:border-0 lg:shadow-none lg:hover:shadow-none lg:hover:translate-y-0"
         >
           <div className="grid grid-cols-2 gap-6">
             <div className="flex items-center gap-3">
@@ -110,6 +116,7 @@ const TestStart = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
+          className="md:bg-card md:rounded-[20px] md:border md:p-5 md:shadow-sm lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:row-span-3 lg:p-6"
         >
           <h2 className="text-lg font-semibold text-foreground mb-4">Please read the following instructions carefully:</h2>
           <ul className="space-y-3">
@@ -141,16 +148,17 @@ const TestStart = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="mt-8"
+          className="mt-8 lg:mt-0 lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:z-10 lg:px-6 lg:pb-6 lg:pt-4 lg:border-t lg:border-border"
         >
           <button
             onClick={handleBeginTest}
             disabled={startingTest}
-            className="w-full py-4 nf-gradient rounded-xl text-white font-bold text-base shadow-card disabled:opacity-70"
+            className="w-full py-4 nf-gradient rounded-xl text-white font-bold text-base shadow-card disabled:opacity-70 md:w-auto md:min-w-[220px] md:px-6 md:mx-auto md:block md:bg-[#2563EB] md:hover:bg-[#1D4ED8] md:text-white md:shadow-md md:transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring md:disabled:bg-muted md:disabled:text-muted-foreground"
           >
             {startingTest ? 'Starting...' : 'Begin Test'}
           </button>
         </motion.div>
+        </div>
 
       </div>
     </div>
