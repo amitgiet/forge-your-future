@@ -32,6 +32,8 @@ export const primaryNav: NavItem[] = [
 ];
 
 export const secondaryNav: NavItem[] = [
+  { icon: Layers, path: "/app/qbank", label: "Q-Bank" },
+  { icon: BookMarked, path: "/app/formula-cards", label: "Formula Cards" },
   { icon: Brain, path: "/app/revision", label: "NeuronZ Revision" },
   { icon: BarChart3, path: "/app/analytics", label: "Analytics" },
   { icon: Trophy, path: "/app/leaderboard", label: "Leaderboard" },
@@ -42,8 +44,6 @@ export const secondaryNav: NavItem[] = [
 ];
 
 export const commandOnlyNav: NavItem[] = [
-  { icon: Layers, path: "/app/qbank", label: "Q-Bank" },
-  { icon: BookMarked, path: "/app/formula-cards", label: "Formulas & Flashcards" },
   { icon: Crown, path: "/app/toppers-essentials", label: "Toppers" },
 ];
 
@@ -55,9 +55,6 @@ const PRIMARY_EXACT_PATHS = new Set([
 const PARENT_ROUTE_PATTERNS: Record<string, readonly string[]> = {
   "/app/learn": [
     "/app/learn",
-    "/app/qbank",
-    "/app/formula-cards*",
-    "/app/flashcards*",
     "/app/toppers-essentials*",
     "/app/pyq-marked-ncert*",
     "/app/create-learning-path",
@@ -65,6 +62,14 @@ const PARENT_ROUTE_PATTERNS: Record<string, readonly string[]> = {
     "/app/learning-path/*",
     "/app/curriculum-quiz-instructions",
     "/app/ncert-reader",
+  ],
+  "/app/qbank": [
+    "/app/qbank",
+  ],
+  "/app/formula-cards": [
+    "/app/formula-cards",
+    "/app/formula-cards/*",
+    "/app/flashcards*",
   ],
   "/app/tests": [
     "/app/tests",
