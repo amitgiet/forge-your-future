@@ -133,7 +133,7 @@ def generate_og_image():
             draw.text((x1 + 22, y1 + 72), line2, font=feature_desc_font, fill="#94A3B8")
 
     # Trust indicator footer
-    draw.text((80, 565), "Free to Start  •  Trusted by 10,000+ Aspirants  •  neetforge.in", font=footer_font, fill="#38BDF8")
+    draw.text((80, 565), "Free to Start  •  38K+ NEET Questions  •  neetforge.in", font=footer_font, fill="#38BDF8")
 
     out_path = os.path.join(os.path.dirname(__file__), "../public/og-image.png")
     img.save(out_path, "PNG", optimize=True)
