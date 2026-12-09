@@ -70,7 +70,7 @@ export const SubjectContextBar = ({
   return (
     <div className={cn('flex flex-col gap-2', className)}>
       <div
-        className="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar"
+        className="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar md:flex-wrap md:overflow-visible"
         role="group"
         aria-label="Subject filter"
       >
@@ -81,7 +81,7 @@ export const SubjectContextBar = ({
             aria-pressed={currentSubject === 'all'}
             data-subject="all"
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-all shrink-0',
+              'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-all shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring',
               currentSubject === 'all'
                 ? 'bg-foreground text-background border-foreground shadow-sm'
                 : 'bg-card text-muted-foreground border-border hover:bg-muted/60 hover:text-foreground',
@@ -105,7 +105,7 @@ export const SubjectContextBar = ({
               aria-pressed={isActive}
               data-subject={subject}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-all shrink-0',
+                'inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap transition-all shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring',
                 isActive
                   ? cn(meta.activeBgClass, meta.activeTextClass, meta.activeBorderClass, 'shadow-sm')
                   : cn('bg-card text-muted-foreground border-border hover:bg-muted/60 hover:text-foreground'),
@@ -120,7 +120,7 @@ export const SubjectContextBar = ({
 
       {showBiologySubPills && (
         <div
-          className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar"
+          className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar md:flex-wrap md:overflow-visible"
           role="group"
           aria-label="Biology discipline filter"
         >
@@ -134,7 +134,7 @@ export const SubjectContextBar = ({
                 aria-pressed={isActive}
                 data-biosub={option.value}
                 className={cn(
-                  'inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap transition-all shrink-0',
+                  'inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium whitespace-nowrap transition-all shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring',
                   isActive
                     ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/40 font-semibold'
                     : 'bg-muted/50 text-muted-foreground border-transparent hover:bg-muted hover:text-foreground',

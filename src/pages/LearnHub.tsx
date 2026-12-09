@@ -43,8 +43,10 @@ import MemeGalleryViewer from '@/components/toppers/viewers/MemeGalleryViewer';
 import NotesViewer from '@/components/toppers/viewers/NotesViewer';
 import PodcastViewer from '@/components/toppers/viewers/PodcastViewer';
 import { Badge } from '@/components/ui/badge';
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useStudy } from '@/contexts/StudyContext';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 import { getStoredResumeIndex } from '@/hooks/useDeckResume';
 import apiService from '@/lib/apiService';
 import {
@@ -324,6 +326,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
   const location = useLocation();
   const params = useParams<{ subject?: string; chapterSlug?: string; tab?: string }>();
   const [searchParams] = useSearchParams();
+  const breakpoint = useBreakpoint();
   const {
     activeSubject,
     activeBioSub,
@@ -1612,20 +1615,20 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
   const hasNotesContent = tiles.length > 0 || (reactionsHealthy && reactionEntries.length > 0);
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-28">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-28 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
       <header className={`sticky top-0 z-30 border-b backdrop-blur-md transition-colors ${headerTheme.headerGrad}`}>
-        <div className="mx-auto max-w-4xl px-4 py-3 space-y-3">
+        <div className="mx-auto max-w-4xl px-4 py-3 space-y-3 md:max-w-[var(--content-wide)] md:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => (window.history.length > 1 ? navigate(-1) : navigate('/app/dashboard'))}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/85 dark:bg-card/80 hover:bg-white dark:hover:bg-card text-foreground shadow-sm transition-colors"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/85 dark:bg-card/80 hover:bg-white dark:hover:bg-card text-foreground shadow-sm transition-colors md:hidden"
               aria-label="Back"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
             <div className="min-w-0 flex-1">
-              <h1 className="text-base sm:text-lg font-bold text-foreground truncate">{qbankOnly ? 'Q-Bank' : 'Learn Hub'}</h1>
+              <h1 className="text-base sm:text-lg lg:text-xl font-bold text-foreground truncate">{qbankOnly ? 'Q-Bank' : 'Learn Hub'}</h1>
               <p className="text-xs text-slate-600 dark:text-muted-foreground truncate">
                 {selectedChapter
                   ? `${subjectMeta.label} · ${selectedChapter.title}`
@@ -1640,7 +1643,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                     setStreakPopoverOpen((v) => !v);
                     void logEvent('streak_chip_tapped', { streak: smartStrip?.streak?.currentStreak || 0 });
                   }}
-                  className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 text-xs font-bold text-amber-700 dark:text-amber-300"
+                  className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 text-xs font-bold text-amber-700 dark:text-amber-300 md:whitespace-nowrap md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                 >
                   <Flame className="h-3.5 w-3.5 text-amber-500" />
                   <span>{smartStrip?.streak?.currentStreak}</span>
@@ -1661,39 +1664,42 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
             )}
           </div>
 
-          <SubjectContextBar
-            showBioSub
-            onChange={(next) => {
-              if (next !== 'all') {
-                syncLearnUrl(next, null, activeTab);
-              }
-            }}
-          />
-
-          <div className="[&_button]:bg-white/85 [&_button]:dark:bg-card/90 [&_button]:shadow-sm">
-            <TaxonomyPopoverOrSheet
-              items={taxonomyItems}
-              value={selectedChapterKey}
-              onSelect={handleSelectChapter}
-              placeholder={loadingChapters ? 'Loading chapters...' : 'All Chapters'}
-              searchPlaceholder={`Search ${subjectMeta.label} chapters...`}
-              emptyText="No chapters match your search."
-              title={`Select ${subjectMeta.label} Chapter`}
-              disabled={loadingChapters}
+          <div className="space-y-3 md:space-y-0 md:flex md:items-start md:justify-between md:gap-4">
+            <SubjectContextBar
+              showBioSub
+              className="md:min-w-0 md:flex-1"
+              onChange={(next) => {
+                if (next !== 'all') {
+                  syncLearnUrl(next, null, activeTab);
+                }
+              }}
             />
+
+            <div className="[&_button]:bg-white/85 [&_button]:dark:bg-card/90 [&_button]:shadow-sm md:w-[320px] lg:w-[360px] md:shrink-0">
+              <TaxonomyPopoverOrSheet
+                items={taxonomyItems}
+                value={selectedChapterKey}
+                onSelect={handleSelectChapter}
+                placeholder={loadingChapters ? 'Loading chapters...' : 'All Chapters'}
+                searchPlaceholder={`Search ${subjectMeta.label} chapters...`}
+                emptyText="No chapters match your search."
+                title={`Select ${subjectMeta.label} Chapter`}
+                disabled={loadingChapters}
+              />
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 pt-4">
+      <main className="mx-auto max-w-4xl px-4 pt-4 md:max-w-[var(--content-wide)] md:px-6 lg:px-8 md:pt-5">
         <Tabs value={activeTab} onValueChange={handleTabChange}>
           {!qbankOnly && (
-          <TabsList className="w-full h-auto justify-start overflow-x-auto no-scrollbar rounded-xl bg-slate-200/85 dark:bg-muted/80 p-1 gap-1">
+          <TabsList className="w-full h-auto justify-start overflow-x-auto no-scrollbar rounded-xl bg-slate-200/85 dark:bg-muted/80 p-1 gap-1 md:overflow-visible">
             {LEARN_TABS.map((tab) => (
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
-                className={`rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold shrink-0 transition-all ${headerTheme.activeTab}`}
+                className={`rounded-lg px-3 py-2 text-xs sm:text-sm font-semibold shrink-0 transition-all lg:px-4 ${headerTheme.activeTab}`}
               >
                 {tab.label}
               </TabsTrigger>
@@ -1710,8 +1716,8 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
               <TabsContent value="notes" className="mt-4 space-y-4">
                 {isAllChapters ? (
                   toppersChapters.length > 0 ? (
-                    <div className="space-y-2.5">
-                      <p className="text-xs font-semibold text-muted-foreground">
+                    <div className={`space-y-2.5 ${toppersChapters.length > 1 ? 'lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-3' : ''}`}>
+                      <p className="text-xs font-semibold text-muted-foreground lg:col-span-2">
                         {subjectMeta.label} Notes &amp; Toppers&apos; Essentials ({toppersChapters.length})
                       </p>
                       {toppersChapters.map((ch, idx) => (
@@ -1719,7 +1725,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                           key={ch.key}
                           type="button"
                           onClick={() => handleSelectChapter(ch.key)}
-                          className="w-full rounded-2xl border border-slate-200/90 dark:border-border bg-white dark:bg-card p-3.5 shadow-sm hover:shadow hover:border-primary/40 flex items-center justify-between gap-3 text-left transition-all"
+                          className="w-full rounded-2xl border border-slate-200/90 dark:border-border bg-white dark:bg-card p-3.5 shadow-sm hover:shadow hover:border-primary/40 flex items-center justify-between gap-3 text-left transition-all lg:h-full md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold ${subjectMeta.bgClass} ${subjectMeta.textClass}`}>
@@ -1807,16 +1813,16 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                           </h3>
                           <span className="text-xs text-muted-foreground">{reactionEntries.length} items</span>
                         </div>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:grid-cols-3 lg:gap-3">
                           {reactionEntries.map(([resKey, stats]) => (
                             <div
                               key={resKey}
-                              className="flex items-center justify-between rounded-xl border border-border bg-background px-3 py-2.5"
+                              className="flex items-center justify-between rounded-xl border border-border bg-background px-3 py-2.5 md:gap-2"
                             >
-                              <span className="text-xs font-semibold text-foreground capitalize">
+                              <span className="text-xs font-semibold text-foreground capitalize md:min-w-0 md:truncate">
                                 {REACTION_LABELS[resKey] || resKey}
                               </span>
-                              <div className="flex items-center gap-2">
+                              <div className="flex items-center gap-2 md:shrink-0">
                                 <button
                                   type="button"
                                   onClick={() => handleToggleReaction(resKey, 'like')}
@@ -1905,13 +1911,13 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                 ) : isAllChapters ? (
                   subjectFormulaChapters.length > 0 ? (
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                      <div className="flex items-center justify-between md:gap-3">
+                        <div className="flex items-center gap-2 md:min-w-0">
+                          <div className="w-8 h-8 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center md:shrink-0">
                             <Zap className="w-4 h-4" />
                           </div>
-                          <div>
-                            <h2 className="font-bold text-sm text-foreground">
+                          <div className="md:min-w-0">
+                            <h2 className="font-bold text-sm text-foreground md:truncate">
                               {subjectMeta.label} Formula Decks
                             </h2>
                             <p className="text-[11px] text-muted-foreground">
@@ -1922,13 +1928,13 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                         <button
                           type="button"
                           onClick={() => navigate(`/app/formula-cards?tab=formulas&subject=${activeSubject}`)}
-                          className="text-xs font-semibold text-primary hover:underline"
+                          className="text-xs font-semibold text-primary hover:underline md:shrink-0 md:whitespace-nowrap"
                         >
                           Full Hub
                         </button>
                       </div>
 
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 lg:grid-cols-4 xl:grid-cols-5 lg:gap-4">
                         {subjectFormulaChapters.map((ch: any) => {
                           const localResume = getStoredResumeIndex('formula', ch.title);
                           const resumePointer = ch.resumeIndex && ch.resumeIndex > 0 ? ch.resumeIndex : localResume;
@@ -1946,7 +1952,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                                   state: { subjectTitle: activeSubject, chapterTitle: ch.title },
                                 })
                               }
-                              className="h-[185px] sm:h-[195px] rounded-2xl p-4 flex flex-col justify-between text-left relative overflow-hidden transition-shadow hover:shadow-lg focus:outline-none"
+                              className="h-[185px] sm:h-[195px] rounded-2xl p-4 flex flex-col justify-between text-left relative overflow-hidden transition-shadow hover:shadow-lg focus:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                               style={{ backgroundColor: ch.color || '#2563eb' }}
                             >
                               <div className="relative z-10">
@@ -2015,8 +2021,8 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                   )
                 ) : formulaTopics.length > 0 ? (
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <div>
+                    <div className="flex items-center justify-between md:gap-3">
+                      <div className="md:min-w-0">
                         <p className="text-sm font-bold text-foreground">Formula Topics</p>
                         <p className="text-xs text-muted-foreground">
                           {formulaTopics.length} topics · {formulaTopics.reduce((sum, t) => sum + (t.cardsCount || 0), 0)} cards
@@ -2029,12 +2035,12 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                             state: { subjectTitle: activeSubject, chapterTitle: selectedChapter!.title },
                           })
                         }
-                        className="text-xs font-semibold text-primary hover:underline"
+                        className="text-xs font-semibold text-primary hover:underline md:shrink-0 md:whitespace-nowrap"
                       >
                         Full Chapter Progress
                       </button>
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 lg:grid-cols-4 xl:grid-cols-5 lg:gap-4">
                       {formulaTopics.map((topic, idx) => {
                         const stats = formulaTopicStats[topic._id || topic.title] || { memorized: 0, revision: 0 };
                         const percentMemorized =
@@ -2161,13 +2167,13 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                 ) : isAllChapters ? (
                   subjectFlashcardChapters.length > 0 ? (
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                      <div className="flex items-center justify-between md:gap-3">
+                        <div className="flex items-center gap-2 md:min-w-0">
+                          <div className="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center md:shrink-0">
                             <Layers className="w-4 h-4" />
                           </div>
-                          <div>
-                            <h2 className="font-bold text-sm text-foreground">
+                          <div className="md:min-w-0">
+                            <h2 className="font-bold text-sm text-foreground md:truncate">
                               {subjectMeta.label} Flashcard Decks
                             </h2>
                             <p className="text-[11px] text-muted-foreground">
@@ -2178,13 +2184,13 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                         <button
                           type="button"
                           onClick={() => navigate(`/app/formula-cards?tab=flashcards&subject=${activeSubject}`)}
-                          className="text-xs font-semibold text-primary hover:underline"
+                          className="text-xs font-semibold text-primary hover:underline md:shrink-0 md:whitespace-nowrap"
                         >
                           Full Hub
                         </button>
                       </div>
 
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 lg:grid-cols-4 xl:grid-cols-5 lg:gap-4">
                         {subjectFlashcardChapters.map((ch: any) => {
                           const localResume = getStoredResumeIndex('flashcard', ch.title);
                           const resumePointer = ch.resumeIndex && ch.resumeIndex > 0 ? ch.resumeIndex : localResume;
@@ -2208,7 +2214,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                                   }
                                 )
                               }
-                              className="h-[185px] sm:h-[195px] rounded-2xl p-4 flex flex-col justify-between text-left relative overflow-hidden transition-shadow hover:shadow-lg focus:outline-none"
+                              className="h-[185px] sm:h-[195px] rounded-2xl p-4 flex flex-col justify-between text-left relative overflow-hidden transition-shadow hover:shadow-lg focus:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                               style={{ backgroundColor: ch.color || '#059669' }}
                             >
                               <div className="relative z-10">
@@ -2363,7 +2369,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                           <p className="text-xs font-semibold text-muted-foreground">
                             Deck Preview ({Math.min(4, flashcardDeck.length)} of {flashcardDeck.length})
                           </p>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 lg:gap-3 xl:grid-cols-4">
                             {flashcardDeck.slice(0, 4).map((card, index) => {
                               const previewText =
                                 card.front?.prompt ||
@@ -2440,8 +2446,8 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                 ) : pyqFiltered.matched.length > 0 || pyqFiltered.others.length > 0 ? (
                   <div className="space-y-4">
                     {pyqFiltered.matched.length > 0 && (
-                      <div className="space-y-2">
-                        <p className="text-xs font-semibold text-muted-foreground">
+                      <div className={`space-y-2 ${pyqFiltered.matched.length > 1 ? 'lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-3' : ''}`}>
+                        <p className="text-xs font-semibold text-muted-foreground lg:col-span-2">
                           {isAllChapters
                             ? `${subjectMeta.label} PYQ Marked NCERT (${pyqFiltered.matched.length})`
                             : `Chapter PYQ Marked NCERT (${pyqFiltered.matched.length})`}
@@ -2454,7 +2460,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                               type="button"
                               disabled={!available}
                               onClick={() => available && topic._id && navigate(`/app/pyq-marked-ncert/${topic._id}`)}
-                              className={`w-full rounded-2xl border px-4 py-3 flex items-center gap-3 text-left transition-all ${
+                              className={`w-full rounded-2xl border px-4 py-3 flex items-center gap-3 text-left transition-all lg:h-full md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                                 available
                                   ? 'border-border bg-card hover:border-primary/40'
                                   : 'border-border/50 bg-muted/40 opacity-60 cursor-not-allowed'
@@ -2483,15 +2489,15 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                     )}
 
                     {pyqFiltered.others.length > 0 && (
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <p className="text-xs font-semibold text-muted-foreground">
+                      <div className={`space-y-2 ${pyqFiltered.others.length > 1 ? 'lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-3' : ''}`}>
+                        <div className="flex items-center justify-between lg:col-span-2 md:gap-2">
+                          <p className="text-xs font-semibold text-muted-foreground md:min-w-0 md:truncate">
                             All {subjectMeta.label} PYQ Topics ({pyqFiltered.others.length})
                           </p>
                           <button
                             type="button"
                             onClick={() => navigate('/app/pyq-marked-ncert')}
-                            className="text-xs font-semibold text-primary hover:underline"
+                            className="text-xs font-semibold text-primary hover:underline md:shrink-0 md:whitespace-nowrap"
                           >
                             Open Full PYQ Page
                           </button>
@@ -2504,7 +2510,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                               type="button"
                               disabled={!available}
                               onClick={() => available && topic._id && navigate(`/app/pyq-marked-ncert/${topic._id}`)}
-                              className={`w-full rounded-2xl border px-4 py-3 flex items-center gap-3 text-left transition-all ${
+                              className={`w-full rounded-2xl border px-4 py-3 flex items-center gap-3 text-left transition-all lg:h-full md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                                 available
                                   ? 'border-border bg-card hover:border-primary/40'
                                   : 'border-border/50 bg-muted/40 opacity-60 cursor-not-allowed'
@@ -2606,14 +2612,14 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                 })()}
 
                 {qbankFlags.qb_pyq_filter && appliedPyqFilter && (
-                  <div className="flex items-center justify-between rounded-xl border border-border bg-card px-3 py-2 text-xs">
-                    <span className="font-semibold text-foreground">
+                  <div className="flex items-center justify-between rounded-xl border border-border bg-card px-3 py-2 text-xs md:gap-3">
+                    <span className="font-semibold text-foreground md:min-w-0 md:truncate">
                       PYQ Mode · {[appliedPyqFilter.exam, appliedPyqFilter.year].filter(Boolean).join(' ') || 'All PYQs'}
                     </span>
                     <button
                       type="button"
                       onClick={() => setAppliedPyqFilter(null)}
-                      className="text-muted-foreground hover:text-foreground font-medium"
+                      className="text-muted-foreground hover:text-foreground font-medium md:shrink-0"
                     >
                       Clear
                     </button>
@@ -2624,11 +2630,11 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                   curriculumChapters.length > 0 ? (
                     <div className="space-y-2.5">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-xs font-semibold text-muted-foreground">
+                        <p className="text-xs font-semibold text-muted-foreground md:min-w-0 md:truncate">
                           {subjectMeta.label} Q-Bank Chapters ({curriculumChapters.length})
                         </p>
-                        <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-medium text-muted-foreground">
+                        <div className="flex items-center gap-2 md:shrink-0">
+                          <span className="text-[11px] font-medium text-muted-foreground md:whitespace-nowrap md:shrink-0">
                             {(() => {
                               const total = curriculumChapters.reduce(
                                 (sum, ch) => sum + Number(ch.questionCount || 0),
@@ -2641,7 +2647,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                             <button
                               type="button"
                               onClick={() => void handleOpenPyqFilter()}
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted/50 transition-colors"
+                              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted/50 transition-colors md:shrink-0 md:whitespace-nowrap md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                             >
                               <SlidersHorizontal className="h-3.5 w-3.5" />
                               Filters
@@ -2649,27 +2655,27 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                           )}
                         </div>
                       </div>
-                      <div className="space-y-2">
+                      <div className={`space-y-2 ${curriculumChapters.length > 1 ? 'lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-3' : ''}`}>
                         {curriculumChapters.map((ch, index) => {
                           const groupLabel = chapterGroupLabel(ch, activeSubject);
                           const prevGroup = index > 0 ? chapterGroupLabel(curriculumChapters[index - 1], activeSubject) : null;
                           return (
                           <Fragment key={ch.key}>
                           {groupLabel && groupLabel !== prevGroup && (
-                            <p className="pt-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{groupLabel}</p>
+                            <p className="pt-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground lg:col-span-2 lg:pt-3">{groupLabel}</p>
                           )}
                           <motion.button
                             type="button"
                             whileHover={{ scale: 1.01 }}
                             whileTap={{ scale: 0.99 }}
                             onClick={() => handleSelectChapter(ch.key)}
-                            className="w-full p-4 rounded-xl glass-card border border-border flex items-center gap-3 group text-left hover:bg-accent/10"
+                            className="w-full p-4 rounded-xl glass-card border border-border flex items-center gap-3 group text-left hover:bg-accent/10 lg:h-full md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                           >
                             <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 font-bold text-sm ${subjectMeta.bgClass} ${subjectMeta.textClass}`}>
                               {index + 1}
                             </div>
                             <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2">
+                              <div className="flex items-center gap-2 md:min-w-0">
                                 <p className="text-sm font-semibold text-foreground truncate">{ch.title}</p>
                                 {index === 0 && (
                                   <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 shrink-0">
@@ -2766,7 +2772,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
 
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                       {!selectedChapter?.curriculumChapterId && selectedChapter ? (
-                        <p className="text-xs font-semibold text-muted-foreground">
+                        <p className="text-xs font-semibold text-muted-foreground md:min-w-0">
                           {(() => {
                             const nonBookmark = qbankTopics.filter((t) => !t.is_bookmark);
                             const sources = qbankSummary?.source_count ?? nonBookmark.length;
@@ -2779,12 +2785,12 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                       ) : (
                         <span className="text-xs font-medium text-muted-foreground">View mode</span>
                       )}
-                      <div className="flex items-center gap-2 self-start sm:self-auto">
+                      <div className="flex items-center gap-2 self-start sm:self-auto md:shrink-0">
                         {qbankFlags.qb_pyq_filter && (
                           <button
                             type="button"
                             onClick={() => void handleOpenPyqFilter()}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted/50 transition-colors shrink-0"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted/50 transition-colors shrink-0 md:whitespace-nowrap md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                           >
                             <SlidersHorizontal className="h-3.5 w-3.5" />
                             Filters
@@ -2836,7 +2842,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                           <button
                             type="button"
                             onClick={() => toggleQbankTopic(topicItem)}
-                            className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-muted/30 transition-colors"
+                            className="w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-muted/30 transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                           >
                             <div className="min-w-0 flex-1">
                               <p className="text-sm font-bold text-foreground truncate">{sourceBlockTitle(topicItem, selectedChapter?.title)}</p>
@@ -2954,9 +2960,9 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                                         }`}
                                       >
                                         <div className="space-y-1.5">
-                                          <div className="flex items-center justify-between text-[11px] text-muted-foreground">
-                                            <span>{sourceBlockTitle(topicItem, selectedChapter?.title)}</span>
-                                            <span className="font-semibold text-foreground">{tierDone}/{tierTotal} done</span>
+                                          <div className="flex items-center justify-between text-[11px] text-muted-foreground md:gap-2">
+                                            <span className="md:min-w-0 md:truncate">{sourceBlockTitle(topicItem, selectedChapter?.title)}</span>
+                                            <span className="font-semibold text-foreground md:shrink-0 md:whitespace-nowrap">{tierDone}/{tierTotal} done</span>
                                           </div>
                                           <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
                                             <div
@@ -3069,7 +3075,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                                               </button>
                                             </div>
 
-                                            <div className="flex items-center gap-1.5">
+                                            <div className="flex items-center gap-1.5 md:flex-wrap">
                                               <span className="text-[11px] font-semibold text-muted-foreground mr-1">Questions:</span>
                                               {([10, 20, 25, 50] as const).map((c) => {
                                                 const active = diffCount === c;
@@ -3103,7 +3109,8 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                                         <span>Loading sub-topics...</span>
                                       </div>
                                     ) : (
-                                      validSubs.map((sub, index) => {
+                                      <div className={`space-y-3 ${validSubs.length > 1 ? 'lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-3' : ''}`}>
+                                      {validSubs.map((sub, index) => {
                                         const isStarting = loadingSubTopicKey === `${itemKey}::${sub.subTopic}`;
                                         const progress = sub.progress;
                                         const completed = Boolean(progress?.completed);
@@ -3124,10 +3131,10 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                                             initial={{ opacity: 0, y: 8 }}
                                             animate={{ opacity: 1, y: 0 }}
                                             transition={{ delay: index * 0.03 }}
-                                            className={`flex ${alignRight ? 'justify-end' : 'justify-start'}`}
+                                            className={`flex ${alignRight ? 'justify-end' : 'justify-start'} lg:block`}
                                           >
-                                            <div className="w-full sm:w-[94%]">
-                                              <div className={`rounded-2xl border p-3.5 ${status.node}`}>
+                                            <div className="w-full sm:w-[94%] lg:w-full lg:h-full">
+                                              <div className={`rounded-2xl border p-3.5 ${status.node} lg:h-full`}>
                                                 <div className="flex items-start gap-3">
                                                   <div className={`w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 ${status.node}`}>
                                                     {completed ? (
@@ -3141,10 +3148,10 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
 
                                                   <div className="flex-1 min-w-0">
                                                     <div className="flex items-center justify-between gap-2 mb-1">
-                                                      <p className="text-sm font-semibold text-foreground leading-snug">
+                                                      <p className="text-sm font-semibold text-foreground leading-snug md:min-w-0 md:break-words">
                                                         {sub.subTopic}
                                                       </p>
-                                                      <span className={`text-[10px] px-2 py-0.5 rounded-full border shrink-0 ${status.chip}`}>
+                                                      <span className={`text-[10px] px-2 py-0.5 rounded-full border shrink-0 md:whitespace-nowrap ${status.chip}`}>
                                                         {status.label}
                                                       </span>
                                                     </div>
@@ -3226,7 +3233,8 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                                             </div>
                                           </motion.div>
                                         );
-                                      })
+                                      })}
+                                      </div>
                                     )}
                                   </>
                                 );
@@ -3323,15 +3331,11 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
         const allDoneWrong = pyqExhaustedInfo?.wrong ?? activeWrong;
         const allDoneLabel = pyqExhaustedInfo?.label || selectionTitle;
 
-        return (
-          <div
-            className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/50 sm:p-4"
-            onClick={(e) => { if (e.target === e.currentTarget && !launchingQuickStart) setPyqFilterOpen(false); }}
-          >
-            <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-2xl border border-border bg-card p-5 pb-0 shadow-xl space-y-4">
+        const filterContent = (
+          <>
               <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-base font-bold text-foreground">
+                <div className="md:min-w-0 md:pr-8">
+                  <h2 className="text-base font-bold text-foreground md:truncate">
                     Filters{selectedChapter ? ` · ${selectedChapter.title}` : ''}
                   </h2>
                   {!loadingPyqFacets && activeTotal > 0 && (
@@ -3344,7 +3348,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                   type="button"
                   disabled={launchingQuickStart}
                   onClick={() => setPyqFilterOpen(false)}
-                  className="p-1 rounded-lg text-muted-foreground hover:text-foreground disabled:opacity-40"
+                  className="p-1 rounded-lg text-muted-foreground hover:text-foreground disabled:opacity-40 md:hidden"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -3385,7 +3389,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                   {visibleYears.length > 0 && (
                     <div className="space-y-1.5">
                       <p className="text-xs font-semibold text-muted-foreground">Year</p>
-                      <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
+                      <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto md:max-h-60">
                         {visibleYears.map((yr) => {
                           const active = selectedPyqYear === yr.year;
                           const yrNew = yr.new ?? yr.count;
@@ -3573,7 +3577,7 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                       <p className="text-[11px] text-muted-foreground">Your history stays saved.</p>
                     </div>
                   ) : (
-                    <div className="sticky bottom-0 -mx-5 flex items-center justify-between gap-2 border-t border-border bg-card px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+1rem)]">
+                    <div className="sticky bottom-0 -mx-5 flex items-center justify-between gap-2 border-t border-border bg-card px-5 pt-3 pb-[calc(env(safe-area-inset-bottom)+1rem)] md:mt-auto md:pb-4">
                       <button
                         type="button"
                         disabled={launchingQuickStart}
@@ -3627,8 +3631,46 @@ export default function LearnHub({ qbankOnly = false }: { qbankOnly?: boolean } 
                   )}
                 </>
               )}
+          </>
+        );
+
+        const filterSheetSide: 'bottom' | 'right' = breakpoint === 'mobile' ? 'bottom' : 'right';
+
+        if (breakpoint === 'mobile') {
+          return (
+            <div
+              className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center bg-black/50 sm:p-4"
+              onClick={(e) => { if (e.target === e.currentTarget && !launchingQuickStart) setPyqFilterOpen(false); }}
+            >
+              <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-2xl sm:rounded-2xl border border-border bg-card p-5 pb-0 shadow-xl space-y-4">
+                {filterContent}
+              </div>
             </div>
-          </div>
+          );
+        }
+
+        return (
+          <Sheet
+            open={pyqFilterOpen}
+            onOpenChange={(nextOpen) => {
+              if (!launchingQuickStart) setPyqFilterOpen(nextOpen);
+            }}
+          >
+            <SheetContent
+              side={filterSheetSide}
+              className="w-[420px] max-w-[90vw] sm:max-w-[90vw] p-0 flex flex-col gap-0 bg-card overflow-hidden"
+            >
+              <SheetHeader className="sr-only">
+                <SheetTitle>Filters{selectedChapter ? ` · ${selectedChapter.title}` : ''}</SheetTitle>
+                <SheetDescription>Filter PYQ practice questions by exam, year, count and status.</SheetDescription>
+              </SheetHeader>
+              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 pb-0">
+                <div className="min-h-full flex flex-col gap-4">
+                  {filterContent}
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
         );
       })()}
 

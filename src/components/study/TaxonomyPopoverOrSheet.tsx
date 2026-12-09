@@ -105,7 +105,7 @@ export const TaxonomyPopoverOrSheet = ({
   const commandContent = (
     <Command className="bg-popover">
       <CommandInput placeholder={searchPlaceholder} />
-      <CommandList className={cn(isMobile ? 'max-h-[60vh]' : 'max-h-[300px]')}>
+      <CommandList className={cn(isMobile ? 'max-h-[60vh]' : 'max-h-[300px] md:max-h-[360px] md:overflow-y-auto')}>
         <CommandEmpty>{emptyText}</CommandEmpty>
         {groupedItems.map(([groupName, groupItems]) => (
           <CommandGroup
@@ -175,7 +175,7 @@ export const TaxonomyPopoverOrSheet = ({
       <PopoverTrigger asChild>{triggerButton}</PopoverTrigger>
       <PopoverContent
         align="start"
-        className="w-[var(--radix-popover-trigger-width)] min-w-[260px] p-0"
+        className="w-[var(--radix-popover-trigger-width)] min-w-[260px] p-0 md:w-[360px] md:max-w-[90vw] md:max-h-[70vh] md:overflow-hidden"
       >
         {commandContent}
       </PopoverContent>
