@@ -202,7 +202,7 @@ const StudyPlanner = () => {
 
     if (loading) {
         return (
-            <div className="min-h-screen pt-24 pb-28 flex flex-col items-center justify-center relative overflow-hidden">
+            <div className="min-h-screen pt-24 pb-28 flex flex-col items-center justify-center relative overflow-hidden md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
                 <div className="glow-orb glow-orb-primary w-[300px] h-[300px] top-1/4 left-1/4 animate-glow-pulse" />
                 <div className="w-12 h-12 border-4 border-primary/30 border-t-primary rounded-full animate-spin relative z-10" />
                 <p className="mt-4 text-muted-foreground font-medium uppercase tracking-widest text-sm relative z-10">Loading Plan...</p>
@@ -212,11 +212,11 @@ const StudyPlanner = () => {
 
     if (!plan) {
         return (
-            <div className="min-h-screen pb-28 relative overflow-hidden">
+            <div className="min-h-screen pb-28 relative overflow-hidden md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
                 <div className="glow-orb glow-orb-secondary w-[400px] h-[400px] -top-32 -right-32 animate-glow-pulse" />
 
-                <div className="nf-safe-area p-5 relative z-10">
-                    <button onClick={() => navigate(-1)} className="mb-6 w-10 h-10 rounded-2xl glass-card flex items-center justify-center text-foreground hover:bg-white/5 transition-colors">
+                <div className="nf-safe-area p-5 relative z-10 md:max-w-[var(--content-default)] md:mx-auto md:px-6 lg:px-8">
+                    <button onClick={() => navigate(-1)} className="mb-6 w-10 h-10 rounded-2xl glass-card flex items-center justify-center text-foreground hover:bg-white/5 transition-colors md:hidden md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
                         <ArrowLeft className="w-5 h-5" />
                     </button>
 
@@ -269,17 +269,17 @@ const StudyPlanner = () => {
     }, 0);
 
     return (
-        <div className="min-h-screen pb-28 relative overflow-hidden">
+        <div className="min-h-screen pb-28 relative overflow-hidden md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
             {/* Background glow orbs */}
             <div className="glow-orb glow-orb-primary w-[300px] h-[300px] -top-32 -right-32 animate-glow-pulse" />
             <div className="glow-orb glow-orb-secondary w-[250px] h-[250px] top-1/3 -left-20 animate-glow-pulse" style={{ animationDelay: '2s' }} />
 
-            <div className="nf-safe-area p-5 relative z-10">
+            <div className="nf-safe-area p-5 relative z-10 md:max-w-[var(--content-wide)] md:mx-auto md:px-6 lg:px-8">
 
                 {/* Header */}
                 <div className="flex items-center justify-between mb-6">
                     <div className="flex items-center gap-3">
-                        <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-2xl glass-card flex items-center justify-center text-foreground hover:bg-white/5 transition-colors">
+                        <button onClick={() => navigate(-1)} className="w-10 h-10 rounded-2xl glass-card flex items-center justify-center text-foreground hover:bg-white/5 transition-colors md:hidden md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
                             <ArrowLeft className="w-5 h-5" />
                         </button>
                         <h1 className="nf-heading text-2xl tracking-tighter">Study Planner</h1>
@@ -336,14 +336,14 @@ const StudyPlanner = () => {
 
                 {/* AI Recommendations */}
                 {plan.recommendations && plan.recommendations.length > 0 && (
-                    <div className="mb-6 space-y-3">
+                    <div className="mb-6 space-y-3 md:grid md:grid-cols-2 md:gap-4 md:space-y-0">
                         {plan.recommendations.map((rec, idx) => (
                             <motion.div
                                 key={idx}
                                 initial={{ opacity: 0, x: -20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: 0.1 * idx }}
-                                className="glass-card bg-primary/10 border-primary/20 py-3 flex gap-3 items-start"
+                                className="glass-card bg-primary/10 border-primary/20 py-3 flex gap-3 items-start only:md:col-span-2"
                             >
                                 <Sparkles className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
                                 <div>
@@ -355,6 +355,7 @@ const StudyPlanner = () => {
                     </div>
                 )}
 
+                <div className="contents">
                 {/* Week Calendar Strip */}
                 <div className="mb-6">
                     <div className="flex items-center justify-between mb-3">
@@ -362,7 +363,7 @@ const StudyPlanner = () => {
                         <span className="text-xs text-muted-foreground font-medium uppercase">{selectedDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}</span>
                     </div>
 
-                    <div className="flex gap-2 overflow-x-auto pb-2 -mx-5 px-5 snap-x hide-scrollbar">
+                    <div className="flex gap-2 overflow-x-auto pb-2 -mx-5 px-5 snap-x hide-scrollbar md:grid md:grid-cols-7 md:gap-2 md:overflow-visible md:mx-0 md:px-0 md:pb-0">
                         {weekDays.map((d, i) => {
                             const isSelected = d.toDateString() === selectedDate.toDateString();
                             const isToday = d.toDateString() === today.toDateString();
@@ -377,7 +378,7 @@ const StudyPlanner = () => {
                                 <button
                                     key={i}
                                     onClick={() => setSelectedDate(d)}
-                                    className={`flex flex-col items-center justify-center p-3 rounded-2xl min-w-[64px] snap-center transition-all ${isSelected
+                                    className={`flex flex-col items-center justify-center p-3 rounded-2xl min-w-[64px] snap-center transition-all md:min-w-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${isSelected
                                         ? 'bg-white text-black nf-shadow-glow'
                                         : 'glass-card border-white/5 hover:bg-white/5'
                                         }`}
@@ -418,14 +419,14 @@ const StudyPlanner = () => {
                             <p className="text-xs text-muted-foreground">No tasks scheduled for this day.</p>
                         </div>
                     ) : (
-                        <div className="space-y-3">
+                        <div className="space-y-3 md:grid md:grid-cols-2 md:gap-4 md:space-y-0 lg:grid-cols-2">
                             {selectedDayPlan.tasks.map((task, idx) => (
                                 <motion.div
                                     key={task._id || idx}
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.05 * idx }}
-                                    className={`relative glass-card border p-5 transition-all duration-300 ${task.isCompleted ? 'bg-success/5 border-success/20 opacity-70' : 'bg-black/40 border-white/10 hover:border-white/20'}`}
+                                    className={`relative glass-card border p-5 transition-all duration-300 md:h-full ${task.isCompleted ? 'bg-success/5 border-success/20 opacity-70' : 'bg-black/40 border-white/10 hover:border-white/20'}`}
                                 >
                                     {/* Focus Mode indicator (glow behind pending task) */}
                                     {!task.isCompleted && idx === 0 && (
@@ -435,7 +436,7 @@ const StudyPlanner = () => {
                                     <div className="flex gap-4">
                                         <button
                                             onClick={() => toggleTaskStatus(task._id, task.isCompleted)}
-                                            className="mt-1 flex-shrink-0 relative group"
+                                            className="mt-1 flex-shrink-0 relative group md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring md:rounded-full"
                                         >
                                             {task.isCompleted ? (
                                                 <CheckCircle2 className="w-6 h-6 text-success" />
@@ -468,7 +469,7 @@ const StudyPlanner = () => {
                                                     </span>
                                                 </div>
 
-                                                <div className="flex items-center gap-1 text-muted-foreground text-xs font-medium bg-black/50 px-2 py-1 rounded-full border border-white/5">
+                                                <div className="flex items-center gap-1 text-muted-foreground text-xs font-medium bg-black/50 px-2 py-1 rounded-full border border-white/5 md:bg-muted md:text-foreground md:border-border">
                                                     <Clock className="w-3 h-3" />
                                                     {task.duration}m
                                                 </div>
@@ -482,7 +483,7 @@ const StudyPlanner = () => {
                                                 <div className="flex items-center gap-3 mt-4">
                                                     <button
                                                         onClick={() => openStudyTask(task)}
-                                                        className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(var(--primary),0.3)] hover:shadow-[0_0_25px_rgba(var(--primary),0.5)]"
+                                                        className="bg-primary hover:bg-primary/90 text-primary-foreground px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all shadow-[0_0_15px_rgba(var(--primary),0.3)] hover:shadow-[0_0_25px_rgba(var(--primary),0.5)] md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                                                     >
                                                         <Play className="w-3 h-3" fill="currentColor" /> {task.taskType === 'MOCK' ? 'Start Test' : 'Open in Learn'}
                                                     </button>
@@ -494,6 +495,7 @@ const StudyPlanner = () => {
                             ))}
                         </div>
                     )}
+                </div>
                 </div>
 
             </div>

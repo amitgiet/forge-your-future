@@ -62,8 +62,9 @@ const CreateLearningPath = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-20">
-      <div className="max-w-2xl mx-auto p-4">
+    <div className="min-h-screen bg-background pb-20 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="max-w-2xl mx-auto p-4 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
+        <div className="contents md:block md:max-w-2xl md:mx-auto lg:max-w-none">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -85,8 +86,9 @@ const CreateLearningPath = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="space-y-4"
+          className="space-y-4 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start lg:space-y-0"
         >
+          <div className="space-y-4 lg:col-span-5 lg:col-start-1">
           {/* Title */}
           <div className="nf-card">
             <label className="block text-sm font-medium text-foreground mb-2">
@@ -129,7 +131,9 @@ const CreateLearningPath = () => {
               className="w-full px-4 py-3 rounded-xl bg-background border border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             />
           </div>
+          </div>
 
+          <div className="space-y-4 lg:col-span-7 lg:col-start-6">
           {/* Goals */}
           <div className="nf-card">
             <div className="flex items-center justify-between mb-4">
@@ -196,10 +200,10 @@ const CreateLearningPath = () => {
           </div>
 
           {/* Actions */}
-          <div className="flex gap-3 pt-2">
+          <div className="flex gap-3 pt-2 md:justify-end">
             <button
               onClick={() => navigate('/app/dashboard')}
-              className="nf-btn-outline flex-1"
+              className="nf-btn-outline flex-1 md:flex-none md:w-auto md:px-8 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
               disabled={loading}
             >
               Cancel
@@ -207,7 +211,7 @@ const CreateLearningPath = () => {
             <button
               onClick={handleCreate}
               disabled={loading}
-              className="nf-btn-primary flex-1 flex items-center justify-center gap-2"
+              className="nf-btn-primary flex-1 flex items-center justify-center gap-2 md:flex-none md:w-auto md:px-8 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               {loading ? (
                 <>Creating...</>
@@ -219,7 +223,9 @@ const CreateLearningPath = () => {
               )}
             </button>
           </div>
+          </div>
         </motion.div>
+        </div>
       </div>
 
       <BottomNav />

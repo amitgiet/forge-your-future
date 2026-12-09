@@ -54,7 +54,7 @@ export default function PodcastViewer({ podcasts }: PodcastViewerProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-5 p-4">
+    <div className="mx-auto w-full max-w-4xl space-y-5 p-4 md:max-w-2xl md:mx-auto md:shrink-0">
 
       {/* ── Language Toggle ─────────────────── */}
       <div className="flex justify-center">
@@ -72,7 +72,7 @@ export default function PodcastViewer({ podcasts }: PodcastViewerProps) {
           <button
             id="lang-toggle-hindi"
             onClick={() => setLang('hi')}
-            className={`relative z-10 rounded-full px-5 py-1.5 text-sm font-semibold transition-colors duration-200 ${lang === 'hi' ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+            className={`relative z-10 rounded-full px-5 py-1.5 text-sm font-semibold transition-colors duration-200 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${lang === 'hi' ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
           >
             🇮🇳 हिंदी
@@ -80,7 +80,7 @@ export default function PodcastViewer({ podcasts }: PodcastViewerProps) {
           <button
             id="lang-toggle-english"
             onClick={() => setLang('en')}
-            className={`relative z-10 rounded-full px-5 py-1.5 text-sm font-semibold transition-colors duration-200 ${lang === 'en' ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+            className={`relative z-10 rounded-full px-5 py-1.5 text-sm font-semibold transition-colors duration-200 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${lang === 'en' ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
               }`}
           >
             🇬🇧 English

@@ -105,13 +105,14 @@ const StartPractice = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-20">
-      <div className="max-w-2xl mx-auto p-4">
+    <div className="min-h-screen bg-background pb-20 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="max-w-2xl mx-auto p-4 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
+        <div className="contents md:block md:max-w-2xl md:mx-auto lg:max-w-none lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-6"
+          className="mb-6 lg:col-span-12 lg:mb-0"
         >
           <div className="flex items-center gap-3 mb-2">
             <div className="w-12 h-12 rounded-2xl bg-primary/20 flex items-center justify-center">
@@ -128,7 +129,7 @@ const StartPractice = () => {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="nf-card mb-6"
+          className="nf-card mb-6 lg:col-span-5 lg:col-start-1 lg:mb-0"
         >
           <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
             <Zap className="w-4 h-4 text-primary" />
@@ -142,6 +143,7 @@ const StartPractice = () => {
           </div>
         </motion.div>
 
+        <div className="contents lg:block lg:col-span-7 lg:col-start-6">
         {/* Subject Selection */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -150,7 +152,7 @@ const StartPractice = () => {
           className="mb-6"
         >
           <h3 className="font-semibold text-foreground mb-3">Select Subject</h3>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
             {SUBJECTS.map((subject) => (
               <motion.button
                 key={subject.id}
@@ -184,7 +186,7 @@ const StartPractice = () => {
             className="mb-6"
           >
             <h3 className="font-semibold text-foreground mb-3">Select Topic</h3>
-            <div className="space-y-2 mb-4">
+            <div className="space-y-2 mb-4 md:grid md:grid-cols-2 md:gap-3 md:space-y-0">
               {POPULAR_TOPICS[selectedSubject as keyof typeof POPULAR_TOPICS].map((topic) => (
                 <motion.button
                   key={topic}
@@ -254,7 +256,7 @@ const StartPractice = () => {
             animate={{ opacity: 1, y: 0 }}
             onClick={handleStart}
             disabled={loading || checkingAvailability || (availability !== null && !availability.available)}
-            className="nf-btn-primary w-full flex items-center justify-center gap-2"
+            className="nf-btn-primary w-full flex items-center justify-center gap-2 md:w-auto md:px-8 md:mx-auto md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             {loading ? (
               <>Starting Topic Revision...</>
@@ -267,6 +269,8 @@ const StartPractice = () => {
           </motion.button>
           </>
         )}
+        </div>
+        </div>
       </div>
 
       <BottomNav />

@@ -181,7 +181,7 @@ export default function MindMapViewer({ data }: { data: unknown }) {
   const title = actual?.name || 'Mind Map';
 
   return (
-    <div className="flex flex-col overflow-hidden" style={{ height: 'calc(100vh - 65px)', backgroundColor: '#1A1D23' }}>
+    <div className="flex flex-col overflow-hidden md:!h-[calc(100dvh-var(--shell-topbar))] md:!max-h-full" style={{ height: 'calc(100vh - 65px)', backgroundColor: '#1A1D23' }}>
       <style>{`
         .react-flow__pane { cursor: grab; }
         .react-flow__pane:active { cursor: grabbing; }
@@ -190,7 +190,7 @@ export default function MindMapViewer({ data }: { data: unknown }) {
         .react-flow__controls-button svg { fill: white !important; }
       `}</style>
 
-      <div className="flex-1">
+      <div className="flex-1 md:min-h-0">
         <ReactFlowProvider>
           <MindMapInner data={data} />
         </ReactFlowProvider>

@@ -10,6 +10,7 @@ import BottomNav from '@/components/BottomNav';
 import { SubjectContextBar } from '@/components/study/SubjectContextBar';
 import { useStudy } from '@/contexts/StudyContext';
 import { normalizeCanonicalSubject, type StudySubjectFilter } from '@/utils/subjectNormalizer';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 
 interface DoubtItem {
   _id: string;
@@ -38,6 +39,7 @@ const subjectEmoji: Record<string, string> = {
 // ── Create Doubt Modal ───────────────────────────────────────────────────────
 function CreateDoubtModal({ onClose, onCreated }: { onClose: () => void; onCreated: () => void }) {
   const { activeSubject } = useStudy();
+  const breakpoint = useBreakpoint();
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
   const [subject, setSubject] = useState<'biology' | 'chemistry' | 'physics' | 'general'>(() =>
@@ -45,6 +47,17 @@ function CreateDoubtModal({ onClose, onCreated }: { onClose: () => void; onCreat
   );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (breakpoint === 'mobile') return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [breakpoint, onClose]);
 
   const handleSubmit = async () => {
     if (!title.trim() || !body.trim()) { setError('Title and description are required'); return; }
@@ -63,17 +76,17 @@ function CreateDoubtModal({ onClose, onCreated }: { onClose: () => void; onCreat
   return (
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-black/50 flex items-end"
+      className="fixed inset-0 z-50 bg-black/50 flex items-end md:items-center md:justify-center md:p-4"
       onClick={onClose}
     >
       <motion.div
         initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }}
         transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-        className="w-full max-w-md mx-auto bg-card border-t border-border rounded-t-3xl p-5 pb-8"
+        className="w-full max-w-md mx-auto bg-card border-t border-border rounded-t-3xl p-5 pb-8 md:max-w-lg md:rounded-3xl md:border md:pb-6"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Handle */}
-        <div className="w-10 h-1 rounded-full bg-muted mx-auto mb-4" />
+        <div className="w-10 h-1 rounded-full bg-muted mx-auto mb-4 md:hidden" />
 
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-bold text-foreground text-lg">Ask a Doubt</h3>
@@ -119,7 +132,7 @@ function CreateDoubtModal({ onClose, onCreated }: { onClose: () => void; onCreat
           whileTap={{ scale: 0.98 }}
           onClick={handleSubmit}
           disabled={loading}
-          className="w-full py-3.5 bg-primary rounded-2xl text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 shadow-sm disabled:opacity-60"
+          className="w-full py-3.5 bg-primary rounded-2xl text-primary-foreground font-bold text-sm flex items-center justify-center gap-2 shadow-sm disabled:opacity-60 md:w-auto md:px-8 md:ml-auto md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
         >
           {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           {loading ? 'Posting...' : 'Post Doubt'}
@@ -219,12 +232,12 @@ export default function DoubtForum() {
 
   return (
     <>
-      <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
+      <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
         {/* Royal Blue Hero Header */}
         <div className="sticky top-0 z-30 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm">
-          <div className="max-w-md mx-auto px-4 pt-3 pb-3.5 space-y-3">
+          <div className="max-w-md mx-auto px-4 pt-3 pb-3.5 space-y-3 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
             <div className="flex items-center gap-3">
-              <button onClick={() => navigate(-1)} className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0">
+              <button onClick={() => navigate(-1)} className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0 md:hidden md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white">
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <div className="flex-1 min-w-0">
@@ -236,14 +249,14 @@ export default function DoubtForum() {
               </div>
               <button
                 onClick={() => setShowCreate(true)}
-                className="h-9 px-3.5 rounded-full bg-white text-[#1E3A8A] text-xs font-bold flex items-center gap-1.5 shadow-sm hover:bg-blue-50 transition-colors shrink-0"
+                className="h-9 px-3.5 rounded-full bg-white text-[#1E3A8A] text-xs font-bold flex items-center gap-1.5 shadow-sm hover:bg-blue-50 transition-colors shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white"
               >
                 <Plus className="w-4 h-4" /> Ask
               </button>
             </div>
 
             {/* Search */}
-            <div className="relative">
+            <div className="relative md:max-w-md">
               <Search className="w-4 h-4 text-blue-100 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 value={search}
@@ -254,7 +267,7 @@ export default function DoubtForum() {
             </div>
 
             {/* Subject filters */}
-            <div className="space-y-2">
+            <div className="space-y-2 md:flex md:flex-wrap md:items-center md:justify-between md:gap-2 md:space-y-0">
               <SubjectContextBar
                 showAll
                 showBioSub={false}
@@ -293,11 +306,11 @@ export default function DoubtForum() {
         </div>
 
         {/* Body */}
-        <div className="max-w-md mx-auto px-4 pt-4 space-y-3">
-          {error && <div className="bg-destructive/10 border border-destructive/30 rounded-2xl p-4 text-sm text-destructive">{error}</div>}
+        <div className="max-w-md mx-auto px-4 pt-4 space-y-3 md:max-w-[var(--content-default)] md:px-6 lg:px-8 lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
+          {error && <div className="bg-destructive/10 border border-destructive/30 rounded-2xl p-4 text-sm text-destructive lg:col-span-full">{error}</div>}
 
           {loading && (
-            <div className="space-y-3">
+            <div className="space-y-3 lg:col-span-full lg:grid lg:grid-cols-2 lg:gap-4 lg:space-y-0">
               {[0, 1, 2, 3].map((i) => (
                 <div key={i} className="h-28 bg-card border border-border rounded-2xl animate-pulse" />
               ))}
@@ -305,7 +318,7 @@ export default function DoubtForum() {
           )}
 
           {!loading && doubts.length === 0 && (
-            <div className="flex flex-col items-center gap-3 py-16 text-muted-foreground">
+            <div className="flex flex-col items-center gap-3 py-16 text-muted-foreground lg:col-span-full">
               <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center">
                 <MessageCircleQuestion className="w-8 h-8 text-muted-foreground" />
               </div>

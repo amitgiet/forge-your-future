@@ -9,6 +9,7 @@ import apiService from '@/lib/apiService';
 import { API_BASE_URL } from '@/lib/api';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useStudy, type ActiveClassFilter } from '@/contexts/StudyContext';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 import {
   CANONICAL_SUBJECTS,
   inferBioSub,
@@ -98,6 +99,7 @@ const NCERTSearch = () => {
 
   const navigate = useNavigate();
   const { language } = useLanguage();
+  const isTabletOrDesktop = useBreakpoint() !== 'mobile';
   const { activeSubject, activeBioSub, activeClass, setActiveSubject, setActiveClass } = useStudy();
   const [subjects, setSubjects] = useState<CanonicalSubject[]>([...CANONICAL_SUBJECTS]);
   const [selectedClass, setSelectedClass] = useState<ActiveClassFilter>(() => activeClass);
@@ -267,6 +269,17 @@ const NCERTSearch = () => {
     setReadConfirmed(false);
   };
 
+  useEffect(() => {
+    if (!showDetailSheet || !isTabletOrDesktop) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeDetail();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [showDetailSheet, isTabletOrDesktop]);
+
   const selectedContentSource = selectedTopic?.resolvedContentSource?.resourceUrl
     ? selectedTopic.resolvedContentSource
     : selectedTopic?.chapter?.resolvedContentSource || null;
@@ -285,11 +298,11 @@ const NCERTSearch = () => {
   const attemptedCount = visibleTopics.filter(t => t.quiz.hasTaken).length;
 
   return (
-    <div className="min-h-screen bg-background pb-24">
+    <div className="min-h-screen bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
       {/* Sticky Header */}
       <div className="sticky top-0 z-30 bg-card border-b border-border shadow-sm">
-        <div className="flex items-center gap-3 px-4 py-3 max-w-3xl mx-auto">
-          <button onClick={() => navigate('/app/dashboard')} className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center">
+        <div className="flex items-center gap-3 px-4 py-3 max-w-3xl mx-auto md:max-w-[var(--content-wide)] md:px-6 lg:px-8">
+          <button onClick={() => navigate('/app/dashboard')} className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center md:hidden md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
             <ArrowLeft className="w-4.5 h-4.5 text-foreground" />
           </button>
           <div className="flex-1 min-w-0">
@@ -304,7 +317,7 @@ const NCERTSearch = () => {
         </div>
       </div>
 
-      <div className="px-4 max-w-3xl mx-auto mt-4 space-y-4">
+      <div className="px-4 max-w-3xl mx-auto mt-4 space-y-4 md:max-w-[var(--content-wide)] md:px-6 lg:px-8">
         {/* Filters Card */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}
@@ -315,7 +328,7 @@ const NCERTSearch = () => {
             <Filter className="w-4 h-4 text-primary" />
             <span className="text-sm font-semibold text-foreground">Filters</span>
           </div>
-          <div className="space-y-2.5">
+          <div className="space-y-2.5 md:flex md:flex-wrap md:items-center md:justify-between md:gap-3 md:space-y-0">
             <SubjectContextBar
               showAll
               value={selectedSubject}
@@ -337,9 +350,10 @@ const NCERTSearch = () => {
               placeholder="All Classes"
               searchPlaceholder="Search class..."
               title="Select Class"
+              className="md:w-56"
             />
           </div>
-          <div className="flex gap-2.5 mt-2.5">
+          <div className="flex gap-2.5 mt-2.5 md:mt-3 md:max-w-xl">
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
               <input
@@ -353,7 +367,7 @@ const NCERTSearch = () => {
             <button
               onClick={searchTopics}
               disabled={isSearching}
-              className="h-10 px-5 rounded-xl text-sm font-semibold text-primary-foreground"
+              className="h-10 px-5 rounded-xl text-sm font-semibold text-primary-foreground md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
               style={{ background: 'var(--gradient-primary)' }}
             >
               {isSearching ? '...' : 'Go'}
@@ -362,9 +376,9 @@ const NCERTSearch = () => {
         </motion.div>
 
         {/* Topics List */}
-        <div className="space-y-2.5">
+        <div className="space-y-2.5 md:grid md:grid-cols-2 md:gap-3 md:space-y-0">
           {isSearching && (
-            <div className="flex justify-center py-12">
+            <div className="flex justify-center py-12 md:col-span-full">
               <div className="w-7 h-7 border-3 border-primary/30 border-t-primary rounded-full animate-spin" />
             </div>
           )}
@@ -373,7 +387,7 @@ const NCERTSearch = () => {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="bg-card rounded-2xl border border-border p-8 text-center"
+              className="bg-card rounded-2xl border border-border p-8 text-center md:col-span-full md:max-w-lg md:mx-auto md:w-full"
             >
               <BookOpen className="w-10 h-10 text-muted-foreground/40 mx-auto mb-3" />
               <p className="text-sm font-medium text-muted-foreground">Select a class & subject to browse topics</p>
@@ -382,6 +396,11 @@ const NCERTSearch = () => {
 
           {!isSearching && visibleTopics.map((topic, i) => {
             const itemSource = resolveItemContentSource(topic);
+            const titleText = topic.displayName || topic.name.en;
+            const subtitleText = topic.chapter?.displayName || topic.chapter?.name?.en || topic.chapterId;
+            const hasRepeatedSubtitle =
+              Boolean(titleText && subtitleText) &&
+              titleText.trim().toLowerCase() === subtitleText.trim().toLowerCase();
             return (
               <motion.div
                 key={topic._id}
@@ -405,13 +424,13 @@ const NCERTSearch = () => {
                   {/* Info */}
                   <button
                     onClick={() => openTopicDetail(topic)}
-                    className="flex-1 min-w-0 text-left"
+                    className="flex-1 min-w-0 text-left md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring md:rounded-lg"
                   >
-                    <p className="text-sm font-semibold text-foreground truncate">
-                      {topic.displayName || topic.name.en}
+                    <p className="text-sm font-semibold text-foreground truncate md:whitespace-normal md:line-clamp-2">
+                      {titleText}
                     </p>
-                    <p className="text-xs text-muted-foreground mt-0.5 truncate">
-                      {topic.chapter?.displayName || topic.chapter?.name?.en || topic.chapterId}
+                    <p className={`text-xs text-muted-foreground mt-0.5 truncate${hasRepeatedSubtitle ? ' md:hidden' : ''}`}>
+                      {subtitleText}
                     </p>
                     {topic.quiz.hasTaken && (
                       <div className="flex items-center gap-2 mt-1">
@@ -430,7 +449,7 @@ const NCERTSearch = () => {
                     {itemSource?.resourceUrl && (
                       <button
                         onClick={() => openReader(topic)}
-                        className="px-3 py-1.5 text-xs rounded-lg font-semibold text-primary bg-primary/10 hover:bg-primary/20 transition-colors"
+                        className="px-3 py-1.5 text-xs rounded-lg font-semibold text-primary bg-primary/10 hover:bg-primary/20 transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                       >
                         Read
                       </button>
@@ -454,15 +473,15 @@ const NCERTSearch = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={closeDetail}
-              className="fixed inset-0 z-40 bg-black/40"
+              className="fixed inset-0 z-40 bg-black/40 md:z-50"
             />
             {/* Sheet */}
             <motion.div
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              exit={{ y: '100%' }}
+              initial={isTabletOrDesktop ? { x: '100%' } : { y: '100%' }}
+              animate={isTabletOrDesktop ? { x: 0 } : { y: 0 }}
+              exit={isTabletOrDesktop ? { x: '100%' } : { y: '100%' }}
               transition={{ type: 'spring', damping: 28, stiffness: 300 }}
-              className="fixed inset-x-0 bottom-0 z-50 max-h-[90vh] bg-card rounded-t-3xl border-t border-border shadow-lg overflow-y-auto md:inset-x-auto md:right-0 md:top-0 md:bottom-0 md:w-[420px] md:rounded-t-none md:rounded-l-3xl md:border-l md:border-t-0"
+              className="fixed inset-x-0 bottom-0 z-50 max-h-[90vh] bg-card rounded-t-3xl border-t border-border shadow-lg overflow-y-auto md:inset-x-auto md:right-0 md:top-0 md:bottom-0 md:w-[420px] md:rounded-t-none md:rounded-l-3xl md:border-l md:border-t-0 md:z-50 md:max-h-none md:h-dvh lg:w-[480px]"
             >
               {/* Handle bar (mobile) */}
               <div className="flex justify-center pt-3 md:hidden">

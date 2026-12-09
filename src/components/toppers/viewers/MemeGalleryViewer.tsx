@@ -11,6 +11,7 @@ import {
 import type { ContentItem } from '@/components/toppers/types';
 import EmptyResourceState from '@/components/toppers/EmptyResourceState';
 import { getPageImageUrl, toDirectImageUrl } from '@/components/toppers/utils';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 
 type MemeGalleryViewerProps = {
   memes: ContentItem[];
@@ -30,6 +31,7 @@ const SWIPE_THRESHOLD = 60;
 export default function MemeGalleryViewer({ memes, currentIndex, onChangeIndex }: MemeGalleryViewerProps) {
   const [direction, setDirection] = useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const breakpoint = useBreakpoint();
 
   const slides = useMemo<MemeSlide[]>(() => {
     return memes.flatMap((meme, memeIndex) => {
@@ -58,6 +60,28 @@ export default function MemeGalleryViewer({ memes, currentIndex, onChangeIndex }
       : 0;
     localStorage.setItem(storageKey, String(safeIndex));
   }, [currentIndex, slides.length, storageKey]);
+
+  useEffect(() => {
+    if (breakpoint === 'mobile' || !slides.length || paletteOpen) return;
+    const currentIdx = currentIndex !== null && Number.isInteger(currentIndex) && currentIndex >= 0 && currentIndex < slides.length
+      ? currentIndex
+      : 0;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) {
+        return;
+      }
+      if (event.key === 'ArrowLeft' && currentIdx > 0) {
+        setDirection(-1);
+        onChangeIndex(currentIdx - 1);
+      } else if (event.key === 'ArrowRight' && currentIdx < slides.length - 1) {
+        setDirection(1);
+        onChangeIndex(currentIdx + 1);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [breakpoint, slides.length, paletteOpen, currentIndex, onChangeIndex]);
 
   if (!memes.length) {
     return <EmptyResourceState title="Memes unavailable" description="No meme resources are available for this chapter." />;
@@ -95,7 +119,7 @@ export default function MemeGalleryViewer({ memes, currentIndex, onChangeIndex }
   };
 
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-5xl flex-col p-4">
+    <div className="mx-auto flex min-h-full w-full max-w-5xl flex-col p-4 md:flex-1 md:min-h-0">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Meme Viewer</p>
@@ -106,7 +130,7 @@ export default function MemeGalleryViewer({ memes, currentIndex, onChangeIndex }
         </div>
         <Sheet open={paletteOpen} onOpenChange={setPaletteOpen}>
           <SheetTrigger asChild>
-            <button className="flex h-10 w-10 items-center justify-center rounded-2xl border border-border bg-card text-foreground transition-colors hover:bg-accent/10">
+            <button className="flex h-10 w-10 items-center justify-center rounded-2xl border border-border bg-card text-foreground transition-colors hover:bg-accent/10 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
               <Menu className="h-5 w-5" />
             </button>
           </SheetTrigger>
@@ -149,7 +173,7 @@ export default function MemeGalleryViewer({ memes, currentIndex, onChangeIndex }
         </Sheet>
       </div>
 
-      <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-3xl border border-border bg-card p-3">
+      <div className="relative flex min-h-0 flex-1 items-center justify-center overflow-hidden rounded-3xl border border-border bg-card p-3 md:max-w-4xl md:mx-auto md:w-full">
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
             key={currentSlide.id}
@@ -168,7 +192,7 @@ export default function MemeGalleryViewer({ memes, currentIndex, onChangeIndex }
             <img
               src={currentSlide.src}
               alt={`Meme ${currentSlide.memeIndex + 1}`}
-              className="max-h-[72vh] w-full rounded-2xl object-contain"
+              className="max-h-[72vh] w-full rounded-2xl object-contain md:max-h-[58vh] md:max-w-full"
               loading="lazy"
               draggable={false}
             />
@@ -178,7 +202,7 @@ export default function MemeGalleryViewer({ memes, currentIndex, onChangeIndex }
         {current > 0 ? (
           <button
             onClick={() => goTo(current - 1, -1)}
-            className="absolute left-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-background/90 p-2 text-foreground shadow sm:flex"
+            className="absolute left-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-background/90 p-2 text-foreground shadow sm:flex md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -186,7 +210,7 @@ export default function MemeGalleryViewer({ memes, currentIndex, onChangeIndex }
         {current < slides.length - 1 ? (
           <button
             onClick={() => goTo(current + 1, 1)}
-            className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-background/90 p-2 text-foreground shadow sm:flex"
+            className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-background/90 p-2 text-foreground shadow sm:flex md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             <ChevronRight className="h-5 w-5" />
           </button>

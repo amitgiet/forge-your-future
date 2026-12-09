@@ -20,8 +20,8 @@ export const MathMarkdown: React.FC<MathMarkdownProps> = ({
 
   return (
     <div
-      className={`prose prose-sm dark:prose-invert max-w-none text-foreground break-words leading-relaxed ${
-        inline ? 'inline-block prose-p:inline prose-p:my-0' : 'prose-p:my-1.5'
+      className={`prose prose-sm dark:prose-invert max-w-none text-foreground break-words leading-relaxed md:[&_.katex-display]:overflow-x-auto md:[&_.katex-display]:overflow-y-hidden md:[&_.katex-display]:max-w-full md:[&_.katex-display]:py-1 ${
+        inline ? 'inline-block prose-p:inline prose-p:my-0' : 'prose-p:my-1.5 md:overflow-x-auto md:max-w-full'
       } ${className}`.trim()}
     >
       <ReactMarkdown

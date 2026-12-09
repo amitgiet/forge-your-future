@@ -27,12 +27,12 @@ export default function ResourceChapterList({ chapters, loading, onSelect }: Res
   }
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 md:grid md:grid-cols-2 md:gap-3 md:space-y-0 lg:grid-cols-3 lg:gap-4">
       {chapters.map((chapter, index) => (
         <button
           key={chapter.slug}
           onClick={() => onSelect(chapter)}
-          className="glass-card flex w-full items-center gap-4 rounded-2xl border border-border p-4 text-left transition-colors hover:bg-accent/10"
+          className="glass-card flex w-full items-center gap-4 rounded-2xl border border-border p-4 text-left transition-colors hover:bg-accent/10 md:h-full md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
         >
           <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-sm font-bold text-primary">
             {index + 1}

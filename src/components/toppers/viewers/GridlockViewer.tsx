@@ -12,19 +12,19 @@ export default function GridlockViewer({ gridlocks }: GridlockViewerProps) {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-5 p-4">
+    <div className="mx-auto w-full max-w-5xl space-y-5 p-4 md:shrink-0">
       {gridlocks.map((gridlock, index) => (
         <div key={gridlock.uniqueId} className="glass-card overflow-hidden rounded-3xl border border-border">
           <div className="border-b border-border px-5 py-4">
             <p className="text-xs uppercase tracking-wide text-muted-foreground">Gridlock {index + 1}</p>
             <h3 className="mt-1 text-lg font-bold text-foreground">{gridlock.title || 'Gridlock Board'}</h3>
           </div>
-          <div className="overflow-x-auto p-4">
+          <div className="overflow-x-auto p-4 md:max-h-[60vh] md:overflow-y-auto">
             <table className="min-w-full border-separate border-spacing-2">
               <thead>
                 <tr>
                   {(gridlock.columns || []).map((column, columnIndex) => (
-                    <th key={`${gridlock.uniqueId}-head-${columnIndex}`} className="rounded-2xl bg-primary/10 px-4 py-3 text-left text-xs uppercase tracking-wide text-primary">
+                    <th key={`${gridlock.uniqueId}-head-${columnIndex}`} className="rounded-2xl bg-primary/10 px-4 py-3 text-left text-xs uppercase tracking-wide text-primary md:sticky md:top-0 md:z-10 md:bg-muted md:shadow-sm">
                       {column.header || `Column ${columnIndex + 1}`}
                     </th>
                   ))}

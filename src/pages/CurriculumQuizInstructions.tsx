@@ -51,7 +51,7 @@ export default function CurriculumQuizInstructions() {
 
   if (!totalQuestions) {
     return (
-      <div className="min-h-screen bg-[#F1F5F9] dark:bg-background px-4 py-10">
+      <div className="min-h-screen bg-[#F1F5F9] dark:bg-background px-4 py-10 md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <div className="mx-auto w-full max-w-xl rounded-[20px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card p-6 text-center shadow-sm">
           <AlertCircle className="mx-auto mb-3 h-8 w-8 text-warning" />
           <h1 className="text-xl font-bold text-foreground">Quiz data not found</h1>
@@ -68,13 +68,13 @@ export default function CurriculumQuizInstructions() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-10">
-      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-12 px-4 shadow-sm">
-        <div className="mx-auto w-full max-w-3xl flex items-center gap-3">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-10 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-12 px-4 shadow-sm md:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-3xl flex items-center gap-3 md:max-w-[var(--content-default)]">
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
+            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white"
             aria-label="Back"
           >
             <ArrowLeft className="h-4 w-4" />
@@ -93,9 +93,9 @@ export default function CurriculumQuizInstructions() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-3xl px-4 -mt-7 space-y-4 relative z-10">
-        <div className="rounded-[20px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card p-4 md:p-5 shadow-md">
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div className="mx-auto w-full max-w-3xl px-4 -mt-7 space-y-4 relative z-10 md:max-w-[var(--content-default)] md:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-5 lg:space-y-0 lg:items-start">
+        <div className="rounded-[20px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card p-4 md:p-5 shadow-md lg:col-span-5 lg:col-start-8 lg:row-start-1">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-2">
             <div className="rounded-xl border border-blue-100 dark:border-border bg-blue-50/60 dark:bg-background p-3">
               <p className="text-[11px] font-medium text-muted-foreground">Questions</p>
               <p className="mt-1 text-lg font-extrabold text-[#1E3A8A] dark:text-foreground">{totalQuestions}</p>
@@ -115,7 +115,7 @@ export default function CurriculumQuizInstructions() {
           </div>
         </div>
 
-        <div className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card p-5 shadow-sm">
+        <div className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card p-5 shadow-sm lg:col-span-7 lg:col-start-1 lg:row-start-1">
           <h2 className="text-base font-bold text-foreground">What you will get in report</h2>
           <ul className="mt-3.5 space-y-3 text-sm text-muted-foreground">
             <li className="flex items-start gap-2.5">
@@ -133,21 +133,25 @@ export default function CurriculumQuizInstructions() {
           </ul>
         </div>
 
-        <div className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card p-5 shadow-sm">
-          <h2 className="text-base font-bold text-foreground">Important notes</h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
-            <li>Submit once you finish. Report and analytics open immediately after submission.</li>
-            <li>You can retake from report page or curriculum roadmap.</li>
-            <li>Back from report returns to your curriculum chapter/topic roadmap.</li>
-          </ul>
+        <div className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card p-5 shadow-sm lg:contents">
+          <div className="contents lg:block lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:rounded-[16px] lg:border lg:border-[#E2E8F0] lg:dark:border-border lg:bg-white lg:dark:bg-card lg:p-5 lg:shadow-sm">
+            <h2 className="text-base font-bold text-foreground">Important notes</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted-foreground">
+              <li>Submit once you finish. Report and analytics open immediately after submission.</li>
+              <li>You can retake from report page or curriculum roadmap.</li>
+              <li>Back from report returns to your curriculum chapter/topic roadmap.</li>
+            </ul>
+          </div>
 
-          <button
-            onClick={handleStart}
-            className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-5 py-3 text-sm font-bold text-white transition-colors shadow-sm"
-          >
-            <PlayCircle className="h-4 w-4" />
-            Start Quiz
-          </button>
+          <div className="contents lg:block lg:col-span-5 lg:col-start-8 lg:row-start-2 lg:sticky lg:top-6 lg:rounded-[16px] lg:border lg:border-[#E2E8F0] lg:dark:border-border lg:bg-white lg:dark:bg-card lg:p-5 lg:shadow-sm">
+            <button
+              onClick={handleStart}
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] px-5 py-3 text-sm font-bold text-white transition-colors shadow-sm md:w-auto md:px-8 lg:mt-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
+            >
+              <PlayCircle className="h-4 w-4" />
+              Start Quiz
+            </button>
+          </div>
         </div>
       </div>
     </div>

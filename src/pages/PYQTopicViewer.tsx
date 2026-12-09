@@ -38,6 +38,13 @@ table {
   overflow-x: auto !important;
   -webkit-overflow-scrolling: touch !important;
 }
+@media (min-width: 768px) {
+  .katex-display, .MathJax_Display, mjx-container[display="true"] {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+}
 </style>
 <script>
 (function () {
@@ -130,7 +137,7 @@ const PYQTopicViewer = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center md:min-h-dvh">
         <div className="text-center">
           <Loader className="w-10 h-10 animate-spin text-primary mx-auto mb-3" />
           <p className="text-muted-foreground text-sm">Loading topic...</p>
@@ -141,7 +148,7 @@ const PYQTopicViewer = () => {
 
   if (error || !topic) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="min-h-screen bg-background flex items-center justify-center p-4 md:min-h-dvh">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -162,17 +169,17 @@ const PYQTopicViewer = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col md:min-h-dvh">
       {/* Sticky Header */}
       <motion.div
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         className="sticky top-0 z-20 bg-card/95 backdrop-blur-sm border-b border-border shadow-sm"
       >
-        <div className="px-3 py-2.5 max-w-4xl mx-auto flex items-center gap-2">
+        <div className="px-3 py-2.5 max-w-4xl mx-auto flex items-center gap-2 md:max-w-5xl md:px-6">
           <button
             onClick={() => navigate(-1)}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-accent transition-colors flex-shrink-0"
+            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-accent transition-colors flex-shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             <ChevronLeft className="w-5 h-5 text-foreground" />
           </button>
@@ -190,7 +197,7 @@ const PYQTopicViewer = () => {
             href={topic.url}
             target="_blank"
             rel="noreferrer"
-            className="w-8 h-8 flex items-center justify-center rounded-lg border border-border hover:border-primary/40 transition-colors flex-shrink-0"
+            className="w-8 h-8 flex items-center justify-center rounded-lg border border-border hover:border-primary/40 transition-colors flex-shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             title="Open in new tab"
           >
             <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />
@@ -199,7 +206,7 @@ const PYQTopicViewer = () => {
       </motion.div>
 
       {/* Content */}
-      <div className="flex-1 relative">
+      <div className="flex-1 relative md:w-full md:max-w-5xl md:mx-auto md:px-6 md:py-4 md:overflow-x-auto">
         {/* Loading overlay */}
         {!iframeLoaded && (
           <div className="absolute inset-0 flex items-center justify-center bg-background z-10">
@@ -221,7 +228,7 @@ const PYQTopicViewer = () => {
           srcDoc={iframeHtml || undefined}
           onLoad={() => { setIframeLoaded(true); setIframeError(null); }}
           onError={() => { setIframeLoaded(true); setIframeError('Could not load content. Please open in a new tab.'); }}
-          className="block w-full border-0"
+          className="block w-full border-0 md:rounded-xl md:border md:border-border md:bg-card md:shadow-sm"
           style={{ minHeight: 'calc(100dvh - 56px)' }}
           title={topic.topicName}
         />

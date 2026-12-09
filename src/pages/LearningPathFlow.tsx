@@ -150,7 +150,7 @@ const LearningPathFlow = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4" />
           <p className="text-muted-foreground">Loading your learning path...</p>
@@ -161,8 +161,8 @@ const LearningPathFlow = () => {
 
   if (!currentContent) {
     return (
-      <div className="min-h-screen bg-background pb-20">
-        <div className="max-w-2xl mx-auto p-4">
+      <div className="min-h-screen bg-background pb-20 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+        <div className="max-w-2xl mx-auto p-4 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -191,13 +191,13 @@ const LearningPathFlow = () => {
   const currentQuiz = quizzes[currentQuizIndex];
 
   return (
-    <div className="min-h-screen bg-background pb-20">
-      <div className="max-w-2xl mx-auto p-4">
+    <div className="min-h-screen bg-background pb-20 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="max-w-2xl mx-auto p-4 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-6"
+          className="mb-6 md:max-w-3xl md:mx-auto"
         >
           <div className="flex items-center justify-between mb-2">
             <h1 className="text-xl font-bold text-foreground">{path?.title}</h1>
@@ -222,7 +222,7 @@ const LearningPathFlow = () => {
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
-              className="nf-card"
+              className="nf-card md:max-w-3xl md:mx-auto"
             >
               {/* NCERT Line Context */}
               <div className="mb-4 p-3 rounded-xl bg-muted/30 border border-border">
@@ -316,18 +316,18 @@ const LearningPathFlow = () => {
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="mt-5 flex gap-3"
+                  className="mt-5 flex gap-3 md:justify-end"
                 >
                   <button
                     onClick={() => setShowExplanation(!showExplanation)}
-                    className="nf-btn-outline flex-1 flex items-center justify-center gap-2"
+                    className="nf-btn-outline flex-1 flex items-center justify-center gap-2 md:flex-none md:w-auto md:px-8 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                   >
                     <Lightbulb className="w-5 h-5" />
                     Explain
                   </button>
                   <button
                     onClick={handleNext}
-                    className="nf-btn-primary flex-1 flex items-center justify-center gap-2"
+                    className="nf-btn-primary flex-1 flex items-center justify-center gap-2 md:flex-none md:w-auto md:px-8 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                   >
                     {currentQuizIndex < quizzes.length - 1 ? 'Next' : 'Complete'}
                     <ChevronRight className="w-5 h-5" />
@@ -340,7 +340,7 @@ const LearningPathFlow = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="nf-card text-center"
+            className="nf-card text-center md:max-w-3xl md:mx-auto"
           >
             <h3 className="text-lg font-bold text-foreground mb-2">No Quiz Available</h3>
             <p className="text-sm text-muted-foreground mb-4">

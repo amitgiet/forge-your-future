@@ -12,7 +12,7 @@ export default function ResourceCard({ tile, icon: Icon, accentClass, onClick }:
   return (
     <button
       onClick={onClick}
-      className="glass-card flex min-h-[164px] flex-col justify-between rounded-3xl border border-border p-4 text-left transition-all hover:-translate-y-0.5 hover:bg-accent/10"
+      className="glass-card flex min-h-[164px] flex-col justify-between rounded-3xl border border-border p-4 text-left transition-all hover:-translate-y-0.5 hover:bg-accent/10 md:h-full md:p-5 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
     >
       <div className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-background/70 ${accentClass}`}>
         <Icon className="h-6 w-6" />

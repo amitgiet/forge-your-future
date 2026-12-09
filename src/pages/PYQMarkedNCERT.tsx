@@ -84,7 +84,7 @@ const PYQMarkedNCERT = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <div className="text-center">
           <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
             <Loader className="w-8 h-8 animate-spin text-primary" />
@@ -96,13 +96,13 @@ const PYQMarkedNCERT = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
-      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white px-4 pt-4 pb-5 shadow-sm">
-        <div className="max-w-lg mx-auto flex items-center gap-3">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white px-4 pt-4 pb-5 shadow-sm md:px-0">
+        <div className="max-w-lg mx-auto flex items-center gap-3 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white hover:bg-white/25 transition-colors shrink-0"
+            className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white hover:bg-white/25 transition-colors shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white"
             aria-label="Back"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -114,15 +114,15 @@ const PYQMarkedNCERT = () => {
           <button
             type="button"
             onClick={() => navigate(`/app/learn/${activeSubject}?tab=pyqs`)}
-            className="shrink-0 rounded-full border border-white/25 bg-white/15 backdrop-blur-sm px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/25 transition-colors"
+            className="shrink-0 rounded-full border border-white/25 bg-white/15 backdrop-blur-sm px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/25 transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white"
           >
             Learn Hub
           </button>
         </div>
       </div>
 
-      <div className="max-w-lg mx-auto">
-        <div className="p-4">
+      <div className="max-w-lg mx-auto md:max-w-[var(--content-default)] md:px-6 lg:px-8">
+        <div className="p-4 md:px-0 md:py-6">
           <div className="mb-3">
             <SubjectContextBar showBioSub />
           </div>
@@ -151,7 +151,7 @@ const PYQMarkedNCERT = () => {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.25 }}
-              className="space-y-2"
+              className="space-y-2 md:grid md:grid-cols-2 md:gap-3 md:space-y-0 lg:grid-cols-3"
             >
               {visibleTopics.map((topic, index) => {
                 const available = topic.isAvailable;
@@ -163,7 +163,7 @@ const PYQMarkedNCERT = () => {
                     transition={{ delay: index * 0.03 }}
                     onClick={() => available && handleTopicClick(topic._id)}
                     disabled={!available}
-                    className={`w-full py-3.5 px-4 rounded-[16px] flex items-center gap-3 transition-all ${
+                    className={`w-full py-3.5 px-4 rounded-[16px] flex items-center gap-3 transition-all md:h-full md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                       !available
                         ? 'bg-slate-200/60 dark:bg-muted/40 cursor-not-allowed opacity-60'
                         : 'bg-white dark:bg-card border border-[#E2E8F0] dark:border-border shadow-sm hover:border-[#2563EB]/40 active:scale-[0.98]'
@@ -179,7 +179,7 @@ const PYQMarkedNCERT = () => {
                       )}
                     </div>
                     <div className="flex-1 text-left min-w-0">
-                      <span className={`text-sm font-medium block truncate ${
+                      <span className={`text-sm font-medium block truncate md:whitespace-normal md:line-clamp-2 ${
                         !available ? 'text-muted-foreground' : 'text-foreground'
                       }`}>
                         {topic.topicName}

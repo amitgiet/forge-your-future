@@ -8,7 +8,7 @@ type EmptyResourceStateProps = {
 
 export default function EmptyResourceState({ title, description, action }: EmptyResourceStateProps) {
   return (
-    <div className="glass-card rounded-3xl p-8 text-center">
+    <div className="glass-card rounded-3xl p-8 text-center md:col-span-full md:max-w-lg md:mx-auto md:my-auto md:w-full">
       <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted text-2xl">
         📚
       </div>

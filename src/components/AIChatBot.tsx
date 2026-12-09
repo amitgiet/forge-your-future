@@ -263,7 +263,17 @@ export default function AIChatBot() {
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       rehypePlugins={[rehypeSanitize]}
-      className="prose prose-sm max-w-none text-sm whitespace-pre-wrap text-inherit prose-headings:text-inherit prose-strong:text-inherit prose-code:text-inherit prose-p:my-1 prose-li:my-0.5"
+      className="prose prose-sm max-w-none text-sm whitespace-pre-wrap text-inherit prose-headings:text-inherit prose-strong:text-inherit prose-code:text-inherit prose-p:my-1 prose-li:my-0.5 md:max-w-full md:overflow-x-auto"
+      components={{
+        pre: ({ node, ...props }) => (
+          <pre className="md:max-w-full md:overflow-x-auto" {...props} />
+        ),
+        table: ({ node, ...props }) => (
+          <div className="contents md:block md:max-w-full md:overflow-x-auto">
+            <table {...props} />
+          </div>
+        ),
+      }}
     >
       {content}
     </ReactMarkdown>
@@ -432,12 +442,12 @@ export default function AIChatBot() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-background">
+    <div className="flex flex-col h-screen bg-background md:h-[calc(100dvh-var(--shell-topbar))]">
       {/* Header */}
       <div className="sticky top-0 z-30 bg-card border-b border-border px-4 py-3" style={{ boxShadow: 'var(--shadow-sm)' }}>
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between md:max-w-3xl md:mx-auto md:w-full">
           <div className="flex items-center gap-3">
-            <button onClick={() => navigate('/app/dashboard')} className="w-9 h-9 flex items-center justify-center rounded-xl bg-muted hover:bg-accent transition-colors">
+            <button onClick={() => navigate('/app/dashboard')} className="w-9 h-9 flex items-center justify-center rounded-xl bg-muted hover:bg-accent transition-colors md:hidden md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
               <ArrowLeft className="w-5 h-5 text-foreground" />
             </button>
             <div className="w-9 h-9 rounded-xl flex items-center justify-center" style={{ background: 'var(--gradient-primary)' }}>
@@ -451,10 +461,10 @@ export default function AIChatBot() {
           <div className="flex gap-1">
             {messages.length > 0 && (
               <>
-                <button onClick={exportChat} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-muted transition-colors">
+                <button onClick={exportChat} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-muted transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
                   <Download className="w-4 h-4 text-muted-foreground" />
                 </button>
-                <button onClick={startNewChat} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-muted transition-colors">
+                <button onClick={startNewChat} className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-muted transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
                   <X className="w-4 h-4 text-muted-foreground" />
                 </button>
               </>
@@ -465,10 +475,10 @@ export default function AIChatBot() {
 
       {/* Mode Tabs */}
       <div className="px-4 py-2 border-b border-border bg-card/80">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 md:max-w-3xl md:mx-auto md:w-full">
           {modeOptions.map((m) => (
             <button key={m.id} onClick={() => setMode(m.id)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                 mode === m.id
                   ? 'bg-primary text-primary-foreground border-primary shadow-sm'
                   : 'bg-muted text-muted-foreground border-border hover:text-foreground hover:border-primary/20'
@@ -480,7 +490,8 @@ export default function AIChatBot() {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-4">
+      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-4 md:px-6">
+        <div className="contents md:block md:max-w-3xl md:mx-auto md:w-full md:space-y-4">
         {messages.length === 0 && (
           <div className="text-center py-16 px-4">
             <div className="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center" style={{ background: 'var(--gradient-primary)', boxShadow: 'var(--shadow-glow-primary)' }}>
@@ -516,7 +527,7 @@ export default function AIChatBot() {
                 </div>
               )}
 
-              <div className={`max-w-[78%] p-3.5 rounded-2xl ${
+              <div className={`max-w-[78%] p-3.5 rounded-2xl md:min-w-0 ${
                 msg.role === 'user'
                   ? 'text-primary-foreground rounded-br-md'
                   : 'bg-card border border-border text-foreground rounded-bl-md'
@@ -584,11 +595,12 @@ export default function AIChatBot() {
         )}
 
         <div ref={messagesEndRef} />
+        </div>
       </div>
 
       {/* Input */}
-      <div className="border-t border-border bg-card px-3 py-3" style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 12px), 12px)' }}>
-        <div className="flex gap-2 items-end">
+      <div className="border-t border-border bg-card px-3 py-3 md:sticky md:bottom-0 md:shrink-0 md:px-6" style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 12px), 12px)' }}>
+        <div className="flex gap-2 items-end md:max-w-3xl md:mx-auto md:w-full">
           <div className="flex-1 bg-muted border border-border rounded-2xl px-4 py-2.5 flex items-center">
             <input type="text" value={input} onChange={(e) => setInput(e.target.value)} onKeyPress={handleKeyPress}
               placeholder="Ask me anything..." disabled={loading}
@@ -601,7 +613,7 @@ export default function AIChatBot() {
             )}
           </div>
           <button onClick={sendMessage} disabled={!input.trim() || loading}
-            className="w-10 h-10 rounded-xl flex items-center justify-center text-primary-foreground disabled:opacity-40 transition-all"
+            className="w-10 h-10 rounded-xl flex items-center justify-center text-primary-foreground disabled:opacity-40 transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             style={{ background: 'var(--gradient-primary)', boxShadow: input.trim() && !loading ? 'var(--shadow-glow-primary)' : 'none' }}>
             {loading ? <Loader2 className="w-4.5 h-4.5 animate-spin" /> : <Send className="w-4.5 h-4.5" />}
           </button>

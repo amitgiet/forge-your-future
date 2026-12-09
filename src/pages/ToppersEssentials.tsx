@@ -258,15 +258,15 @@ export default function ToppersEssentials() {
       : `/app/learn/${activeSubject}?tab=notes`;
 
   return (
-    <div className="min-h-screen pb-28 relative overflow-hidden">
+    <div className="min-h-screen pb-28 relative overflow-hidden md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
       <div className="glow-orb glow-orb-primary w-[360px] h-[360px] -top-36 -right-24 animate-glow-pulse" />
       <div className="glow-orb glow-orb-secondary w-[280px] h-[280px] top-1/3 -left-24 animate-glow-pulse" style={{ animationDelay: '1.6s' }} />
 
-      <div className="nf-safe-area relative z-10 mx-auto max-w-md p-4">
+      <div className="nf-safe-area relative z-10 mx-auto max-w-md p-4 md:max-w-[var(--content-wide)] md:px-6 lg:px-8">
         <div className="mb-4 flex items-center gap-3">
           <button
             onClick={goBack}
-            className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl border border-border bg-card text-foreground transition-colors hover:bg-accent/10"
+            className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl border border-border bg-card text-foreground transition-colors hover:bg-accent/10 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring${!selectedSubject ? ' md:hidden' : ''}`}
           >
             <ArrowLeft className="h-5 w-5" />
           </button>
@@ -277,7 +277,7 @@ export default function ToppersEssentials() {
           <button
             type="button"
             onClick={() => navigate(learnHubUrl)}
-            className="shrink-0 rounded-xl border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors"
+            className="shrink-0 rounded-xl border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             Open in Learn Hub
           </button>

@@ -43,11 +43,11 @@ export default function NotesViewer({ notes }: NotesViewerProps) {
 
   if (notes.mode === 'pdf' && notes.driveLink) {
     return (
-      <div className="h-full w-full bg-background">
+      <div className="h-full w-full bg-background md:flex-1 md:min-h-0">
         <iframe
           src={toEmbedDriveUrl(notes.driveLink)}
           title="Chapter Notes"
-          className="h-[calc(100vh-73px)] w-full border-0"
+          className="h-[calc(100vh-73px)] w-full border-0 md:h-full"
         />
       </div>
     );
@@ -55,7 +55,7 @@ export default function NotesViewer({ notes }: NotesViewerProps) {
 
   if (notes.mode === 'image_pages' && (notes.pageFiles || []).length > 0) {
     return (
-      <div className="mx-auto w-full max-w-4xl space-y-4 p-4">
+      <div className="mx-auto w-full max-w-4xl space-y-4 p-4 md:max-w-3xl md:mx-auto md:overflow-x-auto md:shrink-0">
         {(notes.pageFiles || []).map((page) => (
           <div key={page.pageId} className="glass-card overflow-hidden rounded-3xl border border-border p-2">
             <NotesPageImage page={page} />

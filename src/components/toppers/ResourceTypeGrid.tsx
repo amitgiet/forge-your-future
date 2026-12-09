@@ -25,7 +25,7 @@ type ResourceTypeGridProps = {
 
 export default function ResourceTypeGrid({ tiles, onSelect }: ResourceTypeGridProps) {
   return (
-    <div className="grid grid-cols-2 gap-3">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 lg:gap-5">
       {tiles.map((tile) => {
         const Icon = iconMap[tile.key];
         return (

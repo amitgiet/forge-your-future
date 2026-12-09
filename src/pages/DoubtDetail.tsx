@@ -127,7 +127,7 @@ export default function DoubtDetail() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <Loader2 className="w-8 h-8 animate-spin text-primary" />
       </div>
     );
@@ -135,7 +135,7 @@ export default function DoubtDetail() {
 
   if (!doubt) {
     return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 p-8 text-center">
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 p-8 text-center md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center">
           <MessageSquare className="w-8 h-8 text-muted-foreground" />
         </div>
@@ -148,11 +148,11 @@ export default function DoubtDetail() {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-32">
+    <div className="min-h-screen bg-background pb-32 md:pb-0 md:min-h-[calc(100dvh-var(--shell-topbar))] md:flex md:flex-col">
       {/* Header */}
       <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b border-border">
-        <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate('/app/doubts')} className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center hover:bg-muted transition-colors">
+        <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
+          <button onClick={() => navigate('/app/doubts')} className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center hover:bg-muted transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
             <ArrowLeft className="w-4 h-4 text-foreground" />
           </button>
           <div className="flex-1 min-w-0">
@@ -166,7 +166,7 @@ export default function DoubtDetail() {
         </div>
       </div>
 
-      <div className="max-w-md mx-auto px-4 pt-4 space-y-4">
+      <div className="max-w-md mx-auto px-4 pt-4 space-y-4 md:max-w-3xl md:mx-auto md:w-full md:px-6 md:flex-1 md:pb-6">
         {error && <div className="bg-destructive/10 border border-destructive/30 rounded-2xl p-3 text-sm text-destructive">{error}</div>}
 
         {/* Doubt card */}
@@ -292,8 +292,8 @@ export default function DoubtDetail() {
       </div>
 
       {/* Answer input bar */}
-      <div className="fixed bottom-16 left-0 right-0 border-t border-border bg-background/95 backdrop-blur-sm px-4 py-3">
-        <div className="max-w-md mx-auto flex gap-2 items-end">
+      <div className="fixed bottom-16 left-0 right-0 border-t border-border bg-background/95 backdrop-blur-sm px-4 py-3 md:sticky md:bottom-0 md:left-auto md:right-auto md:mt-auto md:z-20 md:px-6 lg:px-8">
+        <div className="max-w-md mx-auto flex gap-2 items-end md:max-w-3xl md:mx-auto">
           <textarea
             ref={inputRef}
             value={answerBody}
@@ -305,7 +305,7 @@ export default function DoubtDetail() {
           <button
             onClick={handleSubmitAnswer}
             disabled={!answerBody.trim() || submitting}
-            className="h-11 w-11 rounded-xl bg-primary flex items-center justify-center disabled:opacity-50 text-primary-foreground flex-shrink-0 shadow-sm"
+            className="h-11 w-11 rounded-xl bg-primary flex items-center justify-center disabled:opacity-50 text-primary-foreground flex-shrink-0 shadow-sm md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           </button>
