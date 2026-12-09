@@ -14,10 +14,6 @@ export default {
     container: {
       center: true,
       padding: "1rem",
-      screens: {
-        sm: "100%",
-        md: "480px",
-      },
     },
     extend: {
       colors: {

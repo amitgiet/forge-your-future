@@ -69,6 +69,13 @@
    --shadow-glow-primary: 0 4px 20px -4px rgba(0, 123, 255, 0.25);
    --shadow-glow-secondary: 0 4px 20px -4px rgba(79, 70, 229, 0.25);
    --shadow-glow-success: 0 4px 20px -4px rgba(16, 185, 129, 0.25);
+
+   --shell-sidebar: 248px;
+   --shell-rail: 72px;
+   --shell-topbar: 64px;
+   --content-narrow: 640px;
+   --content-default: 960px;
+   --content-wide: 1280px;
  }
 
  /* Dark mode */

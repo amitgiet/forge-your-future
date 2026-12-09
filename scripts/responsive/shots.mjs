@@ -44,7 +44,8 @@ for (const theme of themes) {
       if (r.needs && !PARAMS[r.needs]) { skipped.push(`${r.name} (set SHOT_* env for ${r.needs})`); continue; }
       const path = r.path.replace(/:(\w+)/g, (_, k) => PARAMS[k]);
       try {
-        await page.goto(`${BASE_URL}${path}`, { waitUntil: 'networkidle', timeout: 30000 });
+        await page.goto(`${BASE_URL}${path}`, { waitUntil: 'load', timeout: 30000 });
+        await page.waitForLoadState('networkidle', { timeout: 4000 }).catch(() => {}); // open sockets keep it busy
         await page.waitForTimeout(settle);
         const dir = join(OUT, `${width}-${theme}`);
         mkdirSync(dir, { recursive: true });
