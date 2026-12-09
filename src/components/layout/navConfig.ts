@@ -13,7 +13,6 @@ import {
   MessageCircle,
   MessageCircleQuestion,
   Search,
-  TrendingUp,
   Trophy,
   User,
   type LucideIcon,
@@ -42,7 +41,6 @@ export const secondaryNav: NavItem[] = [
   { icon: MessageCircleQuestion, path: "/app/doubts", label: "Doubts" },
   { icon: Bot, path: "/app/ai-assistant", label: "AI Assistant" },
   { icon: Search, path: "/app/ncert-search", label: "NCERT Search" },
-  { icon: TrendingUp, path: "/app/mock-analyzer", label: "Mock Analyzer" },
 ];
 
 export const commandOnlyNav: NavItem[] = [
