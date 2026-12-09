@@ -12,7 +12,6 @@ import {
   Layers,
   MessageCircle,
   MessageCircleQuestion,
-  Search,
   Trophy,
   User,
   type LucideIcon,
@@ -40,7 +39,6 @@ export const secondaryNav: NavItem[] = [
   { icon: CalendarDays, path: "/app/study-plan", label: "Study Plan" },
   { icon: MessageCircleQuestion, path: "/app/doubts", label: "Doubts" },
   { icon: Bot, path: "/app/ai-assistant", label: "AI Assistant" },
-  { icon: Search, path: "/app/ncert-search", label: "NCERT Search" },
 ];
 
 export const commandOnlyNav: NavItem[] = [
