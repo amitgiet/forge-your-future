@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AlertTriangle, ArrowRight, Calculator, ChevronRight, Clock, Layers } from "lucide-react";
 import LandingLayout from "../components/neetforge/LandingLayout";
@@ -9,9 +9,56 @@ import LeafSections from "../components/neetforge/LeafSections";
 import ReadingNav from "../components/neetforge/ReadingNav";
 import DataTable from "../components/neetforge/DataTable";
 import DiagramFigure from "../components/neetforge/DiagramFigure";
-import chapters from "../content/chapters.json";
-import { DIAGRAMS } from "../content/diagrams.js";
-import { getAllContentPages, buildPageSchema } from "../content/site.js";
+
+// Page data lives in /__content<path>.json (see src/marketing/content/pageData.js), so this bundle stays small
+// and each visit downloads only the page being read. Fetched pages are kept for back/forward navigation.
+const pageDataCache = new Map();
+
+function usePageData(path) {
+  const [state, setState] = useState(() => ({ path, data: pageDataCache.get(path) ?? null, missing: false }));
+
+  useEffect(() => {
+    if (pageDataCache.has(path)) {
+      setState({ path, data: pageDataCache.get(path), missing: false });
+      return undefined;
+    }
+    let cancelled = false;
+    setState({ path, data: null, missing: false });
+    fetch(`/__content${path}.json`)
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((data) => {
+        pageDataCache.set(path, data);
+        if (!cancelled) setState({ path, data, missing: false });
+      })
+      .catch(() => {
+        if (!cancelled) setState({ path, data: null, missing: true });
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [path]);
+
+  return state.path === path ? state : { path, data: null, missing: false };
+}
+
+const PageSkeleton = () => (
+  <LandingLayout>
+    <div className="pt-28 pb-16 bg-white" aria-busy="true">
+      <div className="max-w-3xl mx-auto px-5 animate-pulse">
+        <div className="h-3 w-48 rounded bg-slate-200 mb-6" />
+        <div className="h-5 w-32 rounded-full bg-slate-200 mb-4" />
+        <div className="h-8 w-full rounded bg-slate-200 mb-3" />
+        <div className="h-8 w-2/3 rounded bg-slate-200 mb-8" />
+        <div className="h-28 w-full rounded-3xl bg-slate-100 mb-6" />
+        <div className="space-y-3">
+          <div className="h-4 w-full rounded bg-slate-100" />
+          <div className="h-4 w-11/12 rounded bg-slate-100" />
+          <div className="h-4 w-4/5 rounded bg-slate-100" />
+        </div>
+      </div>
+    </div>
+  </LandingLayout>
+);
 
 const INLINE = /(\*\*[^*]+\*\*|\*[^*\n]+\*|\[[^\]]+\]\([^)]+\))/g;
 
@@ -76,16 +123,12 @@ export default function ContentPage() {
   const contentRef = useRef(null);
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
 
-  const pageMap = useMemo(() => {
-    const map = new Map();
-    getAllContentPages(chapters).forEach((p) => map.set(p.path, p));
-    return map;
-  }, []);
+  const { data, missing } = usePageData(path);
 
-  const page = pageMap.get(path);
-  const schema = useMemo(() => (page ? buildPageSchema(page) : null), [page]);
+  if (missing) return <NotFound />;
+  if (!data) return <PageSkeleton />;
 
-  if (!page) return <NotFound />;
+  const { page, schema, diagrams } = data;
 
   const isHi = page.lang === "hi";
   const ctaPath = page.cta?.appPath || page.leaf?.cta?.appPath || "/app";
@@ -94,8 +137,8 @@ export default function ContentPage() {
     /\s+(in|on) NEETFORGE Q-Bank$/,
     ""
   );
-  const leafDiagram = page.leaf?.diagramId ? DIAGRAMS[page.leaf.diagramId] : null;
-  const pageDiagrams = (page.diagramIds || []).map((id) => DIAGRAMS[id]).filter(Boolean);
+  const leafDiagram = page.leaf?.diagramId ? diagrams[page.leaf.diagramId] : null;
+  const pageDiagrams = (page.diagramIds || []).map((id) => diagrams[id]).filter(Boolean);
 
   return (
     <LandingLayout>

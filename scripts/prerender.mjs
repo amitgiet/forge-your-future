@@ -6,6 +6,7 @@ import { execFileSync } from "child_process";
 import { DIAGRAMS } from "../src/marketing/content/diagrams.js";
 import { getAllContentPages, buildPageSchema } from "../src/marketing/content/site.js";
 import { PUBLISHED } from "../src/marketing/content/articles.js";
+import { buildPageData } from "../src/marketing/content/pageData.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -442,6 +443,16 @@ const renderLeafHtml = (page) => {
 const chaptersPath = path.resolve(__dirname, "../src/marketing/content/chapters.json");
 const chapterData = fs.existsSync(chaptersPath) ? JSON.parse(fs.readFileSync(chaptersPath, "utf-8")) : [];
 const contentPages = getAllContentPages(chapterData);
+
+// Per-page JSON that ContentPage fetches at runtime (see src/marketing/content/pageData.js).
+const contentDataDir = path.join(distDir, "__content");
+fs.rmSync(contentDataDir, { recursive: true, force: true });
+for (const page of contentPages) {
+  const file = path.join(contentDataDir, `${page.path}.json`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, JSON.stringify(buildPageData(page)), "utf-8");
+}
+console.log(`Wrote ${contentPages.length} content data files to dist/__content.`);
 
 for (const page of contentPages) {
   let bodyHtml = page.kind === "leaf" ? renderLeafHtml(page) : blocksHtml(page.blocks);
