@@ -85,12 +85,12 @@ const QuizGenerator = () => {
   // ── My Quizzes View ──────────────────────────────────────────────────
   if (showMyQuizzes) {
     return (
-      <div className="min-h-screen bg-background pb-24">
-        <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b border-border">
-          <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3">
+      <div className="min-h-screen bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+        <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b border-border md:top-[var(--shell-topbar)]">
+          <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
             <button
               onClick={() => setShowMyQuizzes(false)}
-              className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center"
+              className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center md:hover:bg-muted md:transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               <ArrowLeft className="w-4 h-4 text-foreground" />
             </button>
@@ -100,7 +100,7 @@ const QuizGenerator = () => {
             </div>
           </div>
         </div>
-        <div className="max-w-md mx-auto px-4 pt-4">
+        <div className="max-w-md mx-auto px-4 pt-4 md:max-w-[var(--content-default)] md:px-6 md:pt-6 lg:px-8">
           {loadingQuizzes ? (
             <div className="flex items-center justify-center py-16 gap-3 text-muted-foreground">
               <Loader2 className="w-6 h-6 animate-spin text-primary" />
@@ -114,7 +114,7 @@ const QuizGenerator = () => {
               <p className="text-muted-foreground text-sm">No quizzes yet. Generate your first one!</p>
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-4">
               {myQuizzes.map((q, idx) => (
                 <motion.div
                   key={q._id}
@@ -134,7 +134,7 @@ const QuizGenerator = () => {
                       </div>
                     </div>
                     <button
-                      className="ml-3 px-4 py-2 bg-primary/10 text-primary rounded-xl text-sm font-semibold hover:bg-primary/20 transition-colors flex items-center gap-1"
+                      className="ml-3 px-4 py-2 bg-primary/10 text-primary rounded-xl text-sm font-semibold hover:bg-primary/20 transition-colors flex items-center gap-1 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                       onClick={async () => {
                         try {
                           const res = await apiService.quizGenerator.getQuiz(q._id);
@@ -153,7 +153,7 @@ const QuizGenerator = () => {
                 </motion.div>
               ))}
               {/* Pagination */}
-              <div className="flex justify-between items-center pt-2 pb-4">
+              <div className="flex justify-between items-center pt-2 pb-4 md:col-span-2">
                 <button
                   disabled={quizPage <= 1}
                   onClick={() => setQuizPage(quizPage - 1)}
@@ -177,9 +177,9 @@ const QuizGenerator = () => {
   // ── Form View ──────────────────────────────────────────────────────────
   if (step === 'form') {
     return (
-      <div className="min-h-screen bg-background pb-24">
-        <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b border-border">
-          <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3">
+      <div className="min-h-screen bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+        <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b border-border md:top-[var(--shell-topbar)]">
+          <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
             <button
               onClick={() => navigate('/app/dashboard')}
               className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center md:hidden"
@@ -196,11 +196,11 @@ const QuizGenerator = () => {
           </div>
         </div>
 
-        <div className="max-w-md mx-auto px-4 pt-4">
+        <div className="max-w-md mx-auto px-4 pt-4 md:max-w-2xl lg:max-w-[var(--content-default)] md:px-6 md:pt-6 lg:px-8 lg:grid lg:grid-cols-12 lg:grid-rows-[auto_auto_auto_1fr] lg:gap-x-6 lg:gap-y-4 lg:items-start">
           {/* My Quizzes */}
           <button
             onClick={() => setShowMyQuizzes(true)}
-            className="mb-4 w-full py-3 rounded-2xl bg-card border border-border text-foreground font-semibold flex items-center justify-center gap-2 hover:shadow-sm transition-shadow"
+            className="mb-4 w-full py-3 rounded-2xl bg-card border border-border text-foreground font-semibold flex items-center justify-center gap-2 hover:shadow-sm transition-shadow lg:mb-0 lg:col-span-5 lg:col-start-8 lg:row-start-3 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             <BookOpen className="w-4 h-4 text-primary" />
             My Quizzes
@@ -211,9 +211,10 @@ const QuizGenerator = () => {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="space-y-4"
+            className="space-y-4 lg:contents"
           >
-            <form onSubmit={handleGenerateQuiz} className="space-y-4">
+            <form onSubmit={handleGenerateQuiz} className="space-y-4 lg:contents">
+              <div className="space-y-4 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:row-span-4">
               {/* Topic */}
               <div className="bg-card border border-border rounded-2xl p-4">
                 <label className="block text-sm font-bold text-foreground mb-2">Topic</label>
@@ -238,7 +239,7 @@ const QuizGenerator = () => {
                       key={l}
                       type="button"
                       onClick={() => setLevel(l)}
-                      className={`py-2.5 rounded-xl font-bold text-sm transition-all ${
+                      className={`py-2.5 rounded-xl font-bold text-sm transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                         level === l
                           ? 'bg-primary text-primary-foreground shadow-sm'
                           : 'bg-background border border-border text-foreground hover:border-primary/30'
@@ -282,7 +283,7 @@ const QuizGenerator = () => {
                       key={type.value}
                       type="button"
                       onClick={() => setQuizType(type.value)}
-                      className={`p-3 rounded-xl border-2 text-left transition-all ${
+                      className={`p-3 rounded-xl border-2 text-left transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                         quizType === type.value
                           ? 'border-primary bg-primary/5'
                           : 'border-border bg-background hover:border-primary/30'
@@ -306,20 +307,45 @@ const QuizGenerator = () => {
                   <span className="text-sm text-destructive">{error}</span>
                 </motion.div>
               )}
+              </div>
 
-              {/* Submit */}
-              <motion.button
-                type="submit"
-                whileTap={{ scale: 0.98 }}
-                className="w-full py-4 bg-primary rounded-2xl text-primary-foreground font-bold flex items-center justify-center gap-2 shadow-sm"
-              >
-                <Sparkles className="w-5 h-5" />
-                Generate Quiz
-              </motion.button>
+              <div className="contents lg:block lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:bg-card lg:border lg:border-border lg:rounded-2xl lg:p-5 lg:shadow-sm lg:space-y-4">
+                <div className="hidden lg:block lg:space-y-2.5">
+                  <h2 className="text-sm font-bold text-foreground">Quiz Summary</h2>
+                  <div className="space-y-1.5 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-muted-foreground">Topic</span>
+                      <span className="font-semibold text-foreground truncate">{topic.trim() || 'Enter a topic'}</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-muted-foreground">Difficulty</span>
+                      <span className="font-semibold text-foreground">Level {level}</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-muted-foreground">Questions</span>
+                      <span className="font-semibold text-foreground">{numberOfQuestions}</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-muted-foreground">Format</span>
+                      <span className="font-semibold text-foreground">{quizType === 'mcq' ? 'MCQ' : 'Multi Select'}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Submit */}
+                <motion.button
+                  type="submit"
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full py-4 mt-4 lg:mt-0 bg-primary rounded-2xl text-primary-foreground font-bold flex items-center justify-center gap-2 shadow-sm md:max-w-md md:mx-auto md:hover:bg-primary/90 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
+                >
+                  <Sparkles className="w-5 h-5" />
+                  Generate Quiz
+                </motion.button>
+              </div>
             </form>
 
             {/* Info */}
-            <div className="bg-card border border-border rounded-2xl p-4">
+            <div className="bg-card border border-border rounded-2xl p-4 lg:col-span-5 lg:col-start-8 lg:row-start-2">
               <h3 className="font-bold text-foreground mb-3 flex items-center gap-2 text-sm">
                 <BookOpen className="w-4 h-4 text-primary" />
                 How it works
@@ -341,7 +367,7 @@ const QuizGenerator = () => {
   // ── Generating View ────────────────────────────────────────────────────
   if (step === 'generating') {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center pb-24">
+      <div className="min-h-screen bg-background flex items-center justify-center pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -366,10 +392,10 @@ const QuizGenerator = () => {
   if (step === 'quiz' && quiz && quiz.questions && quiz.questions.length > 0) {
     return (
       <>
-        <div className="nf-safe-area p-4 max-w-2xl mx-auto">
+        <div className="nf-safe-area p-4 max-w-2xl mx-auto md:max-w-3xl lg:max-w-6xl md:px-6 lg:px-8 md:pb-0">
           <motion.button
             onClick={() => setStep('form')}
-            className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-4"
+            className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-4 md:mb-0 md:rounded-lg md:px-2 md:py-1 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             <ArrowLeft className="w-5 h-5" />
             Back
@@ -382,6 +408,7 @@ const QuizGenerator = () => {
           showPalette={true}
           showTimer={false}
           allowReviewMarking={true}
+          embedded
           config={{ showExplanations: false, showDifficulty: true, showMarks: false }}
         />
         <BottomNav />
@@ -395,12 +422,12 @@ const QuizGenerator = () => {
     const isGoodScore = percentage >= 70;
 
     return (
-      <div className="min-h-screen bg-background pb-24">
-        <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b border-border">
-          <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3">
+      <div className="min-h-screen bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+        <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b border-border md:top-[var(--shell-topbar)]">
+          <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
             <button
               onClick={handleBackToForm}
-              className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center"
+              className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center md:hover:bg-muted md:transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               <ArrowLeft className="w-4 h-4 text-foreground" />
             </button>
@@ -408,12 +435,12 @@ const QuizGenerator = () => {
           </div>
         </div>
 
-        <div className="max-w-md mx-auto px-4 pt-6">
+        <div className="max-w-md mx-auto px-4 pt-6 md:max-w-[var(--content-default)] md:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
           {/* Score */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-card border border-border rounded-2xl p-6 text-center mb-4 shadow-sm"
+            className="bg-card border border-border rounded-2xl p-6 text-center mb-4 shadow-sm lg:col-span-5 lg:mb-0"
           >
             <div className={`w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4 border-4 ${
               isGoodScore ? 'border-primary bg-primary/10' : 'border-destructive/50 bg-destructive/10'
@@ -459,10 +486,10 @@ const QuizGenerator = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bg-card border border-border rounded-2xl p-4 mb-4"
+            className="bg-card border border-border rounded-2xl p-4 mb-4 lg:col-span-7 lg:mb-0"
           >
             <h3 className="font-bold text-foreground mb-3 text-sm">Question Review</h3>
-            <div className="space-y-2 max-h-64 overflow-y-auto pr-1">
+            <div className="space-y-2 max-h-64 overflow-y-auto pr-1 md:max-h-[28rem]">
               {results.evaluatedAnswers && Array.isArray(results.evaluatedAnswers) && results.evaluatedAnswers.map((evaluation: any, idx: number) => (
                 <div
                   key={idx}
@@ -484,11 +511,11 @@ const QuizGenerator = () => {
           </motion.div>
 
           {/* Actions */}
-          <div className="space-y-3 pb-4">
+          <div className="space-y-3 pb-4 lg:col-span-12 md:flex md:flex-row-reverse md:justify-start md:gap-3 md:space-y-0">
             <motion.button
               onClick={handleBackToForm}
               whileTap={{ scale: 0.98 }}
-              className="w-full py-4 bg-primary rounded-2xl text-primary-foreground font-bold flex items-center justify-center gap-2 shadow-sm"
+              className="w-full py-4 bg-primary rounded-2xl text-primary-foreground font-bold flex items-center justify-center gap-2 shadow-sm md:w-auto md:px-6 md:py-3 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               <RotateCcw className="w-5 h-5" />
               Generate New Quiz
@@ -497,7 +524,7 @@ const QuizGenerator = () => {
             <motion.button
               onClick={() => navigate('/app/dashboard')}
               whileTap={{ scale: 0.98 }}
-              className="w-full py-3 bg-card border-2 border-border rounded-2xl text-foreground font-semibold"
+              className="w-full py-3 bg-card border-2 border-border rounded-2xl text-foreground font-semibold md:w-auto md:px-6 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               Back to Dashboard
             </motion.button>

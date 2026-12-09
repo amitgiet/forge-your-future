@@ -179,11 +179,11 @@ const QuizResults = () => {
 
   if (!safeTotalQuestions) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center px-4">
-        <div className="nf-card max-w-md text-center">
+      <div className="min-h-screen bg-background flex items-center justify-center px-4 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+        <div className="nf-card max-w-md text-center md:max-w-lg md:p-8">
           <h2 className="text-2xl font-bold text-foreground mb-2">No quiz session found</h2>
           <p className="text-sm text-muted-foreground mb-5">Start a new quiz to see your results here.</p>
-          <button onClick={() => navigate('/quiz-start')} className="nf-btn-primary w-full">Start Quiz</button>
+          <button onClick={() => navigate('/quiz-start')} className="nf-btn-primary w-full md:w-auto md:px-8 md:mx-auto">Start Quiz</button>
         </div>
       </div>
     );
@@ -220,9 +220,11 @@ const QuizResults = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-20">
-      <div className="nf-safe-area p-4 max-w-md mx-auto">
-        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center mb-6">
+    <div className="min-h-screen bg-background pb-20 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="nf-safe-area p-4 max-w-md mx-auto md:max-w-[var(--content-default)] md:px-6 md:py-8 lg:px-8">
+        <div className="contents lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+        <div className="contents lg:block lg:col-span-5 lg:space-y-5">
+        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center mb-6 lg:mb-0 lg:bg-card lg:border lg:border-border lg:rounded-2xl lg:p-6 lg:shadow-sm">
           <div className="text-6xl mb-4">{getMedal()}</div>
           <h1 className="text-3xl font-black text-foreground mb-2">{correctCount}/{safeTotalQuestions}</h1>
           <p className="text-xl font-bold text-primary mb-1">{percentage}% Score</p>
@@ -232,7 +234,7 @@ const QuizResults = () => {
           )}
         </motion.div>
 
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="nf-card mb-6">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="nf-card mb-6 lg:mb-0">
           <div className="grid grid-cols-3 gap-4 text-center">
             <div>
               <div className="w-12 h-12 rounded-xl bg-success/10 border-2 border-success/30 flex items-center justify-center mx-auto mb-2">
@@ -256,7 +258,7 @@ const QuizResults = () => {
         </motion.div>
 
         {mode === 'test' && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="nf-card mb-6">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="nf-card mb-6 lg:mb-0">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <Trophy className="w-5 h-5 text-secondary" />
@@ -273,8 +275,10 @@ const QuizResults = () => {
             </div>
           </motion.div>
         )}
+        </div>
 
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="nf-card mb-6">
+        <div className="contents lg:block lg:col-span-7 lg:space-y-5">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="nf-card mb-6 lg:mb-0">
           <h2 className="font-bold text-foreground mb-4 flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-primary" />
             Chapter Performance
@@ -285,7 +289,7 @@ const QuizResults = () => {
               return (
                 <div key={chapter}>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-sm font-medium text-foreground">{chapter}</span>
+                    <span className="text-sm font-medium text-foreground md:min-w-0 md:truncate">{chapter}</span>
                     <span className={`text-sm font-bold ${accuracy >= 75 ? 'text-success' : accuracy >= 50 ? 'text-warning-foreground' : 'text-destructive'}`}>
                       {accuracy}%
                     </span>
@@ -305,7 +309,7 @@ const QuizResults = () => {
         </motion.div>
 
         {weakChapters.length > 0 && (
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="nf-card bg-destructive/10 border-destructive/30 mb-6">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="nf-card bg-destructive/10 border-destructive/30 mb-6 lg:mb-0">
             <div className="flex items-center gap-2 mb-3">
               <Target className="w-5 h-5 text-destructive" />
               <h2 className="font-bold text-destructive">Weak Areas Detected</h2>
@@ -313,7 +317,7 @@ const QuizResults = () => {
             <div className="space-y-2">
               {weakChapters.map((chapter) => (
                 <div key={chapter.chapter} className="flex items-center justify-between text-sm">
-                  <span className="text-foreground">{chapter.chapter}</span>
+                  <span className="text-foreground md:min-w-0 md:truncate">{chapter.chapter}</span>
                   <span className="font-bold text-destructive">{chapter.accuracy}% ?</span>
                 </div>
               ))}
@@ -330,14 +334,16 @@ const QuizResults = () => {
                 }
                 navigate('/start-practice', { state: { weakness: weakChapters[0] } });
               }}
-              className="w-full mt-4 py-2 rounded-xl bg-destructive text-destructive-foreground font-semibold hover:opacity-90 transition-opacity"
+              className="w-full mt-4 py-2 rounded-xl bg-destructive text-destructive-foreground font-semibold hover:opacity-90 transition-opacity md:w-auto md:px-6 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               Fix Weak Areas
             </button>
           </motion.div>
         )}
+        </div>
 
-        <div className={`grid ${returnTo ? 'grid-cols-3' : 'grid-cols-2'} gap-3`}>
+        <div className="contents md:flex md:flex-wrap md:items-center md:justify-end md:gap-3 md:mt-6 lg:col-span-12 lg:mt-2">
+        <div className={`grid ${returnTo ? 'grid-cols-3' : 'grid-cols-2'} gap-3 md:flex md:items-center md:gap-3`}>
           {returnTo && (
             <button
               onClick={() =>
@@ -345,7 +351,7 @@ const QuizResults = () => {
                   state: { prefillPrompt: String(prefillPrompt || '') },
                 })
               }
-              className="nf-btn-outline flex items-center justify-center gap-2"
+              className="nf-btn-outline flex items-center justify-center gap-2 md:w-auto md:px-5 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               <ArrowLeft className="w-5 h-5" />
               {String(returnLabel || 'Back')}
@@ -359,12 +365,12 @@ const QuizResults = () => {
               }
               navigate('/quiz-start', { state: { subject: effectiveSubject, topic: effectiveTopic } });
             }}
-            className="nf-btn-outline flex items-center justify-center gap-2"
+            className="nf-btn-outline flex items-center justify-center gap-2 md:w-auto md:px-5 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             <RotateCcw className="w-5 h-5" />
             Retry
           </button>
-          <button onClick={() => navigate('/app/dashboard')} className="nf-btn-primary flex items-center justify-center gap-2">
+          <button onClick={() => navigate('/app/dashboard')} className="nf-btn-primary flex items-center justify-center gap-2 md:w-auto md:px-5 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
             <Home className="w-5 h-5" />
             Home
           </button>
@@ -373,12 +379,14 @@ const QuizResults = () => {
         {location.state?.questions && (
           <button
             onClick={() => setShowReview(true)}
-            className="w-full mt-3 py-3 rounded-xl bg-violet-600/10 text-violet-600 font-bold flex items-center justify-center gap-2 hover:bg-violet-600/20 transition-colors"
+            className="w-full mt-3 py-3 rounded-xl bg-violet-600/10 text-violet-600 font-bold flex items-center justify-center gap-2 hover:bg-violet-600/20 transition-colors md:w-auto md:mt-0 md:px-6 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             <Eye className="w-5 h-5" />
             Review Answers
           </button>
         )}
+        </div>
+        </div>
       </div>
     </div>
   );

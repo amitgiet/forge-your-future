@@ -51,7 +51,7 @@ const Signup = () => {
       type="button"
       onClick={() => setShowPassword((v) => !v)}
       aria-label={showPassword ? 'Hide password' : 'Show password'}
-      className="text-muted-foreground transition-colors hover:text-foreground"
+      className="text-muted-foreground transition-colors hover:text-foreground md:rounded-md md:p-0.5 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
     >
       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
     </button>
@@ -130,7 +130,7 @@ const Signup = () => {
           icon={<Lock className="h-4 w-4" />}
         />
 
-        <button type="submit" disabled={loading} className="nf-btn-primary w-full">
+        <button type="submit" disabled={loading} className="nf-btn-primary w-full md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring md:focus-visible:ring-offset-2">
           {loading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -147,12 +147,12 @@ const Signup = () => {
 
       <p className="mt-4 text-center text-[11px] text-muted-foreground">
         By signing up you agree to our{' '}
-        <a href="/terms" className="underline hover:text-foreground">Terms</a> and{' '}
-        <a href="/privacy-policy" className="underline hover:text-foreground">Privacy Policy</a>.
+        <a href="/terms" className="underline hover:text-foreground md:rounded-sm md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">Terms</a> and{' '}
+        <a href="/privacy-policy" className="underline hover:text-foreground md:rounded-sm md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">Privacy Policy</a>.
       </p>
       <p className="mt-3 text-center text-sm text-muted-foreground">
         Already have an account?{' '}
-        <Link to="/app/login" className="font-semibold text-primary hover:underline">
+        <Link to="/app/login" className="font-semibold text-primary hover:underline md:rounded-sm md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
           Sign in
         </Link>
       </p>

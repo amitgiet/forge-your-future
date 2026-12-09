@@ -604,13 +604,13 @@ export default function TestReport() {
       return (
         <div className="space-y-2 mb-2">
           {assertionText && (
-            <div className="rounded-lg border border-border bg-card/60 p-2.5 text-xs">
+            <div className="rounded-lg border border-border bg-card/60 p-2.5 text-xs md:min-w-0 md:overflow-x-auto md:overflow-y-hidden">
               <span className="font-bold text-primary mr-1.5">Assertion (A):</span>
               <MathMarkdown content={assertionText} inline />
             </div>
           )}
           {reasonText && (
-            <div className="rounded-lg border border-border bg-card/60 p-2.5 text-xs">
+            <div className="rounded-lg border border-border bg-card/60 p-2.5 text-xs md:min-w-0 md:overflow-x-auto md:overflow-y-hidden">
               <span className="font-bold text-primary mr-1.5">Reason (R):</span>
               <MathMarkdown content={reasonText} inline />
             </div>
@@ -627,9 +627,9 @@ export default function TestReport() {
                   : 'border-border bg-card/80 text-foreground';
 
               return (
-                <div key={optIdx} className={`rounded-lg border px-3 py-2 text-xs flex items-start gap-2 ${rowClass}`}>
+                <div key={optIdx} className={`rounded-lg border px-3 py-2 text-xs flex items-start gap-2 md:min-w-0 ${rowClass}`}>
                   <span className="font-bold shrink-0">{optionLabels[optIdx] || optIdx + 1}.</span>
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0 md:overflow-x-auto md:overflow-y-hidden">
                     <MathMarkdown content={opt} inline />
                   </div>
                   {isRight && <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />}
@@ -672,13 +672,13 @@ export default function TestReport() {
       return (
         <div className="space-y-2 mb-2">
           {stmt1Text && (
-            <div className="rounded-lg border border-border bg-card/60 p-2.5 text-xs">
+            <div className="rounded-lg border border-border bg-card/60 p-2.5 text-xs md:min-w-0 md:overflow-x-auto md:overflow-y-hidden">
               <span className="font-bold text-primary mr-1.5">Statement I:</span>
               <MathMarkdown content={stmt1Text} inline />
             </div>
           )}
           {stmt2Text && (
-            <div className="rounded-lg border border-border bg-card/60 p-2.5 text-xs">
+            <div className="rounded-lg border border-border bg-card/60 p-2.5 text-xs md:min-w-0 md:overflow-x-auto md:overflow-y-hidden">
               <span className="font-bold text-primary mr-1.5">Statement II:</span>
               <MathMarkdown content={stmt2Text} inline />
             </div>
@@ -695,9 +695,9 @@ export default function TestReport() {
                   : 'border-border bg-card/80 text-foreground';
 
               return (
-                <div key={optIdx} className={`rounded-lg border px-3 py-2 text-xs flex items-start gap-2 ${rowClass}`}>
+                <div key={optIdx} className={`rounded-lg border px-3 py-2 text-xs flex items-start gap-2 md:min-w-0 ${rowClass}`}>
                   <span className="font-bold shrink-0">{optionLabels[optIdx] || optIdx + 1}.</span>
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0 md:overflow-x-auto md:overflow-y-hidden">
                     <MathMarkdown content={opt} inline />
                   </div>
                   {isRight && <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />}
@@ -750,10 +750,10 @@ export default function TestReport() {
                         : 'border-border bg-card'
                   }`}
                 >
-                  <div className="font-semibold text-foreground">
+                  <div className="font-semibold text-foreground md:min-w-0 md:overflow-x-auto md:overflow-y-hidden">
                     <MathMarkdown content={pair.left} inline />
                   </div>
-                  <div className="mt-1 flex items-center justify-between text-[11px]">
+                  <div className="mt-1 flex items-center justify-between text-[11px] md:flex-wrap md:gap-1.5">
                     <span className={userVal ? (isRight ? 'text-emerald-600 font-semibold' : 'text-destructive font-semibold') : 'text-muted-foreground'}>
                       Your Match: {userVal || 'Not matched'}
                     </span>
@@ -795,13 +795,13 @@ export default function TestReport() {
 
       return (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] mb-2 pt-1">
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground md:min-w-0 md:break-words">
             Your Answer:{' '}
             <span className={isUnattempted ? 'text-muted-foreground font-medium' : isCorrect ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-destructive font-bold'}>
               {isUnattempted ? 'Not Attempted' : val}
             </span>
           </p>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground md:min-w-0 md:break-words">
             Accepted Answer(s):{' '}
             <span className="text-emerald-600 dark:text-emerald-400 font-bold">
               {(q.typeData?.acceptedAnswers || [correctVal]).filter(Boolean).join(', ') || 'N/A'}
@@ -818,7 +818,7 @@ export default function TestReport() {
       const currentOrder = orderedIds.length ? orderedIds : items.map((item: any) => item.id);
       return (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-2">
-          <div className="rounded-lg border border-border bg-card p-2.5">
+          <div className="rounded-lg border border-border bg-card p-2.5 md:min-w-0 md:break-words">
             <p className="font-semibold text-foreground mb-2">Your Order</p>
             <div className="space-y-1">
               {currentOrder.map((id: string, index: number) => (
@@ -826,7 +826,7 @@ export default function TestReport() {
               ))}
             </div>
           </div>
-          <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5">
+          <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-2.5 md:min-w-0 md:break-words">
             <p className="font-semibold text-foreground mb-2">Correct Order</p>
             <div className="space-y-1">
               {(q.typeData?.correctOrder || []).map((id: string, index: number) => (
@@ -842,11 +842,11 @@ export default function TestReport() {
     if (q.type === 'flashcard') {
       return (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs mb-2">
-          <div className="rounded-lg border border-border bg-card p-2.5">
+          <div className="rounded-lg border border-border bg-card p-2.5 md:min-w-0 md:overflow-x-auto md:overflow-y-hidden">
             <p className="font-semibold text-foreground mb-2">Front</p>
             <MathMarkdown content={q.typeData?.front || q.question} />
           </div>
-          <div className="rounded-lg border border-primary/20 bg-primary/5 p-2.5">
+          <div className="rounded-lg border border-primary/20 bg-primary/5 p-2.5 md:min-w-0 md:overflow-x-auto md:overflow-y-hidden">
             <p className="font-semibold text-foreground mb-2">Back</p>
             <MathMarkdown content={q.typeData?.back || q.explanation} />
             <p className="mt-2 text-muted-foreground">Status: {payload?.kind === 'flashcard' && payload.completed ? 'Completed' : 'Viewed'}</p>
@@ -890,9 +890,9 @@ export default function TestReport() {
                 : 'border-border bg-card/80 text-foreground';
 
             return (
-              <div key={optIdx} className={`rounded-lg border px-3 py-2 text-xs flex items-start gap-2 ${rowClass}`}>
+              <div key={optIdx} className={`rounded-lg border px-3 py-2 text-xs flex items-start gap-2 md:min-w-0 ${rowClass}`}>
                 <span className="font-bold shrink-0">{optionLabels[optIdx] || optIdx + 1}.</span>
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 md:overflow-x-auto md:overflow-y-hidden">
                   <MathMarkdown content={opt} inline />
                 </div>
                 {isRight && <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />}
@@ -922,7 +922,7 @@ export default function TestReport() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-background">
+      <div className="flex items-center justify-center min-h-screen bg-background md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
       </div>
     );
@@ -930,7 +930,7 @@ export default function TestReport() {
 
   if (!attempt) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-background">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background md:min-h-[calc(100dvh-var(--shell-topbar))] md:px-6">
         <AlertCircle className="w-12 h-12 text-destructive mb-3" />
         <p className="text-muted-foreground mb-4">Could not load report</p>
         <Button onClick={() => navigate('/app/tests')}>Back to Tests</Button>
@@ -956,12 +956,12 @@ export default function TestReport() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
-      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-12 px-4 shadow-sm">
-        <div className="flex items-center gap-3 max-w-6xl mx-auto">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-12 px-4 shadow-sm md:px-0">
+        <div className="flex items-center gap-3 max-w-6xl mx-auto md:max-w-[var(--content-wide)] md:px-6 lg:px-8">
           <button
             type="button"
-            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
+            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white/70"
             onClick={() =>
               returnTo
                 ? navigate(returnTo, returnState ? { state: returnState } : undefined)
@@ -972,17 +972,17 @@ export default function TestReport() {
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-lg font-extrabold text-white truncate tracking-tight">Test Report</h1>
+            <h1 className="text-lg font-extrabold text-white truncate tracking-tight md:text-xl">Test Report</h1>
             <p className="text-xs text-white/80 truncate">{testId?.title}</p>
           </div>
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 -mt-7 relative z-10 space-y-4">
+      <div className="max-w-6xl mx-auto px-4 -mt-7 relative z-10 space-y-4 md:max-w-[var(--content-wide)] md:px-6 lg:px-8">
         <motion.div {...anim(0)}>
           <Card className="overflow-hidden rounded-[20px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-md">
             <div className="p-5 sm:p-6">
-              <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] items-center">
+              <div className="grid gap-6 lg:grid-cols-1 lg:gap-5 xl:grid-cols-[0.78fr_1.22fr] xl:gap-6 items-center">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Overall Result</p>
                   <div className={`mt-2 text-5xl font-black ${scoreColor}`}>
@@ -1233,12 +1233,12 @@ export default function TestReport() {
                   )}
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 md:grid-cols-5 md:gap-2.5 lg:gap-3">
                   {summaryCards.map((stat) => (
-                    <div key={stat.label} className="bg-[#F8FAFC] dark:bg-background rounded-xl p-3 text-center border border-[#E2E8F0] dark:border-border/60">
+                    <div key={stat.label} className="bg-[#F8FAFC] dark:bg-background rounded-xl p-3 text-center border border-[#E2E8F0] dark:border-border/60 md:p-2.5 lg:p-3 xl:px-2 xl:py-3 md:min-w-0">
                       <stat.icon className={`w-5 h-5 mx-auto mb-1 ${stat.tone}`} />
-                      <div className="text-lg font-extrabold text-foreground">{stat.value}</div>
-                      <div className="text-[10px] font-medium text-muted-foreground">{stat.label}</div>
+                      <div className="text-lg font-extrabold text-foreground md:text-base lg:text-lg xl:text-base 2xl:text-lg md:truncate">{stat.value}</div>
+                      <div className="text-[10px] font-medium text-muted-foreground md:truncate">{stat.label}</div>
                     </div>
                   ))}
                 </div>
@@ -1248,16 +1248,16 @@ export default function TestReport() {
         </motion.div>
 
         {analytics && (
-          <motion.div {...anim(0.08)} className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <motion.div {...anim(0.08)} className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-2 lg:gap-5 md:items-stretch">
             {/* ── Outcome: one donut, one legend ── */}
-            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm overflow-hidden min-w-0">
+            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm overflow-hidden min-w-0 md:flex md:flex-col md:h-full">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center gap-2">
                   <PieChartIcon className="w-4 h-4 text-[#2563EB]" />
                   How your answers split
                 </CardTitle>
               </CardHeader>
-              <CardContent className="flex items-center gap-4 min-w-0">
+              <CardContent className="flex items-center gap-4 min-w-0 md:flex-col md:justify-center md:flex-1 xl:flex-row xl:items-center">
                 <div className="relative shrink-0">
                   <ChartContainer
                     config={{
@@ -1290,7 +1290,7 @@ export default function TestReport() {
                     <span className="text-[9px] font-semibold uppercase tracking-wider text-muted-foreground mt-0.5">Questions</span>
                   </div>
                 </div>
-                <div className="flex-1 space-y-2 min-w-0">
+                <div className="flex-1 space-y-2 min-w-0 md:w-full md:flex-none xl:flex-1 xl:w-auto">
                   {analytics.outcomeChartData.map((item) => {
                     const pct = (results?.totalQuestions ?? 0) > 0 ? Math.round((item.value / (results?.totalQuestions ?? 1)) * 100) : 0;
                     return (
@@ -1310,7 +1310,7 @@ export default function TestReport() {
             </Card>
 
             {/* ── Time & pace ── */}
-            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm min-w-0">
+            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm min-w-0 md:flex md:flex-col md:h-full">
               <CardHeader className="pb-2">
                 <div className="flex items-center justify-between gap-2">
                   <CardTitle className="text-sm flex items-center gap-2">
@@ -1368,14 +1368,14 @@ export default function TestReport() {
         {/* ── By subject: marks, accuracy and speed in one place ── */}
         {analytics && analytics.subjectInsights.length > 1 && (
           <motion.div {...anim(0.14)}>
-            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm">
+            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm md:min-w-0">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center gap-2">
                   <BarChart3 className="w-4 h-4 text-[#2563EB]" />
                   Subject-wise performance
                 </CardTitle>
               </CardHeader>
-              <CardContent className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              <CardContent className={`grid gap-3 ${analytics.subjectInsights.length === 2 || analytics.subjectInsights.length === 4 ? 'md:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
                 {analytics.subjectInsights.map((item) => {
                   const acc = Math.round(item.accuracy);
                   return (
@@ -1410,7 +1410,7 @@ export default function TestReport() {
         {/* ── What to do next: weak topics (actionable) + strong chips ── */}
         {analytics && (analytics.weakTopics.length > 0 || analytics.strongTopics.length > 0) && (
           <motion.div {...anim(0.2)}>
-            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm">
+            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm md:min-w-0">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center gap-2">
                   <Target className="w-4 h-4 text-destructive" />
@@ -1420,7 +1420,7 @@ export default function TestReport() {
               </CardHeader>
               <CardContent className="space-y-3">
                 {analytics.weakTopics.length > 0 ? (
-                  <div className="grid gap-2 md:grid-cols-2">
+                  <div className={`grid gap-2 ${analytics.weakTopics.length === 1 ? 'md:grid-cols-1' : 'md:grid-cols-2'}`}>
                     {analytics.weakTopics.map((area) => (
                       <div key={`weak-${area.subject}-${area.chapter}`} className="flex items-center justify-between gap-3 bg-destructive/5 border border-destructive/15 rounded-xl p-3">
                         <div className="flex-1 min-w-0">
@@ -1470,7 +1470,7 @@ export default function TestReport() {
         {/* ── All chapters (collapsed by default) ── */}
         {analytics?.chapterBreakdown?.length > 0 && (
           <motion.div {...anim(0.24)}>
-            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm">
+            <Card className="rounded-[16px] border border-[#E2E8F0] dark:border-border bg-white dark:bg-card shadow-sm md:min-w-0">
               <CardHeader className="pb-2">
                 <CardTitle className="text-sm flex items-center gap-2">
                   <BookOpen className="w-4 h-4 text-[#2563EB]" />
@@ -1479,7 +1479,7 @@ export default function TestReport() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
-                <div className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+                <div className={`grid gap-2 md:gap-3 ${analytics.chapterBreakdown.length === 1 ? 'md:grid-cols-1' : analytics.chapterBreakdown.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
                   {(showAllChapters ? analytics.chapterBreakdown : analytics.chapterBreakdown.slice(0, 6)).map((chapter) => (
                     <div key={`${chapter.subject}-${chapter.chapter}`} className="bg-muted/40 rounded-xl p-3">
                       <div className="flex items-start justify-between gap-2">
@@ -1500,7 +1500,7 @@ export default function TestReport() {
                   <button
                     type="button"
                     onClick={() => setShowAllChapters((v) => !v)}
-                    className="w-full pt-1 text-xs font-semibold text-primary hover:underline"
+                    className="w-full pt-1 text-xs font-semibold text-primary hover:underline md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring md:rounded-lg"
                   >
                     {showAllChapters ? 'Show fewer' : `Show all ${analytics.chapterBreakdown.length} chapters`}
                   </button>
@@ -1512,7 +1512,7 @@ export default function TestReport() {
 
         {reviewQuestions.length > 0 && (
           <motion.div {...anim(0.28)}>
-            <Card className="border border-border">
+            <Card className="border border-border md:min-w-0">
               <CardHeader className="pb-3 border-b border-border/50">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-sm flex items-center gap-2">
@@ -1540,7 +1540,7 @@ export default function TestReport() {
               </CardHeader>
               <CardContent className="pt-4 space-y-4">
                 {/* ═══ Dual-Tier Interactive Sticky Filter Bar ═══ */}
-                <div className="sticky top-[53px] z-10 bg-card/95 backdrop-blur-md border border-border/80 rounded-2xl p-2.5 sm:p-3 shadow-sm space-y-2.5">
+                <div className="sticky top-[53px] z-10 bg-card/95 backdrop-blur-md border border-border/80 rounded-2xl p-2.5 sm:p-3 shadow-sm space-y-2.5 md:top-3">
                   {/* Tier 1: Outcome Status */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
                     {[
@@ -1555,7 +1555,7 @@ export default function TestReport() {
                           key={chip.id}
                           type="button"
                           onClick={() => setFilterStatus(chip.id)}
-                          className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+                          className={`flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                             isSelected
                               ? `${chip.activeColor} shadow-sm`
                               : 'bg-muted/50 hover:bg-muted text-muted-foreground border border-border/50'
@@ -1575,11 +1575,11 @@ export default function TestReport() {
                   </div>
 
                   {/* Tier 2: Subject Selector */}
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none pt-0.5">
+                  <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none pt-0.5 md:flex-wrap md:overflow-visible md:pb-0">
                     <button
                       type="button"
                       onClick={() => setFilterSubject('all')}
-                      className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                      className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                         filterSubject === 'all'
                           ? 'bg-primary/15 text-primary border-primary/40 font-semibold'
                           : 'bg-card text-muted-foreground hover:bg-muted/50 border-border/60'
@@ -1595,7 +1595,7 @@ export default function TestReport() {
                           key={subj}
                           type="button"
                           onClick={() => setFilterSubject(subj)}
-                          className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                          className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                             isSelected
                               ? 'bg-primary/15 text-primary border-primary/40 font-semibold'
                               : 'bg-card text-muted-foreground hover:bg-muted/50 border-border/60'
@@ -1659,7 +1659,7 @@ export default function TestReport() {
                     </Button>
                   </div>
                 ) : (
-                  <div className="space-y-3.5">
+                  <div className={`space-y-3.5 ${filteredQuestions.length > 1 ? 'lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-4 lg:items-start' : ''}`}>
                     {filteredQuestions.map((q: any, idx: number) => {
                       const reviewKey = String(q._id || q.id || q.canonicalIndex || idx);
                       const qCanonicalIdx = (q.canonicalIndex || idx + 1) - 1;
@@ -1678,7 +1678,7 @@ export default function TestReport() {
                       return (
                         <div
                           key={q._id || q.id || idx}
-                          className={`rounded-xl border border-border p-3.5 bg-card/60 border-l-4 transition-all ${
+                          className={`rounded-xl border border-border p-3.5 bg-card/60 border-l-4 transition-all md:min-w-0 lg:p-4 ${
                             isIgnoredExceedLimit
                               ? 'border-l-amber-500'
                               : isUnattempted
@@ -1692,7 +1692,7 @@ export default function TestReport() {
                         >
                           {/* Question Header */}
                           <div className="flex items-start justify-between gap-3 mb-2.5">
-                            <div className="text-xs sm:text-sm font-semibold text-foreground flex-1 min-w-0">
+                            <div className="text-xs sm:text-sm font-semibold text-foreground flex-1 min-w-0 md:overflow-x-auto md:overflow-y-hidden">
                               <span className="font-bold text-primary mr-1">Q{q.canonicalIndex || idx + 1}.</span>
                               <MathMarkdown content={q.question || q.text || ''} inline />
                             </div>
@@ -1742,7 +1742,7 @@ export default function TestReport() {
 
                           {/* Question Diagram with Lightbox Inspector */}
                           {q.imageUrl ? (
-                            <div className="mb-3">
+                            <div className="mb-3 md:min-w-0 md:max-w-full">
                               <DiagramLightboxViewer
                                 imageUrl={q.imageUrl}
                                 title={`Question ${q.canonicalIndex || idx + 1} Diagram`}
@@ -1751,14 +1751,14 @@ export default function TestReport() {
                             </div>
                           ) : null}
 
-                          <DiagramGallery diagrams={uniqueDiagrams(q.resolvedQuestionDiagrams, [q.imageUrl])} className="mb-3" />
+                          <DiagramGallery diagrams={uniqueDiagrams(q.resolvedQuestionDiagrams, [q.imageUrl])} className="mb-3 md:min-w-0 md:max-w-full" />
 
                           {/* Polymorphic Answer Review */}
                           {renderAnswerReview(q)}
 
                           {/* Evaluation Reason & Explanation Toggle */}
                           <div className="mt-2.5 flex items-start justify-between gap-2 pt-1 border-t border-border/40">
-                            <div className="text-[11px] text-muted-foreground flex-1">
+                            <div className="text-[11px] text-muted-foreground flex-1 md:min-w-0">
                               {q.evaluationReason || (isUnattempted ? 'Not attempted.' : isCorrect ? 'Correct solution.' : 'Incorrect answer.')}
                             </div>
                             {hasExplanation && (
@@ -1775,14 +1775,14 @@ export default function TestReport() {
 
                           {/* Explanation with KaTeX Markdown & Lightbox */}
                           {hasExplanation && isExplanationOpen && (
-                            <div className="mt-3 rounded-xl border border-primary/25 bg-primary/5 p-3 sm:p-3.5 space-y-2">
+                            <div className="mt-3 rounded-xl border border-primary/25 bg-primary/5 p-3 sm:p-3.5 space-y-2 md:min-w-0 md:overflow-x-auto md:overflow-y-hidden">
                               <div className="flex items-center gap-1.5 text-[11px] font-bold text-primary uppercase tracking-wider">
                                 <BookOpen className="w-3.5 h-3.5" />
                                 <span>Explanation & Solution</span>
                               </div>
                               <MathMarkdown content={String(q.explanation || q.solution || '')} />
                               {q.explanationImageUrl ? (
-                                <div className="mt-2.5">
+                                <div className="mt-2.5 md:min-w-0 md:max-w-full">
                                   <DiagramLightboxViewer
                                     imageUrl={q.explanationImageUrl}
                                     title={`Explanation ${q.canonicalIndex || idx + 1} Diagram`}
@@ -1790,7 +1790,7 @@ export default function TestReport() {
                                   />
                                 </div>
                               ) : null}
-                              <DiagramGallery diagrams={uniqueDiagrams(q.resolvedExplanationDiagrams, [q.explanationImageUrl])} className="mt-2.5" />
+                              <DiagramGallery diagrams={uniqueDiagrams(q.resolvedExplanationDiagrams, [q.explanationImageUrl])} className="mt-2.5 md:min-w-0 md:max-w-full" />
                             </div>
                           )}
                         </div>
@@ -1803,10 +1803,10 @@ export default function TestReport() {
           </motion.div>
         )}
 
-        <motion.div {...anim(0.32)} className="flex gap-3">
+        <motion.div {...anim(0.32)} className="flex gap-3 md:justify-center">
           <Button
             variant="outline"
-            className="flex-1 h-11"
+            className="flex-1 h-11 md:flex-none md:min-w-[180px] md:px-6"
             onClick={() =>
               returnTo
                 ? navigate(returnTo, returnState ? { state: returnState } : undefined)
@@ -1818,7 +1818,7 @@ export default function TestReport() {
           {retryTo && (
             <Button
               variant="outline"
-              className="flex-1 h-11"
+              className="flex-1 h-11 md:flex-none md:min-w-[180px] md:px-6"
               onClick={() => navigate(retryTo, retryState ? { state: retryState } : undefined)}
             >
               <RotateCcw className="w-4 h-4 mr-1.5" />

@@ -122,13 +122,13 @@ export default function AIQuizSession() {
 
   if (!questions.length) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center px-4">
-        <div className="nf-card max-w-md text-center">
+      <div className="min-h-screen bg-background flex items-center justify-center px-4 md:min-h-dvh">
+        <div className="nf-card max-w-md text-center md:max-w-lg md:p-8">
           <h2 className="text-2xl font-bold text-foreground mb-2">No quiz loaded</h2>
           <p className="text-sm text-muted-foreground mb-5">
             Please go back to the AI Assistant and start a quiz again.
           </p>
-          <button onClick={() => navigate('/app/ai-assistant')} className="nf-btn-primary w-full">
+          <button onClick={() => navigate('/app/ai-assistant')} className="nf-btn-primary w-full md:w-auto md:px-8 md:mx-auto">
             Back to AI Assistant
           </button>
         </div>
@@ -138,10 +138,10 @@ export default function AIQuizSession() {
 
   return (
     <>
-      <div className="nf-safe-area p-4 max-w-2xl mx-auto">
+      <div className="nf-safe-area p-4 max-w-2xl mx-auto md:max-w-3xl lg:max-w-6xl md:px-6 lg:px-8 md:pb-0">
         <button
           onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-4"
+          className="flex items-center gap-2 text-muted-foreground hover:text-foreground mb-4 md:mb-0 md:rounded-lg md:px-2 md:py-1 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
         >
           <ArrowLeft className="w-5 h-5" />
           Back

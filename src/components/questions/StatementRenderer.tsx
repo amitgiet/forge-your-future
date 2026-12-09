@@ -67,9 +67,10 @@ export const StatementRenderer: React.FC<SpecializedRendererProps> = ({
   };
 
   return (
-    <div className="space-y-4 w-full">
+    <div className="space-y-4 w-full md:min-w-0">
+      <div className="contents md:grid md:grid-cols-2 md:gap-4">
       {/* 1. Statement I Card */}
-      <div className="rounded-xl border border-teal-500/30 bg-teal-500/5 dark:bg-teal-950/20 p-4 space-y-3 shadow-sm">
+      <div className="rounded-xl border border-teal-500/30 bg-teal-500/5 dark:bg-teal-950/20 p-4 space-y-3 shadow-sm md:min-w-0">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <span className="px-2.5 py-1 rounded-md bg-teal-600 text-white font-extrabold text-xs tracking-wider uppercase">
             🟢 STATEMENT I
@@ -81,7 +82,7 @@ export const StatementRenderer: React.FC<SpecializedRendererProps> = ({
               <button
                 type="button"
                 onClick={() => toggleStmt1Evaluation(true)}
-                className={`px-2.5 py-1 rounded-full border text-xs font-bold transition-all ${
+                className={`px-2.5 py-1 rounded-full border text-xs font-bold transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                   stmt1Evaluation === true
                     ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
                     : 'bg-background border-border text-muted-foreground hover:border-emerald-500/50 hover:text-emerald-600'
@@ -92,7 +93,7 @@ export const StatementRenderer: React.FC<SpecializedRendererProps> = ({
               <button
                 type="button"
                 onClick={() => toggleStmt1Evaluation(false)}
-                className={`px-2.5 py-1 rounded-full border text-xs font-bold transition-all ${
+                className={`px-2.5 py-1 rounded-full border text-xs font-bold transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                   stmt1Evaluation === false
                     ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
                     : 'bg-background border-border text-muted-foreground hover:border-rose-500/50 hover:text-rose-600'
@@ -104,13 +105,13 @@ export const StatementRenderer: React.FC<SpecializedRendererProps> = ({
           )}
         </div>
 
-        <p className="text-sm font-medium leading-relaxed text-foreground whitespace-pre-wrap">
+        <p className="text-sm font-medium leading-relaxed text-foreground whitespace-pre-wrap md:break-words md:overflow-x-auto">
           {stmt1Text}
         </p>
       </div>
 
       {/* 2. Statement II Card */}
-      <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-950/20 p-4 space-y-3 shadow-sm">
+      <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 dark:bg-amber-950/20 p-4 space-y-3 shadow-sm md:min-w-0">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <span className="px-2.5 py-1 rounded-md bg-amber-600 text-white font-extrabold text-xs tracking-wider uppercase">
             🟠 STATEMENT II
@@ -122,7 +123,7 @@ export const StatementRenderer: React.FC<SpecializedRendererProps> = ({
               <button
                 type="button"
                 onClick={() => toggleStmt2Evaluation(true)}
-                className={`px-2.5 py-1 rounded-full border text-xs font-bold transition-all ${
+                className={`px-2.5 py-1 rounded-full border text-xs font-bold transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                   stmt2Evaluation === true
                     ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
                     : 'bg-background border-border text-muted-foreground hover:border-emerald-500/50 hover:text-emerald-600'
@@ -133,7 +134,7 @@ export const StatementRenderer: React.FC<SpecializedRendererProps> = ({
               <button
                 type="button"
                 onClick={() => toggleStmt2Evaluation(false)}
-                className={`px-2.5 py-1 rounded-full border text-xs font-bold transition-all ${
+                className={`px-2.5 py-1 rounded-full border text-xs font-bold transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                   stmt2Evaluation === false
                     ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
                     : 'bg-background border-border text-muted-foreground hover:border-rose-500/50 hover:text-rose-600'
@@ -145,9 +146,10 @@ export const StatementRenderer: React.FC<SpecializedRendererProps> = ({
           )}
         </div>
 
-        <p className="text-sm font-medium leading-relaxed text-foreground whitespace-pre-wrap">
+        <p className="text-sm font-medium leading-relaxed text-foreground whitespace-pre-wrap md:break-words md:overflow-x-auto">
           {stmt2Text}
         </p>
+      </div>
       </div>
 
       {/* 3. NTA 4 Options */}
@@ -184,12 +186,12 @@ export const StatementRenderer: React.FC<SpecializedRendererProps> = ({
                 onClick={() => handleSelectOption(index)}
                 disabled={readOnly}
                 whileTap={readOnly ? {} : { scale: 0.98 }}
-                className={`w-full flex items-center gap-3 p-3.5 rounded-xl border-2 text-left transition-all ${cardStyle}`}
+                className={`w-full flex items-center gap-3 p-3.5 rounded-xl border-2 text-left transition-all md:px-4 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${cardStyle}`}
               >
                 <span className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2 ${badgeStyle}`}>
                   {labels[index]}
                 </span>
-                <span className="text-sm font-medium leading-relaxed text-foreground flex-1">
+                <span className="text-sm font-medium leading-relaxed text-foreground flex-1 md:min-w-0 md:break-words">
                   {optText}
                 </span>
               </motion.button>

@@ -22,8 +22,8 @@ const MockAnalyzer = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background pb-24">
-      <div className="nf-safe-area p-4 max-w-md mx-auto">
+    <div className="min-h-screen bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="nf-safe-area p-4 max-w-md mx-auto md:max-w-[var(--content-default)] md:px-6 md:py-8 lg:px-8">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -34,21 +34,21 @@ const MockAnalyzer = () => {
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div>
-            <h1 className="nf-heading text-xl text-foreground">{t('mock.title')}</h1>
+            <h1 className="nf-heading text-xl text-foreground md:text-2xl">{t('mock.title')}</h1>
             <p className="text-xs text-muted-foreground">AI-powered analysis</p>
           </div>
         </motion.div>
 
-        {!hasUploaded ? (
-          /* Upload Section */
+        <div className="contents lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+          {/* Upload Section */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-8"
+            className={`${hasUploaded ? 'hidden lg:block ' : ''}mt-8 lg:mt-0 lg:col-span-5`}
           >
             <div
               onClick={handleUpload}
-              className="nf-card border-2 border-dashed border-primary/40 cursor-pointer hover:border-primary transition-all hover:shadow-glow-primary"
+              className="nf-card border-2 border-dashed border-primary/40 cursor-pointer hover:border-primary transition-all hover:shadow-glow-primary md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               <div className="flex flex-col items-center py-12">
                 <motion.div
@@ -64,6 +64,16 @@ const MockAnalyzer = () => {
                 <p className="text-sm text-muted-foreground text-center max-w-xs">
                   Upload your mock test PDF and let AI analyze your weaknesses
                 </p>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleUpload();
+                  }}
+                  className="hidden md:inline-flex items-center justify-center gap-2 mt-5 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Browse files
+                </button>
               </div>
             </div>
 
@@ -74,13 +84,52 @@ const MockAnalyzer = () => {
               <span className="text-sm text-muted-foreground font-medium">Supports: PDF, Images</span>
             </div>
           </motion.div>
-        ) : (
-          /* Results Section */
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="space-y-4"
-          >
+
+          {!hasUploaded ? (
+            <div className="hidden lg:block lg:col-span-7 nf-card space-y-5">
+              <div>
+                <h2 className="nf-heading text-lg text-foreground mb-1">How AI Mock Analysis works</h2>
+                <p className="text-sm text-muted-foreground">
+                  Turn any coaching PDF or OMR sheet photo into a chapter-wise weakness report.
+                </p>
+              </div>
+              <div className="space-y-3">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-muted/40 border border-border">
+                  <div className="nf-stat-icon nf-stat-icon-primary shrink-0">
+                    <FileText className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-foreground">1. Upload your paper or result sheet</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">Supports PDFs and clear images of marked papers.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-muted/40 border border-border">
+                  <div className="nf-stat-icon nf-stat-icon-warning shrink-0">
+                    <Target className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-foreground">2. Detect weak chapters automatically</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">See accuracy per chapter, predicted rank, and error patterns.</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-muted/40 border border-border">
+                  <div className="nf-stat-icon nf-stat-icon-success shrink-0">
+                    <Zap className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-bold text-foreground">3. Launch a targeted fix plan</p>
+                    <p className="text-xs text-muted-foreground mt-0.5">Jump straight into daily practice for your lowest-accuracy chapters.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ) : (
+            /* Results Section */
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="space-y-4 lg:col-span-7"
+            >
             {/* Rank Card */}
             <motion.div
               className="nf-card-achievement"
@@ -187,22 +236,23 @@ const MockAnalyzer = () => {
 
             {/* Actions */}
             <motion.div
-              className="space-y-3 pt-2"
+              className="space-y-3 pt-2 md:space-y-0 md:flex md:flex-wrap md:gap-3"
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6 }}
             >
-              <button className="nf-btn-primary">
+              <button className="nf-btn-primary md:w-auto md:px-6 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
                 <Calendar className="w-5 h-5" />
                 {t('mock.dailyFix')}
               </button>
-              <button className="nf-btn-outline">
+              <button className="nf-btn-outline md:w-auto md:px-6 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
                 <RotateCcw className="w-5 h-5" />
                 {t('mock.retryWeak')}
               </button>
             </motion.div>
           </motion.div>
-        )}
+          )}
+        </div>
       </div>
 
       <BottomNav />

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, type ReactNode } from 'react';
+import React, { useState, useEffect, useRef, type ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ChevronLeft,
@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import QuizInstructionScreen from './QuizInstructionScreen';
 import { trimTrailingEmptyOptions } from '@/lib/questionNormalization';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 
 export interface QuizQuestion {
   _id?: string;
@@ -44,6 +45,7 @@ export interface QuizPlayerProps {
   onNavigate?: (questionIndex: number) => void;
   instructionContent?: ReactNode;
   instructionStartLabel?: string;
+  embedded?: boolean;
 }
 
 export interface QuestionStatus {
@@ -67,7 +69,9 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
   onNavigate,
   instructionContent,
   instructionStartLabel,
+  embedded = false,
 }) => {
+  const breakpoint = useBreakpoint();
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<(number | number[] | null)[]>(
     initialAnswers.length > 0
@@ -127,7 +131,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
     }
   };
 
-  const handleAnswerSelect = (answerValue: number | number[]) => {
+  const handleAnswerSelect = (answerValue: number | number[] | null) => {
     if (readOnly) return;
 
     const newAnswers = [...answers];
@@ -201,6 +205,58 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
     }
   };
 
+  const keyboardActionsRef = useRef({
+    handleNext,
+    handlePrevious,
+    handleAnswerSelect,
+  });
+  keyboardActionsRef.current = {
+    handleNext,
+    handlePrevious,
+    handleAnswerSelect,
+  };
+
+  useEffect(() => {
+    if (breakpoint === 'mobile' || !quizStarted || isSubmitting || !currentQuestion) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        target?.isContentEditable ||
+        Boolean(target?.closest('[contenteditable="true"], [contenteditable=""]'))
+      ) {
+        return;
+      }
+      if (document.querySelector('[role="dialog"], [role="alertdialog"]')) return;
+
+      const key = event.key.toLowerCase();
+      if (event.key === 'ArrowRight' || key === 'n') {
+        event.preventDefault();
+        keyboardActionsRef.current.handleNext();
+      } else if (event.key === 'ArrowLeft' || key === 'p') {
+        event.preventDefault();
+        keyboardActionsRef.current.handlePrevious();
+      } else if (!readOnly && currentQuestion.type === 'mcq' && ['1', '2', '3', '4'].includes(event.key)) {
+        const optionIndex = Number(event.key) - 1;
+        const mcqOptions = trimTrailingEmptyOptions(
+          (currentQuestion.options || []).map((opt) => String(opt || ''))
+        );
+        if (optionIndex >= 0 && optionIndex < mcqOptions.length && mcqOptions[optionIndex]?.trim()) {
+          event.preventDefault();
+          keyboardActionsRef.current.handleAnswerSelect(optionIndex);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [breakpoint, quizStarted, isSubmitting, currentQuestion, readOnly]);
+
   const formatTime = (seconds: number): string => {
     const hrs = Math.floor(seconds / 3600);
     const mins = Math.floor((seconds % 3600) / 60);
@@ -235,12 +291,23 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
     return 'bg-muted/50 border-muted';
   };
 
+  if (!questions.length) {
+    return (
+      <div className={`min-h-screen bg-background pb-24 flex items-center justify-center px-4 md:pb-8 ${embedded ? 'md:min-h-[calc(100dvh-var(--shell-topbar))]' : 'md:min-h-dvh'}`}>
+        <div className="nf-card max-w-md text-center">
+          <p className="text-sm text-muted-foreground">No questions available in this quiz.</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-background pb-24">
-      <div className="nf-safe-area p-4 max-w-2xl mx-auto">
+    <div className={`min-h-screen bg-background pb-24 md:pb-8 ${embedded ? 'md:min-h-[calc(100dvh-var(--shell-topbar))]' : 'md:min-h-dvh'}`}>
+      <div className="nf-safe-area p-4 max-w-2xl mx-auto md:max-w-3xl lg:max-w-6xl md:px-6 lg:px-8">
         {/* Quiz Instruction Screen */}
         <AnimatePresence mode="wait">
           {!quizStarted && (
+            <div className="contents md:block md:max-w-3xl lg:max-w-4xl md:mx-auto">
             <QuizInstructionScreen
               title={title}
               totalQuestions={questions.length}
@@ -255,6 +322,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
             >
               {instructionContent}
             </QuizInstructionScreen>
+            </div>
           )}
 
           {/* Quiz Content */}
@@ -265,14 +333,15 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.3 }}
+              className="lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[auto_1fr] lg:gap-x-6 lg:gap-y-4 lg:items-start"
             >
               {/* Header */}
               <motion.div
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mb-6"
+                className="mb-6 lg:mb-0 lg:col-start-2 lg:row-start-1 lg:w-72 lg:rounded-[20px] lg:border lg:border-border lg:bg-card lg:p-5 lg:shadow-sm"
               >
-                <h1 className="text-2xl font-bold text-foreground mb-2">{title}</h1>
+                <h1 className="text-2xl font-bold text-foreground mb-2 lg:text-base lg:leading-snug">{title}</h1>
 
                 <div className="flex items-center justify-between mb-4">
                   <div className="text-sm font-semibold text-muted-foreground">
@@ -301,6 +370,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
                 </div>
               </motion.div>
 
+              <div className="contents lg:block lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:min-w-0 lg:max-w-4xl lg:w-full lg:mx-auto">
               {/* Question Card */}
               <motion.div
                 key={currentQuestionIndex}
@@ -309,7 +379,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
                 className="nf-card mb-6"
               >
                 {/* Question Text */}
-                <h2 className="text-lg font-semibold text-foreground mb-6 whitespace-pre-wrap">
+                <h2 className="text-lg font-semibold text-foreground mb-6 whitespace-pre-wrap md:overflow-x-auto md:max-w-full md:break-words">
                   {currentQuestion?.question}
                 </h2>
 
@@ -345,7 +415,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
                 type="number"
                 step="any"
                 disabled={readOnly}
-                className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary disabled:opacity-50"
+                className="w-full px-4 py-3 bg-card border border-border rounded-lg text-foreground placeholder-muted-foreground focus:outline-none focus:border-primary disabled:opacity-50 md:max-w-xs"
                 value={
                   Array.isArray(answers[currentQuestionIndex])
                     ? ''
@@ -380,13 +450,13 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
                     }}
                     disabled={readOnly}
                     whileTap={{ scale: 0.98 }}
-                    className={`w-full p-4 rounded-lg border-2 text-left transition-all disabled:opacity-50 ${
+                    className={`w-full p-4 rounded-lg border-2 text-left transition-all disabled:opacity-50 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                       isSelected
                         ? 'border-primary bg-primary/10'
                         : 'border-border bg-card hover:border-primary/50'
                     }`}
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-3 md:min-w-0">
                       <div
                         className={`w-5 h-5 rounded border-2 border-current flex items-center justify-center flex-shrink-0 mt-0.5 ${
                           isSelected ? 'bg-primary' : ''
@@ -394,7 +464,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
                       >
                         {isSelected && <span className="text-xs text-primary-foreground">✓</span>}
                       </div>
-                      <span className="text-foreground">{option}</span>
+                      <span className="text-foreground md:min-w-0 md:flex-1 md:break-words">{option}</span>
                     </div>
                   </motion.button>
                 );
@@ -410,17 +480,17 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
                   onClick={() => handleAnswerSelect(index)}
                   disabled={readOnly}
                   whileTap={{ scale: 0.98 }}
-                  className={`w-full p-4 rounded-lg border-2 text-left transition-all disabled:opacity-50 ${
+                  className={`w-full p-4 rounded-lg border-2 text-left transition-all disabled:opacity-50 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                     answers[currentQuestionIndex] === index
                       ? 'border-primary bg-primary/10'
                       : 'border-border bg-card hover:border-primary/50'
                   }`}
                 >
-                  <div className="flex items-start gap-3">
+                  <div className="flex items-start gap-3 md:min-w-0">
                     <div className="w-6 h-6 rounded-full border-2 border-current flex items-center justify-center text-sm font-bold flex-shrink-0 mt-0.5">
                       {String.fromCharCode(65 + index)}
                     </div>
-                    <span className="text-foreground">{option}</span>
+                    <span className="text-foreground md:min-w-0 md:flex-1 md:break-words">{option}</span>
                   </div>
                 </motion.button>
                 );
@@ -436,9 +506,9 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
               className="p-4 rounded-lg bg-card border border-border/50 flex gap-3"
             >
               <Lightbulb className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
-              <div>
+              <div className="md:min-w-0">
                 <p className="font-semibold text-foreground mb-1">Explanation</p>
-                <p className="text-sm text-muted-foreground whitespace-pre-wrap">{currentQuestion.explanation}</p>
+                <p className="text-sm text-muted-foreground whitespace-pre-wrap md:break-words">{currentQuestion.explanation}</p>
               </div>
             </motion.div>
           )}
@@ -471,11 +541,12 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
           )}
         </motion.div>
 
+        <div className="contents md:flex md:flex-wrap md:items-center md:justify-between md:gap-3 md:mb-4">
         {/* Review Marking Button */}
         {allowReviewMarking && !readOnly && (
           <motion.button
             onClick={handleMarkForReview}
-            className="w-full mb-6 py-2 px-4 rounded-lg border border-warning/50 bg-warning/10 text-warning font-semibold flex items-center justify-center gap-2 hover:bg-warning/20 transition"
+            className="w-full mb-6 py-2 px-4 rounded-lg border border-warning/50 bg-warning/10 text-warning font-semibold flex items-center justify-center gap-2 hover:bg-warning/20 transition md:w-auto md:mb-0 md:py-2.5 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             <Flag className={`w-4 h-4 ${markedForReview.has(currentQuestionIndex) ? 'fill-current' : ''}`} />
             {markedForReview.has(currentQuestionIndex) ? 'Marked for Review' : 'Mark for Review'}
@@ -483,13 +554,13 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
         )}
 
         {/* Navigation */}
-        <div className="flex gap-3 mb-6">
+        <div className="flex gap-3 mb-6 md:mb-0 md:ml-auto md:items-center">
           <motion.button
             onClick={handlePrevious}
             disabled={currentQuestionIndex === 0}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="flex-1 py-3 bg-card border-2 border-border rounded-lg text-foreground font-bold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="flex-1 py-3 bg-card border-2 border-border rounded-lg text-foreground font-bold disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 md:flex-none md:w-auto md:px-5 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             <ChevronLeft className="w-5 h-5" />
             Previous
@@ -501,7 +572,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
               disabled={readOnly || isSubmitting}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="flex-1 py-3 bg-gradient-to-r from-primary to-accent rounded-lg text-white font-bold disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 py-3 bg-gradient-to-r from-primary to-accent rounded-lg text-white font-bold disabled:opacity-50 disabled:cursor-not-allowed md:flex-none md:w-auto md:px-6 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               {isSubmitting ? 'Submitting...' : 'Submit Quiz'}
             </motion.button>
@@ -510,20 +581,30 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
               onClick={handleNext}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="flex-1 py-3 bg-gradient-to-r from-primary to-accent rounded-lg text-white font-bold"
+              className="flex-1 py-3 bg-gradient-to-r from-primary to-accent rounded-lg text-white font-bold flex items-center justify-center gap-2 md:flex-none md:w-auto md:px-6 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               Next
               <ChevronRight className="w-5 h-5" />
             </motion.button>
           )}
         </div>
+        </div>
+
+        <div className="hidden md:flex md:items-center md:justify-center md:flex-wrap md:gap-x-4 md:gap-y-1 md:mb-4 md:text-[11px] md:text-muted-foreground">
+          <span><kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">N</kbd> / <kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">→</kbd> Next</span>
+          <span><kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">P</kbd> / <kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">←</kbd> Previous</span>
+          {!readOnly && currentQuestion?.type === 'mcq' && (
+            <span><kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">1</kbd>-<kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">4</kbd> Option</span>
+          )}
+        </div>
+              </div>
 
         {/* Palette */}
         {showPalette && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="nf-card"
+            className={`nf-card lg:col-start-2 lg:row-start-2 lg:w-72 lg:sticky ${embedded ? 'lg:top-[calc(var(--shell-topbar)+1.5rem)]' : 'lg:top-6'}`}
           >
             <div className="flex items-center gap-2 mb-3">
               <Grid3x3 className="w-5 h-5 text-primary" />
@@ -538,7 +619,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({
                     onClick={() => handleQuestionSelect(index)}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className={`w-full aspect-square rounded-lg border-2 font-semibold text-sm transition-all ${getPaletteStatusColor(
+                    className={`w-full aspect-square rounded-lg border-2 font-semibold text-sm transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${getPaletteStatusColor(
                       status,
                       index
                     )}`}

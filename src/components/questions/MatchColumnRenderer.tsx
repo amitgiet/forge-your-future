@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import type { NormalizedQuestion, AnswerPayload, MatrixRowPair, MatchPair } from '@/lib/questionNormalization';
 import { getCorrectOptionIndex } from '@/lib/questionNormalization';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 
 const SUPERSCRIPT_MAP: Record<string, string> = {
   '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴',
@@ -160,11 +161,16 @@ export const MatchColumnRenderer: React.FC<SpecializedRendererProps> = ({
   const isInteractiveMatch = !hasMcqOptions;
 
   const questionKey = question.id || question.questionId;
+  const isDesktopOrTablet = useBreakpoint() !== 'mobile';
   const [activeLeft, setActiveLeft] = useState<string | null>(null);
+  const [draggedLeftId, setDraggedLeftId] = useState<string | null>(null);
+  const [dragOverRightValue, setDragOverRightValue] = useState<string | null>(null);
   const [scratchPairs, setScratchPairs] = useState<Record<string, string>>({});
 
   useEffect(() => {
     setActiveLeft(null);
+    setDraggedLeftId(null);
+    setDragOverRightValue(null);
     setScratchPairs({});
   }, [questionKey]);
 
@@ -222,22 +228,26 @@ export const MatchColumnRenderer: React.FC<SpecializedRendererProps> = ({
     setActiveLeft((prev) => (prev === leftId ? null : leftId));
   };
 
+  const assignPair = (leftId: string, rightValue: string) => {
+    const nextPairs: Record<string, string> = {};
+    if (currentPairs[leftId] === rightValue) {
+      Object.entries(currentPairs).forEach(([key, val]) => {
+        if (key !== leftId) nextPairs[key] = val;
+      });
+    } else {
+      Object.entries(currentPairs).forEach(([key, val]) => {
+        if (val !== rightValue) nextPairs[key] = val;
+      });
+      nextPairs[leftId] = rightValue;
+    }
+    commitPairs(nextPairs);
+    setActiveLeft(null);
+  };
+
   const handleTapRight = (rightValue: string) => {
     if (readOnly) return;
     if (activeLeft) {
-      const nextPairs: Record<string, string> = {};
-      if (currentPairs[activeLeft] === rightValue) {
-        Object.entries(currentPairs).forEach(([key, val]) => {
-          if (key !== activeLeft) nextPairs[key] = val;
-        });
-      } else {
-        Object.entries(currentPairs).forEach(([key, val]) => {
-          if (val !== rightValue) nextPairs[key] = val;
-        });
-        nextPairs[activeLeft] = rightValue;
-      }
-      commitPairs(nextPairs);
-      setActiveLeft(null);
+      assignPair(activeLeft, rightValue);
       return;
     }
 
@@ -287,11 +297,11 @@ export const MatchColumnRenderer: React.FC<SpecializedRendererProps> = ({
       : '1. Tap an item in A -> 2. Tap match in B';
 
   return (
-    <div className="space-y-3.5 w-full">
+    <div className="space-y-3.5 w-full md:min-w-0">
       {leftItems.length > 0 && (
         <div className="space-y-2.5">
           <div
-            className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border text-xs ${
+            className={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border text-xs md:px-3.5 md:py-2.5 ${
               activeLeftItem
                 ? 'bg-primary/10 border-primary/40 text-primary'
                 : 'bg-card border-border text-muted-foreground'
@@ -322,7 +332,7 @@ export const MatchColumnRenderer: React.FC<SpecializedRendererProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2 items-start">
+          <div className="grid grid-cols-2 gap-2 items-start md:gap-5 lg:gap-6">
             <div className="space-y-2 min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 px-0.5">
                 {matrixPairs.length > 0 ? 'List - I' : 'Column A'}
@@ -354,9 +364,21 @@ export const MatchColumnRenderer: React.FC<SpecializedRendererProps> = ({
                     type="button"
                     onClick={() => handleTapLeft(item.id)}
                     disabled={readOnly}
+                    draggable={isDesktopOrTablet && !readOnly}
+                    onDragStart={(e) => {
+                      if (!isDesktopOrTablet || readOnly) return;
+                      setDraggedLeftId(item.id);
+                      setActiveLeft(item.id);
+                      e.dataTransfer.setData('text/plain', item.id);
+                      e.dataTransfer.effectAllowed = 'link';
+                    }}
+                    onDragEnd={() => {
+                      setDraggedLeftId(null);
+                      setDragOverRightValue(null);
+                    }}
                     style={visual.cardStyle}
-                    className={`w-full text-left px-2.5 py-2.5 rounded-xl border-[1.5px] transition-all flex flex-col gap-1.5 ${visual.cardClass} ${
-                      readOnly ? 'cursor-default' : 'cursor-pointer active:scale-[0.98]'
+                    className={`w-full text-left px-2.5 py-2.5 rounded-xl border-[1.5px] transition-all flex flex-col gap-1.5 md:px-3.5 md:py-3 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${visual.cardClass} ${
+                      readOnly ? 'cursor-default' : 'cursor-pointer active:scale-[0.98] md:cursor-grab md:active:cursor-grabbing md:hover:border-primary/60 md:hover:shadow-sm'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
@@ -375,7 +397,7 @@ export const MatchColumnRenderer: React.FC<SpecializedRendererProps> = ({
                         </span>
                       )}
                     </div>
-                    <span className="text-xs sm:text-[13px] leading-snug font-medium text-foreground whitespace-pre-wrap break-words">
+                    <span className="text-xs sm:text-[13px] leading-snug font-medium text-foreground whitespace-pre-wrap break-words md:text-sm md:min-w-0 md:overflow-x-auto">
                       {sanitizeFormattedText(item.text)}
                     </span>
                   </button>
@@ -411,9 +433,33 @@ export const MatchColumnRenderer: React.FC<SpecializedRendererProps> = ({
                     type="button"
                     onClick={() => handleTapRight(item.value)}
                     disabled={readOnly || (!activeLeft && !linkedLeft)}
+                    onDragOver={(e) => {
+                      if (!isDesktopOrTablet || readOnly || (!draggedLeftId && !activeLeft)) return;
+                      e.preventDefault();
+                    }}
+                    onDragEnter={() => {
+                      if (isDesktopOrTablet && !readOnly && (draggedLeftId || activeLeft)) {
+                        setDragOverRightValue(item.value);
+                      }
+                    }}
+                    onDragLeave={() => {
+                      if (dragOverRightValue === item.value) setDragOverRightValue(null);
+                    }}
+                    onDrop={(e) => {
+                      if (!isDesktopOrTablet || readOnly) return;
+                      e.preventDefault();
+                      const sourceLeftId = draggedLeftId || activeLeft || e.dataTransfer.getData('text/plain');
+                      if (sourceLeftId) {
+                        assignPair(sourceLeftId, item.value);
+                      }
+                      setDraggedLeftId(null);
+                      setDragOverRightValue(null);
+                    }}
                     style={visual.cardStyle}
-                    className={`w-full text-left px-2.5 py-2.5 rounded-xl border-[1.5px] transition-all flex flex-col gap-1.5 ${visual.cardClass} ${
-                      readOnly || (!activeLeft && !linkedLeft) ? 'cursor-default' : 'cursor-pointer active:scale-[0.98]'
+                    className={`w-full text-left px-2.5 py-2.5 rounded-xl border-[1.5px] transition-all flex flex-col gap-1.5 md:px-3.5 md:py-3 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${visual.cardClass} ${
+                      dragOverRightValue === item.value ? 'md:border-primary md:bg-primary/15 md:ring-2 md:ring-primary/40' : ''
+                    } ${
+                      readOnly || (!activeLeft && !linkedLeft) ? 'cursor-default' : 'cursor-pointer active:scale-[0.98] md:hover:border-primary/60 md:hover:shadow-sm'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-1">
@@ -432,7 +478,7 @@ export const MatchColumnRenderer: React.FC<SpecializedRendererProps> = ({
                         </span>
                       )}
                     </div>
-                    <span className="text-xs sm:text-[13px] leading-snug font-medium text-foreground whitespace-pre-wrap break-words">
+                    <span className="text-xs sm:text-[13px] leading-snug font-medium text-foreground whitespace-pre-wrap break-words md:text-sm md:min-w-0 md:overflow-x-auto">
                       {sanitizeFormattedText(item.text)}
                     </span>
                   </button>
@@ -478,12 +524,12 @@ export const MatchColumnRenderer: React.FC<SpecializedRendererProps> = ({
                   onClick={() => handleSelectOption(index)}
                   disabled={readOnly}
                   whileTap={readOnly ? {} : { scale: 0.98 }}
-                  className={`w-full flex items-center gap-3 p-3.5 rounded-xl border-2 text-left transition-all ${cardStyle}`}
+                  className={`w-full flex items-center gap-3 p-3.5 rounded-xl border-2 text-left transition-all md:px-4 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${cardStyle}`}
                 >
                   <span className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2 ${badgeStyle}`}>
                     {labels[index]}
                   </span>
-                  <span className="text-sm font-semibold tracking-wide text-foreground flex-1">
+                  <span className="text-sm font-semibold tracking-wide text-foreground flex-1 md:min-w-0 md:break-words">
                     {sanitizeFormattedText(codeText)}
                   </span>
                 </motion.button>

@@ -110,19 +110,20 @@ const ChatPage = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col md:min-h-[calc(100dvh-var(--shell-topbar))] md:h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="contents md:flex md:flex-col md:flex-1 md:min-h-0 md:max-w-3xl md:mx-auto md:w-full md:border-x md:border-border md:bg-card/30">
       {/* Header */}
-      <div className="bg-card border-b border-border p-4 flex items-center gap-3 sticky top-0">
+      <div className="bg-card border-b border-border p-4 flex items-center gap-3 sticky top-0 md:shrink-0 md:px-6">
         <button
           onClick={() => navigate('/app/social')}
-          className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center"
+          className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center md:hover:bg-muted/80 md:transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
         >
           <ArrowLeft className="w-5 h-5" />
         </button>
@@ -141,7 +142,7 @@ const ChatPage = () => {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-background/50">
+      <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-background/50 md:min-h-0 md:px-6">
         {messages.length === 0 ? (
           <div className="flex items-center justify-center h-full">
             <p className="text-muted-foreground">No messages yet. Start the conversation!</p>
@@ -156,7 +157,7 @@ const ChatPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 className={`flex ${isOwn ? 'justify-end' : 'justify-start'}`}
               >
-                <div className={`max-w-[70%] ${isOwn ? 'order-2' : 'order-1'}`}>
+                <div className={`max-w-[70%] md:max-w-[60%] ${isOwn ? 'order-2' : 'order-1'}`}>
                   {!isOwn && (
                     <p className="text-xs text-muted-foreground mb-1 px-3">
                       {message.sender.name}
@@ -186,7 +187,7 @@ const ChatPage = () => {
       </div>
 
       {/* Input */}
-      <div className="p-4 bg-card border-t border-border sticky bottom-0">
+      <div className="p-4 bg-card border-t border-border sticky bottom-0 md:sticky md:bottom-0 md:shrink-0 md:px-6">
         <div className="flex gap-2">
           <input
             type="text"
@@ -200,11 +201,12 @@ const ChatPage = () => {
           <button
             onClick={handleSend}
             disabled={!newMessage.trim() || sending || !connected}
-            className="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+            className="w-12 h-12 rounded-xl bg-primary text-white flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed transition-opacity md:hover:bg-primary/90 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             <Send className="w-5 h-5" />
           </button>
         </div>
+      </div>
       </div>
     </div>
   );

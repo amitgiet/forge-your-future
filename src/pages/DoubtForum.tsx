@@ -257,12 +257,12 @@ export default function DoubtForum() {
 
             {/* Search */}
             <div className="relative md:max-w-md">
-              <Search className="w-4 h-4 text-blue-100 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-blue-100 absolute left-3.5 top-1/2 -translate-y-1/2 md:z-10 md:text-white md:pointer-events-none" />
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search doubts..."
-                className="w-full h-10 pl-10 pr-4 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full text-sm text-white placeholder:text-blue-100/80 focus:outline-none focus:bg-white/20 focus:border-white/40 transition-all"
+                className="w-full h-10 pl-10 pr-4 bg-white/15 backdrop-blur-sm border border-white/25 rounded-full text-sm text-white placeholder:text-blue-100/80 focus:outline-none focus:bg-white/20 focus:border-white/40 transition-all md:bg-white/20 md:border-white/35 md:text-white md:placeholder:text-white/85 md:focus:bg-white/25 md:focus:border-white/60"
               />
             </div>
 
@@ -278,24 +278,25 @@ export default function DoubtForum() {
                     setActiveSubject(next);
                   }
                 }}
+                className="[&_button[aria-pressed=false]]:md:bg-white/20 [&_button[aria-pressed=false]]:md:text-white [&_button[aria-pressed=false]]:md:border-white/35 [&_button[aria-pressed=false]]:md:hover:bg-white/30 [&_button[aria-pressed=false]_svg]:md:text-white [&_button[aria-pressed=true]]:md:bg-white [&_button[aria-pressed=true]]:md:text-[#1E3A8A] [&_button[aria-pressed=true]]:md:border-white [&_button[aria-pressed=true]]:md:hover:bg-blue-50 [&_button[aria-pressed=true]_svg]:md:text-[#1E3A8A]"
               />
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setSubject(subject === 'general' ? 'all' : 'general')}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap border transition-all ${
+                  className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap border transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white ${
                     subject === 'general'
-                      ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm'
-                      : 'bg-white/15 border-white/25 text-blue-100 hover:bg-white/25'
+                      ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm md:bg-white md:text-[#1E3A8A] md:border-white md:hover:bg-blue-50'
+                      : 'bg-white/15 border-white/25 text-blue-100 hover:bg-white/25 md:bg-white/20 md:border-white/35 md:text-white md:hover:bg-white/30'
                   }`}
                 >
                   General
                 </button>
                 <button
                   onClick={() => setShowResolved(!showResolved)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1 whitespace-nowrap border transition-all ${
+                  className={`px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1 whitespace-nowrap border transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white ${
                     showResolved
-                      ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm'
-                      : 'bg-white/15 border-white/25 text-blue-100 hover:bg-white/25'
+                      ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm md:bg-white md:text-[#1E3A8A] md:border-white md:hover:bg-blue-50'
+                      : 'bg-white/15 border-white/25 text-blue-100 hover:bg-white/25 md:bg-white/20 md:border-white/35 md:text-white md:hover:bg-white/30'
                   }`}
                 >
                   <CheckCircle2 className="w-3 h-3" /> Resolved
@@ -318,7 +319,7 @@ export default function DoubtForum() {
           )}
 
           {!loading && doubts.length === 0 && (
-            <div className="flex flex-col items-center gap-3 py-16 text-muted-foreground lg:col-span-full">
+            <div className="flex flex-col items-center gap-3 py-16 text-muted-foreground lg:col-span-full md:w-full md:bg-card md:border md:border-border md:rounded-[20px] md:shadow-sm md:max-w-2xl md:mx-auto md:py-12 md:px-6">
               <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center">
                 <MessageCircleQuestion className="w-8 h-8 text-muted-foreground" />
               </div>
@@ -326,7 +327,7 @@ export default function DoubtForum() {
               <p className="text-xs text-center">Be the first to ask a doubt!</p>
               <button
                 onClick={() => setShowCreate(true)}
-                className="mt-2 px-5 py-2.5 bg-primary text-primary-foreground text-sm font-bold rounded-xl shadow-sm"
+                className="mt-2 px-5 py-2.5 bg-primary text-primary-foreground text-sm font-bold rounded-xl shadow-sm md:hover:bg-primary/90 md:transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
               >
                 Ask a Doubt
               </button>

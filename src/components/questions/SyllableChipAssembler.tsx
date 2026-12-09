@@ -147,9 +147,9 @@ export const SyllableChipAssembler: React.FC<SpecializedRendererProps> = ({
   };
 
   return (
-    <div className="space-y-4 w-full">
+    <div className="space-y-4 w-full md:min-w-0">
       <div className="rounded-xl border-2 border-primary/30 bg-card p-4 shadow-sm space-y-3">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between md:flex-wrap md:gap-2">
           <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
             {keyboardMode ? 'Typed Answer' : 'Assembled Term'}
           </span>
@@ -161,7 +161,7 @@ export const SyllableChipAssembler: React.FC<SpecializedRendererProps> = ({
                 variant="outline"
                 size="sm"
                 onClick={() => setKeyboardMode(!keyboardMode)}
-                className="h-7 px-2.5 text-xs font-medium gap-1.5"
+                className="h-7 px-2.5 text-xs font-medium gap-1.5 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
               >
                 {keyboardMode ? (
                   <>
@@ -184,7 +184,7 @@ export const SyllableChipAssembler: React.FC<SpecializedRendererProps> = ({
                   variant="outline"
                   size="sm"
                   onClick={handlePopToken}
-                  className="h-7 px-2.5 text-xs font-medium gap-1 text-destructive hover:bg-destructive/10 hover:border-destructive/40"
+                  className="h-7 px-2.5 text-xs font-medium gap-1 text-destructive hover:bg-destructive/10 hover:border-destructive/40 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                 >
                   <Delete className="w-3.5 h-3.5" />
                   <span>Pop</span>
@@ -195,7 +195,7 @@ export const SyllableChipAssembler: React.FC<SpecializedRendererProps> = ({
                   variant="outline"
                   size="sm"
                   onClick={handleResetTokens}
-                  className="h-7 px-2.5 text-xs font-medium gap-1 text-muted-foreground hover:bg-muted"
+                  className="h-7 px-2.5 text-xs font-medium gap-1 text-muted-foreground hover:bg-muted md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reset</span>
@@ -214,7 +214,7 @@ export const SyllableChipAssembler: React.FC<SpecializedRendererProps> = ({
             className="h-11 text-base font-semibold"
           />
         ) : (
-          <div className="min-h-[52px] rounded-lg border border-border bg-muted/20 px-3 py-2 flex items-center flex-wrap gap-2">
+          <div className="min-h-[52px] rounded-lg border border-border bg-muted/20 px-3 py-2 flex items-center flex-wrap gap-2 md:min-h-[60px] md:p-3">
             {assembledList.length === 0 ? (
               <span className="text-xs italic text-muted-foreground">
                 Click syllable tiles below to assemble the answer...
@@ -232,7 +232,7 @@ export const SyllableChipAssembler: React.FC<SpecializedRendererProps> = ({
                     exit={{ scale: 0.8, opacity: 0 }}
                     whileHover={readOnly ? {} : { scale: 1.05 }}
                     whileTap={readOnly ? {} : { scale: 0.95 }}
-                    className="px-3.5 py-1.5 rounded-lg bg-primary text-primary-foreground font-bold text-sm tracking-wide shadow-sm hover:bg-primary/90 transition-colors"
+                    className="px-3.5 py-1.5 rounded-lg bg-primary text-primary-foreground font-bold text-sm tracking-wide shadow-sm hover:bg-primary/90 transition-colors md:max-w-full md:break-words md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                     title={readOnly ? '' : 'Click to remove token'}
                   >
                     {item.text}
@@ -250,7 +250,7 @@ export const SyllableChipAssembler: React.FC<SpecializedRendererProps> = ({
             Available Syllables & Distractors
           </p>
 
-          <div className="flex flex-wrap gap-2.5">
+          <div className="flex flex-wrap gap-2.5 md:gap-3">
             {availableTokens.map((token) => (
               <motion.button
                 key={token.id}
@@ -259,7 +259,7 @@ export const SyllableChipAssembler: React.FC<SpecializedRendererProps> = ({
                 disabled={readOnly}
                 whileHover={readOnly ? {} : { scale: 1.05 }}
                 whileTap={readOnly ? {} : { scale: 0.95 }}
-                className="px-4 py-2 rounded-xl border-2 border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground font-bold text-sm transition-all shadow-sm"
+                className="px-4 py-2 rounded-xl border-2 border-border bg-background hover:border-primary/50 hover:bg-primary/5 text-foreground font-bold text-sm transition-all shadow-sm md:max-w-full md:break-words md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
               >
                 {token.text}
               </motion.button>

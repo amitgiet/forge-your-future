@@ -19,7 +19,7 @@ const Splash = () => {
   }, [isAuthenticated, loading, navigate]);
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center nf-safe-area relative overflow-hidden">
+    <div className="min-h-screen flex flex-col items-center justify-center nf-safe-area relative overflow-hidden md:min-h-dvh md:px-6">
       {/* Background glows */}
       <div className="glow-orb glow-orb-primary w-[500px] h-[500px] top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-glow-pulse" />
       <div className="glow-orb glow-orb-secondary w-[300px] h-[300px] bottom-1/4 left-1/3 animate-glow-pulse" style={{ animationDelay: '1s' }} />

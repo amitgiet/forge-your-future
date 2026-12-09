@@ -73,14 +73,14 @@ const Login = () => {
               type="button"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="text-muted-foreground transition-colors hover:text-foreground"
+              className="text-muted-foreground transition-colors hover:text-foreground md:rounded-md md:p-0.5 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
           }
         />
 
-        <button type="submit" disabled={loading} className="nf-btn-primary w-full">
+        <button type="submit" disabled={loading} className="nf-btn-primary w-full md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring md:focus-visible:ring-offset-2">
           {loading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -97,7 +97,7 @@ const Login = () => {
 
       <p className="mt-5 text-center text-sm text-muted-foreground">
         New to NEETFORGE?{' '}
-        <Link to="/app/signup" className="font-semibold text-primary hover:underline">
+        <Link to="/app/signup" className="font-semibold text-primary hover:underline md:rounded-sm md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
           Create a free account
         </Link>
       </p>

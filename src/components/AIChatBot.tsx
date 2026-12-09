@@ -442,9 +442,9 @@ export default function AIChatBot() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-background md:h-[calc(100dvh-var(--shell-topbar))]">
+    <div className="flex flex-col h-screen bg-background md:min-h-[calc(100dvh-var(--shell-topbar))] md:h-[calc(100dvh-var(--shell-topbar))]">
       {/* Header */}
-      <div className="sticky top-0 z-30 bg-card border-b border-border px-4 py-3" style={{ boxShadow: 'var(--shadow-sm)' }}>
+      <div className="sticky top-0 z-30 bg-card border-b border-border px-4 py-3 md:px-6" style={{ boxShadow: 'var(--shadow-sm)' }}>
         <div className="flex items-center justify-between md:max-w-3xl md:mx-auto md:w-full">
           <div className="flex items-center gap-3">
             <button onClick={() => navigate('/app/dashboard')} className="w-9 h-9 flex items-center justify-center rounded-xl bg-muted hover:bg-accent transition-colors md:hidden md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring">
@@ -474,8 +474,8 @@ export default function AIChatBot() {
       </div>
 
       {/* Mode Tabs */}
-      <div className="px-4 py-2 border-b border-border bg-card/80">
-        <div className="flex items-center gap-2 md:max-w-3xl md:mx-auto md:w-full">
+      <div className="px-4 py-2 border-b border-border bg-card/80 md:px-6 md:pt-3 md:pb-1 md:border-b-0 md:bg-transparent">
+        <div className="flex items-center gap-2 md:max-w-3xl md:mx-auto md:w-full md:flex-wrap">
           {modeOptions.map((m) => (
             <button key={m.id} onClick={() => setMode(m.id)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
@@ -493,17 +493,17 @@ export default function AIChatBot() {
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-4 md:px-6">
         <div className="contents md:block md:max-w-3xl md:mx-auto md:w-full md:space-y-4">
         {messages.length === 0 && (
-          <div className="text-center py-16 px-4">
+          <div className="text-center py-16 px-4 md:bg-card md:border md:border-border md:rounded-[20px] md:shadow-sm md:py-10 md:px-6">
             <div className="w-16 h-16 rounded-2xl mx-auto mb-4 flex items-center justify-center" style={{ background: 'var(--gradient-primary)', boxShadow: 'var(--shadow-glow-primary)' }}>
               <MessageSquare className="w-8 h-8 text-primary-foreground" />
             </div>
             <h3 className="text-lg font-bold text-foreground mb-1">Hi {user?.name}! 👋</h3>
             <p className="text-sm text-muted-foreground mb-6">I can help you analyze your performance and study better</p>
 
-            <div className="space-y-2 max-w-sm mx-auto">
+            <div className="space-y-2 max-w-sm mx-auto md:max-w-none md:grid md:grid-cols-3 md:gap-3 md:space-y-0">
               {quickQuestions.map((q, i) => (
                 <button key={i} onClick={() => setInput(q.text)}
-                  className="w-full text-left p-3.5 bg-card border border-border rounded-xl text-sm text-foreground transition-all hover:border-primary/30 flex items-center gap-3"
+                  className="w-full text-left p-3.5 bg-card border border-border rounded-xl text-sm text-foreground transition-all hover:border-primary/30 flex items-center gap-3 md:flex-col md:items-start md:gap-2.5 md:p-4 md:bg-background/60 md:hover:bg-background md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                   style={{ boxShadow: 'var(--shadow-sm)' }}>
                   <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${
                     q.color === 'text-destructive' ? 'bg-destructive/10' : q.color === 'text-primary' ? 'bg-primary/10' : 'bg-success/10'
@@ -599,9 +599,9 @@ export default function AIChatBot() {
       </div>
 
       {/* Input */}
-      <div className="border-t border-border bg-card px-3 py-3 md:sticky md:bottom-0 md:shrink-0 md:px-6" style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 12px), 12px)' }}>
-        <div className="flex gap-2 items-end md:max-w-3xl md:mx-auto md:w-full">
-          <div className="flex-1 bg-muted border border-border rounded-2xl px-4 py-2.5 flex items-center">
+      <div className="border-t border-border bg-card px-3 py-3 md:sticky md:bottom-0 md:shrink-0 md:px-6 md:border-t-0 md:bg-transparent md:pt-1" style={{ paddingBottom: 'max(env(safe-area-inset-bottom, 12px), 12px)' }}>
+        <div className="flex gap-2 items-end md:max-w-3xl md:mx-auto md:w-full md:items-center md:bg-white md:dark:bg-card md:border md:border-border-strong md:rounded-2xl md:p-2 md:shadow-sm md:focus-within:border-primary md:focus-within:ring-2 md:focus-within:ring-primary/20">
+          <div className="flex-1 bg-muted border border-border rounded-2xl px-4 py-2.5 flex items-center md:bg-transparent md:border-0 md:rounded-xl md:px-3 md:py-2">
             <input type="text" value={input} onChange={(e) => setInput(e.target.value)} onKeyPress={handleKeyPress}
               placeholder="Ask me anything..." disabled={loading}
               className="flex-1 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none disabled:opacity-50" />

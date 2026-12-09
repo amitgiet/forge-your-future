@@ -79,8 +79,8 @@ const Onboarding = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <div className="nf-safe-area p-6 max-w-md mx-auto w-full flex-1 flex flex-col">
+    <div className="min-h-screen bg-background flex flex-col md:min-h-dvh md:items-center md:justify-center md:px-6 md:py-8">
+      <div className="nf-safe-area p-6 max-w-md mx-auto w-full flex-1 flex flex-col md:max-w-xl md:flex-none md:bg-card md:border md:border-border md:rounded-[20px] md:shadow-card md:p-8 lg:max-w-2xl">
         {/* Progress */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-2">
@@ -136,7 +136,7 @@ const Onboarding = () => {
                       <button
                         key={year}
                         onClick={() => setFormData({ ...formData, targetYear: year })}
-                        className={`py-3 rounded-xl border-2 font-semibold transition-all ${
+                        className={`py-3 rounded-xl border-2 font-semibold transition-all md:hover:border-primary/40 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                           formData.targetYear === year
                             ? 'bg-primary/10 border-primary text-primary'
                             : 'bg-card border-border text-foreground'
@@ -155,7 +155,7 @@ const Onboarding = () => {
                       <button
                         key={hours}
                         onClick={() => setFormData({ ...formData, studyHours: hours })}
-                        className={`py-3 rounded-xl border-2 font-semibold transition-all ${
+                        className={`py-3 rounded-xl border-2 font-semibold transition-all md:hover:border-primary/40 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                           formData.studyHours === hours
                             ? 'bg-primary/10 border-primary text-primary'
                             : 'bg-card border-border text-foreground'
@@ -192,12 +192,12 @@ const Onboarding = () => {
               <div className="space-y-5 flex-1">
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">Current % in Boards</label>
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
                     {['<60%', '60-75%', '75-90%', '90+%'].map((range) => (
                       <button
                         key={range}
                         onClick={() => setFormData({ ...formData, boardPercentage: range })}
-                        className={`py-3 rounded-xl border-2 font-semibold transition-all ${
+                        className={`py-3 rounded-xl border-2 font-semibold transition-all md:hover:border-secondary/40 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                           formData.boardPercentage === range
                             ? 'bg-secondary/10 border-secondary text-secondary'
                             : 'bg-card border-border text-foreground'
@@ -222,7 +222,7 @@ const Onboarding = () => {
 
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-2">Weakest Subjects</label>
-                  <div className="space-y-2">
+                  <div className="space-y-2 md:grid md:grid-cols-3 md:gap-3 md:space-y-0">
                     {['Physics', 'Chemistry', 'Biology'].map((subject) => (
                       <button
                         key={subject}
@@ -230,7 +230,7 @@ const Onboarding = () => {
                           ...formData,
                           weakSubjects: toggleArrayItem(formData.weakSubjects, subject)
                         })}
-                        className={`w-full py-3 rounded-xl border-2 font-semibold transition-all text-left px-4 ${
+                        className={`w-full py-3 rounded-xl border-2 font-semibold transition-all text-left px-4 md:text-center md:hover:border-destructive/40 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                           formData.weakSubjects.includes(subject)
                             ? 'bg-destructive/10 border-destructive text-destructive'
                             : 'bg-card border-border text-foreground'
@@ -267,7 +267,7 @@ const Onboarding = () => {
               <div className="space-y-5 flex-1">
                 <div>
                   <label className="block text-sm font-medium text-foreground mb-3">Study Style</label>
-                  <div className="space-y-2">
+                  <div className="space-y-2 md:grid md:grid-cols-2 md:gap-3 md:space-y-0">
                     {[
                       { id: 'pyq', label: 'PYQs first', icon: '📝' },
                       { id: 'ncert', label: 'NCERT line-by-line', icon: '📚' },
@@ -280,7 +280,7 @@ const Onboarding = () => {
                           ...formData,
                           studyStyle: toggleArrayItem(formData.studyStyle, style.id)
                         })}
-                        className={`w-full py-3 rounded-xl border-2 font-semibold transition-all text-left px-4 flex items-center gap-3 ${
+                        className={`w-full py-3 rounded-xl border-2 font-semibold transition-all text-left px-4 flex items-center gap-3 md:hover:border-success/40 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                           formData.studyStyle.includes(style.id)
                             ? 'bg-success/10 border-success text-success'
                             : 'bg-card border-border text-foreground'
@@ -299,11 +299,11 @@ const Onboarding = () => {
         </AnimatePresence>
 
         {/* Navigation */}
-        <div className="flex gap-3 mt-8">
+        <div className="flex gap-3 mt-8 md:justify-end">
           {step > 1 && (
             <button
               onClick={() => setStep(step - 1)}
-              className="nf-btn-outline flex-1"
+              className="nf-btn-outline flex-1 md:flex-none md:w-auto md:max-w-xs md:px-6 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               Back
             </button>
@@ -311,7 +311,7 @@ const Onboarding = () => {
           <button
             onClick={handleNext}
             disabled={loading || (step === 1 && !formData.name)}
-            className="nf-btn-primary flex-1 flex items-center justify-center gap-2"
+            className="nf-btn-primary flex-1 flex items-center justify-center gap-2 md:flex-none md:w-full md:max-w-xs md:px-8 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             {loading ? 'Setting up...' : step === 3 ? 'START MY PLAN 🚀' : 'Next'}
             {!loading && step < 3 && <ChevronRight className="w-5 h-5" />}

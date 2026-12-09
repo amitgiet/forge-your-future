@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 import type { AnswerPayload, NormalizedQuestion } from '@/lib/questionNormalization';
 import { trimTrailingEmptyOptions } from '@/lib/questionNormalization';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 import { AssertionReasonRenderer } from '@/components/questions/AssertionReasonRenderer';
 import { StatementRenderer } from '@/components/questions/StatementRenderer';
 import { MatchColumnRenderer } from '@/components/questions/MatchColumnRenderer';
@@ -42,9 +43,12 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
   readOnly = false,
 }) => {
   const isLocked = Boolean(disabled || readOnly);
+  const isDesktopOrTablet = useBreakpoint() !== 'mobile';
   const [selectedAnswer, setSelectedAnswer] = useState<unknown>(null);
   const [matches, setMatches] = useState<Array<[number, number]>>([]);
   const [selectedLeftIndex, setSelectedLeftIndex] = useState<number | null>(null);
+  const [draggedLeftIndex, setDraggedLeftIndex] = useState<number | null>(null);
+  const [dragOverRightIndex, setDragOverRightIndex] = useState<number | null>(null);
 
   const questionType: LegacyQuestionType = (question?.questionType || question?.type || 'mcq') as LegacyQuestionType;
   const kind = question?.typeData?.kind;
@@ -150,7 +154,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
         : [];
 
     return (
-      <div className="space-y-3 w-full">
+      <div className="space-y-3 w-full md:min-w-0">
         {optionsArray.map((option: OptionItem | string, index: number) => {
           const isSelected =
             currentPayload?.kind === 'mcq'
@@ -170,22 +174,22 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
               key={index}
               onClick={() => handleAnswer(index)}
               disabled={isLocked}
-              className={`w-full p-4 rounded-xl border-2 text-left transition-all block ${
+              className={`w-full p-4 rounded-xl border-2 text-left transition-all block md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
                 isCorrect
                   ? 'bg-success/20 border-success'
                   : isWrong
                     ? 'bg-destructive/20 border-destructive animate-shake'
                     : isSelected
                       ? 'bg-primary/20 border-primary'
-                      : 'bg-card border-border hover:border-primary/50'
+                      : 'bg-card border-border hover:border-primary/50 md:hover:bg-primary/5'
               }`}
               whileTap={!isLocked ? { scale: 0.98 } : {}}
             >
-              <div className="flex items-center gap-3 w-full">
+              <div className="flex items-center gap-3 w-full md:min-w-0">
                 <span className="w-8 h-8 rounded-lg bg-background/50 flex items-center justify-center text-sm font-medium flex-shrink-0">
                   {optionObj.key || String.fromCharCode(65 + index)}
                 </span>
-                <span className="font-medium text-foreground flex-1 whitespace-pre-wrap">{optionText}</span>
+                <span className="font-medium text-foreground flex-1 whitespace-pre-wrap md:min-w-0 md:break-words md:overflow-x-auto">{optionText}</span>
                 {showResult && isCorrect && <Check className="w-5 h-5 text-success flex-shrink-0" />}
                 {showResult && isWrong && <X className="w-5 h-5 text-destructive flex-shrink-0" />}
               </div>
@@ -203,9 +207,9 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
     const value = currentPayload?.kind === 'fillup' ? currentPayload.value : String(selectedAnswer || '');
 
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 md:min-w-0">
         {template ? (
-          <p className="text-lg font-medium text-foreground mb-4 whitespace-pre-wrap">{template}</p>
+          <p className="text-lg font-medium text-foreground mb-4 whitespace-pre-wrap md:break-words md:overflow-x-auto">{template}</p>
         ) : null}
         <input
           type="text"
@@ -213,7 +217,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
           onChange={(e) => handleAnswer(e.target.value)}
           disabled={isLocked}
           placeholder="Type your answer..."
-          className="w-full px-4 py-3 rounded-xl bg-background border-2 border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+          className="w-full px-4 py-3 rounded-xl bg-background border-2 border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary md:max-w-lg"
         />
         {showResult && expected && (
           <div
@@ -250,38 +254,74 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
     };
 
     return (
-      <div className="space-y-4">
+      <div className="space-y-4 md:min-w-0">
         <p className="text-sm font-medium text-muted-foreground mb-3">Match the items:</p>
-        <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-2">
+        <div className="grid grid-cols-2 gap-4 md:gap-6">
+          <div className="space-y-2 md:min-w-0">
             {leftItems?.map((item: string, index: number) => (
               <button
                 key={index}
                 disabled={isLocked}
+                draggable={isDesktopOrTablet && !isLocked}
+                onDragStart={(e) => {
+                  if (!isDesktopOrTablet || isLocked) return;
+                  setDraggedLeftIndex(index);
+                  setSelectedLeftIndex(index);
+                  e.dataTransfer.setData('text/plain', String(index));
+                  e.dataTransfer.effectAllowed = 'link';
+                }}
+                onDragEnd={() => {
+                  setDraggedLeftIndex(null);
+                  setDragOverRightIndex(null);
+                }}
                 onClick={() => setSelectedLeftIndex(index)}
-                className={`w-full p-3 rounded-xl border text-sm font-medium text-left ${
+                className={`w-full p-3 rounded-xl border text-sm font-medium text-left md:min-w-0 md:p-3.5 md:transition-all md:hover:border-primary/60 md:hover:shadow-sm md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
+                  !isLocked ? 'md:cursor-grab md:active:cursor-grabbing' : ''
+                } ${
                   selectedLeftIndex === index
                     ? 'bg-primary/20 border-primary'
                     : 'bg-primary/10 border-primary/30 text-foreground'
                 }`}
               >
-                <span className="whitespace-pre-wrap">{item}</span>
+                <span className="whitespace-pre-wrap md:break-words">{item}</span>
               </button>
             ))}
           </div>
-          <div className="space-y-2">
+          <div className="space-y-2 md:min-w-0">
             {rightItems?.map((item: string, index: number) => (
               <button
                 key={index}
                 disabled={isLocked}
+                onDragOver={(e) => {
+                  if (!isDesktopOrTablet || isLocked) return;
+                  e.preventDefault();
+                }}
+                onDragEnter={() => {
+                  if (isDesktopOrTablet && !isLocked) setDragOverRightIndex(index);
+                }}
+                onDragLeave={() => {
+                  if (dragOverRightIndex === index) setDragOverRightIndex(null);
+                }}
+                onDrop={(e) => {
+                  if (!isDesktopOrTablet || isLocked) return;
+                  e.preventDefault();
+                  const droppedIdx = draggedLeftIndex ?? Number(e.dataTransfer.getData('text/plain'));
+                  if (Number.isInteger(droppedIdx) && droppedIdx >= 0) {
+                    handleMatch(droppedIdx, index);
+                  }
+                  setDraggedLeftIndex(null);
+                  setDragOverRightIndex(null);
+                }}
                 onClick={() => {
                   if (selectedLeftIndex !== null) {
                     handleMatch(selectedLeftIndex, index);
                   }
                 }}
-                className="w-full p-3 rounded-xl bg-card border-2 border-border hover:border-primary/50 text-sm font-medium text-foreground text-left"
+                className={`w-full p-3 rounded-xl bg-card border-2 border-border hover:border-primary/50 text-sm font-medium text-foreground text-left md:min-w-0 md:p-3.5 md:transition-all md:hover:shadow-sm md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${
+                  dragOverRightIndex === index ? 'md:border-primary md:bg-primary/10 md:ring-2 md:ring-primary/30' : ''
+                }`}
               >
-                <span className="whitespace-pre-wrap">{item}</span>
+                <span className="whitespace-pre-wrap md:break-words">{item}</span>
               </button>
             ))}
           </div>
@@ -295,8 +335,8 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
     const { imageUrl, labels } = question.typeData || {};
     return (
       <div className="space-y-4">
-        <div className="relative">
-          {imageUrl && <img src={imageUrl} alt="Diagram" className="w-full rounded-xl" />}
+        <div className="relative md:max-w-2xl md:mx-auto">
+          {imageUrl && <img src={imageUrl} alt="Diagram" className="w-full rounded-xl md:max-w-full md:max-h-[60vh] md:object-contain" />}
           {labels?.map((label: DiagramLabel, index: number) => (
             <div key={index} className="absolute" style={{ left: `${label.x}%`, top: `${label.y}%` }}>
               <input
@@ -329,7 +369,7 @@ export const QuestionRenderer: React.FC<QuestionRendererProps> = ({
             onChange={(e) => handleAnswer(parseFloat(e.target.value))}
             disabled={isLocked}
             placeholder="Enter value"
-            className="flex-1 px-4 py-3 rounded-xl bg-background border-2 border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+            className="flex-1 px-4 py-3 rounded-xl bg-background border-2 border-border text-foreground focus:outline-none focus:ring-2 focus:ring-primary md:max-w-xs"
           />
           {unit && <span className="text-sm font-medium text-muted-foreground">{unit}</span>}
         </div>

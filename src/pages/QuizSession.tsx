@@ -16,6 +16,7 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { AxiosError } from 'axios';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
 
 type QuizMode = 'practice' | 'test';
 
@@ -192,6 +193,7 @@ const normalizeQuestion = (raw: any, index: number): SessionQuestion | null => {
 const QuizSession = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const breakpoint = useBreakpoint();
   const state = (location.state || {}) as Partial<{
     mode: QuizMode;
     questionCount: number;
@@ -448,12 +450,84 @@ const QuizSession = () => {
       return;
     }
 
-    setCurrentIndex(currentIndex + 1);
-    setSelectedAnswer(answers[currentIndex + 1]?.selected ?? null);
-    setShowExplanation(false);
+    const nextIndex = currentIndex + 1;
+    const nextSelected = answers[nextIndex]?.selected ?? null;
+    setCurrentIndex(nextIndex);
+    setSelectedAnswer(nextSelected);
+    setShowExplanation(mode === 'practice' && nextSelected !== null);
     setStartTime(Date.now());
     await saveProgress({ force: true });
   };
+
+  const handlePrevious = async () => {
+    if (currentIndex <= 0) return;
+
+    const prevIndex = currentIndex - 1;
+    const prevSelected = answers[prevIndex]?.selected ?? null;
+    setCurrentIndex(prevIndex);
+    setSelectedAnswer(prevSelected);
+    setShowExplanation(mode === 'practice' && prevSelected !== null);
+    setStartTime(Date.now());
+    await saveProgress({ force: true });
+  };
+
+  const keyboardActionsRef = useRef({
+    handleSelect,
+    handleNext,
+    handlePrevious,
+  });
+  keyboardActionsRef.current = {
+    handleSelect,
+    handleNext,
+    handlePrevious,
+  };
+
+  useEffect(() => {
+    if (breakpoint === 'mobile' || loading || leaveOpen || !currentQuestion) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        target?.isContentEditable ||
+        Boolean(target?.closest('[contenteditable="true"], [contenteditable=""]'))
+      ) {
+        return;
+      }
+      if (document.querySelector('[role="dialog"], [role="alertdialog"]')) return;
+
+      const key = event.key.toLowerCase();
+      if (event.key === 'ArrowRight' || key === 'n') {
+        if (!isLastQuestion) {
+          event.preventDefault();
+          keyboardActionsRef.current.handleNext();
+        }
+      } else if (event.key === 'ArrowLeft' || key === 'p') {
+        if (currentIndex > 0) {
+          event.preventDefault();
+          keyboardActionsRef.current.handlePrevious();
+        }
+      } else if (['1', '2', '3', '4'].includes(event.key)) {
+        const optionIndex = Number(event.key) - 1;
+        const opt = currentQuestion.options?.[optionIndex];
+        if (
+          optionIndex >= 0 &&
+          optionIndex < currentQuestion.options.length &&
+          String(opt || '').trim()
+        ) {
+          event.preventDefault();
+          keyboardActionsRef.current.handleSelect(optionIndex);
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [breakpoint, loading, leaveOpen, currentQuestion, currentIndex, isLastQuestion]);
 
   const submitQuiz = async () => {
     const finalizedAnswers: SessionAnswer[] = questions.map((question, idx) => {
@@ -536,7 +610,7 @@ const QuizSession = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center md:min-h-dvh">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
       </div>
     );
@@ -544,19 +618,19 @@ const QuizSession = () => {
 
   if (!currentQuestion || totalQuestions === 0) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center px-4">
-        <div className="nf-card text-center max-w-md">
+      <div className="min-h-screen bg-background flex items-center justify-center px-4 md:min-h-dvh">
+        <div className="nf-card text-center max-w-md md:max-w-lg md:p-8">
           <h2 className="text-xl font-bold text-foreground mb-2">No quiz questions available</h2>
           <p className="text-sm text-muted-foreground mb-4">Please start a new quiz from the quiz setup page.</p>
-          <button onClick={() => navigate('/app/quiz-start')} className="nf-btn-primary w-full">Go to Quiz Start</button>
+          <button onClick={() => navigate('/app/quiz-start')} className="nf-btn-primary w-full md:w-auto md:px-8 md:mx-auto">Go to Quiz Start</button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background pb-20">
-      <div className="nf-safe-area p-4 max-w-md mx-auto">
+    <div className="min-h-screen bg-background pb-20 md:pb-8 md:min-h-dvh">
+      <div className="nf-safe-area p-4 max-w-md mx-auto md:max-w-3xl lg:max-w-6xl md:px-6 md:py-6 lg:px-8">
         {sessionError && (
           <div className="mb-4 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
             {sessionError}
@@ -564,36 +638,67 @@ const QuizSession = () => {
         )}
 
         <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 min-w-0">
             <button
               onClick={onBackPressed}
-              className="w-10 h-10 rounded-xl bg-card border-2 border-border flex items-center justify-center"
+              className="w-10 h-10 rounded-xl bg-card border-2 border-border flex items-center justify-center shrink-0 md:hover:bg-muted md:transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
             >
               <ArrowLeft className="w-5 h-5 text-foreground" />
             </button>
-            <div>
+            <div className="min-w-0">
               <h1 className="text-lg font-bold text-foreground">Q{currentIndex + 1}/{totalQuestions}</h1>
-              <p className="text-xs text-muted-foreground">{currentQuestion.chapter}</p>
+              <p className="text-xs text-muted-foreground md:truncate">{currentQuestion.chapter}</p>
             </div>
           </div>
 
           {mode === 'test' && timeLeft !== null && (
-            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-warning/20 border border-warning/30">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-warning/20 border border-warning/30 lg:hidden">
               <Clock className="w-4 h-4 text-warning-foreground" />
               <span className="font-bold text-sm text-warning-foreground">{formatTime(timeLeft)}</span>
             </div>
           )}
         </div>
 
-        <div className="nf-progress-bar mb-6">
-          <motion.div
-            className="nf-progress-fill"
-            initial={{ width: 0 }}
-            animate={{ width: `${((currentIndex + 1) / totalQuestions) * 100}%` }}
-            transition={{ duration: 0.3 }}
-          />
+        <div className="contents lg:grid lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-6 lg:items-start">
+        <div className="contents lg:block lg:col-start-2 lg:row-start-1 lg:w-72 lg:bg-card lg:border lg:border-border lg:rounded-2xl lg:p-5 lg:shadow-sm lg:sticky lg:top-6 lg:space-y-4">
+          <div className="hidden lg:flex lg:items-center lg:justify-between lg:gap-2">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              Progress
+            </span>
+            {mode === 'test' && timeLeft !== null ? (
+              <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-warning/20 border border-warning/30">
+                <Clock className="w-3.5 h-3.5 text-warning-foreground" />
+                <span className="font-bold text-xs text-warning-foreground">{formatTime(timeLeft)}</span>
+              </div>
+            ) : (
+              <span className="text-xs font-semibold text-foreground">
+                Q {currentIndex + 1} / {totalQuestions}
+              </span>
+            )}
+          </div>
+
+          <div className="nf-progress-bar mb-6 lg:mb-0">
+            <motion.div
+              className="nf-progress-fill"
+              initial={{ width: 0 }}
+              animate={{ width: `${((currentIndex + 1) / totalQuestions) * 100}%` }}
+              transition={{ duration: 0.3 }}
+            />
+          </div>
+
+          <div className="hidden lg:block lg:pt-3 lg:border-t lg:border-border lg:space-y-2 lg:text-xs">
+            <div className="flex items-center justify-between text-muted-foreground">
+              <span>Answered</span>
+              <span className="font-bold text-foreground">{attemptedCount} / {totalQuestions}</span>
+            </div>
+            <p className="text-[11px] text-muted-foreground">
+              <kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">1</kbd>-<kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">4</kbd> Select · <kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">N</kbd>/<kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">→</kbd> Next · <kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">P</kbd>/<kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">←</kbd> Prev
+            </p>
+          </div>
         </div>
 
+        <div className="contents lg:block lg:col-start-1 lg:row-start-1 lg:min-w-0">
+        <div className="contents md:block md:max-w-3xl lg:max-w-4xl md:mx-auto lg:w-full">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentIndex}
@@ -617,7 +722,7 @@ const QuizSession = () => {
               )}
             </div>
 
-            <h2 className="text-lg font-semibold text-foreground mb-5">{currentQuestion.question}</h2>
+            <h2 className="text-lg font-semibold text-foreground mb-5 md:overflow-x-auto md:max-w-full md:break-words">{currentQuestion.question}</h2>
 
             <div className="space-y-3 w-full">
               {currentQuestion.options.map((option, index) => {
@@ -627,14 +732,14 @@ const QuizSession = () => {
                   key={index}
                   onClick={() => handleSelect(index)}
                   disabled={mode === 'practice' && selectedAnswer !== null}
-                  className={`w-full p-4 rounded-xl border-2 text-left transition-all block ${getOptionStyle(index)}`}
+                  className={`w-full p-4 rounded-xl border-2 text-left transition-all block md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring ${getOptionStyle(index)}`}
                   whileTap={selectedAnswer === null ? { scale: 0.98 } : {}}
                 >
-                  <div className="flex items-center gap-3 w-full">
+                  <div className="flex items-center gap-3 w-full md:min-w-0">
                     <span className="w-8 h-8 rounded-lg bg-background/50 flex items-center justify-center text-sm font-medium flex-shrink-0">
                       {String.fromCharCode(65 + index)}
                     </span>
-                    <span className="font-medium text-foreground flex-1">{option}</span>
+                    <span className="font-medium text-foreground flex-1 md:min-w-0 md:break-words">{option}</span>
                     {mode === 'practice' && selectedAnswer !== null && index === currentQuestion.correct && (
                       <Check className="w-5 h-5 text-success flex-shrink-0" />
                     )}
@@ -658,25 +763,48 @@ const QuizSession = () => {
           >
             <div className="flex items-start gap-3">
               <Lightbulb className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
-              <div>
+              <div className="md:min-w-0">
                 <p className="text-sm font-semibold text-foreground mb-1">Explanation</p>
-                <p className="text-sm text-foreground/80 leading-relaxed">{currentQuestion.explanation}</p>
+                <p className="text-sm text-foreground/80 leading-relaxed md:break-words">{currentQuestion.explanation}</p>
               </div>
             </div>
           </motion.div>
         )}
 
-        {selectedAnswer !== null && (
-          <motion.button
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            onClick={handleNext}
-            className="nf-btn-primary w-full flex items-center justify-center gap-2"
+        <div className="contents md:flex md:items-center md:justify-between md:gap-3">
+          <button
+            type="button"
+            onClick={handlePrevious}
+            disabled={currentIndex === 0}
+            className="hidden md:inline-flex nf-btn-outline md:w-auto md:px-5 disabled:opacity-40 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
-            {isLastQuestion ? 'Submit Quiz' : 'Next Question'}
-            <ChevronRight className="w-5 h-5" />
-          </motion.button>
-        )}
+            Previous
+          </button>
+
+          {selectedAnswer !== null ? (
+            <motion.button
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              onClick={handleNext}
+              className="nf-btn-primary w-full flex items-center justify-center gap-2 md:w-auto md:px-7 md:ml-auto md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
+            >
+              {isLastQuestion ? 'Submit Quiz' : 'Next Question'}
+              <ChevronRight className="w-5 h-5" />
+            </motion.button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleNext}
+              className="hidden md:inline-flex nf-btn-outline md:w-auto md:px-6 md:ml-auto md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
+            >
+              {isLastQuestion ? 'Submit Quiz' : 'Skip'}
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          )}
+        </div>
+        </div>
+        </div>
+        </div>
       </div>
 
       <AlertDialog open={leaveOpen} onOpenChange={setLeaveOpen}>

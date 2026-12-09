@@ -92,10 +92,10 @@ const Social = () => {
     (activeTab === 'leaderboard' && leaderboard.length === 0);
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
       {/* Royal Blue Hero Header */}
       <div className="sticky top-0 z-20 bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white shadow-sm">
-        <div className="max-w-md mx-auto px-4 py-3.5">
+        <div className="max-w-md mx-auto px-4 py-3.5 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
           <div className="flex items-center justify-between mb-3">
             <div>
               <h1 className="text-lg font-bold text-white nf-heading">Social</h1>
@@ -103,7 +103,7 @@ const Social = () => {
             </div>
             <button
               onClick={() => navigate('/app/add-friend')}
-              className="h-9 px-3.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center gap-1.5 text-xs font-semibold text-white hover:bg-white/25 transition-all"
+              className="h-9 px-3.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center gap-1.5 text-xs font-semibold text-white hover:bg-white/25 transition-all md:bg-white md:text-[#1E3A8A] md:border-white md:font-bold md:shadow-sm md:hover:bg-blue-50 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white"
             >
               <UserPlus className="w-4 h-4" />
               Add
@@ -119,7 +119,7 @@ const Social = () => {
                 <button
                   key={tab.key}
                   onClick={() => setActiveTab(tab.key)}
-                  className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-all relative ${
+                  className={`flex-1 flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-all relative md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white ${
                     isActive
                       ? 'bg-[#0F172A] text-white shadow-sm'
                       : 'text-blue-100 hover:text-white'
@@ -139,10 +139,11 @@ const Social = () => {
         </div>
       </div>
 
-      <div className="max-w-md mx-auto px-4 pt-4">
+      <div className="max-w-md mx-auto px-4 pt-4 md:max-w-[var(--content-default)] md:px-6 lg:px-8 lg:pt-6 lg:grid lg:grid-cols-12 lg:gap-5 lg:items-start">
+        <div className="contents lg:block lg:col-span-7">
         {/* Loading */}
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-16 gap-3">
+          <div className="flex flex-col items-center justify-center py-16 gap-3 md:bg-card md:border md:border-border md:rounded-[20px] md:shadow-sm">
             <div className="w-12 h-12 rounded-2xl bg-primary/10 flex items-center justify-center">
               <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
             </div>
@@ -153,7 +154,7 @@ const Social = () => {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="flex flex-col items-center justify-center py-16 text-center"
+            className="flex flex-col items-center justify-center py-16 text-center md:bg-card md:border md:border-border md:rounded-[20px] md:shadow-sm md:py-12 md:px-6"
           >
             <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center text-muted-foreground mb-3">
               {emptyMessages[activeTab].icon}
@@ -163,7 +164,7 @@ const Social = () => {
             {activeTab === 'friends' && (
               <button
                 onClick={() => navigate('/app/add-friend')}
-                className="mt-4 h-9 px-5 rounded-xl text-xs font-semibold text-primary-foreground"
+                className="mt-4 h-9 px-5 rounded-xl text-xs font-semibold text-primary-foreground md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                 style={{ background: 'var(--gradient-primary)' }}
               >
                 <UserPlus className="w-3.5 h-3.5 inline mr-1.5" />
@@ -329,6 +330,68 @@ const Social = () => {
             </AnimatePresence>
           </div>
         )}
+        </div>
+
+        <aside className="hidden md:block md:mt-5 lg:mt-0 lg:col-span-5">
+          <div className="bg-card border border-border rounded-[20px] p-5 shadow-sm space-y-5">
+            <div>
+              <div className="flex items-center gap-2.5 mb-2">
+                <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <UserPlus className="w-4 h-4" />
+                </div>
+                <div>
+                  <h2 className="text-sm font-bold text-foreground">Invite friends</h2>
+                  <p className="text-xs text-muted-foreground">Study together and stay consistent</p>
+                </div>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed mb-3">
+                Find classmates by name, email, or phone to chat directly and compare daily streaks.
+              </p>
+              <button
+                type="button"
+                onClick={() => navigate('/app/add-friend')}
+                className="w-full h-10 px-4 rounded-xl text-xs font-semibold text-primary-foreground flex items-center justify-center gap-1.5 transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                style={{ background: 'var(--gradient-primary)' }}
+              >
+                <UserPlus className="w-3.5 h-3.5" />
+                Add Friend
+              </button>
+            </div>
+
+            <div className="pt-4 border-t border-border">
+              <div className="flex items-center gap-2.5 mb-2">
+                <div className="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                  <Trophy className="w-4 h-4" />
+                </div>
+                <div>
+                  <h2 className="text-sm font-bold text-foreground">Challenge a friend</h2>
+                  <p className="text-xs text-muted-foreground">Climb the daily XP &amp; streak ladder</p>
+                </div>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed mb-3">
+                Take today&apos;s DPP to earn XP and see how your streak stacks up against your friends.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {activeTab !== 'leaderboard' && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('leaderboard')}
+                    className="h-9 px-3.5 rounded-xl border border-border bg-muted/60 text-xs font-semibold text-foreground hover:bg-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    View Friends Rank
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => navigate('/app/daily-challenge')}
+                  className="h-9 px-3.5 rounded-xl border border-primary/25 bg-primary/10 text-xs font-semibold text-primary hover:bg-primary/15 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  Daily DPP
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
       </div>
 
       <BottomNav />
