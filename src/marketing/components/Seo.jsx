@@ -22,7 +22,7 @@ export default function Seo({
   lang = "en",
 }) {
   useEffect(() => {
-    const fullCanonical = `${BASE_URL}${canonicalPath === "/" ? "" : canonicalPath}`;
+    const fullCanonical = `${BASE_URL}${canonicalPath}`;
 
     document.documentElement.lang = lang;
     document.title = title;

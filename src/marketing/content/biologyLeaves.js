@@ -627,7 +627,7 @@ export const biologyLeaves = [
     category: "Biotechnology",
     educationalSubject: "Biology",
     educationalLevel: "Class 12 NCERT / NEET UG",
-    title: "pBR322 Cloning Vector & Insertional Inactivation for NEET: Diagram, Sites & NCERT Traps",
+    title: "pBR322 Cloning Vector: NCERT Diagram, ampR/tetR & NEET Traps",
     h1: "pBR322 Cloning Vector & Insertional Inactivation for NEET: Diagram, Sites & NCERT Traps",
     description: "Master pBR322 cloning vector map, all 8 restriction sites (BamHI, SalI, PstI, PvuI, PvuII, EcoRI, ClaI, HindIII), rop gene, and insertional inactivation logic for NEET.",
     readMins: 7,

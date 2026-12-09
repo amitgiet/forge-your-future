@@ -22,7 +22,7 @@ export default function WorkedQuestionsBlock({ questions = [], isHi = false }) {
         <span className="inline-block rounded-full bg-violet-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-violet-800">
           {isHi ? "4 बहु-प्रारूप NEET प्रश्न" : "4 Worked Multi-Format NEET Questions"}
         </span>
-        <h2 className="mt-2 text-2xl font-black text-[#0f172a]">
+        <h2 className="mt-2 text-xl sm:text-2xl font-black text-[#0f172a]">
           {isHi ? "अभ्यास प्रश्न और NCERT व्याख्या" : "Worked Practice Questions & NTA Trap Check"}
         </h2>
       </div>

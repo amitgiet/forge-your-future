@@ -39,6 +39,11 @@
   ],
   "redirects": [
     {
+      "source": "/Home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
       "source": "/neet-biology/human-health-and-diseases",
       "destination": "/neet-biology/human-health-and-disease",
       "permanent": true
@@ -56,10 +61,6 @@
     },
     {
       "source": "/app/(.*)",
-      "destination": "/"
-    },
-    {
-      "source": "/(.*)",
       "destination": "/"
     }
   ]

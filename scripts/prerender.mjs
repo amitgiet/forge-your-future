@@ -1,9 +1,11 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { execFileSync } from "child_process";
 
 import { DIAGRAMS } from "../src/marketing/content/diagrams.js";
 import { getAllContentPages, buildPageSchema } from "../src/marketing/content/site.js";
+import { PUBLISHED } from "../src/marketing/content/articles.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -265,6 +267,37 @@ const routes = [
   },
 ];
 
+const SITE_URL = "https://neetforge.in";
+
+const WEBSITE_REF = { "@id": `${SITE_URL}/#website` };
+
+// Gives every marketing route without bespoke schema a WebPage + BreadcrumbList node (FAQPage stays omitted, see site.js).
+const withBaseSchema = (route) => {
+  const url = route.canonical;
+  const hasGraph = route.schema && route.schema["@graph"];
+  const graph = hasGraph
+    ? [...route.schema["@graph"]]
+    : route.schema
+      ? [(({ "@context": _ctx, ...node }) => node)(route.schema)]
+      : [];
+  const types = new Set(graph.map((n) => n["@type"]));
+
+  if (!types.size || (!types.has("WebPage") && !types.has("WebApplication") && !types.has("SoftwareApplication") && !types.has("Article"))) {
+    graph.push({ "@type": "WebPage", "@id": `${url}#webpage`, url, name: route.title, description: route.description, inLanguage: "en", isPartOf: WEBSITE_REF });
+  }
+  if (!types.has("BreadcrumbList") && route.path !== "/") {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "NEETFORGE", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 2, name: route.h1, item: url },
+      ],
+    });
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
+};
+
 const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const escAttr = (t) => esc(t).replace(/"/g, "&quot;");
 
@@ -299,11 +332,6 @@ const renderLeafHtml = (page) => {
   if (!leaf) return "";
   const parts = [];
 
-  if (page.author || page.reviewer) {
-    parts.push(
-      `<p>By ${esc(page.author?.name || "NEETFORGE Editorial Desk")}${page.reviewer ? ` | Reviewed by ${esc(page.reviewer.name)}` : ""}</p>`
-    );
-  }
   parts.push(`<section><h2>Direct Answer</h2><p>${esc(leaf.directAnswer)}</p></section>`);
 
   if (leaf.locator) {
@@ -442,7 +470,13 @@ for (const page of contentPages) {
     lang: page.lang || "en",
     kind: page.kind,
     alternates: page.alternates || [],
+    faqs: page.faqs || [],
+    modified: page.modified,
   });
+}
+
+for (const route of routes) {
+  if (!route.kind) route.schema = withBaseSchema(route);
 }
 
 const homeRoute = routes.find((r) => r.path === "/");
@@ -530,23 +564,111 @@ for (const route of routes) {
 
 console.log(`Pre-rendered ${routes.length} canonical marketing, guide, hub, chapter, and clarity routes.`);
 
-const today = new Date().toISOString().slice(0, 10);
-const priorityFor = (r) => {
-  if (r.path === "/") return "1.0";
-  if (r.kind === "leaf" || r.kind === "hub" || r.kind === "index") return "0.8";
-  if (r.kind === "chapter" || r.kind === "article") return "0.7";
-  return "0.8";
+// ---- 404 page: real 404 status on Vercel (dist/404.html), never indexable ----
+const notFoundHtml = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#1E3A8A" />
+  <title>Page not found | NEETFORGE</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#F8FAFC;color:#0F172A;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:16px}
+    main{max-width:480px;text-align:center}
+    h1{font-size:3rem;margin:0 0 8px}
+    p{color:#475569;margin:0 0 20px}
+    ul{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    a.btn{display:inline-block;background:#1E3A8A;color:#fff;text-decoration:none;padding:10px 24px;border-radius:12px;font-weight:600}
+    li a{color:#1E3A8A;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>404</h1>
+    <p>This page doesn't exist or has moved. Try one of the NEET 2027 resources below.</p>
+    <a class="btn" href="/">Back to NEETFORGE</a>
+    <ul>
+      <li><a href="/neet-mock-tests">Mock Tests</a></li>
+      <li><a href="/neet-physics">Physics</a></li>
+      <li><a href="/neet-chemistry">Chemistry</a></li>
+      <li><a href="/neet-biology">Biology</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="/hi">हिंदी</a></li>
+    </ul>
+  </main>
+</body>
+</html>
+`;
+fs.writeFileSync(path.join(distDir, "404.html"), notFoundHtml, "utf-8");
+
+// ---- Sitemap: honest lastmod, hreflang alternates, no legal/utility pages ----
+const gitDate = (relPath) => {
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", relPath], {
+      cwd: path.resolve(__dirname, ".."),
+      encoding: "utf-8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null;
+  } catch {
+    return null;
+  }
 };
-const skip = new Set(["/careers", "/campus"]);
+// Static marketing routes have no per-page date; use the last commit touching the marketing sources.
+const staticLastmod = gitDate("src/marketing/pages") || gitDate("src/marketing") || PUBLISHED;
+
+const skip = new Set(["/careers", "/campus", "/privacy-policy", "/terms", "/delete-account"]);
 const sitemapRoutes = routes.filter((r) => !skip.has(r.path));
 const urls = sitemapRoutes
-  .map(
-    (r) =>
-      `  <url>\n    <loc>https://neetforge.in${r.path === "/" ? "/" : r.path}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${r.kind === "chapter" ? "monthly" : "weekly"}</changefreq>\n    <priority>${priorityFor(r)}</priority>\n  </url>`
-  )
+  .map((r) => {
+    const loc = `${SITE_URL}${r.path === "/" ? "/" : r.path}`;
+    const lastmod = r.kind ? r.modified || staticLastmod : staticLastmod;
+    const alts = (r.alternates || [])
+      .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hrefLang}" href="${a.href}"/>`)
+      .join("\n");
+    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>${alts ? `\n${alts}` : ""}\n  </url>`;
+  })
   .join("\n");
-const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
 
 fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml, "utf-8");
 fs.writeFileSync(publicSitemapPath, sitemapXml, "utf-8");
 console.log(`Sitemap written to dist/sitemap.xml and public/sitemap.xml with ${sitemapRoutes.length} URLs.`);
+
+// ---- llms.txt: curated map for AI crawlers (replaces the old SPA-HTML fallback) ----
+const byPath = (p) => routes.find((r) => r.path === p);
+const link = (p, label) => `- [${label || byPath(p)?.h1 || p}](${SITE_URL}${p}): ${(byPath(p)?.description || "").replace(/\s+/g, " ")}`;
+const coreLinks = [
+  "/neet-mock-tests",
+  "/neet-daily-practice",
+  "/neet-formula-cards",
+  "/neet-revision",
+  "/neet-ai-analysis",
+  "/neet-marks-calculator",
+].filter(byPath);
+const hubLinks = ["/neet-physics", "/neet-chemistry", "/neet-biology", "/blog", "/hi"].filter(byPath);
+const guideLinks = routes.filter((r) => r.path.startsWith("/guide/")).slice(0, 12);
+
+const llmsTxt = `# NEETFORGE
+
+> NEETFORGE is an AI-powered NEET UG 2027 preparation platform: 38,000+ NCERT-aligned Q-Bank questions, 344+ NTA-pattern mock tests, bilingual English/Hindi formula cards and flashcards, NeuronZ 7-level spaced repetition, and AI weak-area analysis. Free to start; Pro plan is Rs 99/month.
+
+Content is reviewed by subject desks (Physics, Chemistry, Biology) against the NMC/NTA NEET UG 2027 syllabus and NCERT. Chapter pages list syllabus inclusions/exclusions, PYQ trends, worked questions and flashcards. The student app at ${SITE_URL}/app/ is private and not for indexing.
+
+## Core pages
+${coreLinks.map((p) => link(p)).join("\n")}
+
+## Subject hubs and guides
+${hubLinks.map((p) => link(p)).join("\n")}
+${guideLinks.map((r) => `- [${r.h1}](${SITE_URL}${r.path}): ${r.description}`).join("\n")}
+
+## Optional
+- [Sitemap](${SITE_URL}/sitemap.xml)
+- [About and editorial process](${SITE_URL}/about)
+- [FAQ](${SITE_URL}/faq)
+`;
+fs.writeFileSync(path.join(distDir, "llms.txt"), llmsTxt, "utf-8");
+fs.writeFileSync(path.resolve(__dirname, "../public/llms.txt"), llmsTxt, "utf-8");
+console.log("llms.txt and 404.html written.");

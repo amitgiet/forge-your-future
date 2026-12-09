@@ -27,7 +27,7 @@ export default function FlashcardsDeck({ flashcards = [], isHi = false }) {
           <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
             {isHi ? "5 सक्रिय स्मरण फ्लैशकार्ड (Education Q&A)" : "5 Active-Recall Flashcards"}
           </span>
-          <h2 className="mt-2 text-2xl font-black text-[#0f172a]">
+          <h2 className="mt-2 text-xl sm:text-2xl font-black text-[#0f172a]">
             {isHi ? "तेज़ दोहराव फ्लैशकार्ड" : "Quick Active-Recall Revision Cards"}
           </h2>
         </div>

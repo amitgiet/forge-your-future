@@ -1,0 +1,33 @@
+# NEETFORGE
+
+> NEETFORGE is an AI-powered NEET UG 2027 preparation platform: 38,000+ NCERT-aligned Q-Bank questions, 344+ NTA-pattern mock tests, bilingual English/Hindi formula cards and flashcards, NeuronZ 7-level spaced repetition, and AI weak-area analysis. Free to start; Pro plan is Rs 99/month.
+
+Content is reviewed by subject desks (Physics, Chemistry, Biology) against the NMC/NTA NEET UG 2027 syllabus and NCERT. Chapter pages list syllabus inclusions/exclusions, PYQ trends, worked questions and flashcards. The student app at https://neetforge.in/app/ is private and not for indexing.
+
+## Core pages
+- [NEET Mock Tests 2027: 344+ NTA Pattern Full-Length & Part Tests](https://neetforge.in/neet-mock-tests): Attempt 344+ NTA pattern NEET 2027 tests (29+ full-length 720-mark Astra mocks plus 315+ chapter and part tests) with 180 compulsory Qs and 180-minute timer.
+- [NEET Daily Practice Problems (DPP) 2027 — 38K+ Question Consistency Engine](https://neetforge.in/neet-daily-practice): Master NEET 2027 with daily practice problems (DPP). Solve 38,000+ NCERT questions across Physics, Chemistry & Biology with bilingual EN/HI explanations.
+- [NEET Formula Cards: Physics, Chemistry & Biology Rapid Revision](https://neetforge.in/neet-formula-cards): Review all essential NEET 2027 formulas, constants, and reactions with bilingual EN/HI digital flashcards designed for rapid recall and spaced repetition.
+- [NEET Revision System (NeuronZ): Spaced Repetition for 650+ Score in NEET 2027](https://neetforge.in/neet-revision): Beat the Ebbinghaus forgetting curve for NEET 2027. NeuronZ 7-level spaced repetition algorithm automatically schedules reviews at optimal intervals for permanent retention.
+- [NEET AI Analysis: Pinpoint Weak Chapters & Negative Marking Trends](https://neetforge.in/neet-ai-analysis): AI-driven test analysis for NEET 2027. Analyze test attempts across 38K+ Q-Bank to uncover hidden syllabus blindspots, guess-pattern penalties, and time traps.
+- [NEET Marks Calculator 2027](https://neetforge.in/neet-marks-calculator): Free NEET UG marks calculator. Enter correct and wrong answers for Physics, Chemistry and Biology to get your score out of 720 with +4 / -1 negative marking and accuracy.
+
+## Subject hubs and guides
+- [NEET Physics Syllabus, Chapters & High-Yield Revision Guides](https://neetforge.in/neet-physics): Complete NEET 2027 Physics study hub: 27 NCERT chapter guides (12,116 MCQs), 14 topic revision guides, NCERT traps, and Unit 20 guides.
+- [NEET Chemistry Syllabus, Chapters & High-Yield Revision Guides](https://neetforge.in/neet-chemistry): Complete NEET 2027 Chemistry study hub: 21 NCERT chapter guides (10,269 MCQs), 15 topic revision guides, NCERT traps, and Unit 20 guides.
+- [NEET Biology Syllabus, Chapters & High-Yield Revision Guides](https://neetforge.in/neet-biology): Complete NEET 2027 Biology study hub: 32 NCERT chapter guides (12,359 MCQs), 22 topic revision guides, NCERT traps, and Unit 20 guides.
+- [NEET 2027 Preparation Library, Guides & Clarity Notes](https://neetforge.in/blog): NEET UG 2027 preparation library: NMC deleted vs added syllabus checker, Unit 20 practicals, 5 plant families, VSEPR, pBR322, bilingual EN/HI notes, and mock strategy.
+- [NEET 2027 Hindi Medium Preparation: Bilingual Paper Rules, NCERT Glossary & Notes](https://neetforge.in/hi): NEET 2027 हिंदी माध्यम छात्रों के लिए संपूर्ण गाइड: NTA द्विभाषी पेपर नियम, NCERT EN↔HI शब्दावली तालिकाएँ और सभी 16 हिंदी-अंग्रेज़ी क्लैरिटी नोट्स।
+- [NEET 2027 Deleted & Added Syllabus: NMC vs New NCERT Topic Checker (PCB)](https://neetforge.in/guide/neet-deleted-and-added-syllabus): Is it in the NEET 2027 syllabus? Check every deleted and added PCB topic: Carnot engine, logic gates, salt analysis, frog & cockroach, p-block and more.
+- [NEET 2027 Syllabus Topics Not in New NCERT: Complete NMC Checklist (PCB)](https://neetforge.in/guide/neet-nmc-syllabus-topics-not-in-ncert): Every Physics, Chemistry, and Biology topic included in the official NMC NEET 2027 syllabus that was cut or omitted from rationalised New NCERT textbooks.
+- [How to Solve Assertion Reason & Statement-Based Questions in NEET 2027](https://neetforge.in/guide/neet-assertion-reason-and-statement-questions): Master NEET Assertion-Reason and Statement I / Statement II questions with a 4-step independent verification method, red-alert trap words, and PCB examples.
+- [Thermodynamics Sign Convention: Physics vs Chemistry Complete Rule for NEET](https://neetforge.in/guide/thermodynamics-sign-convention-physics-vs-chemistry): End physics vs chemistry thermodynamics sign confusion forever. Side-by-side First Law equations, expansion/compression signs, and worked NEET numericals.
+- [NEET UG Exam Pattern & Marking Scheme: Questions, Time, Marks and Negative Marking](https://neetforge.in/guide/neet-exam-pattern-marking-scheme): NEET total marks are 720: 180 compulsory questions × 4 marks. +4 correct, -1 wrong, 0 unattempted, 180 minutes. Physics 180, Chemistry 180, Biology 360 marks.
+- [NEET Syllabus Overview: Physics, Chemistry and Biology Chapters (Class 11 & 12)](https://neetforge.in/guide/neet-syllabus-overview): A subject-wise overview of the NEET UG syllabus built on NCERT Class 11 and 12: how the chapters are grouped and where to start with chapter-wise practice.
+- [NEET 90-Day Study Plan: A Revision-First Timetable for the Last 3 Months](https://neetforge.in/guide/neet-90-day-study-plan): A practical 90-day NEET plan in three phases: revision, chapter-wise practice and full-length mocks, with a daily time split across Physics, Chemistry and Biology.
+- [NEET 6-Month Study Plan: Cover the Syllabus, Practise and Revise](https://neetforge.in/guide/neet-6-month-study-plan): A month-by-month NEET plan for six months: syllabus completion, chapter-wise PYQ practice, revision cycles and mock tests, with weekly checkpoints.
+
+## Optional
+- [Sitemap](https://neetforge.in/sitemap.xml)
+- [About and editorial process](https://neetforge.in/about)
+- [FAQ](https://neetforge.in/faq)

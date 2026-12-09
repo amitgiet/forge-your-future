@@ -1,11 +1,14 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { AlertTriangle, ArrowRight, BookOpen, Calculator, ChevronRight, Clock, Layers, ShieldCheck } from "lucide-react";
+import { AlertTriangle, ArrowRight, Calculator, ChevronRight, Clock, Layers } from "lucide-react";
 import LandingLayout from "../components/neetforge/LandingLayout";
 import Seo from "../components/Seo";
 import NotFound from "../../pages/NotFound";
 import TopicCheckerWidget from "../components/neetforge/TopicCheckerWidget";
 import LeafSections from "../components/neetforge/LeafSections";
+import ReadingNav from "../components/neetforge/ReadingNav";
+import DataTable from "../components/neetforge/DataTable";
+import DiagramFigure from "../components/neetforge/DiagramFigure";
 import chapters from "../content/chapters.json";
 import { DIAGRAMS } from "../content/diagrams.js";
 import { getAllContentPages, buildPageSchema } from "../content/site.js";
@@ -38,7 +41,7 @@ const Inline = ({ text }) =>
 const Block = ({ b }) => {
   switch (b.type) {
     case "h2":
-      return <h2 className="text-2xl font-black text-[#0f172a] mt-10 mb-3">{b.text}</h2>;
+      return <h2 className="text-xl sm:text-2xl font-black text-[#0f172a] mt-10 mb-3">{b.text}</h2>;
     case "h3":
       return <h3 className="text-lg font-bold text-[#0f172a] mt-6 mb-2">{b.text}</h3>;
     case "ul":
@@ -58,32 +61,7 @@ const Block = ({ b }) => {
         </div>
       );
     case "table":
-      return (
-        <div className="my-5 overflow-x-auto rounded-2xl border border-gray-200">
-          <table className="w-full text-sm text-left">
-            <thead className="bg-gray-50 text-[#0f172a] border-b border-gray-200">
-              <tr>
-                {b.rows[0].map((c, i) => (
-                  <th key={i} className="px-4 py-2.5 font-bold">
-                    {c}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {b.rows.slice(1).map((r, i) => (
-                <tr key={i} className="border-t border-gray-100 text-gray-600 align-top">
-                  {r.map((c, j) => (
-                    <td key={j} className="px-4 py-2.5">
-                      <Inline text={c} />
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      );
+      return <DataTable rows={b.rows} renderCell={(c) => <Inline text={c} />} />;
     default:
       return (
         <p className="text-gray-600 leading-relaxed mb-4">
@@ -95,6 +73,7 @@ const Block = ({ b }) => {
 
 export default function ContentPage() {
   const { pathname } = useLocation();
+  const contentRef = useRef(null);
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
 
   const pageMap = useMemo(() => {
@@ -110,7 +89,11 @@ export default function ContentPage() {
 
   const isHi = page.lang === "hi";
   const ctaPath = page.cta?.appPath || page.leaf?.cta?.appPath || "/app";
-  const ctaLabel = page.cta?.label || page.leaf?.cta?.label || (isHi ? "फ्री में शुरू करें" : "Practise in Q-Bank Free");
+  // Data labels end with "in/on NEETFORGE Q-Bank", which wraps the button onto two lines on phones.
+  const ctaLabel = (page.cta?.label || page.leaf?.cta?.label || (isHi ? "फ्री में शुरू करें" : "Practise in Q-Bank Free")).replace(
+    /\s+(in|on) NEETFORGE Q-Bank$/,
+    ""
+  );
   const leafDiagram = page.leaf?.diagramId ? DIAGRAMS[page.leaf.diagramId] : null;
   const pageDiagrams = (page.diagramIds || []).map((id) => DIAGRAMS[id]).filter(Boolean);
 
@@ -118,7 +101,7 @@ export default function ContentPage() {
     <LandingLayout>
       <Seo title={page.title} description={page.description} canonicalPath={page.path} schema={schema} lang={page.lang || "en"} />
       <article lang={page.lang || "en"} className="pt-28 pb-16 bg-white">
-        <div className="max-w-3xl mx-auto px-5">
+        <div ref={contentRef} className="max-w-3xl mx-auto px-5">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-xs text-gray-400 mb-5">
             {page.breadcrumbs.map((b, i) => (
               <React.Fragment key={`${b.path}-${i}`}>
@@ -140,14 +123,15 @@ export default function ContentPage() {
                 {page.category}
               </span>
             )}
-            {(page.topicBadge || page.leaf?.tier) && (
+            {(page.topicBadge || page.leaf?.tier) &&
+              !String(page.category || "").toLowerCase().includes(String(page.topicBadge || page.leaf?.tier).toLowerCase()) && (
               <span className="inline-block bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold px-3 py-1 rounded-full">
                 {page.topicBadge || page.leaf.tier}
               </span>
             )}
           </div>
 
-          <h1 className="text-3xl md:text-4xl font-black text-[#0f172a] leading-tight mb-3">{page.h1}</h1>
+          <h1 className="text-[26px] sm:text-3xl md:text-4xl font-black text-[#0f172a] leading-tight mb-3">{page.h1}</h1>
 
           {page.readMins && (
             <p className="flex items-center gap-1.5 text-xs text-gray-400 mb-6">
@@ -155,22 +139,7 @@ export default function ContentPage() {
             </p>
           )}
 
-          {!page.leaf && (page.author || page.reviewer) && (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-xs text-slate-600 mb-6">
-              {page.author && (
-                <span className="inline-flex items-center gap-1.5">
-                  <BookOpen className="w-3.5 h-3.5 text-blue-600" />
-                  By <Link to="/about#editorial-board" className="font-semibold text-[#0f172a] hover:text-blue-600">{page.author.name}</Link>
-                </span>
-              )}
-              {page.reviewer && (
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  Reviewed by <Link to="/about#editorial-board" className="font-semibold text-emerald-800 hover:underline">{page.reviewer.name}</Link>
-                </span>
-              )}
-            </div>
-          )}
+          <ReadingNav rootRef={contentRef} routeKey={page.path} isHi={isHi} />
 
           {page.chapterMeta && (
             <div className="mb-8 space-y-4">
@@ -227,23 +196,14 @@ export default function ContentPage() {
                 <Block key={i} b={b} />
               ))}
               {pageDiagrams.map((diag, idx) => (
-                <figure key={idx} className="my-6 rounded-3xl border border-slate-200 bg-white p-4 sm:p-6 shadow-sm">
-                  <div className="text-sm font-black text-[#0f172a] mb-3">{diag.title}</div>
-                  <div
-                    className="w-full overflow-x-auto flex justify-center [&>svg]:max-w-full [&>svg]:h-auto"
-                    dangerouslySetInnerHTML={{ __html: diag.svg }}
-                  />
-                  <figcaption className="mt-3 text-xs text-slate-500 leading-relaxed text-center">
-                    {diag.caption}
-                  </figcaption>
-                </figure>
+                <DiagramFigure key={idx} diagram={diag} isHi={isHi} />
               ))}
             </>
           )}
 
           {page.faqs?.length > 0 && (
             <section className="mt-12">
-              <h2 className="text-2xl font-black text-[#0f172a] mb-4">
+              <h2 className="text-xl sm:text-2xl font-black text-[#0f172a] mb-4">
                 {isHi ? "अक्सर पूछे जाने वाले प्रश्न" : "Frequently asked questions"}
               </h2>
               <div className="space-y-3">
@@ -257,7 +217,7 @@ export default function ContentPage() {
             </section>
           )}
 
-          <div className="mt-12 rounded-3xl bg-[#0f172a] p-8 text-center text-white">
+          <div className="mt-12 rounded-3xl bg-[#0f172a] p-6 sm:p-8 text-center text-white" data-toc-skip>
             <h2 className="text-xl font-black mb-2">
               {isHi ? "आज ही अभ्यास शुरू करें" : "Turn clarity into NEET 2027 marks"}
             </h2>

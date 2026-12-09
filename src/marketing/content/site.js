@@ -378,7 +378,7 @@ export const buildArticlePage = (a) => {
     lang: a.lang || "en",
     title: `${a.title} | NEETFORGE`,
     description: a.description,
-    h1: a.title,
+    h1: a.h1 || a.title,
     category: a.category,
     readMins: a.readMins,
     author: attr.author,

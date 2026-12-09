@@ -1,1113 +1,824 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://neetforge.in/</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://neetforge.in/neet-daily-practice</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neetforge.in/neet-mock-tests</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neetforge.in/neet-ai-analysis</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neetforge.in/neet-formula-cards</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neetforge.in/neet-marks-calculator</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neetforge.in/neet-revision</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neetforge.in/about</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neetforge.in/contact</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neetforge.in/faq</loc>
     <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://neetforge.in/privacy-policy</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://neetforge.in/delete-account</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://neetforge.in/terms</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://neetforge.in/blog</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/guide/neet-deleted-and-added-syllabus</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/guide/neet-nmc-syllabus-topics-not-in-ncert</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/guide/neet-assertion-reason-and-statement-questions</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/guide/thermodynamics-sign-convention-physics-vs-chemistry</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/hi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/guide/neet-exam-pattern-marking-scheme</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/guide/neet-syllabus-overview</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/guide/neet-90-day-study-plan</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/guide/neet-6-month-study-plan</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/blog/neet-negative-marking-strategy</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/blog/how-to-study-neet-biology-from-ncert</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/blog/neet-mock-test-analysis-guide</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/blog/spaced-repetition-for-neet-revision</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/blog/how-to-use-neet-pyqs-chapterwise</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/blog/neet-physics-numericals-practice-routine</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/blog/neet-organic-chemistry-named-reactions-revision</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/blog/neet-daily-study-routine-class-12-droppers</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/blog/neet-dropper-strategy-guide</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/blog/neet-hindi-medium-preparation-tips</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/blog/neet-biology-ncert-hindi-guide</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/blog/neet-negative-marking-hindi-guide</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/units-and-measurements</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/kinematics-motion-in-a-straight-line-and-a-plane</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/laws-of-motion</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/work-energy-and-power</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/gravitation</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/system-of-particles-and-rotational-motion</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/mechanical-properties-of-solids</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/mechanical-properties-of-fluids</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/thermal-properties-of-matter</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/kinetic-theory-of-gases</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/thermodynamics</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/waves</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/oscillations-shm</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/current-electricity</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/electric-charges-and-fields</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/dual-nature-of-radiation-and-matter</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/ray-optics-and-optical-instruments</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/wave-optics</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/atoms</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/nuclei</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/magnetism-and-matter</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/moving-charges-and-magnetism</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/semiconductor-electronics</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/electromagnetic-induction</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/electromagnetic-waves</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/alternating-current</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/electrostatic-potential-and-capacitance</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/some-basic-concepts-of-chemistry</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/structure-of-atom</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/chemical-bonding-and-molecular-structure</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/chemical-thermodynamics</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/equilibrium</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/solutions</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/redox-reactions</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/chemical-kinetics</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/classification-of-elements-and-periodicity-in-properties</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/the-d-and-f-block-elements</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/some-basic-principles-and-techniques-of-organic-chemistry</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/hydrocarbons</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/biomolecules</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/organic-compounds-containing-nitrogen-amines</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/the-p-block-elements-class-11</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/the-p-block-elements-class-12</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/coordination-compounds</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/haloalkanes-and-haloarenes</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/alcohols-phenols-and-ethers</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/aldehydes-ketones-and-carboxylic-acids</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/electrochemistry</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/the-living-world</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/biological-classification</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/plant-kingdom</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/animal-kingdom</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/morphology-of-flowering-plants</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/anatomy-of-flowering-plants</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/structural-organisation-in-animals</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/cell-the-unit-of-life</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/biomolecules</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/cell-cycle-and-division</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/photosynthesis-in-higher-plants</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/respiration-in-plants</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/plant-growth-and-development</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/breathing-and-exchange-of-gases</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/body-fluids-and-circulation</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/excretory-products-and-their-elimination</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/locomotion-and-movement</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/neural-control-and-coordination</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/chemical-coordination-and-integration</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/sexual-reproduction-in-flowering-plants</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/human-reproduction</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/reproductive-health</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/principles-of-inheritance-and-variation</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/molecular-basis-of-inheritance</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/evolution</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/human-health-and-disease</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/microbes-in-human-welfare</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/biotechnology-principles-and-processes</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/biotechnology-and-its-applications</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/organisms-and-populations</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/ecosystem</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/biodiversity-and-conservation</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/5-new-plant-families-malvaceae-cruciferae-compositae-gramineae</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-biology/5-new-plant-families-malvaceae-cruciferae-compositae-gramineae"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/5-new-plant-families-hindi-notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-biology/5-new-plant-families-malvaceae-cruciferae-compositae-gramineae"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/frog-cockroach-animal-tissues-nmc-scope</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/morphology-of-flowering-plants-modifications-aestivation-placentation</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/pbr322-cloning-vector</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-biology/pbr322-cloning-vector"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/pbr322-kya-hai-cloning-vector"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-biology/pbr322-cloning-vector"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/pcr-gel-electrophoresis-restriction-enzymes</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-biology/pcr-gel-electrophoresis-restriction-enzymes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/pcr-gel-electrophoresis-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-biology/pcr-gel-electrophoresis-restriction-enzymes"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/biotechnology-applications-bt-crops-rnai-insulin</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/lac-operon-transcription-unit-genetic-code</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-biology/lac-operon-transcription-unit-genetic-code"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/lac-operon-transcription-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-biology/lac-operon-transcription-unit-genetic-code"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/dna-experiments-packaging-hgp-fingerprinting</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/pedigree-analysis-and-genetic-disorders</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-biology/pedigree-analysis-and-genetic-disorders"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/pedigree-analysis-genetic-disorders-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-biology/pedigree-analysis-and-genetic-disorders"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/mendelian-crosses-deviations-sex-determination</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/enzymes-secondary-metabolites-biomolecules</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/prophase-1-stages-mitosis-vs-meiosis</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/cell-organelles-prokaryote-vs-eukaryote</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/five-kingdom-classification-viruses-viroids</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/animal-kingdom-phyla-plant-kingdom-anatomy</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/photosynthesis-c3-c4-respiration-pgrs</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/human-physiology-breathing-circulation-excretion</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-biology/human-physiology-breathing-circulation-excretion"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/human-physiology-ecg-respiratory-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-biology/human-physiology-breathing-circulation-excretion"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/sarcomere-nerve-impulse-endocrine-disorders</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/menstrual-cycle-double-fertilisation-art-iuds</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/human-diseases-dengue-chikungunya-microbes-evolution</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/ecology-population-interactions-biodiversity-sacred-groves</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-biology/ncert-biology-comparison-tables-cheat-sheet</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/salt-analysis-10-cations-8-anions</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-chemistry/salt-analysis-10-cations-8-anions"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/salt-analysis-cations-anions-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-chemistry/salt-analysis-10-cations-8-anions"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/practical-chemistry-organic-tests-preparations-titrations</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/p-block-elements-general-trends</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/vsepr-theory-shapes-of-molecules</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-chemistry/vsepr-theory-shapes-of-molecules"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/vsepr-theory-hybridization-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-chemistry/vsepr-theory-shapes-of-molecules"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/molecular-orbital-theory-dipole-moment-fajans-rule</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/crystal-field-theory-cfse-magnetic-moment</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-chemistry/crystal-field-theory-cfse-magnetic-moment"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/crystal-field-theory-cfse-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-chemistry/crystal-field-theory-cfse-magnetic-moment"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/coordination-compounds-isomerism-werners-theory-iupac</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/periodic-table-exceptions-d-and-f-block-trends</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/ncert-organic-named-reactions-cheat-sheet</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-chemistry/ncert-organic-named-reactions-cheat-sheet"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/organic-named-reactions-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-chemistry/ncert-organic-named-reactions-cheat-sheet"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/goc-electronic-effects-purification-basicity</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/organic-reagents-and-distinction-tests</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/sn1-vs-sn2-hydrocarbons-biomolecules</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/ionic-chemical-equilibrium-ph-buffers-ksp</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/electrochemistry-nernst-kinetics-raoults-law</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-chemistry/mole-concept-quantum-numbers-thermodynamics</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/experimental-skills-vernier-screw-gauge-electrical</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-physics/experimental-skills-vernier-screw-gauge-electrical"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/physics-experimental-skills-unit-20-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-physics/experimental-skills-vernier-screw-gauge-electrical"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/experimental-skills-mechanics-heat-sound-optics</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/logic-gates-zener-diode-special-diodes</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-physics/logic-gates-zener-diode-special-diodes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/logic-gates-zener-diode-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-physics/logic-gates-zener-diode-special-diodes"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/kirchhoffs-laws-wheatstone-metre-bridge-cells</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-physics/kirchhoffs-laws-wheatstone-metre-bridge-cells"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/kirchhoff-laws-wheatstone-bridge-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-physics/kirchhoffs-laws-wheatstone-metre-bridge-cells"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/capacitor-battery-connected-vs-disconnected-dielectrics</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-physics/capacitor-battery-connected-vs-disconnected-dielectrics"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/capacitor-dielectric-battery-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-physics/capacitor-battery-connected-vs-disconnected-dielectrics"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/gauss-law-electric-dipole-field-vs-potential</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/ray-optics-sign-conventions-lens-maker-tir-prism</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-physics/ray-optics-sign-conventions-lens-maker-tir-prism"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/ray-optics-sign-convention-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-physics/ray-optics-sign-conventions-lens-maker-tir-prism"/>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/wave-optics-ydse-diffraction-brewsters-law</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/moving-charges-magnetism-biot-savart-galvanometer</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/emi-lenzs-law-ac-lcr-resonance-transformers</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/modern-physics-photoelectric-bohr-binding-energy-em-waves</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/rotational-motion-moment-of-inertia-kinematics-nlm-wep</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/units-errors-gravitation-fluids-thermo-shm-waves</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/neet-physics/physics-formula-sheet-with-conditions</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://neetforge.in/hi/pbr322-kya-hai-cloning-vector</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-biology/pbr322-cloning-vector"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/pbr322-kya-hai-cloning-vector"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-biology/pbr322-cloning-vector"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/5-new-plant-families-hindi-notes</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-biology/5-new-plant-families-malvaceae-cruciferae-compositae-gramineae"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/5-new-plant-families-hindi-notes"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-biology/5-new-plant-families-malvaceae-cruciferae-compositae-gramineae"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/salt-analysis-cations-anions-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-chemistry/salt-analysis-10-cations-8-anions"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/salt-analysis-cations-anions-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-chemistry/salt-analysis-10-cations-8-anions"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/vsepr-theory-hybridization-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-chemistry/vsepr-theory-shapes-of-molecules"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/vsepr-theory-hybridization-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-chemistry/vsepr-theory-shapes-of-molecules"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/organic-named-reactions-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-chemistry/ncert-organic-named-reactions-cheat-sheet"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/organic-named-reactions-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-chemistry/ncert-organic-named-reactions-cheat-sheet"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/crystal-field-theory-cfse-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-chemistry/crystal-field-theory-cfse-magnetic-moment"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/crystal-field-theory-cfse-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-chemistry/crystal-field-theory-cfse-magnetic-moment"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/logic-gates-zener-diode-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-physics/logic-gates-zener-diode-special-diodes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/logic-gates-zener-diode-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-physics/logic-gates-zener-diode-special-diodes"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/kirchhoff-laws-wheatstone-bridge-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-physics/kirchhoffs-laws-wheatstone-metre-bridge-cells"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/kirchhoff-laws-wheatstone-bridge-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-physics/kirchhoffs-laws-wheatstone-metre-bridge-cells"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/capacitor-dielectric-battery-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-physics/capacitor-battery-connected-vs-disconnected-dielectrics"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/capacitor-dielectric-battery-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-physics/capacitor-battery-connected-vs-disconnected-dielectrics"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/ray-optics-sign-convention-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-physics/ray-optics-sign-conventions-lens-maker-tir-prism"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/ray-optics-sign-convention-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-physics/ray-optics-sign-conventions-lens-maker-tir-prism"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/lac-operon-transcription-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-biology/lac-operon-transcription-unit-genetic-code"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/lac-operon-transcription-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-biology/lac-operon-transcription-unit-genetic-code"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/pedigree-analysis-genetic-disorders-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-biology/pedigree-analysis-and-genetic-disorders"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/pedigree-analysis-genetic-disorders-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-biology/pedigree-analysis-and-genetic-disorders"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/human-physiology-ecg-respiratory-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-biology/human-physiology-breathing-circulation-excretion"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/human-physiology-ecg-respiratory-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-biology/human-physiology-breathing-circulation-excretion"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/pcr-gel-electrophoresis-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-biology/pcr-gel-electrophoresis-restriction-enzymes"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/pcr-gel-electrophoresis-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-biology/pcr-gel-electrophoresis-restriction-enzymes"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/physics-experimental-skills-unit-20-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/neet-physics/experimental-skills-vernier-screw-gauge-electrical"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/physics-experimental-skills-unit-20-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/neet-physics/experimental-skills-vernier-screw-gauge-electrical"/>
   </url>
   <url>
     <loc>https://neetforge.in/hi/thermodynamics-sign-convention-hindi</loc>
-    <lastmod>2026-12-08</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://neetforge.in/guide/thermodynamics-sign-convention-physics-vs-chemistry"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://neetforge.in/hi/thermodynamics-sign-convention-hindi"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://neetforge.in/guide/thermodynamics-sign-convention-physics-vs-chemistry"/>
   </url>
 </urlset>

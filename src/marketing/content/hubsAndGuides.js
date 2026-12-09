@@ -1,5 +1,6 @@
 import { parseBody, PUBLISHED } from "./articles.js";
 import { AUTHOR_PROFILES, NMC_2027_CHECKER_ITEMS, SUBJECT_PRACTICAL_ADDITIONS } from "./syllabusData.js";
+import { SYLLABUS_LOOKUP_FAQS } from "./syllabusFaqs.js";
 
 const buildHub = (cfg) => ({
   ...cfg,
@@ -18,9 +19,9 @@ export const hubPages = [
     checkerItems: NMC_2027_CHECKER_ITEMS,
     category: "NEET 2027 Syllabus",
     readMins: 9,
-    title: "NEET 2027 Deleted & Added Syllabus: NMC vs New NCERT Topic Checker (PCB)",
+    title: "NEET 2027 Deleted Syllabus: Full PCB List (Removed & Added)",
     h1: "NEET 2027 Deleted & Added Syllabus: NMC vs New NCERT Topic Checker (PCB)",
-    description: "Complete Physics, Chemistry, and Biology deleted vs added syllabus tracker for NEET 2027. Verify NMC 50-unit baseline topics cut from New NCERT vs truly deleted chapters.",
+    description: "Is it in the NEET 2027 syllabus? Check every deleted and added PCB topic: Carnot engine, logic gates, salt analysis, frog & cockroach, p-block and more.",
     authorProfile: AUTHOR_PROFILES.biologyDesk,
     reviewerProfile: AUTHOR_PROFILES.biologyReviewer,
     breadcrumbs: [
@@ -95,6 +96,7 @@ export const hubPages = [
       { q: "Is p-Block completely deleted from NEET 2027 Chemistry?", a: "No. While New NCERT deleted p-Block completely, NMC Unit 10 retains General Trends across Groups 13–18 (electronic configuration, oxidation states, inert pair effect, anomalous first-element behaviour). Only individual compound manufacturing and structures like PH3, O3, oxoacids, and Contact/Haber/Ostwald processes are excluded." },
       { q: "Should I study Frog, Cockroach, or Earthworm for NEET Biology?", a: "Study Animal Tissues, Frog, and Cockroach (Insect). Earthworm is deleted, while Animal Tissues and Cockroach remain in NMC Unit 2 despite being cut from New NCERT." },
       { q: "Are Rolling Motion, Archimedes' Principle, and Motion in a Vertical Circle still in NEET Physics?", a: "Yes. Motion in a vertical circle (Unit 4), basic rolling motion & MOI axis theorems (Unit 5), and Archimedes' principle (Unit 7) remain active in the NMC syllabus." },
+      ...SYLLABUS_LOOKUP_FAQS,
       { q: "How many chapters are deleted in NEET Chemistry and Biology?", a: "9 full chapters are deleted in Chemistry (States of Matter, Hydrogen, s-Block, Environmental Chemistry, Solid State, Surface Chemistry, Metallurgy, Polymers, Chemistry in Everyday Life) and 6 full chapters are deleted in Biology (Transport in Plants, Mineral Nutrition, Digestion and Absorption, Reproduction in Organisms, Strategies for Enhancement in Food Production, Environmental Issues)." },
     ],
   }),
@@ -107,7 +109,7 @@ export const hubPages = [
     practicalAdditions: SUBJECT_PRACTICAL_ADDITIONS,
     category: "NMC Gap Checklist",
     readMins: 8,
-    title: "NEET 2027 Syllabus Topics Not in New NCERT: Complete NMC Checklist (PCB)",
+    title: "NEET 2027 Topics Not in New NCERT: Full NMC List",
     h1: "NEET 2027 Syllabus Topics Not in New NCERT: Complete NMC Checklist (PCB)",
     description: "Every Physics, Chemistry, and Biology topic included in the official NMC NEET 2027 syllabus that was cut or omitted from rationalised New NCERT textbooks.",
     authorProfile: AUTHOR_PROFILES.chemistryDesk,
@@ -167,7 +169,7 @@ export const hubPages = [
     category: "Exam Strategy",
     readMins: 7,
     diagramIds: ["pcr-cycle"],
-    title: "How to Solve Assertion Reason & Statement-Based Questions in NEET 2027",
+    title: "Assertion Reason Questions in NEET: 4-Step Method",
     h1: "How to Solve Assertion Reason & Statement-Based Questions in NEET 2027",
     description: "Master NEET Assertion-Reason and Statement I / Statement II questions with a 4-step independent verification method, red-alert trap words, and PCB examples.",
     authorProfile: AUTHOR_PROFILES.biologyDesk,
@@ -223,7 +225,7 @@ export const hubPages = [
     tier: 3,
     category: "Cross-Subject Rule",
     readMins: 6,
-    title: "Thermodynamics Sign Convention: Physics vs Chemistry Complete Rule for NEET",
+    title: "Thermodynamics Sign Convention: Physics vs Chemistry",
     h1: "Thermodynamics Sign Convention: Physics vs Chemistry Complete Rule for NEET",
     description: "End physics vs chemistry thermodynamics sign confusion forever. Side-by-side First Law equations, expansion/compression signs, and worked NEET numericals.",
     authorProfile: AUTHOR_PROFILES.physicsDesk,
@@ -276,7 +278,7 @@ export const hubPages = [
     tier: 4,
     category: "हिंदी माध्यम हब (Bilingual EN ↔ HI)",
     readMins: 8,
-    title: "NEET 2027 Hindi Medium Preparation: Bilingual Paper Rules, NCERT Glossary & Notes",
+    title: "NEET 2027 Hindi Medium: Notes, Glossary & Paper Rules",
     h1: "NEET 2027 Hindi Medium Preparation: Bilingual Paper Rules, NCERT Glossary & Notes",
     description: "NEET 2027 हिंदी माध्यम छात्रों के लिए संपूर्ण गाइड: NTA द्विभाषी पेपर नियम, NCERT EN↔HI शब्दावली तालिकाएँ और सभी 16 हिंदी-अंग्रेज़ी क्लैरिटी नोट्स।",
     authorProfile: AUTHOR_PROFILES.bilingualDesk,

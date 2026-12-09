@@ -256,7 +256,7 @@ export default function Home() {
         }
       `}</style>
 
-      <div className="bg-white text-slate-900 font-sans antialiased selection:bg-[#2563EB] selection:text-white overflow-x-hidden">
+      <div className="bg-white text-slate-900 font-sans antialiased selection:bg-[#2563EB] selection:text-white overflow-x-clip">
         {/* 1. STICKY GLASS NAVBAR */}
         <header className="sticky top-0 z-50 h-16 bg-white/90 backdrop-blur-xl border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
