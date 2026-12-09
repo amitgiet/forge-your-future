@@ -424,8 +424,8 @@ const DailyChallenge = () => {
 
   return (
     <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-10 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
-      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-12 px-4 md:px-6 lg:px-8 shadow-sm">
-        <div className="max-w-md mx-auto flex items-center gap-3 md:max-w-[var(--content-default)]">
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-12 px-4 md:px-0 shadow-sm">
+        <div className="max-w-md mx-auto flex items-center gap-3 md:max-w-[var(--content-default)] md:px-6 lg:px-8">
           <motion.button
             onClick={() => navigate(-1)}
             className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0 md:hidden"
@@ -516,7 +516,7 @@ const DailyChallenge = () => {
                     <Zap className="w-4 h-4 text-primary" />
                     Challenge Stats
                   </h3>
-                  <div className="grid grid-cols-3 gap-2 text-center">
+                  <div className="grid grid-cols-3 gap-2 text-center lg:grid-cols-2">
                     <div className="rounded-xl bg-muted/50 p-3">
                       <div className="flex items-center justify-center gap-1 text-lg font-black text-foreground">
                         <Flame className="w-4 h-4 text-amber-500" />
@@ -524,7 +524,7 @@ const DailyChallenge = () => {
                       </div>
                       <div className="text-[11px] text-muted-foreground mt-0.5">Streak</div>
                     </div>
-                    <div className="rounded-xl bg-muted/50 p-3">
+                    <div className="rounded-xl bg-muted/50 p-3 lg:hidden">
                       <div className="text-lg font-black text-primary">+{challenge.xpReward}</div>
                       <div className="text-[11px] text-muted-foreground mt-0.5">XP Reward</div>
                     </div>

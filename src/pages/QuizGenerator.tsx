@@ -200,7 +200,7 @@ const QuizGenerator = () => {
           {/* My Quizzes */}
           <button
             onClick={() => setShowMyQuizzes(true)}
-            className="mb-4 w-full py-3 rounded-2xl bg-card border border-border text-foreground font-semibold flex items-center justify-center gap-2 hover:shadow-sm transition-shadow lg:mb-0 lg:col-span-5 lg:col-start-8 lg:row-start-3 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
+            className="mb-4 w-full py-3 rounded-2xl bg-card border border-border text-foreground font-semibold flex items-center justify-center gap-2 hover:shadow-sm transition-shadow md:w-auto md:ml-auto md:px-6 lg:w-full lg:ml-0 lg:mb-0 lg:col-span-5 lg:col-start-8 lg:row-start-3 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
           >
             <BookOpen className="w-4 h-4 text-primary" />
             My Quizzes
@@ -336,7 +336,7 @@ const QuizGenerator = () => {
                 <motion.button
                   type="submit"
                   whileTap={{ scale: 0.98 }}
-                  className="w-full py-4 mt-4 lg:mt-0 bg-primary rounded-2xl text-primary-foreground font-bold flex items-center justify-center gap-2 shadow-sm md:max-w-md md:mx-auto md:hover:bg-primary/90 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
+                  className="w-full py-4 mt-4 lg:mt-0 bg-primary rounded-2xl text-primary-foreground font-bold flex items-center justify-center gap-2 shadow-sm md:w-auto md:px-8 md:mx-auto md:hover:bg-primary/90 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
                 >
                   <Sparkles className="w-5 h-5" />
                   Generate Quiz

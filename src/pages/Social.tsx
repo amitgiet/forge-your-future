@@ -111,7 +111,7 @@ const Social = () => {
           </div>
 
           {/* Tabs */}
-          <div className="flex gap-1 bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl p-1">
+          <div className="flex gap-1 bg-white/15 backdrop-blur-sm border border-white/20 rounded-xl p-1 md:max-w-xl">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               const isActive = activeTab === tab.key;
@@ -174,7 +174,7 @@ const Social = () => {
           </motion.div>
         ) : (
           /* Content */
-          <div className="space-y-2.5">
+          <div className="space-y-2.5 md:bg-card md:border md:border-border md:rounded-[20px] md:p-5 md:shadow-sm">
             <AnimatePresence mode="wait">
               {/* ===== FRIENDS ===== */}
               {activeTab === 'friends' && friends.map((friend, idx) => (
@@ -350,8 +350,7 @@ const Social = () => {
               <button
                 type="button"
                 onClick={() => navigate('/app/add-friend')}
-                className="w-full h-10 px-4 rounded-xl text-xs font-semibold text-primary-foreground flex items-center justify-center gap-1.5 transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                style={{ background: 'var(--gradient-primary)' }}
+                className="w-full md:w-auto lg:w-auto h-9 px-3.5 rounded-xl border border-primary/25 bg-primary/10 text-xs font-semibold text-primary hover:bg-primary/15 flex items-center justify-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 Add Friend

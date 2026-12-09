@@ -1337,7 +1337,7 @@ export default function TestReport() {
                     <div key={m.label} className="rounded-xl border border-border bg-muted/30 p-2.5 min-w-0">
                       <div className="flex items-center gap-1.5 text-[10px] font-semibold text-muted-foreground uppercase">
                         <m.icon className={`w-3 h-3 shrink-0 ${m.tone}`} />
-                        <span className="truncate">{m.label}</span>
+                        <span className="truncate md:whitespace-normal">{m.label}</span>
                       </div>
                       <p className="mt-1 text-sm font-bold text-foreground truncate">{m.value}</p>
                     </div>
@@ -1734,7 +1734,7 @@ export default function TestReport() {
                               </span>
                             )}
                             {q.chapter && (
-                              <span className="inline-flex items-center rounded-md bg-muted/50 px-2 py-0.5 border border-border/60 truncate max-w-[220px]">
+                              <span className="inline-flex items-center rounded-md bg-muted/50 px-2 py-0.5 border border-border/60 truncate max-w-[220px] md:inline-block md:align-middle md:truncate md:max-w-[260px]">
                                 {q.chapter}
                               </span>
                             )}

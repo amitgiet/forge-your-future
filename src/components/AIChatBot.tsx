@@ -490,7 +490,7 @@ export default function AIChatBot() {
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto px-3 py-4 space-y-4 md:px-6">
+      <div className={`flex-1 overflow-y-auto px-3 py-4 space-y-4 md:px-6 ${messages.length === 0 ? 'md:flex md:flex-col md:justify-center' : ''}`}>
         <div className="contents md:block md:max-w-3xl md:mx-auto md:w-full md:space-y-4">
         {messages.length === 0 && (
           <div className="text-center py-16 px-4 md:bg-card md:border md:border-border md:rounded-[20px] md:shadow-sm md:py-10 md:px-6">

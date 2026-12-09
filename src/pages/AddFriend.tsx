@@ -92,7 +92,7 @@ const AddFriend = () => {
           </div>
 
           {/* Search */}
-          <div className="flex gap-2 md:max-w-xl">
+          <div className="flex gap-2 md:max-w-none">
             <input
               type="text"
               value={query}

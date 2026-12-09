@@ -319,7 +319,7 @@ export default function DoubtForum() {
           )}
 
           {!loading && doubts.length === 0 && (
-            <div className="flex flex-col items-center gap-3 py-16 text-muted-foreground lg:col-span-full md:w-full md:bg-card md:border md:border-border md:rounded-[20px] md:shadow-sm md:max-w-2xl md:mx-auto md:py-12 md:px-6">
+            <div className="flex flex-col items-center gap-3 py-16 text-muted-foreground lg:col-span-full md:w-full md:bg-card md:border md:border-border md:rounded-[20px] md:shadow-sm md:max-w-2xl md:mx-auto lg:max-w-none lg:mx-0 md:py-12 md:px-6">
               <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center">
                 <MessageCircleQuestion className="w-8 h-8 text-muted-foreground" />
               </div>

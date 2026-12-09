@@ -124,7 +124,7 @@ const Leaderboard = () => {
           className={`bg-white dark:bg-card rounded-[20px] border border-[#E2E8F0] dark:border-border p-4 shadow-md ${
             hasRankList
               ? 'lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:sticky lg:top-4 lg:self-start'
-              : 'md:max-w-2xl md:w-full md:mx-auto lg:max-w-none lg:col-span-8 lg:col-start-3 lg:row-start-1'
+              : 'lg:col-span-12 lg:col-start-1 lg:row-start-1'
           }`}
         >
           {/* Segmented Tabs */}
@@ -146,7 +146,7 @@ const Leaderboard = () => {
 
           {/* Top 3 Podium */}
           {leaderboard.length === 0 ? (
-            <div className="py-8 text-center md:bg-card md:border md:border-border md:rounded-[20px] md:shadow-sm md:max-w-2xl md:mx-auto md:py-12 md:px-6">
+            <div className="py-8 text-center md:py-12 md:px-6">
               <Trophy className="w-10 h-10 mx-auto text-amber-500 mb-2" />
               <p className="text-sm font-bold text-foreground">No one on the board yet</p>
               <p className="text-xs text-muted-foreground mt-1">
@@ -215,7 +215,7 @@ const Leaderboard = () => {
           className={`space-y-4 ${
             hasRankList
               ? 'lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2'
-              : 'lg:hidden'
+              : 'md:hidden'
           }`}
         >
         {/* Your Position Card */}
@@ -286,10 +286,10 @@ const Leaderboard = () => {
         {!userCompletedToday && (
           <motion.button
             onClick={() => navigate('/app/daily-challenge')}
-            className={`w-full py-3.5 px-4 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors md:max-w-md md:mx-auto ${
+            className={`w-full py-3.5 px-4 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors md:inline-flex md:w-auto md:px-8 ${
               hasRankList
-                ? 'lg:max-w-none lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start'
-                : 'lg:col-span-8 lg:col-start-3 lg:row-start-2 lg:self-start'
+                ? 'lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start lg:justify-self-start'
+                : 'lg:col-span-12 lg:col-start-1 lg:row-start-2 lg:self-start lg:justify-self-start'
             }`}
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.98 }}
