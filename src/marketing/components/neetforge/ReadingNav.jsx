@@ -28,6 +28,7 @@ function useArticleHeadings(rootRef, routeKey) {
   const [activeId, setActiveId] = useState(null);
   const [progress, setProgress] = useState(0);
   const [navH, setNavH] = useState(NAV_FALLBACK);
+  const [contentBottom, setContentBottom] = useState(Infinity);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -59,6 +60,7 @@ function useArticleHeadings(rootRef, routeKey) {
       setActiveId(current);
 
       const rect = root.getBoundingClientRect();
+      setContentBottom(rect.bottom);
       const total = rect.height - window.innerHeight + nav;
       setProgress(total > 0 ? Math.min(1, Math.max(0, (nav - rect.top) / total)) : 1);
     };
@@ -81,7 +83,7 @@ function useArticleHeadings(rootRef, routeKey) {
     };
   }, [rootRef, routeKey]);
 
-  return { headings, activeId, progress, navH };
+  return { headings, activeId, progress, navH, contentBottom };
 }
 
 const scrollToId = (id) => {
@@ -174,10 +176,19 @@ function ReadingBar({ headings, activeId, progress, navH, isHi }) {
 }
 
 /** Desktop (xl+): fixed dot rail beside the article column, highlighting the section being read. */
-function ReadingRail({ headings, activeId, progress, isHi }) {
+function ReadingRail({ headings, activeId, progress, contentBottom, isHi }) {
+  const railRef = useRef(null);
+  // The rail is fixed, so once the article has scrolled past its bottom edge it would sit over the footer.
+  const railBottom = railRef.current?.getBoundingClientRect().bottom ?? 0;
+  const pastArticle = contentBottom < railBottom + 24;
+
   return (
     <aside
-      className="hidden xl:block fixed top-28 w-52 max-h-[calc(100vh-8rem)] overflow-y-auto"
+      ref={railRef}
+      className={`hidden xl:block fixed top-28 w-52 max-h-[calc(100vh-8rem)] overflow-y-auto transition-opacity duration-200 ${
+        pastArticle ? "opacity-0 pointer-events-none" : "opacity-100"
+      }`}
+      aria-hidden={pastArticle || undefined}
       style={{ left: "calc(50% + 25.5rem)" }}
       aria-label={isHi ? "इस पेज पर" : "On this page"}
       data-toc-skip
@@ -185,7 +196,7 @@ function ReadingRail({ headings, activeId, progress, isHi }) {
       <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3">
         {isHi ? "इस पेज पर" : "On this page"} · {Math.round(progress * 100)}%
       </div>
-      <ol className="relative border-l border-slate-200">
+      <ol className="relative ml-1.5 border-l border-slate-200">
         {headings.map((h) => {
           const isActive = h.id === activeId;
           return (
