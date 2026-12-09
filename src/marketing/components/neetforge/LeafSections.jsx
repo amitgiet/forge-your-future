@@ -24,7 +24,7 @@ export default function LeafSections({ page, diagram }) {
       {companionPath && (
         <Link
           to={companionPath}
-          className="inline-flex items-center gap-1.5 rounded-full bg-white border border-slate-200 px-3 py-1 text-xs font-bold text-blue-700 hover:border-blue-300"
+          className="inline-flex items-center gap-1.5 rounded-[6px] bg-white border border-slate-200 px-3 py-1 text-xs font-bold text-blue-700 hover:border-blue-300"
         >
           <Globe className="w-3.5 h-3.5" />
           {isHi ? "Read English Version" : "हिंदी + English Notes पढ़ें"}
@@ -32,13 +32,13 @@ export default function LeafSections({ page, diagram }) {
       )}
 
       {isHi && (
-        <div className="rounded-2xl border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs text-amber-950 leading-relaxed">
+        <div className="rounded-[8px] border border-amber-200 bg-amber-50/70 px-4 py-3 text-xs text-amber-950 leading-relaxed">
           <strong>NTA Bilingual Paper Rule:</strong> NEET UG में प्रश्न अंग्रेज़ी और हिंदी दोनों में आते हैं, लेकिन अनुवाद में अंतर होने पर <strong>अंग्रेज़ी शब्द व प्रतीक ही अंतिम माने जाते हैं</strong>। इसलिए नीचे हर कॉन्सेप्ट में अंग्रेज़ी NCERT कीवर्ड ब्रैकेट में दिए गए हैं।
         </div>
       )}
 
-      <section className="rounded-3xl border-2 border-blue-200 bg-gradient-to-br from-blue-50 via-white to-indigo-50/60 p-5 sm:p-6">
-        <span className="inline-block rounded-full bg-blue-600 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white mb-2">
+      <section className="rounded-[12px] border-2 border-blue-200 bg-gradient-to-br from-blue-50 via-white to-indigo-50/60 p-5 sm:p-6">
+        <span className="inline-block rounded-[6px] bg-blue-600 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white mb-2">
           {isHi ? "सीधा उत्तर और मुख्य नियम" : "Direct Answer Summary"}
         </span>
         <p className="text-sm sm:text-base font-medium text-[#0f172a] leading-relaxed">
@@ -52,19 +52,19 @@ export default function LeafSections({ page, diagram }) {
             {isHi ? "NMC 2027 सिलेबस व NCERT लोकेटर" : "NMC 2027 Syllabus & NCERT Locator"}
           </h2>
           <div className="grid sm:grid-cols-2 gap-3">
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+            <div className="rounded-[8px] border border-slate-200 bg-white p-4">
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Subject & NMC Unit</div>
               <div className="text-sm font-bold text-[#0f172a] mt-1">{leaf.locator.nmcUnit}</div>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+            <div className="rounded-[8px] border border-slate-200 bg-white p-4">
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">NCERT Reference</div>
               <div className="text-sm font-bold text-[#0f172a] mt-1">{leaf.locator.ncertRef}</div>
             </div>
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+            <div className="rounded-[8px] border border-slate-200 bg-white p-4">
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Recent NEET PYQ Trend</div>
               <div className="text-sm font-bold text-blue-700 mt-1">{leaf.locator.pyqFrequency}</div>
             </div>
-            <div className="rounded-2xl border border-rose-200 bg-rose-50/60 p-4">
+            <div className="rounded-[8px] border border-rose-200 bg-rose-50/60 p-4">
               <div className="text-[11px] font-bold uppercase tracking-wider text-rose-700">Excluded (Do Not Study)</div>
               <div className="text-sm font-semibold text-rose-950 mt-1">{leaf.locator.excludedSubtopics}</div>
             </div>
@@ -76,7 +76,7 @@ export default function LeafSections({ page, diagram }) {
                 <Link
                   key={ch.path}
                   to={ch.path}
-                  className="rounded-full bg-slate-100 hover:bg-blue-50 hover:text-blue-700 px-3 py-1 font-semibold text-slate-700 transition"
+                  className="rounded-[6px] bg-slate-100 hover:bg-blue-50 hover:text-blue-700 px-3 py-1 font-semibold text-slate-700 transition"
                 >
                   {ch.name}
                 </Link>
@@ -106,7 +106,7 @@ export default function LeafSections({ page, diagram }) {
             {leaf.steps.map((rawStep, idx) => {
               const step = typeof rawStep === "string" ? { title: rawStep, detail: "" } : rawStep;
               return (
-                <li key={idx} className="rounded-2xl border border-slate-200 bg-white p-4 flex gap-3.5">
+                <li key={idx} className="rounded-[8px] border border-slate-200 bg-white p-4 flex gap-3.5">
                   <span className="shrink-0 w-7 h-7 rounded-full bg-blue-600 text-white text-xs font-black flex items-center justify-center">
                     {idx + 1}
                   </span>

@@ -19,7 +19,7 @@ export default function WorkedQuestionsBlock({ questions = [], isHi = false }) {
   return (
     <section className="my-10">
       <div className="mb-4">
-        <span className="inline-block rounded-full bg-violet-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-violet-800">
+        <span className="inline-block rounded-[6px] bg-violet-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-violet-800">
           {isHi ? "4 बहु-प्रारूप NEET प्रश्न" : "4 Worked Multi-Format NEET Questions"}
         </span>
         <h2 className="mt-2 text-xl sm:text-2xl font-black text-[#0f172a]">
@@ -32,9 +32,9 @@ export default function WorkedQuestionsBlock({ questions = [], isHi = false }) {
           const picked = selected[qIdx];
           const isOpen = Boolean(revealed[qIdx]);
           return (
-            <div key={qIdx} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div key={qIdx} className="rounded-[8px] border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <span className="inline-block rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">
+                <span className="inline-block rounded-[8px] bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">
                   Q{qIdx + 1} • {q.format}
                 </span>
                 <button
@@ -69,7 +69,7 @@ export default function WorkedQuestionsBlock({ questions = [], isHi = false }) {
                       key={optIdx}
                       type="button"
                       onClick={() => chooseOption(qIdx, optIdx)}
-                      className={`text-left rounded-xl border px-3.5 py-2.5 text-sm transition ${cls}`}
+                      className={`text-left rounded-[12px] border px-3.5 py-2.5 text-sm transition ${cls}`}
                     >
                       {label}
                     </button>
@@ -78,7 +78,7 @@ export default function WorkedQuestionsBlock({ questions = [], isHi = false }) {
               </div>
 
               {isOpen && (
-                <div className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-sm text-emerald-950">
+                <div className="mt-4 rounded-[12px] border border-emerald-200 bg-emerald-50/70 px-4 py-3 text-sm text-emerald-950">
                   <div className="flex items-center gap-1.5 font-bold mb-1">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     {isHi ? "सही उत्तर:" : "Correct Option:"}{" "}

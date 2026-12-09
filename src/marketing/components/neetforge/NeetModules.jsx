@@ -120,7 +120,7 @@ function ModuleTab({ mod, isActive, onClick }) {
   return (
     <button
       onClick={onClick}
-      className={`flex-shrink-0 flex flex-col items-center gap-1.5 px-4 py-3 rounded-2xl transition-all duration-200 select-none
+      className={`flex-shrink-0 flex flex-col items-center gap-1.5 px-4 py-3 rounded-[8px] transition-all duration-200 select-none
         ${isActive
           ? `${mod.color} text-white shadow-lg scale-105`
           : `bg-white ${mod.textColor} border ${mod.borderColor} hover:scale-105`
@@ -162,8 +162,8 @@ export default function NeetModules() {
         {/* ── MOBILE: Horizontal scroll tabs + detail card ── */}
         <div className="lg:hidden">
           {/* Continue where you left off */}
-          <div className="flex items-center gap-3 bg-white border border-gray-100 rounded-2xl px-4 py-3 mb-5 shadow-sm">
-            <div className={`w-9 h-9 rounded-xl ${mod.color} flex items-center justify-center flex-shrink-0`}>
+          <div className="flex items-center gap-3 bg-white border border-gray-100 rounded-[8px] px-4 py-3 mb-5 shadow-sm">
+            <div className={`w-9 h-9 rounded-[12px] ${mod.color} flex items-center justify-center flex-shrink-0`}>
               <mod.icon className="w-5 h-5 text-white" />
             </div>
             <div className="flex-1 min-w-0">
@@ -187,13 +187,13 @@ export default function NeetModules() {
           {/* Detail card */}
           <div
             key={animKey}
-            className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden"
+            className="bg-white rounded-[12px] border border-gray-100 shadow-sm overflow-hidden"
             style={{ animation: "fadeSlideUp 0.3s ease forwards" }}
           >
             {/* Colored header strip */}
             <div className={`bg-gradient-to-r ${mod.gradient} px-6 py-5`}>
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+                <div className="w-10 h-10 bg-white/20 rounded-[12px] flex items-center justify-center">
                   <mod.icon className="w-5 h-5 text-white" />
                 </div>
                 <div>
@@ -242,7 +242,7 @@ export default function NeetModules() {
               <button
                 key={m.id}
                 onClick={() => handleSelect(m.id)}
-                className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 text-left group
+                className={`flex items-center gap-3 px-4 py-3 rounded-[12px] text-sm font-semibold transition-all duration-200 text-left group
                   ${activeId === m.id
                     ? `${m.color} text-white shadow-md`
                     : `bg-white ${m.textColor} border ${m.borderColor} hover:scale-[1.02] hover:shadow-sm`
@@ -260,13 +260,13 @@ export default function NeetModules() {
           {/* Detail Panel */}
           <div
             key={`desk-${animKey}`}
-            className="flex-1 bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden"
+            className="flex-1 bg-white rounded-[12px] border border-gray-100 shadow-sm overflow-hidden"
             style={{ animation: "fadeSlideUp 0.3s ease forwards" }}
           >
             {/* Colored header */}
             <div className={`bg-gradient-to-r ${mod.gradient} px-10 py-8`}>
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center">
+                <div className="w-14 h-14 bg-white/20 rounded-[8px] flex items-center justify-center">
                   <mod.icon className="w-7 h-7 text-white" />
                 </div>
                 <div>

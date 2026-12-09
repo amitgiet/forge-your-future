@@ -22,7 +22,7 @@ export default function DailyPractice() {
 
             <section className="pt-28 pb-16 bg-gradient-to-br from-[#FFF7ED] via-white to-[#EFF6FF]">
                 <div className="max-w-4xl mx-auto px-5 text-center">
-                    <span className="inline-block bg-orange-50 border border-orange-200 text-orange-600 text-xs font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                    <span className="inline-block bg-orange-50 border border-orange-200 text-orange-600 text-xs font-bold px-4 py-2 rounded-[8px] mb-5 uppercase tracking-wider">
                         🔥 Daily Practice Problems
                     </span>
                     <h1 className="text-4xl md:text-5xl font-black text-[#0f172a] leading-tight mb-5">
@@ -33,7 +33,7 @@ export default function DailyPractice() {
                         The most common reason NEET aspirants miss their target? Inconsistency. NEETFORGE's Daily Practice system ensures you solve fresh questions every single day — no exceptions.
                     </p>
                     <a href="https://neetforge.in/app" target="_blank" rel="noreferrer"
-                        className="inline-flex items-center gap-2 bg-orange-500 text-white font-bold px-8 py-4 rounded-2xl hover:bg-orange-600 transition-colors shadow-lg text-base">
+                        className="inline-flex items-center gap-2 bg-orange-500 text-white font-bold px-8 py-4 rounded-[8px] hover:bg-orange-600 transition-colors shadow-lg text-base">
                         Start Today's DPP <ArrowRight className="w-5 h-5" />
                     </a>
                 </div>
@@ -49,8 +49,8 @@ export default function DailyPractice() {
                             { icon: Calendar, title: "Fresh Questions Daily", desc: "Every day's DPP is freshly curated — no repetition. You're always encountering new question variations that reinforce concept depth.", color: "bg-blue-50 text-blue-600" },
                             { icon: TrendingUp, title: "Track Progress Weekly", desc: "See your week-on-week accuracy trend. Clear data shows you whether your consistency is actually translating into better scores.", color: "bg-green-50 text-green-600" },
                         ].map((item, i) => (
-                            <div key={i} className="border border-gray-100 rounded-2xl p-6 hover:shadow-md transition-shadow">
-                                <div className={`w-11 h-11 rounded-xl ${item.color} flex items-center justify-center mb-4`}>
+                            <div key={i} className="border border-gray-100 rounded-[8px] p-6 hover:shadow-md transition-shadow">
+                                <div className={`w-11 h-11 rounded-[12px] ${item.color} flex items-center justify-center mb-4`}>
                                     <item.icon className="w-5 h-5" />
                                 </div>
                                 <h3 className="font-black text-[#0f172a] text-lg mb-2">{item.title}</h3>
@@ -77,7 +77,7 @@ export default function DailyPractice() {
                             "Weekly accuracy trend report",
                             "Accessible on mobile anytime",
                         ].map((f, i) => (
-                            <div key={i} className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 border border-gray-100">
+                            <div key={i} className="flex items-center gap-3 bg-white rounded-[12px] px-4 py-3 border border-gray-100">
                                 <CheckCircle className="w-4 h-4 text-orange-500 flex-shrink-0" />
                                 <span className="text-gray-700 text-sm font-medium">{f}</span>
                             </div>
@@ -91,7 +91,7 @@ export default function DailyPractice() {
                     <h2 className="text-3xl font-black text-[#0f172a] text-center mb-10">FAQ — NEET Daily Practice</h2>
                     <div className="space-y-4">
                         {faqs.map((f, i) => (
-                            <div key={i} className="border border-gray-200 rounded-2xl p-6">
+                            <div key={i} className="border border-gray-200 rounded-[8px] p-6">
                                 <h3 className="font-bold text-[#0f172a] mb-2">{f.q}</h3>
                                 <p className="text-gray-500 text-sm leading-relaxed">{f.a}</p>
                             </div>
@@ -105,7 +105,7 @@ export default function DailyPractice() {
                     <h2 className="text-3xl font-black text-white mb-4">Start Your Daily Practice Streak</h2>
                     <p className="text-gray-400 mb-8">15 minutes a day, every day. That's how NEET toppers do it.</p>
                     <a href="https://neetforge.in/app" target="_blank" rel="noreferrer"
-                        className="inline-flex items-center gap-2 bg-orange-500 text-white font-bold px-8 py-4 rounded-2xl hover:bg-orange-600 transition-colors text-base">
+                        className="inline-flex items-center gap-2 bg-orange-500 text-white font-bold px-8 py-4 rounded-[8px] hover:bg-orange-600 transition-colors text-base">
                         <Zap className="w-5 h-5" /> Begin Daily Practice Free
                     </a>
                 </div>

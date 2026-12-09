@@ -65,7 +65,7 @@ export default function NeetMarksCalculator() {
 
             <section className="pt-28 pb-10 bg-gradient-to-br from-[#EFF6FF] via-white to-[#F0FDF4]">
                 <div className="max-w-3xl mx-auto px-5 text-center">
-                    <span className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-600 text-xs font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                    <span className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-blue-600 text-xs font-bold px-4 py-2 rounded-[8px] mb-5 uppercase tracking-wider">
                         <Calculator className="w-4 h-4" /> Free tool
                     </span>
                     <h1 className="text-4xl md:text-5xl font-black text-[#0f172a] leading-tight mb-4">
@@ -82,7 +82,7 @@ export default function NeetMarksCalculator() {
                 <div className="max-w-3xl mx-auto px-5">
                     <div className="grid gap-4">
                         {SUBJECTS.map((s) => (
-                            <div key={s.key} className="border border-gray-100 rounded-2xl p-5 shadow-sm">
+                            <div key={s.key} className="border border-gray-100 rounded-[8px] p-5 shadow-sm">
                                 <div className="flex items-center justify-between mb-3">
                                     <h2 className="font-black text-[#0f172a] text-lg">{s.label}</h2>
                                     <span className="text-xs text-gray-400">max {s.maxAttempt} attempted</span>
@@ -98,7 +98,7 @@ export default function NeetMarksCalculator() {
                                                 max={s.maxAttempt}
                                                 value={inputs[s.key][field]}
                                                 onChange={(e) => setValue(s.key, field, e.target.value, s.maxAttempt)}
-                                                className="mt-1 w-full rounded-xl border border-gray-200 px-3 py-2 text-base text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-blue-300"
+                                                className="mt-1 w-full rounded-[12px] border border-gray-200 px-3 py-2 text-base text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-blue-300"
                                             />
                                         </label>
                                     ))}
@@ -110,7 +110,7 @@ export default function NeetMarksCalculator() {
                         ))}
                     </div>
 
-                    <div className="mt-6 rounded-2xl bg-[#0f172a] text-white p-6 text-center">
+                    <div className="mt-6 rounded-[8px] bg-[#0f172a] text-white p-6 text-center">
                         <p className="text-sm text-slate-300">Your NEET score</p>
                         <p className="text-5xl font-black mt-1">{result.marks} <span className="text-2xl text-slate-400">/ 720</span></p>
                         <p className="mt-2 text-sm text-slate-300">
@@ -135,7 +135,7 @@ export default function NeetMarksCalculator() {
                     <h2 className="text-2xl font-black text-[#0f172a] mb-5">Frequently asked questions</h2>
                     <div className="space-y-4">
                         {calculatorFaqs.map((f) => (
-                            <div key={f.q} className="bg-white rounded-2xl border border-gray-100 p-5">
+                            <div key={f.q} className="bg-white rounded-[8px] border border-gray-100 p-5">
                                 <h3 className="font-bold text-[#0f172a] mb-1">{f.q}</h3>
                                 <p className="text-gray-500 text-sm leading-relaxed">{f.a}</p>
                             </div>
@@ -143,7 +143,7 @@ export default function NeetMarksCalculator() {
                     </div>
                     <div className="text-center mt-10">
                         <a href="/neet-mock-tests"
-                            className="inline-flex items-center gap-2 bg-blue-600 text-white font-bold px-8 py-4 rounded-2xl hover:bg-blue-700 transition-colors">
+                            className="inline-flex items-center gap-2 bg-blue-600 text-white font-bold px-8 py-4 rounded-[8px] hover:bg-blue-700 transition-colors">
                             Practice with NEET mock tests <ArrowRight className="w-5 h-5" />
                         </a>
                     </div>

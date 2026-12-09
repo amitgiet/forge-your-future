@@ -21,7 +21,7 @@ export default function NeetAppDownload() {
   return (
     <section className="py-20 bg-[#F8FAFF]">
       <div className="max-w-6xl mx-auto px-5">
-        <div className="bg-gradient-to-br from-[#1e3a8a] via-[#1d4ed8] to-[#2563EB] rounded-3xl overflow-hidden relative">
+        <div className="bg-gradient-to-br from-[#1e3a8a] via-[#1d4ed8] to-[#2563EB] rounded-[12px] overflow-hidden relative">
           {/* Background decorations */}
           <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full -translate-y-1/3 translate-x-1/3 pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full translate-y-1/3 -translate-x-1/3 pointer-events-none" />
@@ -30,7 +30,7 @@ export default function NeetAppDownload() {
           <div className="relative z-10 grid md:grid-cols-2 gap-10 items-center px-8 md:px-14 py-14">
             {/* Left content */}
             <div>
-              <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-blue-200 text-xs font-bold px-4 py-2 rounded-full mb-6 uppercase tracking-wider">
+              <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-blue-200 text-xs font-bold px-4 py-2 rounded-[8px] mb-6 uppercase tracking-wider">
                 <Smartphone className="w-3.5 h-3.5" /> Available Now
               </div>
 
@@ -70,7 +70,7 @@ export default function NeetAppDownload() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => trackClick("ios")}
-                  className="flex items-center gap-3 bg-white text-[#1d4ed8] font-bold px-5 py-3 rounded-2xl hover:bg-blue-50 transition-colors shadow-lg text-sm"
+                  className="flex items-center gap-3 bg-white text-[#1d4ed8] font-bold px-5 py-3 rounded-[8px] hover:bg-blue-50 transition-colors shadow-lg text-sm"
                 >
                   <span className="text-xl leading-none">🍎</span>
                   <div className="text-left">
@@ -83,7 +83,7 @@ export default function NeetAppDownload() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => trackClick("android")}
-                  className="flex items-center gap-3 bg-white text-[#1d4ed8] font-bold px-5 py-3 rounded-2xl hover:bg-blue-50 transition-colors shadow-lg text-sm"
+                  className="flex items-center gap-3 bg-white text-[#1d4ed8] font-bold px-5 py-3 rounded-[8px] hover:bg-blue-50 transition-colors shadow-lg text-sm"
                 >
                   <span className="text-xl leading-none">▶</span>
                   <div className="text-left">
@@ -107,9 +107,9 @@ export default function NeetAppDownload() {
             {/* Right: QR code + phone mockup */}
             <div className="flex flex-col items-center gap-6 md:items-end">
               {/* QR Card */}
-              <div className="bg-white rounded-3xl p-6 shadow-2xl flex flex-col items-center w-56">
+              <div className="bg-white rounded-[12px] p-6 shadow-2xl flex flex-col items-center w-56">
                 {/* QR code SVG — simple placeholder grid */}
-                <div className="w-36 h-36 bg-white p-2 rounded-xl mb-3 border border-gray-100 flex items-center justify-center overflow-hidden">
+                <div className="w-36 h-36 bg-white p-2 rounded-[12px] mb-3 border border-gray-100 flex items-center justify-center overflow-hidden">
                   <svg viewBox="0 0 100 100" className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                     {/* Outer squares */}
                     <rect x="5" y="5" width="28" height="28" rx="3" fill="none" stroke="#1d4ed8" strokeWidth="5" />
@@ -139,15 +139,15 @@ export default function NeetAppDownload() {
 
               {/* Badge row */}
               <div className="flex gap-3">
-                <div className="bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-center">
+                <div className="bg-white/10 border border-white/20 rounded-[12px] px-3 py-2 text-center">
                   <div className="text-white font-black text-sm">iOS</div>
                   <div className="text-blue-300 text-[10px]">14+</div>
                 </div>
-                <div className="bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-center">
+                <div className="bg-white/10 border border-white/20 rounded-[12px] px-3 py-2 text-center">
                   <div className="text-white font-black text-sm">Android</div>
                   <div className="text-blue-300 text-[10px]">8.0+</div>
                 </div>
-                <div className="bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-center">
+                <div className="bg-white/10 border border-white/20 rounded-[12px] px-3 py-2 text-center">
                   <div className="text-white font-black text-sm">Web</div>
                   <div className="text-blue-300 text-[10px]">All browsers</div>
                 </div>

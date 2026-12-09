@@ -130,7 +130,7 @@ function ReadingBar({ headings, activeId, progress, navH, isHi }) {
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetContent
           side="bottom"
-          className="max-h-[75vh] overflow-y-auto rounded-t-3xl px-5 pb-8"
+          className="max-h-[75vh] overflow-y-auto rounded-t-[12px] px-5 pb-8"
           onCloseAutoFocus={(e) => {
             const target = pendingTarget.current;
             pendingTarget.current = null;
@@ -151,7 +151,7 @@ function ReadingBar({ headings, activeId, progress, navH, isHi }) {
                   <button
                     type="button"
                     onClick={() => closeAndGo(h.id)}
-                    className={`w-full flex items-start gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition ${
+                    className={`w-full flex items-start gap-3 rounded-[12px] px-3 py-2.5 text-left text-sm transition ${
                       isActive ? "bg-blue-50 text-blue-700 font-bold" : "text-slate-700 hover:bg-slate-50"
                     }`}
                   >

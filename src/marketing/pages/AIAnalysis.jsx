@@ -21,7 +21,7 @@ export default function AIAnalysis() {
 
             <section className="pt-28 pb-16 bg-gradient-to-br from-[#F5F3FF] via-white to-[#EFF6FF]">
                 <div className="max-w-4xl mx-auto px-5 text-center">
-                    <span className="inline-block bg-violet-50 border border-violet-200 text-violet-600 text-xs font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                    <span className="inline-block bg-violet-50 border border-violet-200 text-violet-600 text-xs font-bold px-4 py-2 rounded-[8px] mb-5 uppercase tracking-wider">
                         ✨ AI-Powered
                     </span>
                     <h1 className="text-4xl md:text-5xl font-black text-[#0f172a] leading-tight mb-5">
@@ -32,7 +32,7 @@ export default function AIAnalysis() {
                         Most NEET aspirants know their score but don't know why they lost marks. NEETFORGE AI goes beyond the number — it maps your mistakes to chapters, detects patterns, and tells you exactly what to fix.
                     </p>
                     <a href="https://neetforge.in/app" target="_blank" rel="noreferrer"
-                        className="inline-flex items-center gap-2 bg-violet-600 text-white font-bold px-8 py-4 rounded-2xl hover:bg-violet-700 transition-colors shadow-lg text-base">
+                        className="inline-flex items-center gap-2 bg-violet-600 text-white font-bold px-8 py-4 rounded-[8px] hover:bg-violet-700 transition-colors shadow-lg text-base">
                         Try AI Analysis Free <ArrowRight className="w-5 h-5" />
                     </a>
                 </div>
@@ -48,8 +48,8 @@ export default function AIAnalysis() {
                             { icon: AlertTriangle, title: "Weak Area Prioritization", desc: "NEETFORGE ranks your weak areas by score impact. You always know which chapter, if improved, would give you the most additional marks.", color: "bg-red-50 text-red-500" },
                             { icon: Target, title: "Auto-Generated Fix Quizzes", desc: "After detecting weakness, AI instantly creates a targeted quiz on those chapters. No need to manually hunt for relevant questions.", color: "bg-blue-50 text-blue-600" },
                         ].map((item, i) => (
-                            <div key={i} className="border border-gray-100 rounded-2xl p-6 hover:shadow-md transition-shadow">
-                                <div className={`w-11 h-11 rounded-xl ${item.color} flex items-center justify-center mb-4`}>
+                            <div key={i} className="border border-gray-100 rounded-[8px] p-6 hover:shadow-md transition-shadow">
+                                <div className={`w-11 h-11 rounded-[12px] ${item.color} flex items-center justify-center mb-4`}>
                                     <item.icon className="w-5 h-5" />
                                 </div>
                                 <h3 className="font-black text-[#0f172a] text-lg mb-2">{item.title}</h3>
@@ -76,7 +76,7 @@ export default function AIAnalysis() {
                             "Progress comparison before/after revision",
                             "Personalized study recommendations",
                         ].map((f, i) => (
-                            <div key={i} className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 border border-gray-100">
+                            <div key={i} className="flex items-center gap-3 bg-white rounded-[12px] px-4 py-3 border border-gray-100">
                                 <CheckCircle className="w-4 h-4 text-violet-600 flex-shrink-0" />
                                 <span className="text-gray-700 text-sm font-medium">{f}</span>
                             </div>
@@ -90,7 +90,7 @@ export default function AIAnalysis() {
                     <h2 className="text-3xl font-black text-[#0f172a] text-center mb-10">FAQ — NEET AI Analysis</h2>
                     <div className="space-y-4">
                         {faqs.map((f, i) => (
-                            <div key={i} className="border border-gray-200 rounded-2xl p-6">
+                            <div key={i} className="border border-gray-200 rounded-[8px] p-6">
                                 <h3 className="font-bold text-[#0f172a] mb-2">{f.q}</h3>
                                 <p className="text-gray-500 text-sm leading-relaxed">{f.a}</p>
                             </div>
@@ -104,7 +104,7 @@ export default function AIAnalysis() {
                     <h2 className="text-3xl font-black text-white mb-4">Stop Guessing. Start Fixing.</h2>
                     <p className="text-gray-400 mb-8">Let AI show you exactly which chapters to focus on next.</p>
                     <a href="https://neetforge.in/app" target="_blank" rel="noreferrer"
-                        className="inline-flex items-center gap-2 bg-violet-600 text-white font-bold px-8 py-4 rounded-2xl hover:bg-violet-700 transition-colors text-base">
+                        className="inline-flex items-center gap-2 bg-violet-600 text-white font-bold px-8 py-4 rounded-[8px] hover:bg-violet-700 transition-colors text-base">
                         <Zap className="w-5 h-5" /> Analyse My Performance Free
                     </a>
                 </div>

@@ -24,7 +24,7 @@ export default function FlashcardsDeck({ flashcards = [], isHi = false }) {
     <section className="my-10">
       <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
         <div>
-          <span className="inline-block rounded-full bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+          <span className="inline-block rounded-[6px] bg-amber-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-800">
             {isHi ? "5 सक्रिय स्मरण फ्लैशकार्ड (Education Q&A)" : "5 Active-Recall Flashcards"}
           </span>
           <h2 className="mt-2 text-xl sm:text-2xl font-black text-[#0f172a]">
@@ -46,7 +46,7 @@ export default function FlashcardsDeck({ flashcards = [], isHi = false }) {
         {flashcards.map((fc, idx) => {
           const isOpen = Boolean(openMap[idx]);
           return (
-            <div key={idx} className="rounded-2xl border border-slate-200 bg-white overflow-hidden">
+            <div key={idx} className="rounded-[8px] border border-slate-200 bg-white overflow-hidden">
               <button
                 type="button"
                 onClick={() => toggleCard(idx)}
@@ -58,7 +58,7 @@ export default function FlashcardsDeck({ flashcards = [], isHi = false }) {
                   </span>
                   <span className="text-sm sm:text-base font-bold text-[#0f172a]">{fc.q}</span>
                 </div>
-                <span className="shrink-0 inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
+                <span className="shrink-0 inline-flex items-center gap-1 rounded-[6px] border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-600">
                   <RotateCw className="w-3 h-3" />
                   {isOpen ? (isHi ? "छिपाएँ" : "Hide") : (isHi ? "उत्तर" : "Flip")}
                 </span>

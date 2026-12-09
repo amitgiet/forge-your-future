@@ -89,7 +89,7 @@ export default function NeetFAQ() {
       <div className="max-w-5xl mx-auto px-5">
         <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
           <div className="max-w-2xl">
-            <p className="mb-4 inline-flex rounded-full border border-blue-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-[#2563EB] shadow-sm">
+            <p className="mb-4 inline-flex rounded-[8px] border border-blue-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.24em] text-[#2563EB] shadow-sm">
               FAQ
             </p>
             <h2 className="text-3xl font-black tracking-tight text-slate-900 md:text-5xl md:leading-[1.05]">
@@ -103,7 +103,7 @@ export default function NeetFAQ() {
 
             {/* <div className="mt-8 rounded-[2rem] border border-blue-100 bg-white/80 p-6 shadow-[0_18px_50px_-30px_rgba(37,99,235,0.35)] backdrop-blur">
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2563EB] text-lg text-white shadow-lg shadow-blue-200">
+                <div className="flex h-12 w-12 items-center justify-center rounded-[8px] bg-[#2563EB] text-lg text-white shadow-lg shadow-blue-200">
                   ?
                 </div>
                 <div>

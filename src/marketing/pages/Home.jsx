@@ -173,7 +173,7 @@ export default function Home() {
         <header className="sticky top-0 z-50 h-16 bg-white/90 backdrop-blur-xl border-b border-[#E2E8F0]">
           <div className="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
             <a href="#" className="flex items-center gap-2.5 shrink-0">
-              <div className="w-9 h-9 rounded-xl bg-royal-grad text-white flex items-center justify-center shadow-sm shadow-blue-600/25">
+              <div className="w-9 h-9 rounded-[12px] bg-royal-grad text-white flex items-center justify-center shadow-sm shadow-blue-600/25">
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2z" />
                 </svg>
@@ -194,13 +194,13 @@ export default function Home() {
             <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
               <Link
                 to="/app/login"
-                className="hidden md:inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold text-slate-700 hover:text-[#0F172A] hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap"
+                className="hidden md:inline-flex items-center px-4 py-2 rounded-[8px] text-sm font-semibold text-slate-700 hover:text-[#0F172A] hover:bg-slate-100 border border-slate-200 transition whitespace-nowrap"
               >
                 Log In
               </Link>
               <Link
                 to="/app/signup"
-                className="hidden md:inline-flex items-center gap-1 px-5 py-2 rounded-full text-sm font-bold bg-[#2563EB] hover:bg-[#1E3A8A] text-white shadow-sm shadow-blue-600/25 transition whitespace-nowrap"
+                className="hidden md:inline-flex items-center gap-1 px-5 py-2 rounded-[8px] text-sm font-bold bg-[#2563EB] hover:bg-[#1E3A8A] text-white shadow-sm shadow-blue-600/25 transition whitespace-nowrap"
               >
                 <span>Start Free</span>
                 <span aria-hidden="true">&rarr;</span>
@@ -208,14 +208,14 @@ export default function Home() {
 
               <Link
                 to="/app/login"
-                className="md:hidden inline-flex items-center px-3.5 py-2 rounded-full text-xs font-bold bg-[#2563EB] hover:bg-[#1E3A8A] text-white shadow-sm transition whitespace-nowrap"
+                className="md:hidden inline-flex items-center px-3.5 py-2 rounded-[8px] text-xs font-bold bg-[#2563EB] hover:bg-[#1E3A8A] text-white shadow-sm transition whitespace-nowrap"
               >
                 Open App
               </Link>
 
               <button
                 onClick={() => setMobileMenuOpen((v) => !v)}
-                className="md:hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition"
+                className="md:hidden p-2 rounded-[12px] bg-slate-100 hover:bg-slate-200 text-slate-800 transition"
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
               >
@@ -235,17 +235,17 @@ export default function Home() {
           {mobileMenuOpen && (
             <div className="md:hidden bg-white border-b border-slate-200 shadow-xl px-4 pt-2 pb-5">
               <div className="flex flex-col space-y-1">
-                <a href="#features" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Features</a>
-                <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">How It Works</a>
-                <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Pricing</a>
-                <a href="#free-tools" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Free Tools</a>
-                <Link to="/guide/neet-deleted-and-added-syllabus" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Syllabus 2027 Checker</Link>
-                <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Blogs &amp; Notes</Link>
-                <Link to="/hi" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">हिंदी Notes (/hi)</Link>
+                <a href="#features" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-[12px] text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Features</a>
+                <a href="#how-it-works" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-[12px] text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">How It Works</a>
+                <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-[12px] text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Pricing</a>
+                <a href="#free-tools" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-[12px] text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Free Tools</a>
+                <Link to="/guide/neet-deleted-and-added-syllabus" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-[12px] text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Syllabus 2027 Checker</Link>
+                <Link to="/blog" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-[12px] text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">Blogs &amp; Notes</Link>
+                <Link to="/hi" onClick={() => setMobileMenuOpen(false)} className="py-2.5 px-3 rounded-[12px] text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#2563EB]">हिंदी Notes (/hi)</Link>
               </div>
               <div className="mt-3 pt-3 border-t border-slate-100 flex gap-2">
-                <Link to="/app/login" onClick={() => setMobileMenuOpen(false)} className="w-1/2 py-2.5 rounded-full border border-slate-300 text-[#0F172A] font-bold text-sm text-center">Log In</Link>
-                <Link to="/app/signup" onClick={() => setMobileMenuOpen(false)} className="w-1/2 py-2.5 rounded-full bg-[#2563EB] text-white font-bold text-sm text-center">Start Free &rarr;</Link>
+                <Link to="/app/login" onClick={() => setMobileMenuOpen(false)} className="w-1/2 py-2.5 rounded-[8px] border border-slate-300 text-[#0F172A] font-bold text-sm text-center">Log In</Link>
+                <Link to="/app/signup" onClick={() => setMobileMenuOpen(false)} className="w-1/2 py-2.5 rounded-[8px] bg-[#2563EB] text-white font-bold text-sm text-center">Start Free &rarr;</Link>
               </div>
             </div>
           )}
@@ -254,7 +254,7 @@ export default function Home() {
         {/* 2. HERO SECTION */}
         <section className="hero-surface pt-12 sm:pt-20">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-bold text-[#1E3A8A]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[8px] bg-[#EFF6FF] border border-[#BFDBFE] text-xs font-bold text-[#1E3A8A]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#2563EB]" aria-hidden="true" />
               NEET 2027 &middot; English + हिंदी
             </div>
@@ -270,14 +270,14 @@ export default function Home() {
             <div className="mt-6 sm:mt-8 flex items-center justify-center gap-2 sm:gap-3">
               <Link
                 to="/app/signup"
-                className="flex-1 sm:flex-none px-4 sm:px-7 py-3 sm:py-3.5 rounded-full bg-[#2563EB] hover:bg-[#1E3A8A] text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/25 transition text-center"
+                className="flex-1 sm:flex-none px-4 sm:px-7 py-3 sm:py-3.5 rounded-[8px] bg-[#2563EB] hover:bg-[#1E3A8A] text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/25 transition text-center"
               >
                 <span className="sm:hidden">Start free</span>
                 <span className="hidden sm:inline">Start Practicing Free</span> &rarr;
               </Link>
               <a
                 href="#live-app"
-                className="flex-1 sm:flex-none px-4 sm:px-7 py-3 sm:py-3.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-[#0F172A] font-bold text-sm sm:text-base shadow-sm transition text-center"
+                className="flex-1 sm:flex-none px-4 sm:px-7 py-3 sm:py-3.5 rounded-[8px] bg-white hover:bg-slate-50 border border-slate-300 text-[#0F172A] font-bold text-sm sm:text-base shadow-sm transition text-center"
               >
                 <span className="sm:hidden">See the app</span>
                 <span className="hidden sm:inline">See Inside the App</span> &darr;
@@ -286,7 +286,7 @@ export default function Home() {
 
             <div className="mt-5 sm:mt-8 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5">
               {["Physics, Chemistry, Botany, Zoology", `Pro free till ${EARLY_ACCESS_END.replace(" 2027", "")}`, "Phone and laptop"].map((t) => (
-                <span key={t} className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-white border border-slate-200 text-[11px] sm:text-xs font-semibold text-slate-700">
+                <span key={t} className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-[8px] bg-white border border-slate-200 text-[11px] sm:text-xs font-semibold text-slate-700">
                   <Check className="w-3.5 h-3.5 text-[#2563EB]" aria-hidden="true" />
                   {t}
                 </span>
@@ -338,8 +338,8 @@ export default function Home() {
 
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
               {FEATURES.map(({ icon: Icon, title, desc }) => (
-                <div key={title} className="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-4 sm:p-6 hover:border-[#2563EB]/40 hover:bg-white transition">
-                  <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
+                <div key={title} className="bg-[#F8FAFC] rounded-[8px] border border-slate-200 p-4 sm:p-6 hover:border-[#2563EB]/40 hover:bg-white transition">
+                  <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-[12px] bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">
                     <Icon className="w-5 h-5 sm:w-6 sm:h-6" aria-hidden="true" />
                   </div>
                   <h3 className="mt-3 sm:mt-4 font-display font-bold text-sm sm:text-lg text-[#0F172A] leading-snug">{title}</h3>
@@ -396,9 +396,9 @@ export default function Home() {
                 <li key={to}>
                   <Link
                     to={to}
-                    className="group flex items-center gap-3.5 bg-white rounded-2xl border border-slate-200 px-4 py-3.5 hover:border-[#2563EB]/40 hover:shadow-sm transition"
+                    className="group flex items-center gap-3.5 bg-white rounded-[8px] border border-slate-200 px-4 py-3.5 hover:border-[#2563EB]/40 hover:shadow-sm transition"
                   >
-                    <span className="w-10 h-10 rounded-xl bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0">
+                    <span className="w-10 h-10 rounded-[12px] bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
@@ -426,10 +426,10 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="bg-[#0F172A] text-white rounded-3xl p-6 sm:p-10 ring-2 ring-[#2563EB]">
+            <div className="bg-[#0F172A] text-white rounded-[12px] p-6 sm:p-10 ring-2 ring-[#2563EB]">
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <span className="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-[#2563EB] text-white uppercase tracking-wider">Early access</span>
+                  <span className="inline-block text-[11px] font-bold px-3 py-1 rounded-[6px] bg-[#2563EB] text-white uppercase tracking-wider">Early access</span>
                   <h3 className="mt-3 font-display font-bold text-xl sm:text-2xl">NEETFORGE Pro</h3>
                 </div>
                 <div className="text-left sm:text-right">
@@ -460,7 +460,7 @@ export default function Home() {
 
               <button
                 onClick={() => navigate("/app/signup")}
-                className="mt-8 w-full py-3.5 rounded-full bg-[#2563EB] hover:bg-blue-500 text-white font-bold text-sm sm:text-base transition"
+                className="mt-8 w-full py-3.5 rounded-[8px] bg-[#2563EB] hover:bg-blue-500 text-white font-bold text-sm sm:text-base transition"
               >
                 Get free access &rarr;
               </button>
@@ -478,7 +478,7 @@ export default function Home() {
               <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">FAQ</p>
               <h2 className="mt-2 font-display font-extrabold text-2xl sm:text-3xl text-[#0F172A] tracking-tight text-balance">Questions students ask</h2>
             </div>
-            <div className="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-200">
+            <div className="bg-white rounded-[8px] border border-slate-200 divide-y divide-slate-200">
               {FAQS.map((item, i) => {
                 const isOpen = openFaqIndex === i;
                 return (
@@ -502,7 +502,7 @@ export default function Home() {
         {/* 10. FINAL CTA & FOOTER */}
         <footer className="bg-[#090E1A] text-white pt-16 pb-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="bg-[#0F172A] rounded-3xl p-8 sm:p-14 text-center border border-slate-800 mb-14">
+            <div className="bg-[#0F172A] rounded-[12px] p-8 sm:p-14 text-center border border-slate-800 mb-14">
               <div className="max-w-2xl mx-auto space-y-5">
                 <h2 className="font-display font-extrabold text-2xl sm:text-4xl tracking-tight text-balance leading-tight">
                   Stop studying randomly.<br />Start improving systematically.
@@ -513,7 +513,7 @@ export default function Home() {
                 <div className="pt-1">
                   <Link
                     to="/app/signup"
-                    className="inline-block px-8 py-3.5 rounded-full bg-[#2563EB] hover:bg-blue-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/30 transition"
+                    className="inline-block px-8 py-3.5 rounded-[8px] bg-[#2563EB] hover:bg-blue-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-600/30 transition"
                   >
                     Start Free Today &rarr;
                   </Link>
@@ -527,7 +527,7 @@ export default function Home() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
               <div className="col-span-2 md:col-span-1 space-y-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-royal-grad text-white flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-[8px] bg-royal-grad text-white flex items-center justify-center">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.4">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M13 2L4.5 13.5h6.5L10 22l9.5-11.5h-6.5L13 2z" />
                     </svg>

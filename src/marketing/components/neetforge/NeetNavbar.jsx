@@ -43,7 +43,7 @@ export default function NeetNavbar() {
             Sign In
           </a>
           <a href="https://neetforge.in/app" target="_blank" rel="noreferrer"
-            className="bg-[#2563EB] text-white text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-blue-700 transition-colors shadow-sm">
+            className="bg-[#2563EB] text-white text-sm font-semibold px-5 py-2.5 rounded-[12px] hover:bg-blue-700 transition-colors shadow-sm">
             Get Started Free
           </a>
         </div>
@@ -61,7 +61,7 @@ export default function NeetNavbar() {
               className="block text-sm font-medium text-gray-700 py-1.5">{l.label}</a>
           ))}
           <a href="https://neetforge.in/app" target="_blank" rel="noreferrer"
-            className="block w-full text-center bg-[#2563EB] text-white font-semibold py-3 rounded-xl mt-2">
+            className="block w-full text-center bg-[#2563EB] text-white font-semibold py-3 rounded-[12px] mt-2">
             Get Started Free
           </a>
         </div>

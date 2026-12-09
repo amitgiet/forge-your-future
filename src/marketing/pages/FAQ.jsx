@@ -20,7 +20,7 @@ export default function FAQ() {
       />
       <div className="pt-28 pb-20 max-w-4xl mx-auto px-5">
         <div className="text-center mb-14">
-          <span className="inline-block bg-blue-50 border border-blue-200 text-[#2563EB] text-xs font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+          <span className="inline-block bg-blue-50 border border-blue-200 text-[#2563EB] text-xs font-bold px-4 py-2 rounded-[8px] mb-5 uppercase tracking-wider">
             FAQ
           </span>
           <h1 className="text-4xl md:text-5xl font-black text-[#0f172a] leading-tight mb-4">
@@ -36,7 +36,7 @@ export default function FAQ() {
             <AccordionItem
               key={faq.question}
               value={`faq-${index}`}
-              className="overflow-hidden rounded-2xl border border-slate-200 bg-white px-0 shadow-sm transition-all duration-300 data-[state=open]:border-blue-200 data-[state=open]:bg-blue-50/40"
+              className="overflow-hidden rounded-[8px] border border-slate-200 bg-white px-0 shadow-sm transition-all duration-300 data-[state=open]:border-blue-200 data-[state=open]:bg-blue-50/40"
             >
               <AccordionTrigger className="group px-6 py-5 text-left text-base font-bold text-slate-900 hover:no-underline [&>svg]:hidden">
                 <div className="flex w-full items-center justify-between gap-4">
@@ -57,7 +57,7 @@ export default function FAQ() {
           <p className="text-gray-500 mb-5">Still have questions?</p>
           <a
             href="/contact"
-            className="inline-flex items-center gap-2 bg-[#2563EB] text-white font-bold px-8 py-4 rounded-2xl hover:bg-blue-700 transition-colors shadow-lg text-base"
+            className="inline-flex items-center gap-2 bg-[#2563EB] text-white font-bold px-8 py-4 rounded-[8px] hover:bg-blue-700 transition-colors shadow-lg text-base"
           >
             Contact Us →
           </a>

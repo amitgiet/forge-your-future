@@ -525,6 +525,14 @@ for (const route of routes) {
     html = html.replace(/<html[^>]*lang="[^"]*"/i, '<html lang="hi"');
   }
 
+  if (route.kind) {
+    // Start fetching the page data alongside the JS bundle; must match ContentPage's fetch URL and mode.
+    html = html.replace(
+      "</head>",
+      `  <link rel="preload" href="/__content${escAttr(route.path)}.json" as="fetch" type="application/json" crossorigin="anonymous" />\n</head>`
+    );
+  }
+
   if (route.alternates?.length) {
     const hreflangs = route.alternates
       .map((a) => `  <link rel="alternate" hreflang="${escAttr(a.hrefLang)}" href="${escAttr(a.href)}" />`)

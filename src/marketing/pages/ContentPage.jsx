@@ -14,32 +14,65 @@ import DiagramFigure from "../components/neetforge/DiagramFigure";
 // and each visit downloads only the page being read. Fetched pages are kept for back/forward navigation.
 const pageDataCache = new Map();
 
+// status: "loading" | "ready" | "missing" (no such page: 404) | "error" (network or server problem: retry).
 function usePageData(path) {
-  const [state, setState] = useState(() => ({ path, data: pageDataCache.get(path) ?? null, missing: false }));
+  const cached = pageDataCache.get(path);
+  const [state, setState] = useState(() => ({ path, attempt: 0, data: cached ?? null, status: cached ? "ready" : "loading" }));
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (pageDataCache.has(path)) {
-      setState({ path, data: pageDataCache.get(path), missing: false });
+      setState({ path, attempt, data: pageDataCache.get(path), status: "ready" });
       return undefined;
     }
     let cancelled = false;
-    setState({ path, data: null, missing: false });
+    setState({ path, attempt, data: null, status: "loading" });
     fetch(`/__content${path}.json`)
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then((res) => {
+        // A static host may answer an unknown path with its HTML fallback instead of a 404.
+        const isJson = (res.headers.get("content-type") || "").includes("json");
+        if (res.status === 404 || (res.ok && !isJson)) return { missing: true };
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
+        if (cancelled) return;
+        if (data.missing) {
+          setState({ path, attempt, data: null, status: "missing" });
+          return;
+        }
         pageDataCache.set(path, data);
-        if (!cancelled) setState({ path, data, missing: false });
+        setState({ path, attempt, data, status: "ready" });
       })
       .catch(() => {
-        if (!cancelled) setState({ path, data: null, missing: true });
+        if (!cancelled) setState({ path, attempt, data: null, status: "error" });
       });
     return () => {
       cancelled = true;
     };
-  }, [path]);
+  }, [path, attempt]);
 
-  return state.path === path ? state : { path, data: null, missing: false };
+  const current = state.path === path && state.attempt === attempt ? state : { data: null, status: "loading" };
+  return { ...current, retry: () => setAttempt((n) => n + 1) };
 }
+
+const LoadError = ({ onRetry }) => (
+  <LandingLayout>
+    <div className="pt-28 pb-24 bg-white">
+      <div className="max-w-md mx-auto px-5 text-center">
+        <h1 className="text-2xl font-black text-[#0f172a]">Couldn&rsquo;t load this page</h1>
+        <p className="mt-2 text-sm text-slate-600">Check your internet connection and try again.</p>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="mt-6 inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-[8px] text-sm transition"
+        >
+          Try again
+        </button>
+      </div>
+    </div>
+  </LandingLayout>
+);
 
 const PageSkeleton = () => (
   <LandingLayout>
@@ -49,7 +82,7 @@ const PageSkeleton = () => (
         <div className="h-5 w-32 rounded-full bg-slate-200 mb-4" />
         <div className="h-8 w-full rounded bg-slate-200 mb-3" />
         <div className="h-8 w-2/3 rounded bg-slate-200 mb-8" />
-        <div className="h-28 w-full rounded-3xl bg-slate-100 mb-6" />
+        <div className="h-28 w-full rounded-[12px] bg-slate-100 mb-6" />
         <div className="space-y-3">
           <div className="h-4 w-full rounded bg-slate-100" />
           <div className="h-4 w-11/12 rounded bg-slate-100" />
@@ -103,7 +136,7 @@ const Block = ({ b }) => {
       );
     case "tip":
       return (
-        <div className="my-5 rounded-2xl border border-blue-100 bg-blue-50 px-5 py-4 text-sm text-blue-900 leading-relaxed">
+        <div className="my-5 rounded-[8px] border border-blue-100 bg-blue-50 px-5 py-4 text-sm text-blue-900 leading-relaxed">
           <Inline text={b.text} />
         </div>
       );
@@ -123,9 +156,10 @@ export default function ContentPage() {
   const contentRef = useRef(null);
   const path = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
 
-  const { data, missing } = usePageData(path);
+  const { data, status, retry } = usePageData(path);
 
-  if (missing) return <NotFound />;
+  if (status === "missing") return <NotFound />;
+  if (status === "error") return <LoadError onRetry={retry} />;
   if (!data) return <PageSkeleton />;
 
   const { page, schema, diagrams } = data;
@@ -162,13 +196,13 @@ export default function ContentPage() {
 
           <div className="flex flex-wrap items-center gap-2 mb-3">
             {page.category && (
-              <span className="inline-block bg-blue-50 text-blue-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+              <span className="inline-block bg-blue-50 text-blue-600 text-xs font-bold px-3 py-1 rounded-[6px] uppercase tracking-wider">
                 {page.category}
               </span>
             )}
             {(page.topicBadge || page.leaf?.tier) &&
               !String(page.category || "").toLowerCase().includes(String(page.topicBadge || page.leaf?.tier).toLowerCase()) && (
-              <span className="inline-block bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold px-3 py-1 rounded-full">
+              <span className="inline-block bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold px-3 py-1 rounded-[6px]">
                 {page.topicBadge || page.leaf.tier}
               </span>
             )}
@@ -186,13 +220,13 @@ export default function ContentPage() {
 
           {page.chapterMeta && (
             <div className="mb-8 space-y-4">
-              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-5">
+              <div className="rounded-[8px] border border-slate-200 bg-slate-50 p-4 sm:p-5">
                 <div className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1">
                   {page.chapterMeta.nmcUnit}
                 </div>
                 <p className="text-sm text-slate-700 leading-relaxed">{page.chapterMeta.scopeNote}</p>
                 {page.chapterMeta.excludedSubtopics && page.chapterMeta.excludedSubtopics !== "None" && (
-                  <div className="mt-3 flex items-start gap-2 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-900">
+                  <div className="mt-3 flex items-start gap-2 rounded-[12px] bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-900">
                     <AlertTriangle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
                     <span>
                       <strong>Excluded from NEET 2027 (Do Not Study):</strong> {page.chapterMeta.excludedSubtopics}
@@ -202,7 +236,7 @@ export default function ContentPage() {
               </div>
 
               {page.childLeaves?.length > 0 && (
-                <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-5">
+                <div className="rounded-[8px] border border-blue-200 bg-blue-50/40 p-5">
                   <div className="flex items-center gap-2 text-sm font-black text-[#0f172a] mb-3">
                     <Layers className="w-4 h-4 text-blue-600" />
                     High-Yield Subtopic Clarity Guides &amp; NCERT Trap Notes
@@ -212,7 +246,7 @@ export default function ContentPage() {
                       <Link
                         key={child.path}
                         to={child.path}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-blue-100 bg-white px-4 py-3 hover:border-blue-300 transition"
+                        className="flex items-center justify-between gap-3 rounded-[12px] border border-blue-100 bg-white px-4 py-3 hover:border-blue-300 transition"
                       >
                         <div>
                           <div className="text-xs font-bold text-blue-600">{child.tier}</div>
@@ -251,7 +285,7 @@ export default function ContentPage() {
               </h2>
               <div className="space-y-3">
                 {page.faqs.map((f) => (
-                  <div key={f.q} className="rounded-2xl border border-gray-100 p-5">
+                  <div key={f.q} className="rounded-[8px] border border-gray-100 p-5">
                     <h3 className="font-bold text-[#0f172a] mb-1">{f.q}</h3>
                     <p className="text-sm text-gray-500 leading-relaxed">{f.a}</p>
                   </div>
@@ -260,7 +294,7 @@ export default function ContentPage() {
             </section>
           )}
 
-          <div className="mt-12 rounded-3xl bg-[#0f172a] p-6 sm:p-8 text-center text-white" data-toc-skip>
+          <div className="mt-12 rounded-[12px] bg-[#0f172a] p-6 sm:p-8 text-center text-white" data-toc-skip>
             <h2 className="text-xl font-black mb-2">
               {isHi ? "आज ही अभ्यास शुरू करें" : "Turn clarity into NEET 2027 marks"}
             </h2>
@@ -272,19 +306,19 @@ export default function ContentPage() {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 to={ctaPath}
-                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-2xl text-sm transition"
+                className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-[8px] text-sm transition"
               >
                 {ctaLabel} <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/neet-mock-tests"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3 rounded-2xl text-sm transition"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3 rounded-[8px] text-sm transition"
               >
                 {isHi ? "NTA मॉक टेस्ट" : "344+ NTA Mock Tests"}
               </Link>
               <Link
                 to="/neet-marks-calculator"
-                className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3 rounded-2xl text-sm transition"
+                className="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3 rounded-[8px] text-sm transition"
               >
                 <Calculator className="w-4 h-4" />
                 {isHi ? "मार्क्स कैलकुलेटर" : "NEET Marks Calculator"}

@@ -22,7 +22,7 @@ export default function NeetRevision() {
 
             <section className="pt-28 pb-16 bg-gradient-to-br from-[#F5F3FF] via-white to-[#EFF6FF]">
                 <div className="max-w-4xl mx-auto px-5 text-center">
-                    <span className="inline-block bg-green-50 border border-green-200 text-green-600 text-xs font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                    <span className="inline-block bg-green-50 border border-green-200 text-green-600 text-xs font-bold px-4 py-2 rounded-[8px] mb-5 uppercase tracking-wider">
                         🧠 NeuronZ Revision System
                     </span>
                     <h1 className="text-4xl md:text-5xl font-black text-[#0f172a] leading-tight mb-5">
@@ -33,7 +33,7 @@ export default function NeetRevision() {
                         Most students re-read notes that they already know. NeuronZ makes you revisit exactly what you're about to forget — at the right time — so nothing slips through before exam day.
                     </p>
                     <a href="https://neetforge.in/app" target="_blank" rel="noreferrer"
-                        className="inline-flex items-center gap-2 bg-green-600 text-white font-bold px-8 py-4 rounded-2xl hover:bg-green-700 transition-colors shadow-lg text-base">
+                        className="inline-flex items-center gap-2 bg-green-600 text-white font-bold px-8 py-4 rounded-[8px] hover:bg-green-700 transition-colors shadow-lg text-base">
                         Start Revising Free <ArrowRight className="w-5 h-5" />
                     </a>
                 </div>
@@ -51,7 +51,7 @@ export default function NeetRevision() {
                             { level: "L4", title: "Arriving Long Term", sub: "Revisit after 7 days", color: "bg-indigo-500", desc: "Almost locked in. A final review before moving to permanent memory." },
                             { level: "L5", title: "Retaining Long Term", sub: "Revisit after 10 days", color: "bg-blue-500", desc: "Fully encoded. You'll remember this on exam day." },
                         ].map((l, i) => (
-                            <div key={i} className="flex items-center gap-4 bg-white border border-gray-100 rounded-2xl p-4 hover:shadow-sm transition-shadow">
+                            <div key={i} className="flex items-center gap-4 bg-white border border-gray-100 rounded-[8px] p-4 hover:shadow-sm transition-shadow">
                                 <div className={`w-10 h-10 rounded-full ${l.color} flex items-center justify-center text-white font-black text-sm flex-shrink-0`}>{l.level}</div>
                                 <div className="flex-1">
                                     <div className="font-bold text-[#0f172a] text-sm">{l.title}</div>
@@ -80,7 +80,7 @@ export default function NeetRevision() {
                             "Seamlessly links to your DPP and mock test mistakes",
                             "Mobile-first design for on-the-go revision",
                         ].map((f, i) => (
-                            <div key={i} className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 border border-gray-100">
+                            <div key={i} className="flex items-center gap-3 bg-white rounded-[12px] px-4 py-3 border border-gray-100">
                                 <CheckCircle className="w-4 h-4 text-green-600 flex-shrink-0" />
                                 <span className="text-gray-700 text-sm font-medium">{f}</span>
                             </div>
@@ -94,7 +94,7 @@ export default function NeetRevision() {
                     <h2 className="text-3xl font-black text-[#0f172a] text-center mb-10">FAQ — NEET Revision System</h2>
                     <div className="space-y-4">
                         {faqs.map((f, i) => (
-                            <div key={i} className="border border-gray-200 rounded-2xl p-6">
+                            <div key={i} className="border border-gray-200 rounded-[8px] p-6">
                                 <h3 className="font-bold text-[#0f172a] mb-2">{f.q}</h3>
                                 <p className="text-gray-500 text-sm leading-relaxed">{f.a}</p>
                             </div>
@@ -108,7 +108,7 @@ export default function NeetRevision() {
                     <h2 className="text-3xl font-black text-white mb-4">Never Forget a Topic Again</h2>
                     <p className="text-gray-400 mb-8">Let NeuronZ manage your revision schedule so you can focus on actually learning.</p>
                     <a href="https://neetforge.in/app" target="_blank" rel="noreferrer"
-                        className="inline-flex items-center gap-2 bg-green-600 text-white font-bold px-8 py-4 rounded-2xl hover:bg-green-700 transition-colors text-base">
+                        className="inline-flex items-center gap-2 bg-green-600 text-white font-bold px-8 py-4 rounded-[8px] hover:bg-green-700 transition-colors text-base">
                         <Zap className="w-5 h-5" /> Start Revision System Free
                     </a>
                 </div>

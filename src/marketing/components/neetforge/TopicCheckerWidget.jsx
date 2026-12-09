@@ -41,9 +41,9 @@ export default function TopicCheckerWidget({ items = [] }) {
   if (!items.length) return null;
 
   return (
-    <section className="my-8 rounded-3xl border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
+    <section className="my-8 rounded-[12px] border border-slate-200 bg-slate-50/70 p-5 sm:p-6">
       <div className="mb-4">
-        <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-800">
+        <span className="inline-block rounded-[6px] bg-blue-100 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-800">
           Interactive NEET 2027 Topic Checker
         </span>
         <h2 className="mt-2 text-xl sm:text-2xl font-black text-[#0f172a]">
@@ -62,7 +62,7 @@ export default function TopicCheckerWidget({ items = [] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search e.g. Radioactivity, Salt Analysis, Cockroach, Transistors..."
-            className="w-full rounded-xl border border-slate-200 bg-white pl-10 pr-4 py-2.5 text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-blue-300"
+            className="w-full rounded-[12px] border border-slate-200 bg-white pl-10 pr-4 py-2.5 text-sm text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-blue-300"
           />
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -71,7 +71,7 @@ export default function TopicCheckerWidget({ items = [] }) {
               key={s}
               type="button"
               onClick={() => setSubject(s)}
-              className={`px-3 py-2 rounded-xl text-xs font-bold border transition ${
+              className={`px-3 py-2 rounded-[12px] text-xs font-bold border transition ${
                 subject === s
                   ? "bg-[#0f172a] text-white border-[#0f172a]"
                   : "bg-white text-slate-600 border-slate-200 hover:border-blue-300"
@@ -89,7 +89,7 @@ export default function TopicCheckerWidget({ items = [] }) {
             key={st}
             type="button"
             onClick={() => setStatusFilter(st)}
-            className={`px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+            className={`px-3 py-1.5 rounded-[8px] text-xs font-semibold border transition ${
               statusFilter === st
                 ? "bg-blue-600 text-white border-blue-600"
                 : "bg-white text-slate-600 border-slate-200 hover:border-blue-300"
@@ -110,14 +110,14 @@ export default function TopicCheckerWidget({ items = [] }) {
           return (
             <div
               key={`${item.subject}-${item.topic}`}
-              className="rounded-2xl border border-slate-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              className="rounded-[8px] border border-slate-200 bg-white p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-xs font-bold uppercase tracking-wide text-slate-400">
                     {item.subject} {item.unit ? `• ${item.unit}` : ""}
                   </span>
-                  <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${style.badge}`}>
+                  <span className={`inline-flex items-center gap-1 rounded-[6px] border px-2.5 py-0.5 text-[11px] font-bold ${style.badge}`}>
                     <Icon className="w-3 h-3" />
                     {item.status}
                   </span>
@@ -130,7 +130,7 @@ export default function TopicCheckerWidget({ items = [] }) {
               {item.link && (
                 <Link
                   to={item.link}
-                  className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100 transition"
+                  className="shrink-0 inline-flex items-center gap-1.5 rounded-[12px] bg-blue-50 px-3 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100 transition"
                 >
                   Open Guide <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -139,7 +139,7 @@ export default function TopicCheckerWidget({ items = [] }) {
           );
         })}
         {filtered.length === 0 && (
-          <p className="text-sm text-slate-500 text-center py-6 bg-white rounded-2xl border border-slate-200">
+          <p className="text-sm text-slate-500 text-center py-6 bg-white rounded-[8px] border border-slate-200">
             No matching topics found. Try clearing your filters or searching the chapter name.
           </p>
         )}

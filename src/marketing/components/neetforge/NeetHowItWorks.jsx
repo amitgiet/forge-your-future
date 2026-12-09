@@ -31,7 +31,7 @@ export default function NeetHowItWorks() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-6 relative z-10">
             {steps.map((s, i) => (
               <div key={i} className="flex flex-col items-center text-center group">
-                <div className={`w-[72px] h-[72px] rounded-2xl ${s.color} flex flex-col items-center justify-center mb-4 shadow-sm group-hover:scale-105 transition-transform`}>
+                <div className={`w-[72px] h-[72px] rounded-[8px] ${s.color} flex flex-col items-center justify-center mb-4 shadow-sm group-hover:scale-105 transition-transform`}>
                   <s.icon className="w-7 h-7" />
                 </div>
                 <div className="text-xs font-black text-gray-300 mb-1">{s.num}</div>
@@ -44,7 +44,7 @@ export default function NeetHowItWorks() {
 
         {/* Loop label */}
         <div className="mt-12 text-center">
-          <div className="inline-flex items-center gap-3 bg-[#0f172a] text-white px-8 py-4 rounded-2xl font-bold text-sm shadow-lg">
+          <div className="inline-flex items-center gap-3 bg-[#0f172a] text-white px-8 py-4 rounded-[8px] font-bold text-sm shadow-lg">
             <Repeat2 className="w-5 h-5 text-[#2563EB]" />
             This loop repeats — every session builds on the last.
           </div>

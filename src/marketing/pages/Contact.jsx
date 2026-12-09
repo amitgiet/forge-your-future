@@ -38,7 +38,7 @@ export default function Contact() {
 
                     <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto">
                         {/* Form */}
-                        <form onSubmit={handleSubmit} className="space-y-5 bg-card border border-border rounded-2xl p-8">
+                        <form onSubmit={handleSubmit} className="space-y-5 bg-card border border-border rounded-[8px] p-8">
                             <div>
                                 <Label htmlFor="name">Full Name</Label>
                                 <Input
@@ -91,7 +91,7 @@ export default function Contact() {
                                 <h3 className="text-xl font-poppins font-bold text-foreground mb-6">Contact Information</h3>
                                 <div className="space-y-5">
                                     <a href="tel:+919207998855" className="flex items-start gap-4">
-                                        <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                                        <div className="w-11 h-11 rounded-[12px] bg-primary/10 flex items-center justify-center shrink-0">
                                             <Phone className="w-5 h-5 text-primary" />
                                         </div>
                                         <div>
@@ -100,7 +100,7 @@ export default function Contact() {
                                         </div>
                                     </a>
                                     <a href="mailto:hello@eduport.app" className="flex items-start gap-4">
-                                        <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                                        <div className="w-11 h-11 rounded-[12px] bg-primary/10 flex items-center justify-center shrink-0">
                                             <Mail className="w-5 h-5 text-primary" />
                                         </div>
                                         <div>
@@ -109,7 +109,7 @@ export default function Contact() {
                                         </div>
                                     </a>
                                     <div className="flex items-start gap-4">
-                                        <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+                                        <div className="w-11 h-11 rounded-[12px] bg-primary/10 flex items-center justify-center shrink-0">
                                             <MapPin className="w-5 h-5 text-primary" />
                                         </div>
                                         <div>
@@ -121,7 +121,7 @@ export default function Contact() {
                             </div>
 
                             {/* Campus locations */}
-                            <div className="bg-muted/50 rounded-2xl p-6">
+                            <div className="bg-muted/50 rounded-[8px] p-6">
                                 <h4 className="font-poppins font-semibold text-foreground mb-4">Our Campus Locations</h4>
                                 <div className="grid grid-cols-2 gap-4">
                                     {['Malappuram - Inkel Campus', 'Malappuram - Kondotty', 'Kozhikode - Feroke', 'Kozhikode - Mathara', 'Thrissur Campus'].map((loc) => (

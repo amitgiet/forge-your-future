@@ -33,7 +33,7 @@ export default function About() {
             />
             <div className="pt-28 pb-20">
                 <section className="max-w-4xl mx-auto px-5 text-center mb-20">
-                    <span className="inline-block bg-blue-50 border border-blue-200 text-[#2563EB] text-xs font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                    <span className="inline-block bg-blue-50 border border-blue-200 text-[#2563EB] text-xs font-bold px-4 py-2 rounded-[8px] mb-5 uppercase tracking-wider">
                         Our Story
                     </span>
                     <h1 className="text-4xl md:text-5xl font-black text-[#0f172a] leading-tight mb-5">
@@ -58,8 +58,8 @@ export default function About() {
                     <h2 className="text-3xl font-black text-[#0f172a] text-center mb-10">What We Stand For</h2>
                     <div className="grid md:grid-cols-3 gap-6">
                         {values.map((v, i) => (
-                            <div key={i} className="border border-gray-100 rounded-2xl p-6 hover:shadow-md transition-shadow">
-                                <div className="w-11 h-11 rounded-xl bg-blue-50 text-[#2563EB] flex items-center justify-center mb-4">
+                            <div key={i} className="border border-gray-100 rounded-[8px] p-6 hover:shadow-md transition-shadow">
+                                <div className="w-11 h-11 rounded-[12px] bg-blue-50 text-[#2563EB] flex items-center justify-center mb-4">
                                     <v.icon className="w-5 h-5" />
                                 </div>
                                 <h3 className="font-black text-[#0f172a] text-lg mb-2">{v.title}</h3>
@@ -72,7 +72,7 @@ export default function About() {
                 <section id="editorial-board" className="bg-[#F8FAFF] py-16 mb-20 border-y border-gray-100">
                     <div className="max-w-5xl mx-auto px-5">
                         <div className="text-center max-w-2xl mx-auto mb-12">
-                            <span className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-[#2563EB] text-xs font-bold px-3.5 py-1.5 rounded-full mb-4 uppercase tracking-wider">
+                            <span className="inline-flex items-center gap-1.5 bg-blue-50 border border-blue-200 text-[#2563EB] text-xs font-bold px-3.5 py-1.5 rounded-[8px] mb-4 uppercase tracking-wider">
                                 <ShieldCheck className="w-3.5 h-3.5" /> SME Editorial &amp; Factuality Review
                             </span>
                             <h2 className="text-3xl font-black text-[#0f172a] mb-3">4-Stage Subject-Matter Expert Review Process</h2>
@@ -83,8 +83,8 @@ export default function About() {
 
                         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
                             {reviewStages.map((stage) => (
-                                <div key={stage.step} className="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm">
-                                    <span className="inline-block text-xs font-black text-[#2563EB] bg-blue-50 px-2.5 py-1 rounded-lg mb-3">
+                                <div key={stage.step} className="bg-white border border-gray-100 rounded-[8px] p-5 shadow-sm">
+                                    <span className="inline-block text-xs font-black text-[#2563EB] bg-blue-50 px-2.5 py-1 rounded-[8px] mb-3">
                                         Stage {stage.step}
                                     </span>
                                     <h3 className="font-black text-[#0f172a] text-base mb-1.5">{stage.title}</h3>
@@ -95,9 +95,9 @@ export default function About() {
 
                         <div className="grid md:grid-cols-2 gap-6">
                             {editorialDesks.map((desk) => (
-                                <div key={desk.title} className="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm">
+                                <div key={desk.title} className="bg-white border border-gray-100 rounded-[8px] p-6 shadow-sm">
                                     <div className="flex items-start gap-4">
-                                        <div className={`w-11 h-11 rounded-xl ${desk.color} flex items-center justify-center shrink-0`}>
+                                        <div className={`w-11 h-11 rounded-[12px] ${desk.color} flex items-center justify-center shrink-0`}>
                                             <desk.icon className="w-5 h-5" />
                                         </div>
                                         <div>
@@ -116,7 +116,7 @@ export default function About() {
                     <h2 className="text-3xl font-black text-[#0f172a] mb-4">Ready to Try It?</h2>
                     <p className="text-gray-500 mb-8">See for yourself why thousands of NEET aspirants practice on NEETFORGE every day.</p>
                     <a href="https://neetforge.in/app" target="_blank" rel="noreferrer"
-                        className="inline-flex items-center gap-2 bg-[#2563EB] text-white font-bold px-8 py-4 rounded-2xl hover:bg-blue-700 transition-colors shadow-lg text-base">
+                        className="inline-flex items-center gap-2 bg-[#2563EB] text-white font-bold px-8 py-4 rounded-[8px] hover:bg-blue-700 transition-colors shadow-lg text-base">
                         Start Free <ArrowRight className="w-5 h-5" />
                     </a>
                 </section>

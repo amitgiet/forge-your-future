@@ -23,7 +23,7 @@ export default function MockTests() {
             {/* Hero */}
             <section className="pt-28 pb-16 bg-gradient-to-br from-[#EFF6FF] via-white to-[#F0FDF4]">
                 <div className="max-w-4xl mx-auto px-5 text-center">
-                    <span className="inline-block bg-blue-50 border border-blue-200 text-[#2563EB] text-xs font-bold px-4 py-2 rounded-full mb-5 uppercase tracking-wider">
+                    <span className="inline-block bg-blue-50 border border-blue-200 text-[#2563EB] text-xs font-bold px-4 py-2 rounded-[8px] mb-5 uppercase tracking-wider">
                         NTA-Pattern Mock Tests
                     </span>
                     <h1 className="text-4xl md:text-5xl font-black text-[#0f172a] leading-tight mb-5">
@@ -34,7 +34,7 @@ export default function MockTests() {
                         Practice with NTA-style full-length mock tests. After every test, NEETFORGE shows you exactly which chapters cost you marks — so you fix the right things.
                     </p>
                     <a href="https://neetforge.in/app" target="_blank" rel="noreferrer"
-                        className="inline-flex items-center gap-2 bg-[#2563EB] text-white font-bold px-8 py-4 rounded-2xl hover:bg-blue-700 transition-colors shadow-lg text-base">
+                        className="inline-flex items-center gap-2 bg-[#2563EB] text-white font-bold px-8 py-4 rounded-[8px] hover:bg-blue-700 transition-colors shadow-lg text-base">
                         Start a Free Mock Test <ArrowRight className="w-5 h-5" />
                     </a>
                 </div>
@@ -50,8 +50,8 @@ export default function MockTests() {
                             { icon: BarChart2, title: "Identify Weak Chapters", desc: "Post-test AI analysis pinpoints which Biology chapters, Physics topics, or Chemistry units are dragging your score down.", color: "bg-indigo-50 text-indigo-600" },
                             { icon: Target, title: "Exam Day Confidence", desc: "Repeated NTA-interface exposure reduces exam-day anxiety and decision fatigue during the actual NEET exam.", color: "bg-green-50 text-green-600" },
                         ].map((item, i) => (
-                            <div key={i} className="border border-gray-100 rounded-2xl p-6 hover:shadow-md transition-shadow">
-                                <div className={`w-11 h-11 rounded-xl ${item.color} flex items-center justify-center mb-4`}>
+                            <div key={i} className="border border-gray-100 rounded-[8px] p-6 hover:shadow-md transition-shadow">
+                                <div className={`w-11 h-11 rounded-[12px] ${item.color} flex items-center justify-center mb-4`}>
                                     <item.icon className="w-5 h-5" />
                                 </div>
                                 <h3 className="font-black text-[#0f172a] text-lg mb-2">{item.title}</h3>
@@ -79,7 +79,7 @@ export default function MockTests() {
                             "344+ NTA tests (29+ full-length mocks + 315+ part tests)",
                             "Free access to initial tests — no signup barrier",
                         ].map((f, i) => (
-                            <div key={i} className="flex items-center gap-3 bg-white rounded-xl px-4 py-3 border border-gray-100">
+                            <div key={i} className="flex items-center gap-3 bg-white rounded-[12px] px-4 py-3 border border-gray-100">
                                 <CheckCircle className="w-4 h-4 text-[#2563EB] flex-shrink-0" />
                                 <span className="text-gray-700 text-sm font-medium">{f}</span>
                             </div>
@@ -94,7 +94,7 @@ export default function MockTests() {
                     <h2 className="text-3xl font-black text-[#0f172a] text-center mb-10">Frequently Asked Questions</h2>
                     <div className="space-y-4">
                         {faqs.map((f, i) => (
-                            <div key={i} className="border border-gray-200 rounded-2xl p-6">
+                            <div key={i} className="border border-gray-200 rounded-[8px] p-6">
                                 <h3 className="font-bold text-[#0f172a] mb-2">{f.q}</h3>
                                 <p className="text-gray-500 text-sm leading-relaxed">{f.a}</p>
                             </div>
@@ -109,7 +109,7 @@ export default function MockTests() {
                     <h2 className="text-3xl font-black text-white mb-4">Ready to Test Yourself?</h2>
                     <p className="text-gray-400 mb-8">Take your first free NEET mock test today and see exactly where you stand.</p>
                     <a href="https://neetforge.in/app" target="_blank" rel="noreferrer"
-                        className="inline-flex items-center gap-2 bg-[#2563EB] text-white font-bold px-8 py-4 rounded-2xl hover:bg-blue-700 transition-colors text-base">
+                        className="inline-flex items-center gap-2 bg-[#2563EB] text-white font-bold px-8 py-4 rounded-[8px] hover:bg-blue-700 transition-colors text-base">
                         <Zap className="w-5 h-5" /> Take Free Mock Test
                     </a>
                 </div>

@@ -19,7 +19,7 @@ function HomeScreen() {
             {/* Stats row */}
             <div className="px-3 py-3 grid grid-cols-3 gap-2">
                 {[{ emoji: "🔥", val: "15", label: "DAY STREAK" }, { emoji: "⭐", val: "725", label: "SCORE" }, { emoji: "🏆", val: "#1", label: "RANK" }].map((s) => (
-                    <div key={s.label} className="bg-white rounded-xl p-2.5 text-center shadow-sm">
+                    <div key={s.label} className="bg-white rounded-[12px] p-2.5 text-center shadow-sm">
                         <div className="text-base mb-0.5">{s.emoji}</div>
                         <div className="font-black text-sm text-[#0f172a]">{s.val}</div>
                         <div className="text-[8px] text-gray-400 font-semibold">{s.label}</div>
@@ -28,7 +28,7 @@ function HomeScreen() {
             </div>
 
             {/* Today's Progress */}
-            <div className="mx-3 bg-white rounded-xl p-3 shadow-sm mb-2">
+            <div className="mx-3 bg-white rounded-[12px] p-3 shadow-sm mb-2">
                 <div className="flex items-center gap-1 mb-2">
                     <span className="text-yellow-500 text-xs">⚡</span>
                     <span className="text-[10px] font-black text-[#0f172a] uppercase tracking-wide">Today's Progress</span>
@@ -41,7 +41,7 @@ function HomeScreen() {
             </div>
 
             {/* Daily DPP */}
-            <div className="mx-3 bg-white rounded-xl p-3 shadow-sm mb-2">
+            <div className="mx-3 bg-white rounded-[12px] p-3 shadow-sm mb-2">
                 <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-1">
                         <span className="text-[10px]">🎯</span>
@@ -49,7 +49,7 @@ function HomeScreen() {
                     </div>
                     <span className="text-[8px] text-[#2563EB] font-bold">🏆 Leaderboard</span>
                 </div>
-                <div className="bg-gray-50 rounded-lg p-2 mb-2">
+                <div className="bg-gray-50 rounded-[8px] p-2 mb-2">
                     <div className="flex gap-1 mb-1">
                         <span className="text-[8px] bg-red-100 text-red-600 px-1.5 py-0.5 rounded font-bold">hard</span>
                         <span className="text-[8px] bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded font-bold">chemistry</span>
@@ -60,7 +60,7 @@ function HomeScreen() {
                     <span className="text-[8px] text-gray-400">⏱ 12 min</span>
                     <span className="text-[8px] text-yellow-500 font-bold">⚡ +200 XP</span>
                 </div>
-                <div className="bg-[#2563EB] rounded-xl py-2 text-center text-white text-[10px] font-black">🎯 Start DPP &gt;</div>
+                <div className="bg-[#2563EB] rounded-[12px] py-2 text-center text-white text-[10px] font-black">🎯 Start DPP &gt;</div>
             </div>
 
             {/* Quick Actions */}
@@ -71,7 +71,7 @@ function HomeScreen() {
                 </div>
                 <div className="grid grid-cols-3 gap-2">
                     {[{ e: "📋", t: "Formulas", s: "Cards" }, { e: "📝", t: "Mock Test", s: "Series" }, { e: "🧠", t: "Revision", s: "Spaced" }].map((a) => (
-                        <div key={a.t} className="bg-white rounded-xl p-2 text-center shadow-sm">
+                        <div key={a.t} className="bg-white rounded-[12px] p-2 text-center shadow-sm">
                             <div className="text-lg mb-0.5">{a.e}</div>
                             <div className="text-[9px] font-bold">{a.t}</div>
                             <div className="text-[8px] text-gray-400">{a.s}</div>
@@ -96,15 +96,15 @@ function AIQuizScreen() {
             </div>
 
             <div className="flex-1 px-3 py-3 space-y-3 overflow-hidden">
-                <div className="bg-white rounded-xl px-3 py-2 text-center text-[10px] font-bold text-[#2563EB] border border-blue-100">📖 My Quizzes &gt;</div>
+                <div className="bg-white rounded-[12px] px-3 py-2 text-center text-[10px] font-bold text-[#2563EB] border border-blue-100">📖 My Quizzes &gt;</div>
 
-                <div className="bg-white rounded-xl p-3 shadow-sm">
+                <div className="bg-white rounded-[12px] p-3 shadow-sm">
                     <div className="text-[9px] font-black text-gray-500 mb-1.5 uppercase">Topic</div>
-                    <div className="bg-gray-50 rounded-lg px-3 py-2 text-[9px] text-gray-400">e.g., Photosynthesis, Newton's Laws</div>
+                    <div className="bg-gray-50 rounded-[8px] px-3 py-2 text-[9px] text-gray-400">e.g., Photosynthesis, Newton's Laws</div>
                     <div className="text-[8px] text-orange-500 mt-1">Be specific for better results</div>
                 </div>
 
-                <div className="bg-white rounded-xl p-3 shadow-sm">
+                <div className="bg-white rounded-[12px] p-3 shadow-sm">
                     <div className="text-[9px] font-black mb-2">Difficulty: <span className="text-[#2563EB]">L3</span></div>
                     <div className="flex gap-1.5">
                         {[1, 2, 3, 4, 5, 6, 7].map((n) => (
@@ -114,7 +114,7 @@ function AIQuizScreen() {
                     <div className="text-[7px] text-gray-400 mt-1">L1 = Basic · L7 = Competitive</div>
                 </div>
 
-                <div className="bg-white rounded-xl p-3 shadow-sm">
+                <div className="bg-white rounded-[12px] p-3 shadow-sm">
                     <div className="text-[9px] font-black mb-2">Questions: <span className="text-[#2563EB]">10</span></div>
                     <div className="w-full bg-gray-100 rounded-full h-1.5 relative">
                         <div className="bg-[#2563EB] h-1.5 rounded-full" style={{ width: "20%" }} />
@@ -123,21 +123,21 @@ function AIQuizScreen() {
                     <div className="flex justify-between text-[7px] text-gray-400 mt-0.5"><span>1</span><span>50</span></div>
                 </div>
 
-                <div className="bg-white rounded-xl p-3 shadow-sm">
+                <div className="bg-white rounded-[12px] p-3 shadow-sm">
                     <div className="text-[9px] font-black mb-2">Quiz Type</div>
                     <div className="grid grid-cols-2 gap-2">
-                        <div className="border-2 border-[#2563EB] rounded-xl p-2 text-center">
+                        <div className="border-2 border-[#2563EB] rounded-[12px] p-2 text-center">
                             <div className="text-[9px] font-black text-[#2563EB]">MCQ</div>
                             <div className="text-[7px] text-gray-400">Single answer</div>
                         </div>
-                        <div className="border border-gray-200 rounded-xl p-2 text-center bg-gray-50">
+                        <div className="border border-gray-200 rounded-[12px] p-2 text-center bg-gray-50">
                             <div className="text-[9px] font-bold text-gray-600">Multi Select</div>
                             <div className="text-[7px] text-gray-400">Multiple answers</div>
                         </div>
                     </div>
                 </div>
 
-                <div className="bg-[#2563EB] rounded-xl py-2.5 text-center text-white text-[10px] font-black">✨ Generate Quiz</div>
+                <div className="bg-[#2563EB] rounded-[12px] py-2.5 text-center text-white text-[10px] font-black">✨ Generate Quiz</div>
             </div>
         </div>
     );
@@ -163,11 +163,11 @@ function NeuronZScreen() {
             </div>
 
             <div className="flex-1 px-3 py-3 overflow-hidden space-y-2">
-                <div className="bg-blue-50 border border-blue-100 rounded-xl p-2.5">
+                <div className="bg-blue-50 border border-blue-100 rounded-[12px] p-2.5">
                     <p className="text-[9px] text-blue-700 leading-snug">⚡ Practice questions enter Level 1. Answer correctly to move them up the memory ladder.</p>
                 </div>
 
-                <div className="bg-white rounded-xl p-3 shadow-sm">
+                <div className="bg-white rounded-[12px] p-3 shadow-sm">
                     <div className="flex items-center gap-1 mb-1.5">
                         <span className="text-[9px]">🏆</span>
                         <span className="text-[9px] font-black">Overall Progress</span>
@@ -180,7 +180,7 @@ function NeuronZScreen() {
                 </div>
 
                 {levels.map((l) => (
-                    <div key={l.name} className="bg-white rounded-xl px-3 py-2 shadow-sm flex items-center gap-2">
+                    <div key={l.name} className="bg-white rounded-[12px] px-3 py-2 shadow-sm flex items-center gap-2">
                         <div className={`w-6 h-6 rounded-full ${l.color} flex items-center justify-center text-white text-[8px]`}>●</div>
                         <div className="flex-1">
                             <div className="text-[9px] font-bold">{l.name}</div>
@@ -213,7 +213,7 @@ function AIAssistantScreen() {
                 {/* Tabs */}
                 <div className="bg-white px-3 pb-2 flex gap-2">
                     {["Coach", "Analysis", "Doubt"].map((t, i) => (
-                        <span key={t} className={`text-[9px] font-bold px-2.5 py-1 rounded-full ${i === 0 ? "bg-[#2563EB] text-white" : "bg-gray-100 text-gray-500"}`}>{t}</span>
+                        <span key={t} className={`text-[9px] font-bold px-2.5 py-1 rounded-[6px] ${i === 0 ? "bg-[#2563EB] text-white" : "bg-gray-100 text-gray-500"}`}>{t}</span>
                     ))}
                 </div>
 
@@ -230,7 +230,7 @@ function AIAssistantScreen() {
                             { emoji: "📖", text: "Review my last quiz", border: "border-blue-300 bg-blue-50" },
                             { emoji: "🎯", text: "Build my today plan", border: "border-gray-200" },
                         ].map((q) => (
-                            <div key={q.text} className={`border ${q.border} rounded-xl px-3 py-2.5 flex items-center gap-2 bg-white`}>
+                            <div key={q.text} className={`border ${q.border} rounded-[12px] px-3 py-2.5 flex items-center gap-2 bg-white`}>
                                 <span className="text-xs">{q.emoji}</span>
                                 <span className="text-[9px] font-semibold text-gray-700">{q.text}</span>
                             </div>
@@ -240,7 +240,7 @@ function AIAssistantScreen() {
 
                 {/* Input bar */}
                 <div className="px-3 py-3 bg-white border-t border-gray-100">
-                    <div className="flex items-center gap-2 bg-gray-50 rounded-xl px-3 py-2 border border-gray-200">
+                    <div className="flex items-center gap-2 bg-gray-50 rounded-[12px] px-3 py-2 border border-gray-200">
                         <span className="text-[9px] text-gray-400 flex-1">Review my last quiz</span>
                         <span className="text-xs">🎙</span>
                         <div className="w-6 h-6 bg-[#2563EB] rounded-full flex items-center justify-center"><span className="text-white text-[8px]">➤</span></div>
@@ -269,7 +269,7 @@ function TestSeriesScreen() {
             </div>
 
             <div className="px-3 pt-2 mb-2">
-                <div className="bg-white border border-gray-200 rounded-xl px-3 py-2 flex items-center gap-2">
+                <div className="bg-white border border-gray-200 rounded-[12px] px-3 py-2 flex items-center gap-2">
                     <span className="text-gray-400 text-[10px]">🔍</span>
                     <span className="text-[9px] text-gray-400">Search tests...</span>
                 </div>
@@ -277,22 +277,22 @@ function TestSeriesScreen() {
 
             <div className="flex-1 px-3 space-y-2 overflow-hidden">
                 {tests.map((t, i) => (
-                    <div key={i} className="bg-white rounded-xl p-3 shadow-sm">
+                    <div key={i} className="bg-white rounded-[12px] p-3 shadow-sm">
                         <div className="flex gap-2 mb-2">
-                            <div className="w-6 h-6 bg-blue-100 rounded-md flex items-center justify-center flex-shrink-0"><span className="text-[8px]">📄</span></div>
+                            <div className="w-6 h-6 bg-blue-100 rounded-[6px] flex items-center justify-center flex-shrink-0"><span className="text-[8px]">📄</span></div>
                             <div className="flex-1">
                                 <div className="flex items-start justify-between gap-1">
                                     <p className="text-[9px] font-bold leading-snug flex-1">{t.name}</p>
-                                    {t.free && <span className="text-[7px] bg-green-100 text-green-600 font-black px-1.5 py-0.5 rounded-full flex-shrink-0">FREE</span>}
+                                    {t.free && <span className="text-[7px] bg-green-100 text-green-600 font-black px-1.5 py-0.5 rounded-[6px] flex-shrink-0">FREE</span>}
                                 </div>
                                 <div className="text-[7px] text-gray-400 mt-0.5">{t.meta}</div>
                             </div>
                         </div>
                         <div className="grid grid-cols-2 gap-1.5 mb-2">
-                            <div className="border border-blue-200 rounded-lg py-1 text-center text-[8px] text-[#2563EB] font-bold">📄 Questions</div>
-                            <div className="border border-green-200 rounded-lg py-1 text-center text-[8px] text-green-600 font-bold">✅ Solutions</div>
+                            <div className="border border-blue-200 rounded-[8px] py-1 text-center text-[8px] text-[#2563EB] font-bold">📄 Questions</div>
+                            <div className="border border-green-200 rounded-[8px] py-1 text-center text-[8px] text-green-600 font-bold">✅ Solutions</div>
                         </div>
-                        <div className="bg-[#2563EB] rounded-xl py-1.5 text-center text-white text-[9px] font-black">Mark Complete</div>
+                        <div className="bg-[#2563EB] rounded-[12px] py-1.5 text-center text-white text-[9px] font-black">Mark Complete</div>
                     </div>
                 ))}
             </div>
@@ -381,7 +381,7 @@ export default function NeetHero() {
             <div className="relative max-w-6xl mx-auto px-5 pt-8 pb-16 md:py-16 grid md:grid-cols-2 gap-12 md:gap-16 items-center">
                 {/* Left */}
                 <div>
-                    <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-[#2563EB] text-xs font-bold px-4 py-2 rounded-full mb-6 uppercase tracking-wider">
+                    <div className="inline-flex items-center gap-2 bg-blue-50 border border-blue-200 text-[#2563EB] text-xs font-bold px-4 py-2 rounded-[8px] mb-6 uppercase tracking-wider">
                         <Zap className="w-3.5 h-3.5" /> AI-Powered NEET Prep
                     </div>
 
@@ -401,13 +401,13 @@ export default function NeetHero() {
 
                     <div className="flex flex-wrap gap-2 mb-10">
                         {pills.map((p) => (
-                            <span key={p} className="text-xs font-semibold bg-white border border-gray-200 text-gray-600 px-3 py-1.5 rounded-full shadow-sm">{p}</span>
+                            <span key={p} className="text-xs font-semibold bg-white border border-gray-200 text-gray-600 px-3 py-1.5 rounded-[8px] shadow-sm">{p}</span>
                         ))}
                     </div>
 
                     <div className="flex items-center gap-4 flex-wrap">
                         <a href="/app/"
-                            className="flex items-center gap-2 bg-[#2563EB] text-white font-bold px-7 py-4 rounded-2xl hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 text-base">
+                            className="flex items-center gap-2 bg-[#2563EB] text-white font-bold px-7 py-4 rounded-[8px] hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 text-base">
                             Start Practicing Free <ArrowRight className="w-4 h-4" />
                         </a>
                         <a href="#how-it-works" className="text-sm font-semibold text-gray-600 hover:text-[#2563EB] transition-colors">
@@ -454,7 +454,7 @@ export default function NeetHero() {
                         {chips.map((chip, i) => (
                             <div
                                 key={`${current}-${i}`}
-                                className={`absolute ${chip.pos} ${chip.style} rounded-2xl shadow-lg px-3 py-2 text-xs font-bold whitespace-nowrap`}
+                                className={`absolute ${chip.pos} ${chip.style} rounded-[8px] shadow-lg px-3 py-2 text-xs font-bold whitespace-nowrap`}
                                 style={{
                                     opacity: animating ? 0 : 1,
                                     transform: animating ? "scale(0.8)" : "scale(1)",

@@ -19,7 +19,7 @@ export default function DataTable({ rows, renderCell = (c) => c }) {
   const m = (cls) => (stack ? cls : "");
 
   return (
-    <div className={`my-5 rounded-2xl border border-slate-200 bg-white ${stack ? "max-sm:border-0 max-sm:bg-transparent sm:overflow-x-auto" : "overflow-x-auto"}`}>
+    <div className={`my-5 rounded-[8px] border border-slate-200 bg-white ${stack ? "max-sm:border-0 max-sm:bg-transparent sm:overflow-x-auto" : "overflow-x-auto"}`}>
       <table className={`w-full text-sm text-left ${m("max-sm:block")}`}>
         <thead className={`bg-slate-50 text-[#0f172a] border-b border-slate-200 ${m("max-sm:hidden")}`}>
           <tr>
@@ -35,7 +35,7 @@ export default function DataTable({ rows, renderCell = (c) => c }) {
             <tr
               key={r}
               className={`border-t border-slate-100 text-slate-700 align-top ${m(
-                "max-sm:block max-sm:rounded-2xl max-sm:border max-sm:border-slate-200 max-sm:bg-white max-sm:p-4"
+                "max-sm:block max-sm:rounded-[8px] max-sm:border max-sm:border-slate-200 max-sm:bg-white max-sm:p-4"
               )}`}
             >
               {row.map((cell, c) => (

@@ -92,7 +92,7 @@ export default function Campus() {
                                             <CardContent>
                                                 <div className="flex flex-wrap gap-2">
                                                     {loc.features.map((f) => (
-                                                        <span key={f} className="text-xs bg-primary/10 text-primary px-3 py-1 rounded-full font-medium">{f}</span>
+                                                        <span key={f} className="text-xs bg-primary/10 text-primary px-3 py-1 rounded-[6px] font-medium">{f}</span>
                                                     ))}
                                                 </div>
                                             </CardContent>

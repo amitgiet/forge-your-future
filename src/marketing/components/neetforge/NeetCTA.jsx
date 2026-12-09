@@ -5,7 +5,7 @@ export default function NeetCTA() {
   return (
     <section className="py-20 bg-[#F8FAFF]">
       <div className="max-w-4xl mx-auto px-5 text-center">
-        <div className="bg-gradient-to-br from-[#1e3a8a] to-[#1d4ed8] rounded-3xl p-12 md:p-16 relative overflow-hidden">
+        <div className="bg-gradient-to-br from-[#1e3a8a] to-[#1d4ed8] rounded-[12px] p-12 md:p-16 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
           <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" />
 
@@ -19,7 +19,7 @@ export default function NeetCTA() {
             </p>
             <div className="flex items-center justify-center gap-4 flex-wrap">
               <a href="/app/signup"
-                className="flex items-center gap-2 bg-white text-[#1d4ed8] font-black px-8 py-4 rounded-2xl hover:bg-blue-50 transition-colors shadow-lg text-base">
+                className="flex items-center gap-2 bg-white text-[#1d4ed8] font-black px-8 py-4 rounded-[8px] hover:bg-blue-50 transition-colors shadow-lg text-base">
                 Start Free Today <ArrowRight className="w-5 h-5" />
               </a>
               <a href="#features"

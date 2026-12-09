@@ -76,7 +76,7 @@ export default function NeetFeatures() {
           {features.map((f, i) => (
             <div
               key={i}
-              className={`group relative bg-white/5 border border-white/10 hover:border-white/20 rounded-2xl p-7 transition-all duration-300 hover:bg-white/8 hover:-translate-y-1 hover:shadow-2xl ${f.accent}`}
+              className={`group relative bg-white/5 border border-white/10 hover:border-white/20 rounded-[8px] p-7 transition-all duration-300 hover:bg-white/8 hover:-translate-y-1 hover:shadow-2xl ${f.accent}`}
             >
               {/* Tag */}
               <span className="absolute top-4 right-4 text-[10px] font-bold text-gray-500 uppercase tracking-wider">
@@ -84,7 +84,7 @@ export default function NeetFeatures() {
               </span>
 
               {/* Icon */}
-              <div className={`w-12 h-12 rounded-xl ${f.iconBg} flex items-center justify-center mb-5 shadow-lg`}>
+              <div className={`w-12 h-12 rounded-[12px] ${f.iconBg} flex items-center justify-center mb-5 shadow-lg`}>
                 <f.icon className="w-6 h-6 text-white" />
               </div>
 
