@@ -172,7 +172,7 @@ const DailyChallenge = () => {
         <div className="nf-safe-area p-4 max-w-md mx-auto">
           <motion.button
             onClick={() => navigate(-1)}
-            className="nf-btn-icon mb-6"
+            className="nf-btn-icon mb-6 md:hidden"
             whileTap={{ scale: 0.95 }}
           >
             <ArrowLeft className="w-5 h-5 text-foreground" />
@@ -335,7 +335,7 @@ const DailyChallenge = () => {
         <div className="max-w-md mx-auto flex items-center gap-3">
           <motion.button
             onClick={() => navigate(-1)}
-            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
+            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0 md:hidden"
             whileTap={{ scale: 0.95 }}
           >
             <ArrowLeft className="w-4 h-4" />

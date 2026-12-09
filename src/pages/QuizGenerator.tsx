@@ -182,7 +182,7 @@ const QuizGenerator = () => {
           <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3">
             <button
               onClick={() => navigate('/app/dashboard')}
-              className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center"
+              className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center md:hidden"
             >
               <ArrowLeft className="w-4 h-4 text-foreground" />
             </button>

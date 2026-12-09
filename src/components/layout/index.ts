@@ -1,6 +1,7 @@
 export {
   primaryNav,
   secondaryNav,
+  commandOnlyNav,
   isNavItemActive,
   type NavItem,
 } from "./navConfig";

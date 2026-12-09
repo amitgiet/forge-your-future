@@ -11,7 +11,12 @@ import {
 } from "@/components/ui/command";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useBreakpoint } from "@/hooks/use-breakpoint";
-import { primaryNav, secondaryNav, type NavItem } from "./navConfig";
+import {
+  commandOnlyNav,
+  primaryNav,
+  secondaryNav,
+  type NavItem,
+} from "./navConfig";
 
 export interface CommandPaletteProps {
   open: boolean;
@@ -20,6 +25,7 @@ export interface CommandPaletteProps {
 
 const NAV_GROUPS: ReadonlyArray<{ heading: string; items: NavItem[] }> = [
   { heading: "Go to", items: primaryNav },
+  { heading: "Learn", items: commandOnlyNav },
   { heading: "More", items: secondaryNav },
 ];
 

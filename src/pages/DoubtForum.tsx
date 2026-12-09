@@ -249,7 +249,7 @@ export default function DoubtForum() {
               </div>
               <button
                 onClick={() => setShowCreate(true)}
-                className="h-9 px-3.5 rounded-full bg-white text-[#1E3A8A] text-xs font-bold flex items-center gap-1.5 shadow-sm hover:bg-blue-50 transition-colors shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white"
+                className={`h-9 px-3.5 rounded-full bg-white text-[#1E3A8A] text-xs font-bold flex items-center gap-1.5 shadow-sm hover:bg-blue-50 transition-colors shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white${!loading && doubts.length === 0 ? ' md:hidden' : ''}`}
               >
                 <Plus className="w-4 h-4" /> Ask
               </button>

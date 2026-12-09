@@ -60,7 +60,8 @@ const MyChallenges = () => {
             </div>
             <button
               onClick={() => navigate('/app/start-practice')}
-              className="w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
+              aria-label="Start challenge"
+              className={`w-12 h-12 rounded-2xl bg-primary text-white flex items-center justify-center hover:bg-primary/90 transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring${challenges.length === 0 ? ' md:hidden' : ''}`}
             >
               <Plus className="w-6 h-6" />
             </button>

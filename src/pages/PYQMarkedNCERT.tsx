@@ -102,7 +102,7 @@ const PYQMarkedNCERT = () => {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white hover:bg-white/25 transition-colors shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white"
+            className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white hover:bg-white/25 transition-colors shrink-0 md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white md:hidden"
             aria-label="Back"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -114,7 +114,7 @@ const PYQMarkedNCERT = () => {
           <button
             type="button"
             onClick={() => navigate(`/app/learn/${activeSubject}?tab=pyqs`)}
-            className="shrink-0 rounded-full border border-white/25 bg-white/15 backdrop-blur-sm px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/25 transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white"
+            className="shrink-0 rounded-full border border-white/25 bg-white/15 backdrop-blur-sm px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/25 transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-white md:hidden"
           >
             Learn Hub
           </button>

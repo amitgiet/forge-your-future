@@ -277,11 +277,11 @@ export default function ToppersEssentials() {
           <button
             type="button"
             onClick={() => navigate(learnHubUrl)}
-            className="shrink-0 rounded-xl border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring"
+            className="shrink-0 rounded-xl border border-border bg-card px-2.5 py-1.5 text-xs font-semibold text-foreground hover:bg-muted transition-colors md:focus-visible:outline-none md:focus-visible:ring-2 md:focus-visible:ring-ring md:hidden"
           >
             Open in Learn Hub
           </button>
-          <div className="rounded-2xl bg-warning/15 p-2 text-warning shrink-0">
+          <div className="rounded-2xl bg-warning/15 p-2 text-warning shrink-0 md:hidden">
             <Crown className="h-5 w-5" />
           </div>
         </div>
