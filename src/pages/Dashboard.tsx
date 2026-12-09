@@ -134,18 +134,18 @@ const Dashboard = () => {
   const firstName = user?.name?.trim()?.split(/\s+/)[0] || '';
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-28 relative overflow-hidden">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-28 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))] relative overflow-hidden">
       {/* Overlapping Royal Blue Hero Header */}
-      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-16 px-4 shadow-sm">
-        <div className="max-w-md mx-auto flex items-center justify-between">
-          <div>
-            <h1 className="nf-heading text-2xl text-white tracking-tighter">NEETFORGE</h1>
-            <p className="text-xs text-blue-100 mt-0.5">
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-16 px-4 md:px-6 lg:px-8 shadow-sm">
+        <div className="max-w-md md:max-w-[var(--content-wide)] mx-auto flex items-center justify-between">
+          <div className="md:min-w-0">
+            <h1 className="nf-heading text-2xl text-white tracking-tighter md:hidden">NEETFORGE</h1>
+            <p className="text-xs text-blue-100 mt-0.5 md:mt-0 md:text-lg md:font-bold md:text-white md:truncate">
               {firstName ? `Hi ${firstName}` : 'Welcome back'}
               {streak > 0 ? ` · ${streak}-day streak 🔥` : ' · ready for a quick warm-up?'}
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 md:hidden">
             <div className="rounded-full bg-white/15 backdrop-blur-sm border border-white/25 p-0.5 [&_button]:w-8 [&_button]:h-8 [&_button]:text-white [&_button]:hover:bg-white/15">
               <ThemeToggle />
             </div>
@@ -169,21 +169,21 @@ const Dashboard = () => {
         </div>
       </div>
 
-      <div className="px-4 max-w-md mx-auto relative z-10 -mt-11">
+      <div className="px-4 max-w-md mx-auto md:max-w-[var(--content-wide)] md:px-6 lg:px-8 relative z-10 -mt-11">
         {loading ? (
           <DashboardSkeleton />
         ) : (
-          <div className="space-y-4">
+          <div className="space-y-4 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-5 lg:grid-flow-dense lg:items-start">
             {/* Block 1: Overall Progress Card */}
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="bg-white dark:bg-card rounded-[20px] border border-[#E2E8F0] dark:border-border p-4 shadow-md"
+              className="bg-white dark:bg-card rounded-[20px] border border-[#E2E8F0] dark:border-border p-4 lg:p-5 shadow-md lg:col-span-8 lg:h-full lg:flex lg:flex-col"
             >
               <div className="flex items-center justify-between mb-3">
                 <span className="text-sm font-bold text-foreground">Overall Progress</span>
               </div>
-              <div className="grid grid-cols-3 divide-x divide-[#E2E8F0] dark:divide-border text-center">
+              <div className="grid grid-cols-3 divide-x divide-[#E2E8F0] dark:divide-border text-center lg:my-auto">
                 <button
                   type="button"
                   onClick={() => navigate('/app/revision')}
@@ -228,16 +228,16 @@ const Dashboard = () => {
             </motion.div>
 
             {/* Daily DPP */}
-            <div>
+            <div className="lg:col-span-4 lg:h-full">
               <DailyChallengeCard />
             </div>
 
             {/* Block 4: Focused Quick Actions */}
-            <motion.div initial="hidden" animate="show" variants={stagger}>
+            <motion.div initial="hidden" animate="show" variants={stagger} className="lg:col-span-8">
               <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-muted-foreground mb-2.5">
                 Quick Actions
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3 lg:gap-4">
                 <motion.button
                   type="button"
                   variants={fadeUp}
@@ -323,7 +323,7 @@ const Dashboard = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.12 }}
               onClick={() => navigate('/app/learn')}
-              className="w-full bg-white dark:bg-card rounded-[16px] border border-[#E2E8F0] dark:border-border p-4 shadow-sm flex items-center justify-between gap-3 text-left hover:border-[#2563EB]/50 transition-colors"
+              className="w-full bg-white dark:bg-card rounded-[16px] border border-[#E2E8F0] dark:border-border p-4 shadow-sm flex items-center justify-between gap-3 text-left hover:border-[#2563EB]/50 transition-colors lg:col-span-8"
               whileTap={{ scale: 0.99 }}
             >
               <div className="min-w-0">

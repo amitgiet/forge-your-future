@@ -69,7 +69,7 @@ export function SideNav() {
   return (
     <nav
       aria-label="Primary"
-      className="hidden md:flex fixed inset-y-0 left-0 z-40 flex-col overflow-y-auto border-r border-border bg-card w-[var(--shell-rail)] lg:w-[var(--shell-sidebar)]"
+      className="hidden md:flex md:h-dvh fixed inset-y-0 left-0 z-40 flex-col overflow-y-auto md:overflow-hidden border-r border-border bg-card w-[var(--shell-rail)] lg:w-[var(--shell-sidebar)]"
     >
       <div className="flex h-[var(--shell-topbar)] shrink-0 items-center justify-center border-b border-border px-2 lg:justify-start lg:px-5">
         <Link
@@ -87,7 +87,7 @@ export function SideNav() {
       </div>
 
       <TooltipProvider delayDuration={150}>
-        <div className="flex-1 overflow-y-auto px-2 py-3 lg:px-3">
+        <div className="flex-1 md:min-h-0 overflow-y-auto px-2 py-3 md:pb-4 lg:px-3">
           <SideNavGroup items={primaryNav} pathname={pathname} />
           <Separator className="my-3" />
           <SideNavGroup items={secondaryNav} pathname={pathname} />

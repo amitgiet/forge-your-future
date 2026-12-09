@@ -17,7 +17,7 @@ export function TopBar({ onOpenCommand }: TopBarProps) {
       <button
         type="button"
         onClick={onOpenCommand}
-        className="flex h-10 w-full max-w-sm items-center justify-between gap-3 rounded-xl border border-border bg-card px-3.5 text-sm text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="flex h-10 w-full max-w-sm md:max-w-md lg:max-w-lg items-center justify-between gap-3 rounded-xl border border-border bg-card px-3.5 text-sm text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="flex min-w-0 items-center gap-2">
           <Search className="h-4 w-4 shrink-0" aria-hidden="true" />

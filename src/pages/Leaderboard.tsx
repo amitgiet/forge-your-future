@@ -88,22 +88,23 @@ const Leaderboard = () => {
 
   // User completion status from API response
   const currentUserRank = userCompletedToday ? 1 : 0;
+  const hasRankList = currentUserRank > 0 || leaderboard.length > 3;
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center pb-24">
+      <div className="min-h-screen bg-background flex items-center justify-center pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
         <Loader2 className="w-8 h-8 text-primary animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
-      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-12 px-4 shadow-sm">
-        <div className="max-w-md mx-auto flex items-center gap-3">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white pt-4 pb-12 px-4 md:px-6 lg:px-8 shadow-sm">
+        <div className="max-w-md md:max-w-[var(--content-wide)] mx-auto flex items-center gap-3">
           <motion.button
             onClick={() => navigate(-1)}
-            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0"
+            className="w-9 h-9 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center text-white hover:bg-white/25 transition-colors shrink-0 md:hidden"
             whileTap={{ scale: 0.95 }}
           >
             <ArrowLeft className="w-4 h-4" />
@@ -118,15 +119,21 @@ const Leaderboard = () => {
         </div>
       </div>
 
-      <div className="px-4 max-w-md mx-auto -mt-7 relative z-10 space-y-4">
-        <div className="bg-white dark:bg-card rounded-[20px] border border-[#E2E8F0] dark:border-border p-4 shadow-md">
+      <div className="px-4 max-w-md mx-auto -mt-7 relative z-10 space-y-4 md:max-w-[var(--content-wide)] md:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-5 lg:space-y-0 lg:items-start">
+        <div
+          className={`bg-white dark:bg-card rounded-[20px] border border-[#E2E8F0] dark:border-border p-4 shadow-md ${
+            hasRankList
+              ? 'lg:col-span-5 lg:col-start-1 lg:row-start-1 lg:sticky lg:top-4 lg:self-start'
+              : 'lg:col-span-8 lg:col-start-3 lg:row-start-1'
+          }`}
+        >
           {/* Segmented Tabs */}
           <div className="grid grid-cols-3 gap-1 rounded-xl bg-[#E2E8F0] dark:bg-muted p-1 mb-6">
             {(['daily', 'weekly', 'allTime'] as const).map((t) => (
               <button
                 key={t}
                 onClick={() => setTab(t)}
-                className={`py-2 px-3 rounded-lg text-xs font-bold transition-all ${
+                className={`py-2 px-3 lg:px-2 lg:whitespace-nowrap rounded-lg text-xs font-bold transition-all ${
                   tab === t
                     ? 'bg-[#0F172A] text-white shadow-sm'
                     : 'text-slate-600 dark:text-muted-foreground hover:text-foreground'
@@ -204,12 +211,19 @@ const Leaderboard = () => {
           )}
         </div>
 
+        <div
+          className={`space-y-4 ${
+            hasRankList
+              ? 'lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:row-span-2'
+              : 'lg:hidden'
+          }`}
+        >
         {/* Your Position Card */}
         {currentUserRank > 0 && (
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="nf-card-achievement mb-4"
+            className="nf-card-achievement mb-4 lg:mb-0"
           >
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-secondary to-primary flex items-center justify-center text-white font-bold">
@@ -266,12 +280,17 @@ const Leaderboard = () => {
             </motion.div>
           ))}
         </div>
+        </div>
 
         {/* CTA */}
         {!userCompletedToday && (
           <motion.button
             onClick={() => navigate('/app/daily-challenge')}
-            className="w-full py-3.5 px-4 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
+            className={`w-full py-3.5 px-4 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm transition-colors md:max-w-md md:mx-auto ${
+              hasRankList
+                ? 'lg:max-w-none lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:self-start'
+                : 'lg:col-span-8 lg:col-start-3 lg:row-start-2 lg:self-start'
+            }`}
             whileHover={{ scale: 1.01 }}
             whileTap={{ scale: 0.98 }}
           >

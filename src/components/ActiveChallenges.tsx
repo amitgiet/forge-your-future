@@ -27,8 +27,8 @@ const ActiveChallenges = () => {
   if (loading || challenges.length === 0) return null;
 
   return (
-    <div className="mt-6">
-      <h3 className="nf-heading text-lg text-foreground mb-3 flex items-center gap-2">
+    <div className="mt-6 lg:mt-0 lg:col-span-4 lg:row-span-2">
+      <h3 className="nf-heading text-lg lg:text-base text-foreground mb-3 flex items-center gap-2">
         <Calendar className="w-5 h-5 text-primary" />
         Active Challenges
       </h3>
@@ -48,15 +48,15 @@ const ActiveChallenges = () => {
               className="nf-card cursor-pointer hover:border-primary/50 transition-colors"
             >
               <div className="flex items-start justify-between gap-3">
-                <div className="flex-1">
-                  <div className="flex items-center gap-2 mb-2">
+                <div className="flex-1 lg:min-w-0">
+                  <div className="flex items-center gap-2 mb-2 lg:flex-wrap">
                     <h4 className="font-semibold text-foreground">{challenge.title}</h4>
                     <span className="text-xs px-2 py-0.5 rounded-full bg-primary/20 text-primary">
                       {challenge.subject}
                     </span>
                   </div>
                   
-                  <div className="flex items-center gap-4 mb-3">
+                  <div className="flex items-center gap-4 mb-3 lg:flex-wrap lg:gap-y-1">
                     <div className="flex items-center gap-1 text-sm">
                       <Calendar className="w-4 h-4 text-muted-foreground" />
                       <span className="text-muted-foreground">

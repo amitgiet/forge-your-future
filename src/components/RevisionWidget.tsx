@@ -26,21 +26,21 @@ export default function RevisionWidget() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="mt-4 bg-card rounded-2xl border border-border p-4 shadow-sm"
+      className="mt-4 lg:mt-0 bg-card rounded-2xl border border-border p-4 shadow-sm lg:col-span-4 lg:col-start-9 lg:row-start-2"
     >
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
+      <div className="flex items-center justify-between mb-3 lg:gap-2">
+        <div className="flex items-center gap-2.5 lg:min-w-0">
+          <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center lg:shrink-0">
             <Brain className="w-5 h-5 text-primary" />
           </div>
-          <div>
+          <div className="lg:min-w-0">
             <h3 className="text-sm font-semibold text-foreground">NeuronZ Due Today</h3>
             <p className="text-xs text-muted-foreground">{total} questions waiting</p>
           </div>
         </div>
         <button
           onClick={() => navigate('/app/revision')}
-          className="text-xs text-primary hover:text-primary/80 font-semibold flex items-center gap-1"
+          className="text-xs text-primary hover:text-primary/80 font-semibold flex items-center gap-1 lg:shrink-0 lg:whitespace-nowrap"
         >
           View All
           <ArrowRight className="w-3.5 h-3.5" />

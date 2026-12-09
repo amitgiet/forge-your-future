@@ -50,7 +50,7 @@ const DailyChallengeCard = () => {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-gradient-to-br from-teal-700 to-teal-900 text-white rounded-2xl p-4 shadow-sm flex items-center justify-center py-8"
+        className="bg-gradient-to-br from-teal-700 to-teal-900 text-white rounded-2xl p-4 shadow-sm flex items-center justify-center py-8 lg:h-full"
       >
         <Loader2 className="w-6 h-6 text-white animate-spin" />
       </motion.div>
@@ -76,9 +76,9 @@ const DailyChallengeCard = () => {
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-gradient-to-br from-[#0F172A] to-[#1E293B] text-white rounded-[20px] p-4 shadow-md border border-slate-800"
+      className="bg-gradient-to-br from-[#0F172A] to-[#1E293B] text-white rounded-[20px] p-4 shadow-md border border-slate-800 lg:h-full lg:flex lg:flex-col"
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-center justify-between gap-2 lg:flex-wrap">
         <div className="flex items-center gap-2">
           <span className="bg-white/15 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">
             DAILY DPP
@@ -99,14 +99,14 @@ const DailyChallengeCard = () => {
       <div className="text-base font-bold mt-2.5">
         {challenge.topic}
       </div>
-      <p className="text-xs text-slate-300 mt-1">
+      <p className="text-xs text-slate-300 mt-1 lg:mb-3">
         {formattedDifficulty} • {challenge.timeLimit || 10}m • +{challenge.xpReward || 150} XP
       </p>
 
       <button
         type="button"
         onClick={() => navigate('/app/daily-challenge')}
-        className="mt-3 w-full py-2.5 px-3 rounded-xl bg-white text-[#0F172A] font-bold text-xs hover:bg-slate-100 transition"
+        className="mt-3 lg:mt-auto w-full py-2.5 px-3 rounded-xl bg-white text-[#0F172A] font-bold text-xs hover:bg-slate-100 transition"
       >
         {hasCompleted ? `Completed (${userScore}%) — View Details →` : 'Solve Daily DPP →'}
       </button>

@@ -347,14 +347,14 @@ const Profile = () => {
     }`;
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
-      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white px-4 pt-3.5 pb-20 shadow-sm">
-        <div className="flex items-center justify-between max-w-md mx-auto">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
+      <div className="bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white px-4 md:px-6 lg:px-8 pt-3.5 pb-20 shadow-sm">
+        <div className="flex items-center justify-between max-w-md md:max-w-[var(--content-wide)] mx-auto">
           <div className="flex items-center gap-3">
-            <button onClick={() => navigate(-1)} aria-label="Back" className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white hover:bg-white/25 transition-colors">
+            <button onClick={() => navigate(-1)} aria-label="Back" className="w-9 h-9 flex items-center justify-center rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white hover:bg-white/25 transition-colors md:hidden">
               <ChevronLeft className="w-5 h-5" />
             </button>
-            <h1 className="text-base font-bold text-white">Profile</h1>
+            <h1 className="text-base font-bold text-white lg:text-xl">Profile</h1>
           </div>
           <div className="flex items-center gap-2">
             {editing && (
@@ -385,9 +385,10 @@ const Profile = () => {
         </div>
       </div>
 
-      <div className="px-4 max-w-md mx-auto space-y-4 -mt-14 relative z-10">
+      <div className="px-4 max-w-md mx-auto space-y-4 -mt-14 relative z-10 md:max-w-[var(--content-wide)] md:px-6 lg:px-8 lg:grid lg:grid-cols-12 lg:gap-5 lg:space-y-0 lg:items-start">
+        <div className="space-y-4 lg:space-y-0 lg:contents">
         {/* Identity + level */}
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={`${cardCls} p-5 shadow-md`}>
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} className={`${cardCls} p-5 shadow-md lg:col-span-5 lg:col-start-1 lg:row-start-1`}>
           <div className="flex items-center gap-4">
             <div className="w-16 h-16 shrink-0 rounded-2xl bg-gradient-to-br from-[#1E3A8A] to-[#2563EB] text-white flex items-center justify-center text-2xl font-extrabold shadow-sm">
               {initial}
@@ -435,7 +436,7 @@ const Profile = () => {
         </motion.div>
 
         {/* Stats */}
-        <div className="grid grid-cols-4 gap-2">
+        <div className="grid grid-cols-4 gap-2 lg:grid-cols-2 lg:gap-3 lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:row-span-2">
           {stats.map((stat) => (
             <div key={stat.label} className={`${cardCls} rounded-2xl p-2.5 text-center`}>
               <div className={`w-8 h-8 mx-auto rounded-lg flex items-center justify-center ${stat.tone}`}>
@@ -446,9 +447,11 @@ const Profile = () => {
             </div>
           ))}
         </div>
+        </div>
 
+        <div className="space-y-4 lg:space-y-0 lg:contents">
         {/* Academic info */}
-        <div className={`${cardCls} p-4`}>
+        <div className={`${cardCls} p-4 lg:col-span-7 lg:col-start-6 lg:row-start-1`}>
           <h3 className="font-bold text-foreground mb-3 text-sm">{editing ? 'Edit Academic Info' : 'Academic Info'}</h3>
 
           {editing ? (
@@ -471,7 +474,7 @@ const Profile = () => {
               </div>
               <div>
                 <label className={`block ${sectionLabel} mb-2`}>Board %</label>
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-4 gap-2 lg:grid-cols-4 lg:gap-3">
                   {['<60%', '60-75%', '75-90%', '90+%'].map((range) => (
                     <button key={range} onClick={() => setFormData({ ...formData, boardPercentage: range })} className={`${chipCls(formData.boardPercentage === range)} text-xs`}>{range}</button>
                   ))}
@@ -539,12 +542,12 @@ const Profile = () => {
         </div>
 
         {/* Achievements */}
-        <div className={`${cardCls} p-4`}>
+        <div className={`${cardCls} p-4 lg:col-span-5 lg:col-start-1 lg:row-start-4`}>
           <div className="flex items-center justify-between mb-3">
             <h3 className="font-bold text-foreground text-sm">Achievements</h3>
             <span className="text-[11px] font-semibold text-muted-foreground">{unlockedCount}/{achievements.length} unlocked</span>
           </div>
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-4 gap-2 lg:grid-cols-2 xl:grid-cols-4 lg:gap-3">
             {achievements.map((a) => (
               <div key={a.label}
                 className={`text-center py-3 rounded-xl border ${a.unlocked ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800/50' : 'bg-muted/30 border-border opacity-50 grayscale'}`}>
@@ -557,7 +560,7 @@ const Profile = () => {
 
         {/* Upgrade CTA */}
         {BILLING_ENABLED && profileData?.subscription?.plan === 'free' && (
-          <div className="rounded-2xl p-4 border-2 border-primary/20" style={{ background: 'var(--gradient-glass)', boxShadow: 'var(--shadow-glow-primary)' }}>
+          <div className="rounded-2xl p-4 border-2 border-primary/20 lg:col-span-7 lg:col-start-6" style={{ background: 'var(--gradient-glass)', boxShadow: 'var(--shadow-glow-primary)' }}>
             <div className="flex items-center gap-3 mb-3">
               <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{ background: 'var(--gradient-primary)' }}>
                 <Crown className="w-6 h-6 text-primary-foreground" />
@@ -582,8 +585,8 @@ const Profile = () => {
         )}
 
         {/* Settings: language + referral */}
-        <div className={`${cardCls} divide-y divide-border/60`}>
-          <div className="p-4 flex items-center justify-between">
+        <div className={`${cardCls} divide-y divide-border/60 md:grid md:grid-cols-2 md:gap-4 md:divide-y-0 lg:grid-cols-1 lg:gap-0 lg:divide-y xl:grid-cols-2 xl:gap-4 xl:divide-y-0 lg:col-span-7 lg:col-start-6 lg:row-start-2`}>
+          <div className="p-4 flex items-center justify-between md:gap-3">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-lg bg-sky-500/10 flex items-center justify-center">
                 <Globe className="w-4 h-4 text-sky-600" />
@@ -609,13 +612,13 @@ const Profile = () => {
               )}
             </div>
             <div className="flex items-center gap-2">
-              <div className="flex-1 px-3 py-2.5 rounded-xl bg-muted border border-border text-sm font-mono font-semibold text-foreground">
+              <div className="flex-1 px-3 py-2.5 rounded-xl bg-muted border border-border text-sm font-mono font-semibold text-foreground md:min-w-0 md:truncate">
                 {profileData?.referralCode || 'Loading...'}
               </div>
               <button
                 onClick={copyReferralCode}
                 disabled={!profileData?.referralCode}
-                className="px-3 py-2.5 rounded-xl border border-[#2563EB]/20 bg-[#2563EB]/10 text-[#2563EB] text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5"
+                className="px-3 py-2.5 rounded-xl border border-[#2563EB]/20 bg-[#2563EB]/10 text-[#2563EB] text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5 md:shrink-0"
               >
                 {copiedReferral ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 {copiedReferral ? 'Copied' : 'Copy'}
@@ -631,7 +634,7 @@ const Profile = () => {
         </div>
 
         {/* Account actions */}
-        <div className="space-y-2 pt-1">
+        <div className="space-y-2 pt-1 lg:col-span-7 lg:col-start-6 lg:row-start-3">
           <button onClick={logout}
             className={`w-full ${cardCls} rounded-2xl p-3.5 flex items-center justify-center gap-2 text-foreground font-semibold text-sm hover:border-destructive/40 transition-colors`}>
             <LogOut className="w-4 h-4" /> Logout
@@ -647,6 +650,7 @@ const Profile = () => {
             {deletingAccount ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
             {deletingAccount ? 'Deleting Account...' : 'Delete Account'}
           </button>
+        </div>
         </div>
       </div>
 

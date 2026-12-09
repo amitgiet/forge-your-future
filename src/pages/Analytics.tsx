@@ -157,10 +157,10 @@ export default function Analytics() {
   }, [hasData, subjectData, trendDelta]);
 
   return (
-    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24">
+    <div className="min-h-screen bg-[#F1F5F9] dark:bg-background pb-24 md:pb-8 md:min-h-[calc(100dvh-var(--shell-topbar))]">
       <div className="sticky top-0 z-30 bg-background/95 backdrop-blur-sm border-b border-border">
-        <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate(-1)} aria-label="Back" className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center hover:bg-muted transition-colors">
+        <div className="max-w-md mx-auto px-4 py-3 flex items-center gap-3 md:max-w-[var(--content-wide)] md:px-6 lg:px-8">
+          <button onClick={() => navigate(-1)} aria-label="Back" className="w-9 h-9 rounded-xl bg-card border border-border flex items-center justify-center hover:bg-muted transition-colors md:hidden">
             <ArrowLeft className="w-4 h-4 text-foreground" />
           </button>
           <div className="flex-1">
@@ -181,9 +181,9 @@ export default function Analytics() {
         </div>
       </div>
 
-      <div className="max-w-md mx-auto px-4 pt-4 space-y-4">
+      <div className="max-w-md mx-auto px-4 pt-4 space-y-4 md:max-w-[var(--content-wide)] md:px-6 lg:px-8 md:pt-6 md:grid md:grid-cols-2 md:gap-4 md:space-y-0 lg:grid-cols-12 lg:gap-5 lg:items-stretch">
         {error && (
-          <div className="bg-destructive/10 border border-destructive/30 rounded-2xl p-4 text-sm text-destructive flex items-start gap-2">
+          <div className="bg-destructive/10 border border-destructive/30 rounded-2xl p-4 text-sm text-destructive flex items-start gap-2 md:col-span-2 lg:col-span-12">
             <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
             <div className="flex-1">
               <p>{error}</p>
@@ -194,14 +194,14 @@ export default function Analytics() {
 
         {/* ── Overall ── */}
         {loading && !subjectData ? (
-          <div className="h-36 rounded-2xl bg-muted animate-pulse" />
+          <div className="h-36 rounded-2xl bg-muted animate-pulse md:col-span-1 lg:col-span-5 md:h-full md:min-h-[200px]" />
         ) : hasData && overall ? (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-2xl p-4 shadow-sm">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-2xl p-4 shadow-sm md:col-span-1 lg:col-span-5 lg:flex lg:flex-col lg:justify-between">
             <div className="flex items-center gap-4">
               <AccuracyRing value={overall.accuracy ?? 0} />
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-muted-foreground">Overall accuracy</p>
-                <p className="text-sm text-foreground mt-1">
+                <p className="text-sm text-foreground mt-1 md:text-balance">
                   <span className="font-extrabold text-emerald-600 dark:text-emerald-400">{overall.correct}</span> correct out of{' '}
                   <span className="font-bold">{overall.total}</span> questions
                 </p>
@@ -214,11 +214,11 @@ export default function Analytics() {
               </div>
             </div>
             {insight && (
-              <p className="mt-3 pt-3 border-t border-border/60 text-xs text-muted-foreground leading-relaxed">💡 {insight}</p>
+              <p className="mt-3 pt-3 border-t border-border/60 text-xs text-muted-foreground leading-relaxed lg:text-left">💡 {insight}</p>
             )}
           </motion.div>
         ) : !error ? (
-          <div className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-2xl p-6 text-center shadow-sm">
+          <div className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-2xl p-6 text-center shadow-sm md:col-span-2 lg:col-span-6 lg:col-start-4">
             <div className="w-12 h-12 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center mb-3">
               <BarChart3 className="w-6 h-6 text-primary" />
             </div>
@@ -232,7 +232,7 @@ export default function Analytics() {
 
         {/* ── Subjects ── */}
         {(loading || hasData) && (
-          <motion.div initial="hidden" animate="show" variants={stagger} className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-2xl p-4 shadow-sm">
+          <motion.div initial="hidden" animate="show" variants={stagger} className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-2xl p-4 shadow-sm md:col-span-1 lg:col-span-7">
             <motion.div variants={fadeUp} className="flex items-center gap-2 mb-4">
               <Target className="w-4 h-4 text-primary" />
               <h2 className="font-bold text-foreground text-sm">By subject</h2>
@@ -253,12 +253,12 @@ export default function Analytics() {
                       onClick={() => navigate(`/app/qbank/${s.subject}`)}
                       className="w-full text-left"
                     >
-                      <div className="flex items-center justify-between mb-1.5">
-                        <div className="flex items-center gap-2">
+                      <div className="flex items-center justify-between mb-1.5 lg:gap-1.5">
+                        <div className="flex items-center gap-2 lg:min-w-0">
                           <span className="text-lg">{cfg?.emoji ?? '📚'}</span>
-                          <span className="text-sm font-semibold text-foreground">{cfg?.label ?? s.subject}</span>
+                          <span className="text-sm font-semibold text-foreground lg:truncate">{cfg?.label ?? s.subject}</span>
                         </div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 lg:shrink-0 lg:gap-1.5">
                           <span className={`text-sm font-extrabold ${band.text}`}>{acc === null ? '—' : `${acc}%`}</span>
                           <span className="text-[11px] text-muted-foreground">{s.correct}/{s.total}</span>
                           <ChevronRight className="w-3.5 h-3.5 text-muted-foreground" />
@@ -282,39 +282,43 @@ export default function Analytics() {
 
         {/* ── Weekly trend ── */}
         {(loading || hasData) && (
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }} className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-2xl p-4 shadow-sm">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }} className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-2xl p-4 shadow-sm md:col-span-2 lg:col-span-12 lg:flex lg:flex-col">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-primary" />
                 <h2 className="font-bold text-foreground text-sm">Weekly accuracy</h2>
               </div>
-              <span className="text-[10px] text-muted-foreground">last 8 weeks</span>
+              <span className="text-[10px] lg:text-xs text-muted-foreground">last 8 weeks</span>
             </div>
             {loading && !trendData.length ? (
-              <div className="h-36 bg-muted rounded-xl animate-pulse" />
+              <div className="h-36 lg:h-52 bg-muted rounded-xl animate-pulse" />
             ) : trendWeeks.length === 0 ? (
               <p className="text-center text-sm text-muted-foreground py-8">No practice in the last 8 weeks.</p>
             ) : (
-              <div className="flex gap-2">
-                <div className="flex flex-col justify-between h-32 text-[9px] text-muted-foreground pt-0.5 pb-0.5">
+              <div className="flex gap-2 lg:gap-3">
+                <div className="flex flex-col justify-between h-32 lg:h-48 text-[9px] lg:text-[11px] text-muted-foreground pt-0.5 pb-0.5">
                   <span>100</span><span>50</span><span>0</span>
                 </div>
                 <div className="flex-1 relative">
-                  <div className="absolute inset-x-0 top-0 h-32 flex flex-col justify-between pointer-events-none">
+                  <div className="absolute inset-x-0 top-0 h-32 lg:h-48 flex flex-col justify-between pointer-events-none">
                     <div className="border-t border-dashed border-border/70" />
                     <div className="border-t border-dashed border-border/70" />
                     <div className="border-t border-border" />
                   </div>
-                  <div className="relative flex items-end gap-1.5 h-32">
+                  <div className="relative flex items-end gap-1.5 lg:gap-3 h-32 lg:h-48">
                     {trendData.map((d, i) => {
                       const band = bandFor(d.accuracy);
                       return (
-                        <div key={d.week + i} className="flex-1 h-full flex flex-col justify-end items-center">
+                        <div
+                          key={d.week + i}
+                          title={d.accuracy !== null ? `${d.label}: ${d.accuracy}% (${d.correct}/${d.attempted})` : `${d.label}: No data`}
+                          className="flex-1 h-full flex flex-col justify-end items-center group"
+                        >
                           {d.accuracy !== null ? (
                             <>
-                              <span className="text-[9px] font-bold text-foreground mb-0.5">{d.accuracy}</span>
+                              <span className="text-[9px] lg:text-xs font-bold text-foreground mb-0.5">{d.accuracy}</span>
                               <motion.div
-                                className={`w-full rounded-t-md ${band.bar}`}
+                                className={`w-full lg:max-w-14 rounded-t-md ${band.bar} lg:transition-opacity lg:group-hover:opacity-80`}
                                 initial={{ height: 0 }}
                                 animate={{ height: `${Math.max(3, d.accuracy)}%` }}
                                 transition={{ duration: 0.6, delay: i * 0.04 }}
@@ -322,15 +326,15 @@ export default function Analytics() {
                               />
                             </>
                           ) : (
-                            <div className="w-full h-0.5 rounded bg-muted" />
+                            <div className="w-full lg:max-w-14 h-0.5 rounded bg-muted" />
                           )}
                         </div>
                       );
                     })}
                   </div>
-                  <div className="flex gap-1.5 mt-1.5">
+                  <div className="flex gap-1.5 lg:gap-3 mt-1.5 lg:mt-2">
                     {trendData.map((d, i) => (
-                      <span key={d.week + i} className="flex-1 text-center text-[9px] text-muted-foreground leading-tight">{d.label}</span>
+                      <span key={d.week + i} className="flex-1 text-center text-[9px] lg:text-xs text-muted-foreground leading-tight">{d.label}</span>
                     ))}
                   </div>
                 </div>
@@ -341,7 +345,7 @@ export default function Analytics() {
 
         {/* ── Chapters ── */}
         {(loading || hasData) && (
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-2xl p-4 shadow-sm">
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }} className="bg-white dark:bg-card border border-[#E2E8F0] dark:border-border rounded-2xl p-4 shadow-sm md:col-span-2 lg:col-span-8">
             <div className="flex items-center gap-2 mb-1">
               <Flame className="w-4 h-4 text-red-500" />
               <h2 className="font-bold text-foreground text-sm">Focus chapters</h2>
@@ -356,7 +360,7 @@ export default function Analytics() {
                 setHeatSubject(next);
                 if (next !== 'all') setActiveSubject(next);
               }}
-              className="mb-4"
+              className="mb-4 [&_[role=group]]:md:flex-wrap [&_[role=group]]:md:overflow-visible"
             />
 
             {loading && !heatmapData.length ? (
@@ -428,12 +432,16 @@ export default function Analytics() {
 
         {/* ── Legend ── */}
         {hasData && (
-          <div className="flex items-center justify-center gap-3 text-[10px] text-muted-foreground pb-2">
+          <div className="flex items-center justify-center gap-3 text-[10px] text-muted-foreground pb-2 md:col-span-2 lg:col-span-4 lg:self-start lg:flex-col lg:items-stretch lg:justify-start lg:gap-2.5 lg:text-xs lg:bg-white lg:dark:bg-card lg:border lg:border-[#E2E8F0] lg:dark:border-border lg:rounded-2xl lg:p-4 lg:pb-4 lg:shadow-sm">
+            <p className="hidden lg:block font-bold text-foreground text-sm">Accuracy bands</p>
             {[...BANDS].reverse().map((b) => (
-              <span key={b.label} className="inline-flex items-center gap-1">
-                <span className={`w-2 h-2 rounded-full ${b.bar}`} />{b.label} {b.min === 0 ? '<40' : b.min === 80 ? '80+' : `${b.min}-${b.min + 19}`}
+              <span key={b.label} className="inline-flex items-center gap-1 lg:gap-2">
+                <span className={`w-2 h-2 rounded-full ${b.bar} lg:w-2.5 lg:h-2.5 lg:shrink-0`} />{b.label} {b.min === 0 ? '<40' : b.min === 80 ? '80+' : `${b.min}-${b.min + 19}`}
               </span>
             ))}
+            <p className="hidden lg:block text-[11px] text-muted-foreground leading-relaxed pt-2 border-t border-border/60">
+              Chapters with {MIN_QUESTIONS_FOR_RANKING}+ questions attempted are ranked so small samples don&apos;t skew focus areas.
+            </p>
           </div>
         )}
       </div>

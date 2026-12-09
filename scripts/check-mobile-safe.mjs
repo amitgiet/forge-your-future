@@ -5,7 +5,7 @@
 import { execSync } from 'node:child_process';
 
 const base = process.argv[2] || 'main';
-const diff = execSync(`git diff -U0 ${base}...HEAD -- 'src/**/*.tsx' 'src/**/*.jsx'`, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+const diff = execSync(`git diff -U0 ${base} -- 'src/**/*.tsx' 'src/**/*.jsx'`, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const files = diff.split(/^diff --git /m).slice(1);
 const tokenRe = /["'`]([^"'`]*)["'`]/g;
 const tokens = (lines) => {
