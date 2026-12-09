@@ -415,6 +415,7 @@ const Revision = () => {
       title={`NeuronZ Level ${level}`}
       duration={REVISION_DURATION_SECONDS}
       onSubmit={handleSubmitLevelQuiz}
+      embedded
     />
   );
 };

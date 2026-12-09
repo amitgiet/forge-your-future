@@ -200,7 +200,7 @@ export default function CustomTestSession() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-background text-foreground">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background text-foreground md:min-h-dvh">
         <Loader2 className="w-12 h-12 text-primary animate-spin mb-4" />
         <p className="text-muted-foreground animate-pulse">Loading test questions...</p>
       </div>
@@ -209,10 +209,10 @@ export default function CustomTestSession() {
 
   if (error || !questions.length) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-background text-foreground p-6 text-center">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background text-foreground p-6 text-center md:min-h-dvh">
         <AlertCircle className="w-16 h-16 text-destructive mb-4" />
         <h2 className="text-xl font-bold mb-2">Error Loading Session</h2>
-        <p className="text-muted-foreground mb-6 max-w-xs">{error || 'No questions were found for this session.'}</p>
+        <p className="text-muted-foreground mb-6 max-w-xs md:max-w-md">{error || 'No questions were found for this session.'}</p>
         <button
           onClick={() => navigate('/app/test/custom/create')}
           className="px-6 py-2 bg-primary hover:bg-primary/90 rounded-lg font-bold text-primary-foreground transition-all active:scale-95"

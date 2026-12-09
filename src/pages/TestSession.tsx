@@ -109,7 +109,7 @@ export default function TestSession() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-background">
+      <div className="flex items-center justify-center min-h-screen bg-background md:min-h-dvh">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
       </div>
     );
@@ -117,7 +117,7 @@ export default function TestSession() {
 
   if (error || !questions.length) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-background text-foreground">
+      <div className="flex flex-col items-center justify-center min-h-screen bg-background text-foreground md:min-h-dvh md:px-6">
         <AlertCircle className="w-16 h-16 text-destructive mb-4" />
         <h2 className="text-2xl font-bold mb-2">Error Loading Test</h2>
         <p className="text-muted-foreground mb-6">{error || 'No questions found.'}</p>

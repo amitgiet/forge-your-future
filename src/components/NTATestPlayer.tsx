@@ -25,6 +25,10 @@ import { SyllableChipAssembler } from '@/components/questions/SyllableChipAssemb
 import { AssertionReasonRenderer } from '@/components/questions/AssertionReasonRenderer';
 import { StatementRenderer } from '@/components/questions/StatementRenderer';
 import { apiService } from '@/lib/apiService';
+import { useBreakpoint } from '@/hooks/use-breakpoint';
+import { cn } from '@/lib/utils';
+
+const DESKTOP_TEST_LAYOUT = import.meta.env.VITE_DESKTOP_TEST_LAYOUT !== 'false';
 
 export type NTAQuestion = NormalizedQuestion;
 export type QuestionState = 'not-visited' | 'not-answered' | 'answered' | 'marked-review' | 'answered-marked';
@@ -35,7 +39,7 @@ export interface NTATestPlayerProps {
   questions: NTAQuestion[]; sections?: NTASection[]; title?: string; duration: number;
   onSubmit: (data: NTASubmitData) => void;
   onAnswerChange?: (questionIndex: number, answer: AnswerPayload | null, meta: QuestionMeta) => void;
-  initialMeta?: QuestionMeta[]; readOnly?: boolean;
+  initialMeta?: QuestionMeta[]; readOnly?: boolean; embedded?: boolean;
 }
 
 const DEFAULT_SECTIONS: NTASection[] = [
@@ -69,6 +73,35 @@ function formatTime(s: number): string {
 }
 
 const isAttempted = (answerPayload: AnswerPayload | null | undefined) => isAnswerPayloadAttempted(answerPayload);
+
+const canSelectMcqOption = (question: NTAQuestion | undefined, optionIndex: number): boolean => {
+  if (!question || !question.isSupported) return false;
+  const kind = question.typeData?.kind;
+  if (kind === 'assertion_reason' || question.type === 'assertion_reason') {
+    return optionIndex >= 0 && optionIndex < 4;
+  }
+  if (kind === 'statement' || question.type === 'statement') {
+    return optionIndex >= 0 && optionIndex < 4;
+  }
+  if (kind === 'match' || question.typeData?.matrixData) {
+    const label = ['A', 'B', 'C', 'D'][optionIndex];
+    const matrixOpt = question.typeData?.matrixData?.matrixOptions?.[label];
+    const arrOpt = Array.isArray(question.options) ? question.options[optionIndex] : undefined;
+    const objOpt =
+      question.options && !Array.isArray(question.options) && typeof question.options === 'object'
+        ? (question.options as Record<string, unknown>)[label] ??
+          (question.options as Record<string, unknown>)[label.toLowerCase()]
+        : undefined;
+    return Boolean(String(matrixOpt ?? arrOpt ?? objOpt ?? '').trim());
+  }
+  if (question.type !== 'mcq') return false;
+  const options = Array.isArray(question.typeData?.options)
+    ? question.typeData.options
+    : Array.isArray(question.options)
+      ? question.options
+      : [];
+  return Boolean(String(options[optionIndex] || '').trim());
+};
 
 const YOUTUBE_ID_PATTERN = /^[A-Za-z0-9_-]{11}$/;
 
@@ -128,7 +161,7 @@ const MCQRenderer: React.FC<RendererProps> = ({ question, answerPayload, onChang
       {options.map((opt: string, i: number) => {
         if (!String(opt || '').trim()) return null;
         const isSelected = selected === i;
-        let row = 'flex items-start gap-3 p-3.5 rounded-xl border-2 transition-all duration-150 cursor-pointer select-none ';
+        let row = 'flex items-start gap-3 p-3.5 md:w-full md:py-3 rounded-xl border-2 transition-all duration-150 cursor-pointer select-none ';
         if (readOnly) {
           row += correctIdx === i
             ? 'border-emerald-500 bg-emerald-500/10'
@@ -143,7 +176,7 @@ const MCQRenderer: React.FC<RendererProps> = ({ question, answerPayload, onChang
             <span className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2 ${isSelected ? 'border-primary bg-primary text-primary-foreground' : 'border-muted-foreground/30 text-muted-foreground'}`}>
               {labels[i] || String(i + 1)}
             </span>
-            <span className="text-sm text-left leading-relaxed pt-0.5" style={{ whiteSpace: 'pre-wrap' }}>{(opt || '').replace(/\\n/g, '\n').replace(/\/n/g, '\n')}</span>
+            <span className="text-sm text-left leading-relaxed pt-0.5 md:flex-1 md:min-w-0" style={{ whiteSpace: 'pre-wrap' }}>{(opt || '').replace(/\\n/g, '\n').replace(/\/n/g, '\n')}</span>
           </motion.button>
         );
       })}
@@ -384,8 +417,9 @@ const QuestionRenderer: React.FC<RendererProps> = (props) => {
 };
 
 const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
-  questions, sections: sectionsProp, title = 'Mock Test', duration, onSubmit, onAnswerChange, initialMeta, readOnly = false,
+  questions, sections: sectionsProp, title = 'Mock Test', duration, onSubmit, onAnswerChange, initialMeta, readOnly = false, embedded = false,
 }) => {
+  const breakpoint = useBreakpoint();
   const totalQ = questions.length;
   const sections = useMemo(() => {
     if (sectionsProp?.length) return sectionsProp;
@@ -583,9 +617,92 @@ const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
   const timerUrgent = timeLeft < 300;
   const timerWarning = timeLeft < 900 && !timerUrgent;
 
+  useEffect(() => {
+    if (DESKTOP_TEST_LAYOUT && breakpoint === 'desktop' && paletteOpen) {
+      setPaletteOpen(false);
+    }
+  }, [breakpoint, paletteOpen]);
+
+  const keyboardActionsRef = useRef({
+    goTo,
+    saveAndNext,
+    markAndNext,
+    clearAnswer,
+    handleAnswerPayloadChange,
+  });
+  keyboardActionsRef.current = {
+    goTo,
+    saveAndNext,
+    markAndNext,
+    clearAnswer,
+    handleAnswerPayloadChange,
+  };
+
+  useEffect(() => {
+    if (!DESKTOP_TEST_LAYOUT || breakpoint === 'mobile' || showSubmitDialog || paletteOpen || isSubmitting) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        target?.isContentEditable ||
+        Boolean(target?.closest('[contenteditable="true"], [contenteditable=""]'))
+      ) {
+        return;
+      }
+      if (document.querySelector('[role="dialog"], [role="alertdialog"]')) return;
+
+      const actions = keyboardActionsRef.current;
+
+      if (event.key === 'Enter' && event.shiftKey) {
+        if (!readOnly) {
+          event.preventDefault();
+          setShowSubmitDialog(true);
+        }
+        return;
+      }
+
+      if (event.shiftKey) return;
+
+      const key = event.key.toLowerCase();
+      if (key === 'n' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        if (readOnly) actions.goTo(currentQ + 1);
+        else actions.saveAndNext();
+      } else if (key === 'p' || event.key === 'ArrowLeft') {
+        event.preventDefault();
+        actions.goTo(currentQ - 1);
+      } else if (key === 'm' && !readOnly) {
+        event.preventDefault();
+        actions.markAndNext();
+      } else if (key === 'c' && !readOnly) {
+        event.preventDefault();
+        actions.clearAnswer();
+      } else if (!readOnly && ['1', '2', '3', '4'].includes(event.key)) {
+        const optionIndex = Number(event.key) - 1;
+        if (canSelectMcqOption(q, optionIndex)) {
+          event.preventDefault();
+          actions.handleAnswerPayloadChange({ kind: 'mcq', selectedOption: optionIndex });
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [breakpoint, currentQ, isSubmitting, paletteOpen, q, readOnly, showSubmitDialog]);
+
   return (
-    <div className="flex flex-col h-screen bg-[#F1F5F9] dark:bg-background overflow-hidden">
-      <div className="flex-shrink-0 bg-gradient-to-r from-[#1E3A8A] to-[#2563EB] text-white border-b border-white/15 px-3 py-2.5 safe-area-top shadow-sm">
+    <div
+      className={cn(
+        'flex flex-col h-screen bg-[#F1F5F9] dark:bg-background overflow-hidden',
+        embedded ? 'md:h-[calc(100dvh-var(--shell-topbar))]' : 'md:h-dvh',
+      )}
+    >
+      <div className="flex-shrink-0 bg-gradient-to-r from-[#1E3A8A] to-[#2563EB] text-white border-b border-white/15 px-3 py-2.5 safe-area-top shadow-sm md:px-5 lg:px-6">
         <div className="flex items-center justify-between mb-1.5">
           <h1 className="text-sm font-bold text-white truncate flex-1 mr-2">{title}</h1>
           <div className={`flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono font-bold ${timerUrgent ? 'bg-red-500 text-white animate-pulse' : timerWarning ? 'bg-amber-400 text-slate-950' : 'bg-white/15 text-white border border-white/20'}`}>
@@ -593,13 +710,40 @@ const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
           </div>
         </div>
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Badge className="text-xs font-semibold bg-white/15 hover:bg-white/20 text-white border border-white/20">{currentSection?.emoji} {currentSection?.name}</Badge>
-            <span className="text-xs text-white/85 font-semibold">Q {currentQ + 1}/{totalQ}</span>
+          <div className="flex items-center gap-2 md:min-w-0 md:flex-1 md:mr-3">
+            <Badge className={cn('text-xs font-semibold bg-white/15 hover:bg-white/20 text-white border border-white/20', DESKTOP_TEST_LAYOUT && sections.length > 1 && 'md:hidden')}>{currentSection?.emoji} {currentSection?.name}</Badge>
+            {DESKTOP_TEST_LAYOUT && sections.length > 1 && (
+              <div className="hidden md:flex items-center gap-1.5 overflow-x-auto scrollbar-hide min-w-0" role="tablist" aria-label="Test sections">
+                {sections.map((section, index) => {
+                  const isActive = currentQ >= section.startIndex && currentQ <= section.endIndex;
+                  const { attempted, total } = sectionStats(section);
+                  return (
+                    <button
+                      key={`${section.name}-${index}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => goTo(section.startIndex)}
+                      className={cn(
+                        'shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60',
+                        isActive
+                          ? 'bg-white/15 text-white border border-white/20'
+                          : 'text-white/75 border border-transparent hover:bg-white/10 hover:text-white',
+                      )}
+                    >
+                      {section.emoji && <span>{section.emoji}</span>}
+                      <span>{section.name}</span>
+                      <span className="text-[11px] opacity-80">{attempted}/{total}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            <span className="text-xs text-white/85 font-semibold md:shrink-0">Q {currentQ + 1}/{totalQ}</span>
           </div>
           <div className="flex items-center gap-1.5">
             <Sheet open={paletteOpen} onOpenChange={setPaletteOpen}>
-              <SheetTrigger asChild><Button variant="ghost" size="icon" className="h-8 w-8 text-white hover:bg-white/15 hover:text-white"><Menu className="w-4 h-4" /></Button></SheetTrigger>
+              <SheetTrigger asChild><Button variant="ghost" size="icon" className={cn('h-8 w-8 text-white hover:bg-white/15 hover:text-white', DESKTOP_TEST_LAYOUT && 'lg:hidden')}><Menu className="w-4 h-4" /></Button></SheetTrigger>
               <SheetContent side="right" className="w-[85vw] sm:w-[400px] p-0 flex flex-col">
                 <QuestionPalette sections={sections} meta={meta} currentQ={currentQ} totalQ={totalQ} stats={stats} sectionStats={sectionStats} onSelect={goTo} />
               </SheetContent>
@@ -613,9 +757,11 @@ const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
           </div>
         </div>
       </div>
-      <div className="flex-1 overflow-y-auto px-3 py-3.5 sm:px-4">
+      <div className="contents lg:flex lg:flex-1 lg:min-h-0">
+      <div className="contents lg:flex lg:flex-col lg:flex-1 lg:min-w-0 lg:min-h-0">
+      <div className="flex-1 overflow-y-auto px-3 py-3.5 sm:px-4 md:px-6 md:py-5 lg:min-w-0">
         <AnimatePresence mode="wait">
-          <motion.div key={currentQ} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.15 }} className="bg-white dark:bg-card rounded-[16px] border border-[#E2E8F0] dark:border-border p-4 shadow-sm">
+          <motion.div key={currentQ} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.15 }} className="bg-white dark:bg-card rounded-[16px] border border-[#E2E8F0] dark:border-border p-4 shadow-sm md:p-5 lg:p-6 md:max-w-3xl lg:max-w-4xl md:mx-auto md:w-full">
             <div className="flex items-start justify-between mb-3">
               <span className="text-xs font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full">Question {currentQ + 1}</span>
               <div className="flex items-center gap-1">
@@ -641,7 +787,7 @@ const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
               )}
             </AnimatePresence>
 
-            <div className="text-sm leading-relaxed text-foreground mb-4 select-text">
+            <div className="text-sm leading-relaxed text-foreground mb-4 select-text md:overflow-x-auto">
               <p style={{ whiteSpace: 'pre-wrap' }}>
                 {(q?.question || '').replace(/\\n/g, '\n').replace(/\/n/g, '\n')}
               </p>
@@ -717,13 +863,13 @@ const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
         </AnimatePresence>
       </div>
 
-      <div className="flex-shrink-0 border-t border-[#E2E8F0] dark:border-border bg-white dark:bg-card px-3 py-2.5 safe-area-bottom shadow-[0_-2px_10px_rgba(15,23,42,0.04)]">
+      <div className="flex-shrink-0 border-t border-[#E2E8F0] dark:border-border bg-white dark:bg-card px-3 py-2.5 safe-area-bottom shadow-[0_-2px_10px_rgba(15,23,42,0.04)] md:px-6">
         {readOnly ? (
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 md:max-w-3xl lg:max-w-4xl md:mx-auto md:justify-between">
             <Button
               variant="outline"
               size="sm"
-              className="h-11 flex-1 rounded-xl text-xs font-semibold border-[#E2E8F0] dark:border-border"
+              className="h-11 flex-1 rounded-xl text-xs font-semibold border-[#E2E8F0] dark:border-border md:flex-none md:px-5"
               onClick={() => goTo(currentQ - 1)}
               disabled={currentQ === 0}
             >
@@ -732,7 +878,7 @@ const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
             </Button>
             <Button
               size="sm"
-              className="h-11 flex-1 rounded-xl text-xs font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white"
+              className="h-11 flex-1 rounded-xl text-xs font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white md:flex-none md:px-6"
               onClick={() => goTo(currentQ + 1)}
               disabled={currentQ >= totalQ - 1}
             >
@@ -741,37 +887,81 @@ const NTATestPlayer: React.FC<NTATestPlayerProps> = ({
             </Button>
           </div>
         ) : (
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 md:max-w-3xl lg:max-w-4xl md:mx-auto md:justify-between">
             <Button
               variant="outline"
               size="sm"
-              className="h-11 flex-1 rounded-xl text-xs font-semibold border-[#E2E8F0] dark:border-border"
+              className="h-11 flex-1 rounded-xl text-xs font-semibold border-[#E2E8F0] dark:border-border md:flex-none md:px-5"
               onClick={() => goTo(currentQ - 1)}
               disabled={currentQ === 0}
             >
               <ChevronLeft className="w-4 h-4 mr-1" />
               Previous
             </Button>
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-11 px-4 rounded-xl text-xs font-semibold border-[#E2E8F0] dark:border-border shrink-0"
-              onClick={clearAnswer}
-              disabled={!isAttempted(curMeta?.answerPayload)}
-            >
-              <Eraser className="w-3.5 h-3.5 mr-1.5" />
-              Clear
-            </Button>
-            <Button
-              size="sm"
-              className="h-11 flex-[1.35] rounded-xl text-xs font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm"
-              onClick={saveAndNext}
-            >
-              {currentQ < totalQ - 1 ? 'Save & Next' : 'Save'}
-              <ChevronRight className="w-4 h-4 ml-1" />
-            </Button>
+            <div className="contents md:flex md:items-center md:gap-2.5">
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-11 px-4 rounded-xl text-xs font-semibold border-[#E2E8F0] dark:border-border shrink-0"
+                onClick={clearAnswer}
+                disabled={!isAttempted(curMeta?.answerPayload)}
+              >
+                <Eraser className="w-3.5 h-3.5 mr-1.5" />
+                Clear
+              </Button>
+              {DESKTOP_TEST_LAYOUT && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className={cn(
+                    'hidden md:inline-flex h-11 px-4 rounded-xl text-xs font-semibold shrink-0',
+                    isMarked
+                      ? 'border-violet-500 bg-violet-500/10 text-violet-700 dark:text-violet-300'
+                      : 'border-[#E2E8F0] dark:border-border',
+                  )}
+                  onClick={markAndNext}
+                >
+                  <Flag className="w-3.5 h-3.5 mr-1.5" fill={isMarked ? 'currentColor' : 'none'} />
+                  {isMarked ? 'Unmark & Next' : 'Mark & Next'}
+                </Button>
+              )}
+              <Button
+                size="sm"
+                className="h-11 flex-[1.35] rounded-xl text-xs font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-sm md:flex-none md:px-6"
+                onClick={saveAndNext}
+              >
+                {currentQ < totalQ - 1 ? 'Save & Next' : 'Save'}
+                <ChevronRight className="w-4 h-4 ml-1" />
+              </Button>
+            </div>
           </div>
         )}
+        {DESKTOP_TEST_LAYOUT && (
+          <div className="hidden lg:flex items-center justify-center flex-wrap gap-x-4 gap-y-1 mt-2 text-[11px] text-muted-foreground md:max-w-3xl lg:max-w-4xl md:mx-auto">
+            {readOnly ? (
+              <>
+                <span><kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">N</kbd> / <kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">→</kbd> Next</span>
+                <span><kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">P</kbd> / <kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">←</kbd> Previous</span>
+              </>
+            ) : (
+              <>
+                <span><kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">N</kbd> / <kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">→</kbd> Save &amp; Next</span>
+                <span><kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">P</kbd> / <kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">←</kbd> Previous</span>
+                <span><kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">M</kbd> Mark &amp; Next</span>
+                <span><kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">C</kbd> Clear</span>
+                <span><kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">1</kbd>-<kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">4</kbd> Option</span>
+                <span><kbd className="px-1 py-0.5 rounded bg-muted font-mono border border-border text-[10px]">Shift+Enter</kbd> Submit</span>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+      </div>
+      {DESKTOP_TEST_LAYOUT && (
+        <aside className="hidden lg:flex lg:flex-col lg:w-80 xl:w-[22rem] shrink-0 border-l border-border bg-card overflow-y-auto">
+          <QuestionPalette sections={sections} meta={meta} currentQ={currentQ} totalQ={totalQ} stats={stats} sectionStats={sectionStats} onSelect={goTo} inline />
+        </aside>
+      )}
       </div>
 
       <AlertDialog open={showSubmitDialog} onOpenChange={setShowSubmitDialog}>
@@ -819,21 +1009,28 @@ interface PaletteProps {
   stats: { answered: number; notAnswered: number; markedReview: number; notVisited: number; answeredMarked: number };
   sectionStats: (section: NTASection) => { attempted: number; total: number };
   onSelect: (index: number) => void;
+  inline?: boolean;
 }
 
-const QuestionPalette: React.FC<PaletteProps> = ({ sections, meta, currentQ, totalQ, stats, sectionStats, onSelect }) => {
+const QuestionPalette: React.FC<PaletteProps> = ({ sections, meta, currentQ, totalQ, stats, sectionStats, onSelect, inline = false }) => {
   const [activeSection, setActiveSection] = useState(0);
   return (
-    <div className="flex flex-col h-full">
-      <SheetHeader className="p-4 pb-2 border-b border-border"><SheetTitle className="text-base">Question Palette</SheetTitle></SheetHeader>
-      <div className="px-4 py-2 border-b border-border"><div className="grid grid-cols-3 gap-1.5 text-[10px]">{(Object.keys(STATE_COLORS) as QuestionState[]).map((state) => (<div key={state} className="flex items-center gap-1"><span className={`w-3 h-3 rounded-sm border ${STATE_COLORS[state]}`} /><span className="text-muted-foreground truncate">{STATE_LABELS[state]}</span></div>))}</div></div>
-      <div className="px-4 py-2 border-b border-border flex items-center gap-3 text-xs flex-wrap">
+    <div className="h-full flex flex-col lg:min-h-0">
+      {inline ? (
+        <div className="flex flex-col space-y-2 text-center sm:text-left p-4 pb-2 border-b border-border lg:shrink-0">
+          <h2 className="font-semibold text-foreground text-base">Question Palette</h2>
+        </div>
+      ) : (
+        <SheetHeader className="p-4 pb-2 border-b border-border"><SheetTitle className="text-base">Question Palette</SheetTitle></SheetHeader>
+      )}
+      <div className="px-4 py-2 border-b border-border lg:shrink-0"><div className="grid grid-cols-3 gap-1.5 text-[10px] lg:grid-cols-1 lg:gap-1.5 lg:text-[11px] xl:grid-cols-2 xl:gap-x-3 xl:gap-y-1.5">{(Object.keys(STATE_COLORS) as QuestionState[]).map((state) => (<div key={state} className="flex items-center gap-1 lg:min-w-0"><span className={`w-3 h-3 rounded-sm border ${STATE_COLORS[state]} lg:shrink-0`} /><span className="text-muted-foreground truncate lg:overflow-visible lg:text-clip lg:whitespace-normal lg:break-words">{STATE_LABELS[state]}</span></div>))}</div></div>
+      <div className="px-4 py-2 border-b border-border flex items-center gap-3 text-xs flex-wrap lg:shrink-0">
         <span className="font-medium text-emerald-600">✓ {stats.answered + stats.answeredMarked}</span>
         <span className="font-medium text-destructive">✕ {stats.notAnswered}</span>
         <span className="font-medium text-violet-600">⚑ {stats.markedReview + stats.answeredMarked}</span>
         <span className="font-medium text-muted-foreground">○ {stats.notVisited}</span>
       </div>
-      <div className="px-4 py-2 flex gap-1.5 overflow-x-auto border-b border-border">{sections.map((section, index) => { const current = sectionStats(section); return <button key={index} onClick={() => setActiveSection(index)} className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${activeSection === index ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-muted/80'}`}>{section.emoji} {section.name}<span className="ml-1 opacity-70">{current.attempted}/{current.total}</span></button>; })}</div>
+      <div className="px-4 py-2 flex gap-1.5 overflow-x-auto border-b border-border lg:shrink-0">{sections.map((section, index) => { const current = sectionStats(section); return <button key={index} onClick={() => setActiveSection(index)} className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${activeSection === index ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground hover:bg-muted/80'}`}>{section.emoji} {section.name}<span className="ml-1 opacity-70">{current.attempted}/{current.total}</span></button>; })}</div>
       <div className="flex-1 overflow-y-auto px-4 py-3">
         <div className="grid grid-cols-6 gap-2">
           {Array.from({ length: Math.min(sections[activeSection].endIndex, totalQ - 1) - sections[activeSection].startIndex + 1 }, (_, i) => {

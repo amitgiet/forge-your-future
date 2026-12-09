@@ -214,6 +214,7 @@ const QuizResults = () => {
         onSubmit={() => setShowReview(false)}
         readOnly={true}
         initialMeta={location.state.meta}
+        embedded
       />
     );
   }
